@@ -60,7 +60,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSFontPanelModeMask NSFontPanelModesMaskAllModes = NSFontPanelModeMask.NSFontPanelModesMaskAllModes;
     
-    public readonly partial record struct NSFontPanel(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSFontPanel.ObjCInterface<TInstanceType>
     {
         public void setPanelFontIsMultiple(AppKit.NSFont fontObj, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         
@@ -88,16 +88,25 @@ public static unsafe partial class AppKit
         public void setEnabled([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool enabled) => throw new NotImplementedException();
     }
     
-    public interface INSFontChanging : ObjCRuntime.INSObject
+    public readonly partial record struct NSFontPanel(nint Handle) : AppKit.NSFontPanel.ObjCInterface<NSFontPanel>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void changeFont(AppKit.NSFontManager sender);
-        
-        AppKit.NSFontPanelModeMask validModesForFontPanel(AppKit.NSFontPanel fontPanel);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSPanel.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSObject
+    public readonly partial record struct ObjCObject_NSFontChanging(nint Handle) : ObjCRuntime.IObjCObject, INSFontChanging<ObjCObject_NSFontChanging>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSFontChanging<TInstanceType>
+    {
+        public void changeFont(AppKit.NSFontManager sender) => throw new NotImplementedException();
+        
+        public AppKit.NSFontPanelModeMask validModesForFontPanel(AppKit.NSFontPanel fontPanel) => throw new NotImplementedException();
+    }
+    
+    public interface INSFontChanging<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSFontChanging<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public AppKit.NSFontPanelModeMask validModesForFontPanel(AppKit.NSFontPanel fontPanel) => throw new NotImplementedException();
     }

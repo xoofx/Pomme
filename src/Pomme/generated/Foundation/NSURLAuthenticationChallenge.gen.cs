@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSURLAuthenticationChallenge(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLAuthenticationChallenge.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSURLAuthenticationChallenge initWithProtectionSpaceProposedCredentialPreviousFailureCountFailureResponseErrorSender(Foundation.NSURLProtectionSpace space, Foundation.NSURLCredential credential, long previousFailureCount, Foundation.NSURLResponse response, Foundation.NSError error, Foundation.INSURLAuthenticationChallengeSender.ObjCObject sender) => throw new NotImplementedException();
+        public Darwin.instancetype initWithProtectionSpaceProposedCredentialPreviousFailureCountFailureResponseErrorSender(Foundation.NSURLProtectionSpace space, Foundation.NSURLCredential credential, long previousFailureCount, Foundation.NSURLResponse response, Foundation.NSError error, Foundation.ObjCObject_NSURLAuthenticationChallengeSender sender) => throw new NotImplementedException();
         
-        public Foundation.NSURLAuthenticationChallenge initWithAuthenticationChallengeSender(Foundation.NSURLAuthenticationChallenge challenge, Foundation.INSURLAuthenticationChallengeSender.ObjCObject sender) => throw new NotImplementedException();
+        public Darwin.instancetype initWithAuthenticationChallengeSender(Foundation.NSURLAuthenticationChallenge challenge, Foundation.ObjCObject_NSURLAuthenticationChallengeSender sender) => throw new NotImplementedException();
         
         public Foundation.NSURLProtectionSpace protectionSpace() => throw new NotImplementedException();
         
@@ -28,21 +28,30 @@ public static unsafe partial class Foundation
         
         public Foundation.NSError error() => throw new NotImplementedException();
         
-        public Foundation.INSURLAuthenticationChallengeSender.ObjCObject sender() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSURLAuthenticationChallengeSender sender() => throw new NotImplementedException();
     }
     
-    public interface INSURLAuthenticationChallengeSender : ObjCRuntime.INSObject
+    public readonly partial record struct NSURLAuthenticationChallenge(nint Handle) : Foundation.NSURLAuthenticationChallenge.ObjCInterface<NSURLAuthenticationChallenge>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void useCredentialForAuthenticationChallenge(Foundation.NSURLCredential credential, Foundation.NSURLAuthenticationChallenge challenge);
-        
-        void continueWithoutCredentialForAuthenticationChallenge(Foundation.NSURLAuthenticationChallenge challenge);
-        
-        void cancelAuthenticationChallenge(Foundation.NSURLAuthenticationChallenge challenge);
-        
-        void performDefaultHandlingForAuthenticationChallenge(Foundation.NSURLAuthenticationChallenge challenge);
-        
-        void rejectProtectionSpaceAndContinueWithChallenge(Foundation.NSURLAuthenticationChallenge challenge);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSURLAuthenticationChallengeSender(nint Handle) : ObjCRuntime.IObjCObject, INSURLAuthenticationChallengeSender<ObjCObject_NSURLAuthenticationChallengeSender>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSURLAuthenticationChallengeSender<TInstanceType>
+    {
+        public void useCredentialForAuthenticationChallenge(Foundation.NSURLCredential credential, Foundation.NSURLAuthenticationChallenge challenge) => throw new NotImplementedException();
+        
+        public void continueWithoutCredentialForAuthenticationChallenge(Foundation.NSURLAuthenticationChallenge challenge) => throw new NotImplementedException();
+        
+        public void cancelAuthenticationChallenge(Foundation.NSURLAuthenticationChallenge challenge) => throw new NotImplementedException();
+        
+        public void performDefaultHandlingForAuthenticationChallenge(Foundation.NSURLAuthenticationChallenge challenge) => throw new NotImplementedException();
+        
+        public void rejectProtectionSpaceAndContinueWithChallenge(Foundation.NSURLAuthenticationChallenge challenge) => throw new NotImplementedException();
+    }
+    
+    public interface INSURLAuthenticationChallengeSender<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSURLAuthenticationChallengeSender<TInstanceType>;
 }

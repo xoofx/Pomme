@@ -27,7 +27,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSHTTPCookieAcceptPolicy NSHTTPCookieAcceptPolicyOnlyFromMainDocumentDomain = NSHTTPCookieAcceptPolicy.NSHTTPCookieAcceptPolicyOnlyFromMainDocumentDomain;
     
-    public readonly partial record struct NSHTTPCookieStorage(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSHTTPCookieStorage.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSHTTPCookieStorage sharedCookieStorageForGroupContainerIdentifier(Foundation.NSString identifier) => throw new NotImplementedException();
         
@@ -52,7 +52,14 @@ public static unsafe partial class Foundation
         public void setCookieAcceptPolicy(Foundation.NSHTTPCookieAcceptPolicy cookieAcceptPolicy) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSHTTPCookieStorage
+    public readonly partial record struct NSHTTPCookieStorage(nint Handle) : Foundation.NSHTTPCookieStorage.ObjCInterface<NSHTTPCookieStorage>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSHTTPCookieStorage.ObjCInterface<TInstanceType>
     {
         public void storeCookiesForTask(Foundation.NSArray<Foundation.NSHTTPCookie> cookies, Foundation.NSURLSessionTask task) => throw new NotImplementedException();
         

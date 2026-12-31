@@ -12,15 +12,15 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSSound(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding, AppKit.INSPasteboardReading, AppKit.INSPasteboardWriting
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSound.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSSound soundNamed(Foundation.NSString name) => throw new NotImplementedException();
         
-        public AppKit.NSSound initWithContentsOfURLByReference(Foundation.NSURL url, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool byRef) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfURLByReference(Foundation.NSURL url, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool byRef) => throw new NotImplementedException();
         
-        public AppKit.NSSound initWithContentsOfFileByReference(Foundation.NSString path, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool byRef) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfFileByReference(Foundation.NSString path, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool byRef) => throw new NotImplementedException();
         
-        public AppKit.NSSound initWithData(Foundation.NSData data) => throw new NotImplementedException();
+        public Darwin.instancetype initWithData(Foundation.NSData data) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool setName(Foundation.NSString @string) => throw new NotImplementedException();
@@ -28,7 +28,7 @@ public static unsafe partial class AppKit
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static bool canInitWithPasteboard(AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
         
-        public AppKit.NSSound initWithPasteboard(AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
+        public Darwin.instancetype initWithPasteboard(AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
         
         public void writeToPasteboard(AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
         
@@ -55,9 +55,9 @@ public static unsafe partial class AppKit
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isPlaying() => throw new NotImplementedException();
         
-        public AppKit.INSSoundDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSSoundDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSSoundDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSSoundDelegate @delegate) => throw new NotImplementedException();
         
         public Foundation.NSTimeInterval duration() => throw new NotImplementedException();
         
@@ -79,21 +79,30 @@ public static unsafe partial class AppKit
         public void setPlaybackDeviceIdentifier(Foundation.NSString playbackDeviceIdentifier) => throw new NotImplementedException();
     }
     
-    public interface INSSoundDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSSound(nint Handle) : AppKit.NSSound.ObjCInterface<NSSound>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void soundDidFinishPlaying(AppKit.NSSound sound, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, AppKit.INSPasteboardReading<TInstanceType>, AppKit.INSPasteboardWriting<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSSound
+    public readonly partial record struct ObjCObject_NSSoundDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSSoundDelegate<ObjCObject_NSSoundDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSSoundDelegate<TInstanceType>
+    {
+        public void soundDidFinishPlaying(AppKit.NSSound sound, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
+    }
+    
+    public interface INSSoundDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSSoundDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSound.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSArray soundUnfilteredFileTypes() => throw new NotImplementedException();
         
         public static Foundation.NSArray soundUnfilteredPasteboardTypes() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSBundle
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSBundle.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString pathForSoundResource(AppKit.NSSoundName name) => throw new NotImplementedException();
     }

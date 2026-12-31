@@ -66,15 +66,15 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSGridRowAlignment NSGridRowAlignmentLastBaseline = NSGridRowAlignment.NSGridRowAlignmentLastBaseline;
     
-    public readonly partial record struct NSGridView(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSGridView.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSGridView initWithFrame(Foundation.NSRect frameRect) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFrame(Foundation.NSRect frameRect) => throw new NotImplementedException();
         
-        public AppKit.NSGridView initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public static AppKit.NSGridView gridViewWithNumberOfColumnsRows(long columnCount, long rowCount) => throw new NotImplementedException();
+        public static Darwin.instancetype gridViewWithNumberOfColumnsRows(long columnCount, long rowCount) => throw new NotImplementedException();
         
-        public static AppKit.NSGridView gridViewWithViews(Foundation.NSArray<Foundation.NSArray<AppKit.NSView>> rows) => throw new NotImplementedException();
+        public static Darwin.instancetype gridViewWithViews(Foundation.NSArray<Foundation.NSArray<AppKit.NSView>> rows) => throw new NotImplementedException();
         
         public AppKit.NSGridRow rowAtIndex(long index) => throw new NotImplementedException();
         
@@ -131,7 +131,14 @@ public static unsafe partial class AppKit
         public void setColumnSpacing(double columnSpacing) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSGridRow(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    public readonly partial record struct NSGridView(nint Handle) : AppKit.NSGridView.ObjCInterface<NSGridView>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSGridRow.ObjCInterface<TInstanceType>
     {
         public AppKit.NSGridCell cellAtIndex(long index) => throw new NotImplementedException();
         
@@ -167,7 +174,14 @@ public static unsafe partial class AppKit
         public void setHidden([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool hidden) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSGridCell(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    public readonly partial record struct NSGridRow(nint Handle) : AppKit.NSGridRow.ObjCInterface<NSGridRow>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSGridCell.ObjCInterface<TInstanceType>
     {
         public AppKit.NSView contentView() => throw new NotImplementedException();
         
@@ -196,7 +210,14 @@ public static unsafe partial class AppKit
         public void setCustomPlacementConstraints(Foundation.NSArray<AppKit.NSLayoutConstraint> customPlacementConstraints) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSGridColumn(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    public readonly partial record struct NSGridCell(nint Handle) : AppKit.NSGridCell.ObjCInterface<NSGridCell>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSGridColumn.ObjCInterface<TInstanceType>
     {
         public AppKit.NSGridCell cellAtIndex(long index) => throw new NotImplementedException();
         
@@ -226,6 +247,13 @@ public static unsafe partial class AppKit
         public bool isHidden() => throw new NotImplementedException();
         
         public void setHidden([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool hidden) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSGridColumn(nint Handle) : AppKit.NSGridColumn.ObjCInterface<NSGridColumn>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public static double NSGridViewSizeForContent => throw new NotImplementedException();

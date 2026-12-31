@@ -23,26 +23,28 @@ public static unsafe partial class Foundation
         public FixedArray5<ulong> extra;
     }
     
-    public interface INSFastEnumeration : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_NSFastEnumeration(nint Handle) : ObjCRuntime.IObjCObject, INSFastEnumeration<ObjCObject_NSFastEnumeration>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSFastEnumeration<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        ulong countByEnumeratingWithStateObjectsCount(Foundation.NSFastEnumerationState* state, ObjCRuntime.ObjCObject* buffer, ulong len);
+        public ulong countByEnumeratingWithStateObjectsCount(Foundation.NSFastEnumerationState* state, ObjCRuntime.ObjCObject* buffer, ulong len) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSEnumerator(nint Handle) : ObjCRuntime.IObjCObject
-    {
-        public Foundation.NSEnumerator<ObjectType> As<ObjectType>() where ObjectType : unmanaged => new (this.Handle);
-    }
+    public interface INSFastEnumeration<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSFastEnumeration<TInstanceType>;
     
-    public readonly partial record struct NSEnumerator<ObjectType>(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSFastEnumeration where ObjectType : unmanaged
+    extension<ObjectType>(Foundation.NSEnumerator<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public static implicit operator Foundation.NSEnumerator (Foundation.NSEnumerator<ObjectType> from) => new (from.Handle);
-        
         public ObjectType nextObject() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSEnumerator<ObjectType>
+    public readonly partial record struct NSEnumerator<ObjectType>(nint Handle) : Foundation.NSEnumerator.ObjCInterface<NSEnumerator> where ObjectType : unmanaged, ObjCRuntime.IObjCObject
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSFastEnumeration<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<ObjectType>(Foundation.NSEnumerator<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public Foundation.NSArray<ObjectType> allObjects() => throw new NotImplementedException();
     }

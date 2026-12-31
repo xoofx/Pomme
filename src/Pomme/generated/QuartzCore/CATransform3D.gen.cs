@@ -51,7 +51,7 @@ public static unsafe partial class QuartzCore
         public double m44;
     }
     
-    public readonly partial record struct NSValue
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSValue.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSValue valueWithCATransform3D(QuartzCore.CATransform3D t) => throw new NotImplementedException();
         

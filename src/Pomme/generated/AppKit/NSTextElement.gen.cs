@@ -12,9 +12,9 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTextElement(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextElement.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextElement initWithTextContentManager(AppKit.NSTextContentManager textContentManager) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTextContentManager(AppKit.NSTextContentManager textContentManager) => throw new NotImplementedException();
         
         public AppKit.NSTextContentManager textContentManager() => throw new NotImplementedException();
         
@@ -32,14 +32,28 @@ public static unsafe partial class AppKit
         public bool isRepresentedElement() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextParagraph(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSTextElement(nint Handle) : AppKit.NSTextElement.ObjCInterface<NSTextElement>
     {
-        public AppKit.NSTextParagraph initWithAttributedString(Foundation.NSAttributedString attributedString) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextParagraph.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithAttributedString(Foundation.NSAttributedString attributedString) => throw new NotImplementedException();
         
         public Foundation.NSAttributedString attributedString() => throw new NotImplementedException();
         
         public AppKit.NSTextRange paragraphContentRange() => throw new NotImplementedException();
         
         public AppKit.NSTextRange paragraphSeparatorRange() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTextParagraph(nint Handle) : AppKit.NSTextParagraph.ObjCInterface<NSTextParagraph>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTextElement.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

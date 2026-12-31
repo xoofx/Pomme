@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSGarbageCollector(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSGarbageCollector.ObjCInterface<TInstanceType>
     {
         public static ObjCRuntime.ObjCObject defaultCollector() => throw new NotImplementedException();
         
@@ -35,5 +35,12 @@ public static unsafe partial class Foundation
         public void enableCollectorForPointer(void* ptr) => throw new NotImplementedException();
         
         public ObjCRuntime.NSZone zone() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSGarbageCollector(nint Handle) : Foundation.NSGarbageCollector.ObjCInterface<NSGarbageCollector>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

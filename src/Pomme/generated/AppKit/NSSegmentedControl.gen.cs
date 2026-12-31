@@ -85,7 +85,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSSegmentDistribution NSSegmentDistributionFillProportionally = NSSegmentDistribution.NSSegmentDistributionFillProportionally;
     
-    public readonly partial record struct NSSegmentedControl(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSUserInterfaceCompression
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSegmentedControl.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool selectSegmentWithTag(long tag) => throw new NotImplementedException();
@@ -177,10 +177,17 @@ public static unsafe partial class AppKit
         public AppKit.NSUserInterfaceCompressionOptions activeCompressionOptions() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSegmentedControl
+    public readonly partial record struct NSSegmentedControl(nint Handle) : AppKit.NSSegmentedControl.ObjCInterface<NSSegmentedControl>
     {
-        public static AppKit.NSSegmentedControl segmentedControlWithLabelsTrackingModeTargetAction(Foundation.NSArray<Foundation.NSString> labels, AppKit.NSSegmentSwitchTracking trackingMode, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static AppKit.NSSegmentedControl segmentedControlWithImagesTrackingModeTargetAction(Foundation.NSArray<AppKit.NSImage> images, AppKit.NSSegmentSwitchTracking trackingMode, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSControl.ObjCInterface<TInstanceType>, AppKit.INSUserInterfaceCompression<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSegmentedControl.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype segmentedControlWithLabelsTrackingModeTargetAction(Foundation.NSArray<Foundation.NSString> labels, AppKit.NSSegmentSwitchTracking trackingMode, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        
+        public static Darwin.instancetype segmentedControlWithImagesTrackingModeTargetAction(Foundation.NSArray<AppKit.NSImage> images, AppKit.NSSegmentSwitchTracking trackingMode, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
     }
 }

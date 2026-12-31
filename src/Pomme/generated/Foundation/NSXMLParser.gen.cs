@@ -406,22 +406,22 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSXMLParserError NSXMLParserDelegateAbortedParseError = NSXMLParserError.NSXMLParserDelegateAbortedParseError;
     
-    public readonly partial record struct NSXMLParser(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSXMLParser.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSXMLParser initWithContentsOfURL(Foundation.NSURL url) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfURL(Foundation.NSURL url) => throw new NotImplementedException();
         
-        public Foundation.NSXMLParser initWithData(Foundation.NSData data) => throw new NotImplementedException();
+        public Darwin.instancetype initWithData(Foundation.NSData data) => throw new NotImplementedException();
         
-        public Foundation.NSXMLParser initWithStream(Foundation.NSInputStream stream) => throw new NotImplementedException();
+        public Darwin.instancetype initWithStream(Foundation.NSInputStream stream) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool parse() => throw new NotImplementedException();
         
         public void abortParsing() => throw new NotImplementedException();
         
-        public Foundation.INSXMLParserDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSXMLParserDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(Foundation.INSXMLParserDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(Foundation.ObjCObject_NSXMLParserDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool shouldProcessNamespaces() => throw new NotImplementedException();
@@ -449,52 +449,61 @@ public static unsafe partial class Foundation
         public void setShouldResolveExternalEntities([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool shouldResolveExternalEntities) => throw new NotImplementedException();
     }
     
-    public interface INSXMLParserDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSXMLParser(nint Handle) : Foundation.NSXMLParser.ObjCInterface<NSXMLParser>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void parserDidStartDocument(Foundation.NSXMLParser parser);
-        
-        void parserDidEndDocument(Foundation.NSXMLParser parser);
-        
-        void parserFoundNotationDeclarationWithNamePublicIDSystemID(Foundation.NSXMLParser parser, Foundation.NSString name, Foundation.NSString publicID, Foundation.NSString systemID);
-        
-        void parserFoundUnparsedEntityDeclarationWithNamePublicIDSystemIDNotationName(Foundation.NSXMLParser parser, Foundation.NSString name, Foundation.NSString publicID, Foundation.NSString systemID, Foundation.NSString notationName);
-        
-        void parserFoundAttributeDeclarationWithNameForElementTypeDefaultValue(Foundation.NSXMLParser parser, Foundation.NSString attributeName, Foundation.NSString elementName, Foundation.NSString type, Foundation.NSString defaultValue);
-        
-        void parserFoundElementDeclarationWithNameModel(Foundation.NSXMLParser parser, Foundation.NSString elementName, Foundation.NSString model);
-        
-        void parserFoundInternalEntityDeclarationWithNameValue(Foundation.NSXMLParser parser, Foundation.NSString name, Foundation.NSString value);
-        
-        void parserFoundExternalEntityDeclarationWithNamePublicIDSystemID(Foundation.NSXMLParser parser, Foundation.NSString name, Foundation.NSString publicID, Foundation.NSString systemID);
-        
-        void parserDidStartElementNamespaceURIQualifiedNameAttributes(Foundation.NSXMLParser parser, Foundation.NSString elementName, Foundation.NSString namespaceURI, Foundation.NSString qName, Foundation.NSDictionary<Foundation.NSString, Foundation.NSString> attributeDict);
-        
-        void parserDidEndElementNamespaceURIQualifiedName(Foundation.NSXMLParser parser, Foundation.NSString elementName, Foundation.NSString namespaceURI, Foundation.NSString qName);
-        
-        void parserDidStartMappingPrefixToURI(Foundation.NSXMLParser parser, Foundation.NSString prefix, Foundation.NSString namespaceURI);
-        
-        void parserDidEndMappingPrefix(Foundation.NSXMLParser parser, Foundation.NSString prefix);
-        
-        void parserFoundCharacters(Foundation.NSXMLParser parser, Foundation.NSString @string);
-        
-        void parserFoundIgnorableWhitespace(Foundation.NSXMLParser parser, Foundation.NSString whitespaceString);
-        
-        void parserFoundProcessingInstructionWithTargetData(Foundation.NSXMLParser parser, Foundation.NSString target, Foundation.NSString data);
-        
-        void parserFoundComment(Foundation.NSXMLParser parser, Foundation.NSString comment);
-        
-        void parserFoundCDATA(Foundation.NSXMLParser parser, Foundation.NSData CDATABlock);
-        
-        Foundation.NSData parserResolveExternalEntityNameSystemID(Foundation.NSXMLParser parser, Foundation.NSString name, Foundation.NSString systemID);
-        
-        void parserParseErrorOccurred(Foundation.NSXMLParser parser, Foundation.NSError parseError);
-        
-        void parserValidationErrorOccurred(Foundation.NSXMLParser parser, Foundation.NSError validationError);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSXMLParser
+    public readonly partial record struct ObjCObject_NSXMLParserDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSXMLParserDelegate<ObjCObject_NSXMLParserDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSXMLParserDelegate<TInstanceType>
+    {
+        public void parserDidStartDocument(Foundation.NSXMLParser parser) => throw new NotImplementedException();
+        
+        public void parserDidEndDocument(Foundation.NSXMLParser parser) => throw new NotImplementedException();
+        
+        public void parserFoundNotationDeclarationWithNamePublicIDSystemID(Foundation.NSXMLParser parser, Foundation.NSString name, Foundation.NSString publicID, Foundation.NSString systemID) => throw new NotImplementedException();
+        
+        public void parserFoundUnparsedEntityDeclarationWithNamePublicIDSystemIDNotationName(Foundation.NSXMLParser parser, Foundation.NSString name, Foundation.NSString publicID, Foundation.NSString systemID, Foundation.NSString notationName) => throw new NotImplementedException();
+        
+        public void parserFoundAttributeDeclarationWithNameForElementTypeDefaultValue(Foundation.NSXMLParser parser, Foundation.NSString attributeName, Foundation.NSString elementName, Foundation.NSString type, Foundation.NSString defaultValue) => throw new NotImplementedException();
+        
+        public void parserFoundElementDeclarationWithNameModel(Foundation.NSXMLParser parser, Foundation.NSString elementName, Foundation.NSString model) => throw new NotImplementedException();
+        
+        public void parserFoundInternalEntityDeclarationWithNameValue(Foundation.NSXMLParser parser, Foundation.NSString name, Foundation.NSString value) => throw new NotImplementedException();
+        
+        public void parserFoundExternalEntityDeclarationWithNamePublicIDSystemID(Foundation.NSXMLParser parser, Foundation.NSString name, Foundation.NSString publicID, Foundation.NSString systemID) => throw new NotImplementedException();
+        
+        public void parserDidStartElementNamespaceURIQualifiedNameAttributes(Foundation.NSXMLParser parser, Foundation.NSString elementName, Foundation.NSString namespaceURI, Foundation.NSString qName, Foundation.NSDictionary<Foundation.NSString, Foundation.NSString> attributeDict) => throw new NotImplementedException();
+        
+        public void parserDidEndElementNamespaceURIQualifiedName(Foundation.NSXMLParser parser, Foundation.NSString elementName, Foundation.NSString namespaceURI, Foundation.NSString qName) => throw new NotImplementedException();
+        
+        public void parserDidStartMappingPrefixToURI(Foundation.NSXMLParser parser, Foundation.NSString prefix, Foundation.NSString namespaceURI) => throw new NotImplementedException();
+        
+        public void parserDidEndMappingPrefix(Foundation.NSXMLParser parser, Foundation.NSString prefix) => throw new NotImplementedException();
+        
+        public void parserFoundCharacters(Foundation.NSXMLParser parser, Foundation.NSString @string) => throw new NotImplementedException();
+        
+        public void parserFoundIgnorableWhitespace(Foundation.NSXMLParser parser, Foundation.NSString whitespaceString) => throw new NotImplementedException();
+        
+        public void parserFoundProcessingInstructionWithTargetData(Foundation.NSXMLParser parser, Foundation.NSString target, Foundation.NSString data) => throw new NotImplementedException();
+        
+        public void parserFoundComment(Foundation.NSXMLParser parser, Foundation.NSString comment) => throw new NotImplementedException();
+        
+        public void parserFoundCDATA(Foundation.NSXMLParser parser, Foundation.NSData CDATABlock) => throw new NotImplementedException();
+        
+        public Foundation.NSData parserResolveExternalEntityNameSystemID(Foundation.NSXMLParser parser, Foundation.NSString name, Foundation.NSString systemID) => throw new NotImplementedException();
+        
+        public void parserParseErrorOccurred(Foundation.NSXMLParser parser, Foundation.NSError parseError) => throw new NotImplementedException();
+        
+        public void parserValidationErrorOccurred(Foundation.NSXMLParser parser, Foundation.NSError validationError) => throw new NotImplementedException();
+    }
+    
+    public interface INSXMLParserDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSXMLParserDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSXMLParser.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString publicID() => throw new NotImplementedException();
         

@@ -34,11 +34,11 @@ public static unsafe partial class AppKit
         public static implicit operator NSImageHintKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSImageRep(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSImageRep.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSImageRep init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public AppKit.NSImageRep initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool draw() => throw new NotImplementedException();
@@ -131,5 +131,12 @@ public static unsafe partial class AppKit
         public static Foundation.NSArray<Foundation.NSString> imageUnfilteredTypes() => throw new NotImplementedException();
         
         public static Foundation.NSArray<Foundation.NSString> imageTypes() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSImageRep(nint Handle) : AppKit.NSImageRep.ObjCInterface<NSImageRep>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

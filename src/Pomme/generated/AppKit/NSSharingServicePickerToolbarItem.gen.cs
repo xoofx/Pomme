@@ -12,17 +12,26 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSSharingServicePickerToolbarItem(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSharingServicePickerToolbarItem.ObjCInterface<TInstanceType>
     {
-        public AppKit.INSSharingServicePickerToolbarItemDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSSharingServicePickerToolbarItemDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSSharingServicePickerToolbarItemDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSSharingServicePickerToolbarItemDelegate @delegate) => throw new NotImplementedException();
     }
     
-    public interface INSSharingServicePickerToolbarItemDelegate : AppKit.INSSharingServicePickerDelegate
+    public readonly partial record struct NSSharingServicePickerToolbarItem(nint Handle) : AppKit.NSSharingServicePickerToolbarItem.ObjCInterface<NSSharingServicePickerToolbarItem>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        Foundation.NSArray itemsForSharingServicePickerToolbarItem(AppKit.NSSharingServicePickerToolbarItem pickerToolbarItem);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSToolbarItem.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSSharingServicePickerToolbarItemDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSSharingServicePickerToolbarItemDelegate<ObjCObject_NSSharingServicePickerToolbarItemDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSSharingServicePickerToolbarItemDelegate<TInstanceType>
+    {
+        public Foundation.NSArray itemsForSharingServicePickerToolbarItem(AppKit.NSSharingServicePickerToolbarItem pickerToolbarItem) => throw new NotImplementedException();
+    }
+    
+    public interface INSSharingServicePickerToolbarItemDelegate<out TInstanceType> : AppKit.INSSharingServicePickerDelegate<TInstanceType> where TInstanceType : INSSharingServicePickerToolbarItemDelegate<TInstanceType>;
 }

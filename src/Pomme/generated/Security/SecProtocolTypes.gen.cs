@@ -228,40 +228,49 @@ public static unsafe partial class Security
     
     public const Security.SSLProtocol kSSLProtocolAll = SSLProtocol.kSSLProtocolAll;
     
-    public interface IOS_sec_trust : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_OS_sec_trust(nint Handle) : ObjCRuntime.IObjCObject, IOS_sec_trust<ObjCObject_OS_sec_trust>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Security.IOS_sec_trust<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
     }
     
-    public interface IOS_sec_identity : ObjCRuntime.INSObject
+    public interface IOS_sec_trust<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : IOS_sec_trust<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_OS_sec_identity(nint Handle) : ObjCRuntime.IObjCObject, IOS_sec_identity<ObjCObject_OS_sec_identity>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Security.IOS_sec_identity<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
     }
     
-    public interface IOS_sec_certificate : ObjCRuntime.INSObject
+    public interface IOS_sec_identity<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : IOS_sec_identity<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_OS_sec_certificate(nint Handle) : ObjCRuntime.IObjCObject, IOS_sec_certificate<ObjCObject_OS_sec_certificate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Security.IOS_sec_certificate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
     }
+    
+    public interface IOS_sec_certificate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : IOS_sec_certificate<TInstanceType>;
     
     public readonly partial record struct sec_trust_t(nint Handle) : ObjCRuntime.IObjCObject
     {
-        public static implicit operator Security.IOS_sec_trust.ObjCObject (sec_trust_t from) => new(from.Handle);
+        public static implicit operator Security.ObjCObject_OS_sec_trust (sec_trust_t from) => new(from.Handle);
         
-        public static implicit operator sec_trust_t (Security.IOS_sec_trust.ObjCObject from) => new (from.Handle);
+        public static implicit operator sec_trust_t (Security.ObjCObject_OS_sec_trust from) => new (from.Handle);
     }
     
     public readonly partial record struct sec_identity_t(nint Handle) : ObjCRuntime.IObjCObject
     {
-        public static implicit operator Security.IOS_sec_identity.ObjCObject (sec_identity_t from) => new(from.Handle);
+        public static implicit operator Security.ObjCObject_OS_sec_identity (sec_identity_t from) => new(from.Handle);
         
-        public static implicit operator sec_identity_t (Security.IOS_sec_identity.ObjCObject from) => new (from.Handle);
+        public static implicit operator sec_identity_t (Security.ObjCObject_OS_sec_identity from) => new (from.Handle);
     }
     
     public readonly partial record struct sec_certificate_t(nint Handle) : ObjCRuntime.IObjCObject
     {
-        public static implicit operator Security.IOS_sec_certificate.ObjCObject (sec_certificate_t from) => new(from.Handle);
+        public static implicit operator Security.ObjCObject_OS_sec_certificate (sec_certificate_t from) => new(from.Handle);
         
-        public static implicit operator sec_certificate_t (Security.IOS_sec_certificate.ObjCObject from) => new (from.Handle);
+        public static implicit operator sec_certificate_t (Security.ObjCObject_OS_sec_certificate from) => new (from.Handle);
     }
     
     [global::System.Runtime.InteropServices.LibraryImport(SecurityLibraryName, EntryPoint = "sec_trust_create")]

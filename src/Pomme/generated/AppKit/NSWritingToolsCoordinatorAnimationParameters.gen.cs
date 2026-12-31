@@ -12,9 +12,9 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSWritingToolsCoordinatorAnimationParameters(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWritingToolsCoordinatorAnimationParameters.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSWritingToolsCoordinatorAnimationParameters init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public double duration() => throw new NotImplementedException();
         
@@ -27,5 +27,12 @@ public static unsafe partial class AppKit
         public nint completionHandler() => throw new NotImplementedException();
         
         public void setCompletionHandler(nint completionHandler) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSWritingToolsCoordinatorAnimationParameters(nint Handle) : AppKit.NSWritingToolsCoordinatorAnimationParameters.ObjCInterface<NSWritingToolsCoordinatorAnimationParameters>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

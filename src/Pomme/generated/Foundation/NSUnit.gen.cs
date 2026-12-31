@@ -12,52 +12,87 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSUnitConverter(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitConverter.ObjCInterface<TInstanceType>
     {
         public double baseUnitValueFromValue(double value) => throw new NotImplementedException();
         
         public double valueFromBaseUnitValue(double baseUnitValue) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitConverterLinear(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitConverter(nint Handle) : Foundation.NSUnitConverter.ObjCInterface<NSUnitConverter>
     {
-        public Foundation.NSUnitConverterLinear initWithCoefficient(double coefficient) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Foundation.NSUnitConverterLinear initWithCoefficientConstant(double coefficient, double constant) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitConverterLinear.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithCoefficient(double coefficient) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithCoefficientConstant(double coefficient, double constant) => throw new NotImplementedException();
         
         public double coefficient() => throw new NotImplementedException();
         
         public double constant() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnit(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitConverterLinear(nint Handle) : Foundation.NSUnitConverterLinear.ObjCInterface<NSUnitConverterLinear>
     {
-        public Foundation.NSUnit init() => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static Foundation.NSUnit @new() => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSUnitConverter.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnit.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSUnit initWithSymbol(Foundation.NSString symbol) => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithSymbol(Foundation.NSString symbol) => throw new NotImplementedException();
         
         public Foundation.NSString symbol() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDimension(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnit(nint Handle) : Foundation.NSUnit.ObjCInterface<NSUnit>
     {
-        public Foundation.NSDimension initWithSymbolConverter(Foundation.NSString symbol, Foundation.NSUnitConverter converter) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static Foundation.NSDimension baseUnit() => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDimension.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithSymbolConverter(Foundation.NSString symbol, Foundation.NSUnitConverter converter) => throw new NotImplementedException();
+        
+        public static Darwin.instancetype baseUnit() => throw new NotImplementedException();
         
         public Foundation.NSUnitConverter converter() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitAcceleration(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSDimension(nint Handle) : Foundation.NSDimension.ObjCInterface<NSDimension>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSUnit.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitAcceleration.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitAcceleration metersPerSecondSquared() => throw new NotImplementedException();
         
         public static Foundation.NSUnitAcceleration gravity() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitAngle(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitAcceleration(nint Handle) : Foundation.NSUnitAcceleration.ObjCInterface<NSUnitAcceleration>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitAngle.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitAngle degrees() => throw new NotImplementedException();
         
@@ -72,7 +107,14 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitAngle revolutions() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitArea(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitAngle(nint Handle) : Foundation.NSUnitAngle.ObjCInterface<NSUnitAngle>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitArea.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitArea squareMegameters() => throw new NotImplementedException();
         
@@ -103,7 +145,14 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitArea hectares() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitConcentrationMass(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitArea(nint Handle) : Foundation.NSUnitArea.ObjCInterface<NSUnitArea>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitConcentrationMass.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitConcentrationMass millimolesPerLiterWithGramsPerMole(double gramsPerMole) => throw new NotImplementedException();
         
@@ -112,12 +161,26 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitConcentrationMass milligramsPerDeciliter() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitDispersion(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitConcentrationMass(nint Handle) : Foundation.NSUnitConcentrationMass.ObjCInterface<NSUnitConcentrationMass>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitDispersion.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitDispersion partsPerMillion() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitDuration(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitDispersion(nint Handle) : Foundation.NSUnitDispersion.ObjCInterface<NSUnitDispersion>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitDuration.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitDuration hours() => throw new NotImplementedException();
         
@@ -134,7 +197,14 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitDuration picoseconds() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitElectricCharge(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitDuration(nint Handle) : Foundation.NSUnitDuration.ObjCInterface<NSUnitDuration>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitElectricCharge.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitElectricCharge coulombs() => throw new NotImplementedException();
         
@@ -149,7 +219,14 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitElectricCharge microampereHours() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitElectricCurrent(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitElectricCharge(nint Handle) : Foundation.NSUnitElectricCharge.ObjCInterface<NSUnitElectricCharge>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitElectricCurrent.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitElectricCurrent megaamperes() => throw new NotImplementedException();
         
@@ -162,7 +239,14 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitElectricCurrent microamperes() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitElectricPotentialDifference(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitElectricCurrent(nint Handle) : Foundation.NSUnitElectricCurrent.ObjCInterface<NSUnitElectricCurrent>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitElectricPotentialDifference.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitElectricPotentialDifference megavolts() => throw new NotImplementedException();
         
@@ -175,7 +259,14 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitElectricPotentialDifference microvolts() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitElectricResistance(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitElectricPotentialDifference(nint Handle) : Foundation.NSUnitElectricPotentialDifference.ObjCInterface<NSUnitElectricPotentialDifference>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitElectricResistance.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitElectricResistance megaohms() => throw new NotImplementedException();
         
@@ -188,7 +279,14 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitElectricResistance microohms() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitEnergy(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitElectricResistance(nint Handle) : Foundation.NSUnitElectricResistance.ObjCInterface<NSUnitElectricResistance>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitEnergy.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitEnergy kilojoules() => throw new NotImplementedException();
         
@@ -201,7 +299,14 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitEnergy kilowattHours() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitFrequency(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitEnergy(nint Handle) : Foundation.NSUnitEnergy.ObjCInterface<NSUnitEnergy>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitFrequency.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitFrequency terahertz() => throw new NotImplementedException();
         
@@ -222,7 +327,14 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitFrequency framesPerSecond() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitFuelEfficiency(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitFrequency(nint Handle) : Foundation.NSUnitFrequency.ObjCInterface<NSUnitFrequency>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitFuelEfficiency.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitFuelEfficiency litersPer100Kilometers() => throw new NotImplementedException();
         
@@ -231,7 +343,14 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitFuelEfficiency milesPerGallon() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitInformationStorage(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitFuelEfficiency(nint Handle) : Foundation.NSUnitFuelEfficiency.ObjCInterface<NSUnitFuelEfficiency>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitInformationStorage.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitInformationStorage bytes() => throw new NotImplementedException();
         
@@ -304,7 +423,14 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitInformationStorage kibibits() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitLength(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitInformationStorage(nint Handle) : Foundation.NSUnitInformationStorage.ObjCInterface<NSUnitInformationStorage>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitLength.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitLength megameters() => throw new NotImplementedException();
         
@@ -351,12 +477,26 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitLength parsecs() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitIlluminance(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitLength(nint Handle) : Foundation.NSUnitLength.ObjCInterface<NSUnitLength>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitIlluminance.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitIlluminance lux() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitMass(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitIlluminance(nint Handle) : Foundation.NSUnitIlluminance.ObjCInterface<NSUnitIlluminance>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitMass.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitMass kilograms() => throw new NotImplementedException();
         
@@ -391,7 +531,14 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitMass slugs() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitPower(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitMass(nint Handle) : Foundation.NSUnitMass.ObjCInterface<NSUnitMass>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitPower.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitPower terawatts() => throw new NotImplementedException();
         
@@ -416,7 +563,14 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitPower horsepower() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitPressure(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitPower(nint Handle) : Foundation.NSUnitPower.ObjCInterface<NSUnitPower>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitPressure.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitPressure newtonsPerMetersSquared() => throw new NotImplementedException();
         
@@ -439,7 +593,14 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitPressure poundsForcePerSquareInch() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitSpeed(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitPressure(nint Handle) : Foundation.NSUnitPressure.ObjCInterface<NSUnitPressure>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitSpeed.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitSpeed metersPerSecond() => throw new NotImplementedException();
         
@@ -450,7 +611,14 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitSpeed knots() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitTemperature(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitSpeed(nint Handle) : Foundation.NSUnitSpeed.ObjCInterface<NSUnitSpeed>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitTemperature.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitTemperature kelvin() => throw new NotImplementedException();
         
@@ -459,7 +627,14 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitTemperature fahrenheit() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnitVolume(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct NSUnitTemperature(nint Handle) : Foundation.NSUnitTemperature.ObjCInterface<NSUnitTemperature>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnitVolume.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSUnitVolume megaliters() => throw new NotImplementedException();
         
@@ -522,5 +697,12 @@ public static unsafe partial class Foundation
         public static Foundation.NSUnitVolume imperialGallons() => throw new NotImplementedException();
         
         public static Foundation.NSUnitVolume metricCups() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSUnitVolume(nint Handle) : Foundation.NSUnitVolume.ObjCInterface<NSUnitVolume>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDimension.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

@@ -12,23 +12,32 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSGlyphStorage : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_NSGlyphStorage(nint Handle) : ObjCRuntime.IObjCObject, INSGlyphStorage<ObjCObject_NSGlyphStorage>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSGlyphStorage<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void insertGlyphsLengthForStartingGlyphAtIndexCharacterIndex(AppKit.NSGlyph* glyphs, ulong length, ulong glyphIndex, ulong charIndex) => throw new NotImplementedException();
         
-        void insertGlyphsLengthForStartingGlyphAtIndexCharacterIndex(AppKit.NSGlyph* glyphs, ulong length, ulong glyphIndex, ulong charIndex);
+        public void setIntAttributeValueForGlyphAtIndex(long attributeTag, long val, ulong glyphIndex) => throw new NotImplementedException();
         
-        void setIntAttributeValueForGlyphAtIndex(long attributeTag, long val, ulong glyphIndex);
+        public Foundation.NSAttributedString attributedString() => throw new NotImplementedException();
         
-        Foundation.NSAttributedString attributedString();
-        
-        ulong layoutOptions();
+        public ulong layoutOptions() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSGlyphGenerator(nint Handle) : ObjCRuntime.IObjCObject
+    public interface INSGlyphStorage<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSGlyphStorage<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSGlyphGenerator.ObjCInterface<TInstanceType>
     {
-        public void generateGlyphsForGlyphStorageDesiredNumberOfCharactersGlyphIndexCharacterIndex(AppKit.INSGlyphStorage.ObjCObject glyphStorage, ulong nChars, ulong* glyphIndex, ulong* charIndex) => throw new NotImplementedException();
+        public void generateGlyphsForGlyphStorageDesiredNumberOfCharactersGlyphIndexCharacterIndex(AppKit.ObjCObject_NSGlyphStorage glyphStorage, ulong nChars, ulong* glyphIndex, ulong* charIndex) => throw new NotImplementedException();
         
         public static AppKit.NSGlyphGenerator sharedGlyphGenerator() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSGlyphGenerator(nint Handle) : AppKit.NSGlyphGenerator.ObjCInterface<NSGlyphGenerator>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

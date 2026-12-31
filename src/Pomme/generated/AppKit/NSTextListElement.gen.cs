@@ -12,15 +12,15 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTextListElement(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextListElement.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextListElement initWithParentElementTextListContentsMarkerAttributesChildElements(AppKit.NSTextListElement parent, AppKit.NSTextList textList, Foundation.NSAttributedString contents, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> markerAttributes, Foundation.NSArray<AppKit.NSTextListElement> children) => throw new NotImplementedException();
+        public Darwin.instancetype initWithParentElementTextListContentsMarkerAttributesChildElements(AppKit.NSTextListElement parent, AppKit.NSTextList textList, Foundation.NSAttributedString contents, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> markerAttributes, Foundation.NSArray<AppKit.NSTextListElement> children) => throw new NotImplementedException();
         
-        public AppKit.NSTextListElement initWithAttributedString(Foundation.NSAttributedString attributedString) => throw new NotImplementedException();
+        public Darwin.instancetype initWithAttributedString(Foundation.NSAttributedString attributedString) => throw new NotImplementedException();
         
-        public static AppKit.NSTextListElement textListElementWithContentsMarkerAttributesTextListChildElements(Foundation.NSAttributedString contents, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> markerAttributes, AppKit.NSTextList textList, Foundation.NSArray<AppKit.NSTextListElement> children) => throw new NotImplementedException();
+        public static Darwin.instancetype textListElementWithContentsMarkerAttributesTextListChildElements(Foundation.NSAttributedString contents, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> markerAttributes, AppKit.NSTextList textList, Foundation.NSArray<AppKit.NSTextListElement> children) => throw new NotImplementedException();
         
-        public static AppKit.NSTextListElement textListElementWithChildElementsTextListNestingLevel(Foundation.NSArray<AppKit.NSTextListElement> children, AppKit.NSTextList textList, long nestingLevel) => throw new NotImplementedException();
+        public static Darwin.instancetype textListElementWithChildElementsTextListNestingLevel(Foundation.NSArray<AppKit.NSTextListElement> children, AppKit.NSTextList textList, long nestingLevel) => throw new NotImplementedException();
         
         public AppKit.NSTextList textList() => throw new NotImplementedException();
         
@@ -33,5 +33,12 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<AppKit.NSTextListElement> childElements() => throw new NotImplementedException();
         
         public AppKit.NSTextListElement parentElement() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTextListElement(nint Handle) : AppKit.NSTextListElement.ObjCInterface<NSTextListElement>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTextParagraph.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

@@ -117,7 +117,7 @@ public static unsafe partial class AppKit
         public double trailing;
     }
     
-    public readonly partial record struct NSCollectionViewCompositionalLayoutConfiguration(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionViewCompositionalLayoutConfiguration.ObjCInterface<TInstanceType>
     {
         public AppKit.NSCollectionViewScrollDirection scrollDirection() => throw new NotImplementedException();
         
@@ -132,57 +132,76 @@ public static unsafe partial class AppKit
         public void setBoundarySupplementaryItems(Foundation.NSArray<AppKit.NSCollectionLayoutBoundarySupplementaryItem> boundarySupplementaryItems) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCollectionLayoutBoundarySupplementaryItem(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    public readonly partial record struct NSCollectionViewCompositionalLayoutConfiguration(nint Handle) : AppKit.NSCollectionViewCompositionalLayoutConfiguration.ObjCInterface<NSCollectionViewCompositionalLayoutConfiguration>
     {
-        public static AppKit.NSCollectionLayoutBoundarySupplementaryItem boundarySupplementaryItemWithLayoutSizeElementKindAlignment(AppKit.NSCollectionLayoutSize layoutSize, Foundation.NSString elementKind, AppKit.NSRectAlignment alignment) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutBoundarySupplementaryItem boundarySupplementaryItemWithLayoutSizeElementKindAlignmentAbsoluteOffset(AppKit.NSCollectionLayoutSize layoutSize, Foundation.NSString elementKind, AppKit.NSRectAlignment alignment, Foundation.NSPoint absoluteOffset) => throw new NotImplementedException();
-        
-        public AppKit.NSCollectionLayoutBoundarySupplementaryItem init() => throw new NotImplementedException();
-        
-        public static AppKit.NSCollectionLayoutBoundarySupplementaryItem @new() => throw new NotImplementedException();
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        public bool extendsBoundary() => throw new NotImplementedException();
-        
-        public void setExtendsBoundary([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool extendsBoundary) => throw new NotImplementedException();
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        public bool pinToVisibleBounds() => throw new NotImplementedException();
-        
-        public void setPinToVisibleBounds([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool pinToVisibleBounds) => throw new NotImplementedException();
-        
-        public AppKit.NSRectAlignment alignment() => throw new NotImplementedException();
-        
-        public Foundation.NSPoint offset() => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSCollectionLayoutSize(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionLayoutItem.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSCollectionLayoutSize sizeWithWidthDimensionHeightDimension(AppKit.NSCollectionLayoutDimension width, AppKit.NSCollectionLayoutDimension height) => throw new NotImplementedException();
+        public static Darwin.instancetype itemWithLayoutSize(AppKit.NSCollectionLayoutSize layoutSize) => throw new NotImplementedException();
         
-        public AppKit.NSCollectionLayoutSize init() => throw new NotImplementedException();
+        public static Darwin.instancetype itemWithLayoutSizeSupplementaryItems(AppKit.NSCollectionLayoutSize layoutSize, Foundation.NSArray<AppKit.NSCollectionLayoutSupplementaryItem> supplementaryItems) => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutSize @new() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
+        
+        public AppKit.NSDirectionalEdgeInsets contentInsets() => throw new NotImplementedException();
+        
+        public void setContentInsets(AppKit.NSDirectionalEdgeInsets contentInsets) => throw new NotImplementedException();
+        
+        public AppKit.NSCollectionLayoutEdgeSpacing edgeSpacing() => throw new NotImplementedException();
+        
+        public void setEdgeSpacing(AppKit.NSCollectionLayoutEdgeSpacing edgeSpacing) => throw new NotImplementedException();
+        
+        public AppKit.NSCollectionLayoutSize layoutSize() => throw new NotImplementedException();
+        
+        public Foundation.NSArray<AppKit.NSCollectionLayoutSupplementaryItem> supplementaryItems() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSCollectionLayoutItem(nint Handle) : AppKit.NSCollectionLayoutItem.ObjCInterface<NSCollectionLayoutItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionLayoutSize.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype sizeWithWidthDimensionHeightDimension(AppKit.NSCollectionLayoutDimension width, AppKit.NSCollectionLayoutDimension height) => throw new NotImplementedException();
+        
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public AppKit.NSCollectionLayoutDimension widthDimension() => throw new NotImplementedException();
         
         public AppKit.NSCollectionLayoutDimension heightDimension() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCollectionLayoutDimension(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    public readonly partial record struct NSCollectionLayoutSize(nint Handle) : AppKit.NSCollectionLayoutSize.ObjCInterface<NSCollectionLayoutSize>
     {
-        public static AppKit.NSCollectionLayoutDimension fractionalWidthDimension(double fractionalWidth) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutDimension fractionalHeightDimension(double fractionalHeight) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionLayoutDimension.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype fractionalWidthDimension(double fractionalWidth) => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutDimension absoluteDimension(double absoluteDimension) => throw new NotImplementedException();
+        public static Darwin.instancetype fractionalHeightDimension(double fractionalHeight) => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutDimension estimatedDimension(double estimatedDimension) => throw new NotImplementedException();
+        public static Darwin.instancetype absoluteDimension(double absoluteDimension) => throw new NotImplementedException();
         
-        public AppKit.NSCollectionLayoutDimension init() => throw new NotImplementedException();
+        public static Darwin.instancetype estimatedDimension(double estimatedDimension) => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutDimension @new() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isFractionalWidth() => throw new NotImplementedException();
@@ -199,15 +218,72 @@ public static unsafe partial class AppKit
         public double dimension() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCollectionLayoutSupplementaryItem(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    public readonly partial record struct NSCollectionLayoutDimension(nint Handle) : AppKit.NSCollectionLayoutDimension.ObjCInterface<NSCollectionLayoutDimension>
     {
-        public static AppKit.NSCollectionLayoutSupplementaryItem supplementaryItemWithLayoutSizeElementKindContainerAnchor(AppKit.NSCollectionLayoutSize layoutSize, Foundation.NSString elementKind, AppKit.NSCollectionLayoutAnchor containerAnchor) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutSupplementaryItem supplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor(AppKit.NSCollectionLayoutSize layoutSize, Foundation.NSString elementKind, AppKit.NSCollectionLayoutAnchor containerAnchor, AppKit.NSCollectionLayoutAnchor itemAnchor) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionLayoutEdgeSpacing.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype spacingForLeadingTopTrailingBottom(AppKit.NSCollectionLayoutSpacing leading, AppKit.NSCollectionLayoutSpacing top, AppKit.NSCollectionLayoutSpacing trailing, AppKit.NSCollectionLayoutSpacing bottom) => throw new NotImplementedException();
         
-        public AppKit.NSCollectionLayoutSupplementaryItem init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutSupplementaryItem @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
+        
+        public AppKit.NSCollectionLayoutSpacing leading() => throw new NotImplementedException();
+        
+        public AppKit.NSCollectionLayoutSpacing top() => throw new NotImplementedException();
+        
+        public AppKit.NSCollectionLayoutSpacing trailing() => throw new NotImplementedException();
+        
+        public AppKit.NSCollectionLayoutSpacing bottom() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSCollectionLayoutEdgeSpacing(nint Handle) : AppKit.NSCollectionLayoutEdgeSpacing.ObjCInterface<NSCollectionLayoutEdgeSpacing>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionLayoutSpacing.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype flexibleSpacing(double flexibleSpacing) => throw new NotImplementedException();
+        
+        public static Darwin.instancetype fixedSpacing(double fixedSpacing) => throw new NotImplementedException();
+        
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
+        
+        public double spacing() => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool isFlexibleSpacing() => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool isFixedSpacing() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSCollectionLayoutSpacing(nint Handle) : AppKit.NSCollectionLayoutSpacing.ObjCInterface<NSCollectionLayoutSpacing>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionLayoutSupplementaryItem.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype supplementaryItemWithLayoutSizeElementKindContainerAnchor(AppKit.NSCollectionLayoutSize layoutSize, Foundation.NSString elementKind, AppKit.NSCollectionLayoutAnchor containerAnchor) => throw new NotImplementedException();
+        
+        public static Darwin.instancetype supplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor(AppKit.NSCollectionLayoutSize layoutSize, Foundation.NSString elementKind, AppKit.NSCollectionLayoutAnchor containerAnchor, AppKit.NSCollectionLayoutAnchor itemAnchor) => throw new NotImplementedException();
+        
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public long zIndex() => throw new NotImplementedException();
         
@@ -220,17 +296,24 @@ public static unsafe partial class AppKit
         public AppKit.NSCollectionLayoutAnchor itemAnchor() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCollectionLayoutAnchor(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    public readonly partial record struct NSCollectionLayoutSupplementaryItem(nint Handle) : AppKit.NSCollectionLayoutSupplementaryItem.ObjCInterface<NSCollectionLayoutSupplementaryItem>
     {
-        public static AppKit.NSCollectionLayoutAnchor layoutAnchorWithEdges(AppKit.NSDirectionalRectEdge edges) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutAnchor layoutAnchorWithEdgesAbsoluteOffset(AppKit.NSDirectionalRectEdge edges, Foundation.NSPoint absoluteOffset) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSCollectionLayoutItem.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionLayoutAnchor.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype layoutAnchorWithEdges(AppKit.NSDirectionalRectEdge edges) => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutAnchor layoutAnchorWithEdgesFractionalOffset(AppKit.NSDirectionalRectEdge edges, Foundation.NSPoint fractionalOffset) => throw new NotImplementedException();
+        public static Darwin.instancetype layoutAnchorWithEdgesAbsoluteOffset(AppKit.NSDirectionalRectEdge edges, Foundation.NSPoint absoluteOffset) => throw new NotImplementedException();
         
-        public AppKit.NSCollectionLayoutAnchor init() => throw new NotImplementedException();
+        public static Darwin.instancetype layoutAnchorWithEdgesFractionalOffset(AppKit.NSDirectionalRectEdge edges, Foundation.NSPoint fractionalOffset) => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutAnchor @new() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public AppKit.NSDirectionalRectEdge edges() => throw new NotImplementedException();
         
@@ -243,13 +326,52 @@ public static unsafe partial class AppKit
         public bool isFractionalOffset() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCollectionLayoutSection(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    public readonly partial record struct NSCollectionLayoutAnchor(nint Handle) : AppKit.NSCollectionLayoutAnchor.ObjCInterface<NSCollectionLayoutAnchor>
     {
-        public static AppKit.NSCollectionLayoutSection sectionWithGroup(AppKit.NSCollectionLayoutGroup group) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public AppKit.NSCollectionLayoutSection init() => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionLayoutBoundarySupplementaryItem.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype boundarySupplementaryItemWithLayoutSizeElementKindAlignment(AppKit.NSCollectionLayoutSize layoutSize, Foundation.NSString elementKind, AppKit.NSRectAlignment alignment) => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutSection @new() => throw new NotImplementedException();
+        public static Darwin.instancetype boundarySupplementaryItemWithLayoutSizeElementKindAlignmentAbsoluteOffset(AppKit.NSCollectionLayoutSize layoutSize, Foundation.NSString elementKind, AppKit.NSRectAlignment alignment, Foundation.NSPoint absoluteOffset) => throw new NotImplementedException();
+        
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool extendsBoundary() => throw new NotImplementedException();
+        
+        public void setExtendsBoundary([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool extendsBoundary) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool pinToVisibleBounds() => throw new NotImplementedException();
+        
+        public void setPinToVisibleBounds([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool pinToVisibleBounds) => throw new NotImplementedException();
+        
+        public AppKit.NSRectAlignment alignment() => throw new NotImplementedException();
+        
+        public Foundation.NSPoint offset() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSCollectionLayoutBoundarySupplementaryItem(nint Handle) : AppKit.NSCollectionLayoutBoundarySupplementaryItem.ObjCInterface<NSCollectionLayoutBoundarySupplementaryItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSCollectionLayoutSupplementaryItem.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionLayoutSection.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype sectionWithGroup(AppKit.NSCollectionLayoutGroup group) => throw new NotImplementedException();
+        
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public AppKit.NSDirectionalEdgeInsets contentInsets() => throw new NotImplementedException();
         
@@ -281,21 +403,28 @@ public static unsafe partial class AppKit
         public void setDecorationItems(Foundation.NSArray<AppKit.NSCollectionLayoutDecorationItem> decorationItems) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCollectionLayoutGroup(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    public readonly partial record struct NSCollectionLayoutSection(nint Handle) : AppKit.NSCollectionLayoutSection.ObjCInterface<NSCollectionLayoutSection>
     {
-        public static AppKit.NSCollectionLayoutGroup horizontalGroupWithLayoutSizeSubitemCount(AppKit.NSCollectionLayoutSize layoutSize, AppKit.NSCollectionLayoutItem subitem, long count) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutGroup horizontalGroupWithLayoutSizeSubitems(AppKit.NSCollectionLayoutSize layoutSize, Foundation.NSArray<AppKit.NSCollectionLayoutItem> subitems) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionLayoutGroup.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype horizontalGroupWithLayoutSizeSubitemCount(AppKit.NSCollectionLayoutSize layoutSize, AppKit.NSCollectionLayoutItem subitem, long count) => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutGroup verticalGroupWithLayoutSizeSubitemCount(AppKit.NSCollectionLayoutSize layoutSize, AppKit.NSCollectionLayoutItem subitem, long count) => throw new NotImplementedException();
+        public static Darwin.instancetype horizontalGroupWithLayoutSizeSubitems(AppKit.NSCollectionLayoutSize layoutSize, Foundation.NSArray<AppKit.NSCollectionLayoutItem> subitems) => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutGroup verticalGroupWithLayoutSizeSubitems(AppKit.NSCollectionLayoutSize layoutSize, Foundation.NSArray<AppKit.NSCollectionLayoutItem> subitems) => throw new NotImplementedException();
+        public static Darwin.instancetype verticalGroupWithLayoutSizeSubitemCount(AppKit.NSCollectionLayoutSize layoutSize, AppKit.NSCollectionLayoutItem subitem, long count) => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutGroup customGroupWithLayoutSizeItemProvider(AppKit.NSCollectionLayoutSize layoutSize, nint itemProvider) => throw new NotImplementedException();
+        public static Darwin.instancetype verticalGroupWithLayoutSizeSubitems(AppKit.NSCollectionLayoutSize layoutSize, Foundation.NSArray<AppKit.NSCollectionLayoutItem> subitems) => throw new NotImplementedException();
         
-        public AppKit.NSCollectionLayoutGroup init() => throw new NotImplementedException();
+        public static Darwin.instancetype customGroupWithLayoutSizeItemProvider(AppKit.NSCollectionLayoutSize layoutSize, nint itemProvider) => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutGroup @new() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public Foundation.NSString visualDescription() => throw new NotImplementedException();
         
@@ -310,72 +439,20 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<AppKit.NSCollectionLayoutItem> subitems() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCollectionLayoutItem(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    public readonly partial record struct NSCollectionLayoutGroup(nint Handle) : AppKit.NSCollectionLayoutGroup.ObjCInterface<NSCollectionLayoutGroup>
     {
-        public static AppKit.NSCollectionLayoutItem itemWithLayoutSize(AppKit.NSCollectionLayoutSize layoutSize) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutItem itemWithLayoutSizeSupplementaryItems(AppKit.NSCollectionLayoutSize layoutSize, Foundation.NSArray<AppKit.NSCollectionLayoutSupplementaryItem> supplementaryItems) => throw new NotImplementedException();
-        
-        public AppKit.NSCollectionLayoutItem init() => throw new NotImplementedException();
-        
-        public static AppKit.NSCollectionLayoutItem @new() => throw new NotImplementedException();
-        
-        public AppKit.NSDirectionalEdgeInsets contentInsets() => throw new NotImplementedException();
-        
-        public void setContentInsets(AppKit.NSDirectionalEdgeInsets contentInsets) => throw new NotImplementedException();
-        
-        public AppKit.NSCollectionLayoutEdgeSpacing edgeSpacing() => throw new NotImplementedException();
-        
-        public void setEdgeSpacing(AppKit.NSCollectionLayoutEdgeSpacing edgeSpacing) => throw new NotImplementedException();
-        
-        public AppKit.NSCollectionLayoutSize layoutSize() => throw new NotImplementedException();
-        
-        public Foundation.NSArray<AppKit.NSCollectionLayoutSupplementaryItem> supplementaryItems() => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSCollectionLayoutItem.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSCollectionLayoutEdgeSpacing(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionLayoutDecorationItem.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSCollectionLayoutEdgeSpacing spacingForLeadingTopTrailingBottom(AppKit.NSCollectionLayoutSpacing leading, AppKit.NSCollectionLayoutSpacing top, AppKit.NSCollectionLayoutSpacing trailing, AppKit.NSCollectionLayoutSpacing bottom) => throw new NotImplementedException();
+        public static Darwin.instancetype backgroundDecorationItemWithElementKind(Foundation.NSString elementKind) => throw new NotImplementedException();
         
-        public AppKit.NSCollectionLayoutEdgeSpacing init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutEdgeSpacing @new() => throw new NotImplementedException();
-        
-        public AppKit.NSCollectionLayoutSpacing leading() => throw new NotImplementedException();
-        
-        public AppKit.NSCollectionLayoutSpacing top() => throw new NotImplementedException();
-        
-        public AppKit.NSCollectionLayoutSpacing trailing() => throw new NotImplementedException();
-        
-        public AppKit.NSCollectionLayoutSpacing bottom() => throw new NotImplementedException();
-    }
-    
-    public readonly partial record struct NSCollectionLayoutSpacing(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
-    {
-        public static AppKit.NSCollectionLayoutSpacing flexibleSpacing(double flexibleSpacing) => throw new NotImplementedException();
-        
-        public static AppKit.NSCollectionLayoutSpacing fixedSpacing(double fixedSpacing) => throw new NotImplementedException();
-        
-        public AppKit.NSCollectionLayoutSpacing init() => throw new NotImplementedException();
-        
-        public static AppKit.NSCollectionLayoutSpacing @new() => throw new NotImplementedException();
-        
-        public double spacing() => throw new NotImplementedException();
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        public bool isFlexibleSpacing() => throw new NotImplementedException();
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        public bool isFixedSpacing() => throw new NotImplementedException();
-    }
-    
-    public readonly partial record struct NSCollectionLayoutDecorationItem(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
-    {
-        public static AppKit.NSCollectionLayoutDecorationItem backgroundDecorationItemWithElementKind(Foundation.NSString elementKind) => throw new NotImplementedException();
-        
-        public AppKit.NSCollectionLayoutDecorationItem init() => throw new NotImplementedException();
-        
-        public static AppKit.NSCollectionLayoutDecorationItem @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public long zIndex() => throw new NotImplementedException();
         
@@ -384,58 +461,83 @@ public static unsafe partial class AppKit
         public Foundation.NSString elementKind() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCollectionLayoutGroupCustomItem(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    public readonly partial record struct NSCollectionLayoutDecorationItem(nint Handle) : AppKit.NSCollectionLayoutDecorationItem.ObjCInterface<NSCollectionLayoutDecorationItem>
     {
-        public static AppKit.NSCollectionLayoutGroupCustomItem customItemWithFrame(Foundation.NSRect frame) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutGroupCustomItem customItemWithFrameZIndex(Foundation.NSRect frame, long zIndex) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSCollectionLayoutItem.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionLayoutGroupCustomItem.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype customItemWithFrame(Foundation.NSRect frame) => throw new NotImplementedException();
         
-        public AppKit.NSCollectionLayoutGroupCustomItem init() => throw new NotImplementedException();
+        public static Darwin.instancetype customItemWithFrameZIndex(Foundation.NSRect frame, long zIndex) => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionLayoutGroupCustomItem @new() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public Foundation.NSRect frame() => throw new NotImplementedException();
         
         public long zIndex() => throw new NotImplementedException();
     }
     
-    public interface INSCollectionLayoutEnvironment : ObjCRuntime.INSObject
+    public readonly partial record struct NSCollectionLayoutGroupCustomItem(nint Handle) : AppKit.NSCollectionLayoutGroupCustomItem.ObjCInterface<NSCollectionLayoutGroupCustomItem>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        AppKit.INSCollectionLayoutContainer.ObjCObject container();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public interface INSCollectionLayoutContainer : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSCollectionLayoutEnvironment(nint Handle) : ObjCRuntime.IObjCObject, INSCollectionLayoutEnvironment<ObjCObject_NSCollectionLayoutEnvironment>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSCollectionLayoutEnvironment<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        Foundation.NSSize contentSize();
-        
-        Foundation.NSSize effectiveContentSize();
-        
-        AppKit.NSDirectionalEdgeInsets contentInsets();
-        
-        AppKit.NSDirectionalEdgeInsets effectiveContentInsets();
+        public AppKit.ObjCObject_NSCollectionLayoutContainer container() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCollectionViewCompositionalLayout(nint Handle) : ObjCRuntime.IObjCObject
+    public interface INSCollectionLayoutEnvironment<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSCollectionLayoutEnvironment<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSCollectionLayoutContainer(nint Handle) : ObjCRuntime.IObjCObject, INSCollectionLayoutContainer<ObjCObject_NSCollectionLayoutContainer>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSCollectionLayoutContainer<TInstanceType>
     {
-        public AppKit.NSCollectionViewCompositionalLayout initWithSection(AppKit.NSCollectionLayoutSection section) => throw new NotImplementedException();
+        public Foundation.NSSize contentSize() => throw new NotImplementedException();
         
-        public AppKit.NSCollectionViewCompositionalLayout initWithSectionConfiguration(AppKit.NSCollectionLayoutSection section, AppKit.NSCollectionViewCompositionalLayoutConfiguration configuration) => throw new NotImplementedException();
+        public Foundation.NSSize effectiveContentSize() => throw new NotImplementedException();
         
-        public AppKit.NSCollectionViewCompositionalLayout initWithSectionProvider(AppKit.NSCollectionViewCompositionalLayoutSectionProvider sectionProvider) => throw new NotImplementedException();
+        public AppKit.NSDirectionalEdgeInsets contentInsets() => throw new NotImplementedException();
         
-        public AppKit.NSCollectionViewCompositionalLayout initWithSectionProviderConfiguration(AppKit.NSCollectionViewCompositionalLayoutSectionProvider sectionProvider, AppKit.NSCollectionViewCompositionalLayoutConfiguration configuration) => throw new NotImplementedException();
+        public AppKit.NSDirectionalEdgeInsets effectiveContentInsets() => throw new NotImplementedException();
+    }
+    
+    public interface INSCollectionLayoutContainer<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSCollectionLayoutContainer<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionViewCompositionalLayout.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithSection(AppKit.NSCollectionLayoutSection section) => throw new NotImplementedException();
         
-        public AppKit.NSCollectionViewCompositionalLayout init() => throw new NotImplementedException();
+        public Darwin.instancetype initWithSectionConfiguration(AppKit.NSCollectionLayoutSection section, AppKit.NSCollectionViewCompositionalLayoutConfiguration configuration) => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionViewCompositionalLayout @new() => throw new NotImplementedException();
+        public Darwin.instancetype initWithSectionProvider(AppKit.NSCollectionViewCompositionalLayoutSectionProvider sectionProvider) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithSectionProviderConfiguration(AppKit.NSCollectionViewCompositionalLayoutSectionProvider sectionProvider, AppKit.NSCollectionViewCompositionalLayoutConfiguration configuration) => throw new NotImplementedException();
+        
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public AppKit.NSCollectionViewCompositionalLayoutConfiguration configuration() => throw new NotImplementedException();
         
         public void setConfiguration(AppKit.NSCollectionViewCompositionalLayoutConfiguration configuration) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSCollectionViewCompositionalLayout(nint Handle) : AppKit.NSCollectionViewCompositionalLayout.ObjCInterface<NSCollectionViewCompositionalLayout>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSCollectionViewLayout.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial struct NSCollectionViewCompositionalLayoutSectionProvider : IEquatable<NSCollectionViewCompositionalLayoutSectionProvider>
@@ -461,39 +563,41 @@ public static unsafe partial class AppKit
         public static implicit operator NSCollectionViewCompositionalLayoutSectionProvider (nint from) => new (from);
     }
     
-    public interface INSCollectionLayoutVisibleItem : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSCollectionLayoutVisibleItem(nint Handle) : ObjCRuntime.IObjCObject, INSCollectionLayoutVisibleItem<ObjCObject_NSCollectionLayoutVisibleItem>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSCollectionLayoutVisibleItem<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public double alpha() => throw new NotImplementedException();
         
-        double alpha();
+        public void setAlpha(double alpha) => throw new NotImplementedException();
         
-        void setAlpha(double alpha);
+        public long zIndex() => throw new NotImplementedException();
         
-        long zIndex();
-        
-        void setZIndex(long zIndex);
+        public void setZIndex(long zIndex) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isHidden();
+        public bool isHidden() => throw new NotImplementedException();
         
-        void setHidden([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool hidden);
+        public void setHidden([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool hidden) => throw new NotImplementedException();
         
-        Foundation.NSPoint center();
+        public Foundation.NSPoint center() => throw new NotImplementedException();
         
-        void setCenter(Foundation.NSPoint center);
+        public void setCenter(Foundation.NSPoint center) => throw new NotImplementedException();
         
-        Foundation.NSString name();
+        public Foundation.NSString name() => throw new NotImplementedException();
         
-        Foundation.NSIndexPath indexPath();
+        public Foundation.NSIndexPath indexPath() => throw new NotImplementedException();
         
-        Foundation.NSRect frame();
+        public Foundation.NSRect frame() => throw new NotImplementedException();
         
-        Foundation.NSRect bounds();
+        public Foundation.NSRect bounds() => throw new NotImplementedException();
         
-        AppKit.NSCollectionElementCategory representedElementCategory();
+        public AppKit.NSCollectionElementCategory representedElementCategory() => throw new NotImplementedException();
         
-        Foundation.NSString representedElementKind();
+        public Foundation.NSString representedElementKind() => throw new NotImplementedException();
     }
+    
+    public interface INSCollectionLayoutVisibleItem<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSCollectionLayoutVisibleItem<TInstanceType>;
     
     public readonly partial struct NSCollectionLayoutSectionVisibleItemsInvalidationHandler : IEquatable<NSCollectionLayoutSectionVisibleItemsInvalidationHandler>
     {

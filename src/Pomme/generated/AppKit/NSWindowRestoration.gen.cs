@@ -12,22 +12,26 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSWindowRestoration : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSWindowRestoration(nint Handle) : ObjCRuntime.IObjCObject, INSWindowRestoration<ObjCObject_NSWindowRestoration>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSWindowRestoration<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        static void restoreWindowWithIdentifierStateCompletionHandler(AppKit.NSUserInterfaceItemIdentifier identifier, Foundation.NSCoder state, nint completionHandler);
+        public static void restoreWindowWithIdentifierStateCompletionHandler(AppKit.NSUserInterfaceItemIdentifier identifier, Foundation.NSCoder state, nint completionHandler) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDocumentController : AppKit.INSWindowRestoration;
+    public interface INSWindowRestoration<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSWindowRestoration<TInstanceType>;
     
-    public readonly partial record struct NSApplication
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSDocumentController.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool restoreWindowWithIdentifierStateCompletionHandler(AppKit.NSUserInterfaceItemIdentifier identifier, Foundation.NSCoder state, nint completionHandler) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSWindow
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWindow.ObjCInterface<TInstanceType>
     {
         public void disableSnapshotRestoration() => throw new NotImplementedException();
         
@@ -43,7 +47,7 @@ public static unsafe partial class AppKit
         public void setRestorationClass(AppKit.INSWindowRestoration.ObjCClass restorationClass) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSResponder
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSResponder.ObjCInterface<TInstanceType>
     {
         public void encodeRestorableStateWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
@@ -58,14 +62,14 @@ public static unsafe partial class AppKit
         public static Foundation.NSArray<Foundation.NSString> restorableStateKeyPaths() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSApplication
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         public void extendStateRestoration() => throw new NotImplementedException();
         
         public void completeStateRestoration() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDocument
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSDocument.ObjCInterface<TInstanceType>
     {
         public void restoreDocumentWindowWithIdentifierStateCompletionHandler(AppKit.NSUserInterfaceItemIdentifier identifier, Foundation.NSCoder state, nint completionHandler) => throw new NotImplementedException();
         

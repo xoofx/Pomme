@@ -65,13 +65,13 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSDatePickerElementFlags NSDatePickerElementFlagEra = NSDatePickerElementFlags.NSDatePickerElementFlagEra;
     
-    public readonly partial record struct NSDatePickerCell(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSDatePickerCell.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSDatePickerCell initTextCell(Foundation.NSString @string) => throw new NotImplementedException();
+        public Darwin.instancetype initTextCell(Foundation.NSString @string) => throw new NotImplementedException();
         
-        public AppKit.NSDatePickerCell initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public AppKit.NSDatePickerCell initImageCell(AppKit.NSImage image) => throw new NotImplementedException();
+        public Darwin.instancetype initImageCell(AppKit.NSImage image) => throw new NotImplementedException();
         
         public AppKit.NSDatePickerStyle datePickerStyle() => throw new NotImplementedException();
         
@@ -126,15 +126,24 @@ public static unsafe partial class AppKit
         
         public void setMaxDate(Foundation.NSDate maxDate) => throw new NotImplementedException();
         
-        public AppKit.INSDatePickerCellDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSDatePickerCellDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSDatePickerCellDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSDatePickerCellDelegate @delegate) => throw new NotImplementedException();
     }
     
-    public interface INSDatePickerCellDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSDatePickerCell(nint Handle) : AppKit.NSDatePickerCell.ObjCInterface<NSDatePickerCell>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void datePickerCellValidateProposedDateValueTimeInterval(AppKit.NSDatePickerCell datePickerCell, Foundation.NSDate* proposedDateValue, Foundation.NSTimeInterval* proposedTimeInterval);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSActionCell.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSDatePickerCellDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSDatePickerCellDelegate<ObjCObject_NSDatePickerCellDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSDatePickerCellDelegate<TInstanceType>
+    {
+        public void datePickerCellValidateProposedDateValueTimeInterval(AppKit.NSDatePickerCell datePickerCell, Foundation.NSDate* proposedDateValue, Foundation.NSTimeInterval* proposedTimeInterval) => throw new NotImplementedException();
+    }
+    
+    public interface INSDatePickerCellDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSDatePickerCellDelegate<TInstanceType>;
 }

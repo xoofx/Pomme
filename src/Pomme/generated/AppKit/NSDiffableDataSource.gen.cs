@@ -12,15 +12,8 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSDiffableDataSourceSnapshot(nint Handle) : ObjCRuntime.IObjCObject
+    extension<SectionIdentifierType, ItemIdentifierType>(AppKit.NSDiffableDataSourceSnapshot<SectionIdentifierType, ItemIdentifierType> @this) where SectionIdentifierType : unmanaged, ObjCRuntime.IObjCObject where ItemIdentifierType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public AppKit.NSDiffableDataSourceSnapshot<SectionIdentifierType, ItemIdentifierType> As<SectionIdentifierType, ItemIdentifierType>() where SectionIdentifierType : unmanaged where ItemIdentifierType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSDiffableDataSourceSnapshot<SectionIdentifierType, ItemIdentifierType>(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying where SectionIdentifierType : unmanaged where ItemIdentifierType : unmanaged
-    {
-        public static implicit operator AppKit.NSDiffableDataSourceSnapshot (AppKit.NSDiffableDataSourceSnapshot<SectionIdentifierType, ItemIdentifierType> from) => new (from.Handle);
-        
         public long numberOfItemsInSection(SectionIdentifierType sectionIdentifier) => throw new NotImplementedException();
         
         public Foundation.NSArray<ItemIdentifierType> itemIdentifiersInSectionWithIdentifier(SectionIdentifierType sectionIdentifier) => throw new NotImplementedException();
@@ -72,14 +65,39 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<ItemIdentifierType> itemIdentifiers() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCollectionViewDiffableDataSource(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSDiffableDataSourceSnapshot<SectionIdentifierType, ItemIdentifierType>(nint Handle) : AppKit.NSDiffableDataSourceSnapshot.ObjCInterface<NSDiffableDataSourceSnapshot> where SectionIdentifierType : unmanaged, ObjCRuntime.IObjCObject where ItemIdentifierType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public AppKit.NSCollectionViewDiffableDataSource<SectionIdentifierType, ItemIdentifierType> As<SectionIdentifierType, ItemIdentifierType>() where SectionIdentifierType : unmanaged where ItemIdentifierType : unmanaged => new (this.Handle);
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSCollectionViewDiffableDataSource<SectionIdentifierType, ItemIdentifierType>(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSCollectionViewDataSource where SectionIdentifierType : unmanaged where ItemIdentifierType : unmanaged
+    extension<SectionIdentifierType, ItemIdentifierType>(AppKit.NSCollectionViewDiffableDataSource<SectionIdentifierType, ItemIdentifierType> @this) where SectionIdentifierType : unmanaged, ObjCRuntime.IObjCObject where ItemIdentifierType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public static implicit operator AppKit.NSCollectionViewDiffableDataSource (AppKit.NSCollectionViewDiffableDataSource<SectionIdentifierType, ItemIdentifierType> from) => new (from.Handle);
+        public Darwin.instancetype initWithCollectionViewItemProvider(AppKit.NSCollectionView collectionView, nint itemProvider) => throw new NotImplementedException();
+        
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
+        
+        public AppKit.NSDiffableDataSourceSnapshot<SectionIdentifierType, ItemIdentifierType> snapshot() => throw new NotImplementedException();
+        
+        public void applySnapshotAnimatingDifferences(AppKit.NSDiffableDataSourceSnapshot<SectionIdentifierType, ItemIdentifierType> snapshot, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool animatingDifferences) => throw new NotImplementedException();
+        
+        public ItemIdentifierType itemIdentifierForIndexPath(Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
+        
+        public Foundation.NSIndexPath indexPathForItemIdentifier(ItemIdentifierType identifier) => throw new NotImplementedException();
+        
+        public nint supplementaryViewProvider() => throw new NotImplementedException();
+        
+        public void setSupplementaryViewProvider(nint supplementaryViewProvider) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSCollectionViewDiffableDataSource<SectionIdentifierType, ItemIdentifierType>(nint Handle) : AppKit.NSCollectionViewDiffableDataSource.ObjCInterface<NSCollectionViewDiffableDataSource> where SectionIdentifierType : unmanaged, ObjCRuntime.IObjCObject where ItemIdentifierType : unmanaged, ObjCRuntime.IObjCObject
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, AppKit.INSCollectionViewDataSource<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
         
         public readonly partial struct NSCollectionViewDiffableDataSourceItemProvider : IEquatable<NSCollectionViewDiffableDataSourceItemProvider>
         {
@@ -103,24 +121,6 @@ public static unsafe partial class AppKit
             
             public static implicit operator NSCollectionViewDiffableDataSourceItemProvider (nint from) => new (from);
         }
-        
-        public AppKit.NSCollectionViewDiffableDataSource<SectionIdentifierType, ItemIdentifierType> initWithCollectionViewItemProvider(AppKit.NSCollectionView collectionView, nint itemProvider) => throw new NotImplementedException();
-        
-        public AppKit.NSCollectionViewDiffableDataSource<SectionIdentifierType, ItemIdentifierType> init() => throw new NotImplementedException();
-        
-        public static AppKit.NSCollectionViewDiffableDataSource<SectionIdentifierType, ItemIdentifierType> @new() => throw new NotImplementedException();
-        
-        public AppKit.NSDiffableDataSourceSnapshot<SectionIdentifierType, ItemIdentifierType> snapshot() => throw new NotImplementedException();
-        
-        public void applySnapshotAnimatingDifferences(AppKit.NSDiffableDataSourceSnapshot<SectionIdentifierType, ItemIdentifierType> snapshot, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool animatingDifferences) => throw new NotImplementedException();
-        
-        public ItemIdentifierType itemIdentifierForIndexPath(Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
-        
-        public Foundation.NSIndexPath indexPathForItemIdentifier(ItemIdentifierType identifier) => throw new NotImplementedException();
-        
-        public nint supplementaryViewProvider() => throw new NotImplementedException();
-        
-        public void setSupplementaryViewProvider(nint supplementaryViewProvider) => throw new NotImplementedException();
     }
     
     public readonly partial struct NSCollectionViewDiffableDataSourceSupplementaryViewProvider : IEquatable<NSCollectionViewDiffableDataSourceSupplementaryViewProvider>

@@ -42,20 +42,22 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSScrubberAlignment NSScrubberAlignmentCenter = NSScrubberAlignment.NSScrubberAlignmentCenter;
     
-    public interface INSScrubberDataSource : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSScrubberDataSource(nint Handle) : ObjCRuntime.IObjCObject, INSScrubberDataSource<ObjCObject_NSScrubberDataSource>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSScrubberDataSource<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public long numberOfItemsForScrubber(AppKit.NSScrubber scrubber) => throw new NotImplementedException();
         
-        long numberOfItemsForScrubber(AppKit.NSScrubber scrubber);
-        
-        AppKit.NSScrubberItemView scrubberViewForItemAtIndex(AppKit.NSScrubber scrubber, long index);
+        public AppKit.NSScrubberItemView scrubberViewForItemAtIndex(AppKit.NSScrubber scrubber, long index) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSScrubber(nint Handle) : ObjCRuntime.IObjCObject
+    public interface INSScrubberDataSource<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSScrubberDataSource<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScrubber.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSScrubber initWithFrame(Foundation.NSRect frameRect) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFrame(Foundation.NSRect frameRect) => throw new NotImplementedException();
         
-        public AppKit.NSScrubber initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void reloadData() => throw new NotImplementedException();
         
@@ -79,13 +81,13 @@ public static unsafe partial class AppKit
         
         public AppKit.NSScrubberItemView makeItemWithIdentifierOwner(AppKit.NSUserInterfaceItemIdentifier itemIdentifier, ObjCRuntime.ObjCObject owner) => throw new NotImplementedException();
         
-        public AppKit.INSScrubberDataSource.ObjCObject dataSource() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSScrubberDataSource dataSource() => throw new NotImplementedException();
         
-        public void setDataSource(AppKit.INSScrubberDataSource.ObjCObject dataSource) => throw new NotImplementedException();
+        public void setDataSource(AppKit.ObjCObject_NSScrubberDataSource dataSource) => throw new NotImplementedException();
         
-        public AppKit.INSScrubberDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSScrubberDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSScrubberDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSScrubberDelegate @delegate) => throw new NotImplementedException();
         
         public AppKit.NSScrubberLayout scrubberLayout() => throw new NotImplementedException();
         
@@ -144,33 +146,49 @@ public static unsafe partial class AppKit
         public void setBackgroundView(AppKit.NSView backgroundView) => throw new NotImplementedException();
     }
     
-    public interface INSScrubberDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSScrubber(nint Handle) : AppKit.NSScrubber.ObjCInterface<NSScrubber>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void scrubberDidSelectItemAtIndex(AppKit.NSScrubber scrubber, long selectedIndex);
-        
-        void scrubberDidHighlightItemAtIndex(AppKit.NSScrubber scrubber, long highlightedIndex);
-        
-        void scrubberDidChangeVisibleRange(AppKit.NSScrubber scrubber, Foundation.NSRange visibleRange);
-        
-        void didBeginInteractingWithScrubber(AppKit.NSScrubber scrubber);
-        
-        void didFinishInteractingWithScrubber(AppKit.NSScrubber scrubber);
-        
-        void didCancelInteractingWithScrubber(AppKit.NSScrubber scrubber);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSScrubberSelectionStyle(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    public readonly partial record struct ObjCObject_NSScrubberDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSScrubberDelegate<ObjCObject_NSScrubberDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSScrubberDelegate<TInstanceType>
     {
-        public AppKit.NSScrubberSelectionStyle init() => throw new NotImplementedException();
+        public void scrubberDidSelectItemAtIndex(AppKit.NSScrubber scrubber, long selectedIndex) => throw new NotImplementedException();
         
-        public AppKit.NSScrubberSelectionStyle initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public void scrubberDidHighlightItemAtIndex(AppKit.NSScrubber scrubber, long highlightedIndex) => throw new NotImplementedException();
+        
+        public void scrubberDidChangeVisibleRange(AppKit.NSScrubber scrubber, Foundation.NSRange visibleRange) => throw new NotImplementedException();
+        
+        public void didBeginInteractingWithScrubber(AppKit.NSScrubber scrubber) => throw new NotImplementedException();
+        
+        public void didFinishInteractingWithScrubber(AppKit.NSScrubber scrubber) => throw new NotImplementedException();
+        
+        public void didCancelInteractingWithScrubber(AppKit.NSScrubber scrubber) => throw new NotImplementedException();
+    }
+    
+    public interface INSScrubberDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSScrubberDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScrubberSelectionStyle.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public AppKit.NSScrubberSelectionView makeSelectionView() => throw new NotImplementedException();
         
         public static AppKit.NSScrubberSelectionStyle outlineOverlayStyle() => throw new NotImplementedException();
         
         public static AppKit.NSScrubberSelectionStyle roundedBackgroundStyle() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSScrubberSelectionStyle(nint Handle) : AppKit.NSScrubberSelectionStyle.ObjCInterface<NSScrubberSelectionStyle>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

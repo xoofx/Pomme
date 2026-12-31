@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSUserDefaultsController(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSUserDefaultsController.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSUserDefaultsController initWithDefaultsInitialValues(Foundation.NSUserDefaults defaults, Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> initialValues) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDefaultsInitialValues(Foundation.NSUserDefaults defaults, Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> initialValues) => throw new NotImplementedException();
         
-        public AppKit.NSUserDefaultsController initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void revert(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         
@@ -41,5 +41,12 @@ public static unsafe partial class AppKit
         public bool hasUnappliedChanges() => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject values() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSUserDefaultsController(nint Handle) : AppKit.NSUserDefaultsController.ObjCInterface<NSUserDefaultsController>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSController.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

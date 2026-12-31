@@ -12,24 +12,31 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSOrthography(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSOrthography.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSOrthography initWithDominantScriptLanguageMap(Foundation.NSString script, Foundation.NSDictionary<Foundation.NSString, Foundation.NSArray<Foundation.NSString>> map) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDominantScriptLanguageMap(Foundation.NSString script, Foundation.NSDictionary<Foundation.NSString, Foundation.NSArray<Foundation.NSString>> map) => throw new NotImplementedException();
         
-        public Foundation.NSOrthography initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public Foundation.NSString dominantScript() => throw new NotImplementedException();
         
         public Foundation.NSDictionary<Foundation.NSString, Foundation.NSArray<Foundation.NSString>> languageMap() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSOrthography
+    public readonly partial record struct NSOrthography(nint Handle) : Foundation.NSOrthography.ObjCInterface<NSOrthography>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSOrthography.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray<Foundation.NSString> languagesForScript(Foundation.NSString script) => throw new NotImplementedException();
         
         public Foundation.NSString dominantLanguageForScript(Foundation.NSString script) => throw new NotImplementedException();
         
-        public static Foundation.NSOrthography defaultOrthographyForLanguage(Foundation.NSString language) => throw new NotImplementedException();
+        public static Darwin.instancetype defaultOrthographyForLanguage(Foundation.NSString language) => throw new NotImplementedException();
         
         public Foundation.NSString dominantLanguage() => throw new NotImplementedException();
         
@@ -38,8 +45,8 @@ public static unsafe partial class Foundation
         public Foundation.NSArray<Foundation.NSString> allLanguages() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSOrthography
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSOrthography.ObjCInterface<TInstanceType>
     {
-        public static Foundation.NSOrthography orthographyWithDominantScriptLanguageMap(Foundation.NSString script, Foundation.NSDictionary<Foundation.NSString, Foundation.NSArray<Foundation.NSString>> map) => throw new NotImplementedException();
+        public static Darwin.instancetype orthographyWithDominantScriptLanguageMap(Foundation.NSString script, Foundation.NSDictionary<Foundation.NSString, Foundation.NSArray<Foundation.NSString>> map) => throw new NotImplementedException();
     }
 }

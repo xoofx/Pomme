@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSSavePanel(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSavePanel.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSSavePanel savePanel() => throw new NotImplementedException();
         
@@ -55,9 +55,9 @@ public static unsafe partial class AppKit
         
         public void setAccessoryView(AppKit.NSView accessoryView) => throw new NotImplementedException();
         
-        public AppKit.INSOpenSavePanelDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSOpenSavePanelDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSOpenSavePanelDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSOpenSavePanelDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isExpanded() => throw new NotImplementedException();
@@ -122,30 +122,39 @@ public static unsafe partial class AppKit
         public void setShowsContentTypes([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool showsContentTypes) => throw new NotImplementedException();
     }
     
-    public interface INSOpenSavePanelDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSSavePanel(nint Handle) : AppKit.NSSavePanel.ObjCInterface<NSSavePanel>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool panelShouldEnableURL(ObjCRuntime.ObjCObject sender, Foundation.NSURL url);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool panelValidateURLError(ObjCRuntime.ObjCObject sender, Foundation.NSURL url, Foundation.NSError* outError);
-        
-        void panelDidChangeToDirectoryURL(ObjCRuntime.ObjCObject sender, Foundation.NSURL url);
-        
-        Foundation.NSString panelUserEnteredFilenameConfirmed(ObjCRuntime.ObjCObject sender, Foundation.NSString filename, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool okFlag);
-        
-        void panelWillExpand(ObjCRuntime.ObjCObject sender, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool expanding);
-        
-        void panelSelectionDidChange(ObjCRuntime.ObjCObject sender);
-        
-        Foundation.NSString panelDisplayNameForType(ObjCRuntime.ObjCObject sender, AppKit.UTType type);
-        
-        void panelDidSelectType(ObjCRuntime.ObjCObject sender, AppKit.UTType type);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSPanel.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSObject
+    public readonly partial record struct ObjCObject_NSOpenSavePanelDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSOpenSavePanelDelegate<ObjCObject_NSOpenSavePanelDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSOpenSavePanelDelegate<TInstanceType>
+    {
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool panelShouldEnableURL(ObjCRuntime.ObjCObject sender, Foundation.NSURL url) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool panelValidateURLError(ObjCRuntime.ObjCObject sender, Foundation.NSURL url, Foundation.NSError* outError) => throw new NotImplementedException();
+        
+        public void panelDidChangeToDirectoryURL(ObjCRuntime.ObjCObject sender, Foundation.NSURL url) => throw new NotImplementedException();
+        
+        public Foundation.NSString panelUserEnteredFilenameConfirmed(ObjCRuntime.ObjCObject sender, Foundation.NSString filename, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool okFlag) => throw new NotImplementedException();
+        
+        public void panelWillExpand(ObjCRuntime.ObjCObject sender, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool expanding) => throw new NotImplementedException();
+        
+        public void panelSelectionDidChange(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public Foundation.NSString panelDisplayNameForType(ObjCRuntime.ObjCObject sender, AppKit.UTType type) => throw new NotImplementedException();
+        
+        public void panelDidSelectType(ObjCRuntime.ObjCObject sender, AppKit.UTType type) => throw new NotImplementedException();
+    }
+    
+    public interface INSOpenSavePanelDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSOpenSavePanelDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool panelIsValidFilename(ObjCRuntime.ObjCObject sender, Foundation.NSString filename) => throw new NotImplementedException();
@@ -158,7 +167,7 @@ public static unsafe partial class AppKit
         public bool panelShouldShowFilename(ObjCRuntime.ObjCObject sender, Foundation.NSString filename) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSavePanel
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSavePanel.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString filename() => throw new NotImplementedException();
         

@@ -43,11 +43,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSGestureRecognizerState NSGestureRecognizerStateRecognized = NSGestureRecognizerState.NSGestureRecognizerStateRecognized;
     
-    public readonly partial record struct NSGestureRecognizer(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSGestureRecognizer.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSGestureRecognizer initWithTargetAction(ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTargetAction(ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
-        public AppKit.NSGestureRecognizer initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public Foundation.NSPoint locationInView(AppKit.NSView view) => throw new NotImplementedException();
         
@@ -61,9 +61,9 @@ public static unsafe partial class AppKit
         
         public AppKit.NSGestureRecognizerState state() => throw new NotImplementedException();
         
-        public AppKit.INSGestureRecognizerDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSGestureRecognizerDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSGestureRecognizerDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSGestureRecognizerDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isEnabled() => throw new NotImplementedException();
@@ -107,37 +107,46 @@ public static unsafe partial class AppKit
         public void setDelaysRotationEvents([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool delaysRotationEvents) => throw new NotImplementedException();
     }
     
-    public interface INSGestureRecognizerDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSGestureRecognizer(nint Handle) : AppKit.NSGestureRecognizer.ObjCInterface<NSGestureRecognizer>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool gestureRecognizerShouldAttemptToRecognizeWithEvent(AppKit.NSGestureRecognizer gestureRecognizer, AppKit.NSEvent @event);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool gestureRecognizerShouldBegin(AppKit.NSGestureRecognizer gestureRecognizer);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool gestureRecognizerShouldRecognizeSimultaneouslyWithGestureRecognizer(AppKit.NSGestureRecognizer gestureRecognizer, AppKit.NSGestureRecognizer otherGestureRecognizer);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool gestureRecognizerShouldRequireFailureOfGestureRecognizer(AppKit.NSGestureRecognizer gestureRecognizer, AppKit.NSGestureRecognizer otherGestureRecognizer);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool gestureRecognizerShouldBeRequiredToFailByGestureRecognizer(AppKit.NSGestureRecognizer gestureRecognizer, AppKit.NSGestureRecognizer otherGestureRecognizer);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool gestureRecognizerShouldReceiveTouch(AppKit.NSGestureRecognizer gestureRecognizer, AppKit.NSTouch touch);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSGestureRecognizer
+    public readonly partial record struct ObjCObject_NSGestureRecognizerDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSGestureRecognizerDelegate<ObjCObject_NSGestureRecognizerDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSGestureRecognizerDelegate<TInstanceType>
+    {
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool gestureRecognizerShouldAttemptToRecognizeWithEvent(AppKit.NSGestureRecognizer gestureRecognizer, AppKit.NSEvent @event) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool gestureRecognizerShouldBegin(AppKit.NSGestureRecognizer gestureRecognizer) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool gestureRecognizerShouldRecognizeSimultaneouslyWithGestureRecognizer(AppKit.NSGestureRecognizer gestureRecognizer, AppKit.NSGestureRecognizer otherGestureRecognizer) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool gestureRecognizerShouldRequireFailureOfGestureRecognizer(AppKit.NSGestureRecognizer gestureRecognizer, AppKit.NSGestureRecognizer otherGestureRecognizer) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool gestureRecognizerShouldBeRequiredToFailByGestureRecognizer(AppKit.NSGestureRecognizer gestureRecognizer, AppKit.NSGestureRecognizer otherGestureRecognizer) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool gestureRecognizerShouldReceiveTouch(AppKit.NSGestureRecognizer gestureRecognizer, AppKit.NSTouch touch) => throw new NotImplementedException();
+    }
+    
+    public interface INSGestureRecognizerDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSGestureRecognizerDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSGestureRecognizer.ObjCInterface<TInstanceType>
     {
         public AppKit.NSTouchTypeMask allowedTouchTypes() => throw new NotImplementedException();
         
         public void setAllowedTouchTypes(AppKit.NSTouchTypeMask allowedTouchTypes) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSGestureRecognizer
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSGestureRecognizer.ObjCInterface<TInstanceType>
     {
         public void reset() => throw new NotImplementedException();
         

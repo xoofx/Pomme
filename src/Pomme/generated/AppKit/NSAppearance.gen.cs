@@ -12,15 +12,15 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSAppearance(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSAppearance.ObjCInterface<TInstanceType>
     {
         public void performAsCurrentDrawingAppearance(nint block) => throw new NotImplementedException();
         
         public static AppKit.NSAppearance appearanceNamed(Foundation.NSString name) => throw new NotImplementedException();
         
-        public AppKit.NSAppearance initWithAppearanceNamedBundle(Foundation.NSString name, Foundation.NSBundle bundle) => throw new NotImplementedException();
+        public Darwin.instancetype initWithAppearanceNamedBundle(Foundation.NSString name, Foundation.NSBundle bundle) => throw new NotImplementedException();
         
-        public AppKit.NSAppearance initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public Foundation.NSString bestMatchFromAppearancesWithNames(Foundation.NSArray<AppKit.NSAppearanceName> appearances) => throw new NotImplementedException();
         
@@ -36,6 +36,13 @@ public static unsafe partial class AppKit
         public bool allowsVibrancy() => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSAppearance(nint Handle) : AppKit.NSAppearance.ObjCInterface<NSAppearance>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public readonly partial record struct NSAppearanceName(nint Handle) : ObjCRuntime.IObjCObject
     {
         public static implicit operator Foundation.NSString (NSAppearanceName from) => new(from.Handle);
@@ -43,16 +50,18 @@ public static unsafe partial class AppKit
         public static implicit operator NSAppearanceName (Foundation.NSString from) => new (from.Handle);
     }
     
-    public interface INSAppearanceCustomization : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSAppearanceCustomization(nint Handle) : ObjCRuntime.IObjCObject, INSAppearanceCustomization<ObjCObject_NSAppearanceCustomization>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAppearanceCustomization<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public AppKit.NSAppearance appearance() => throw new NotImplementedException();
         
-        AppKit.NSAppearance appearance();
+        public void setAppearance(AppKit.NSAppearance appearance) => throw new NotImplementedException();
         
-        void setAppearance(AppKit.NSAppearance appearance);
-        
-        AppKit.NSAppearance effectiveAppearance();
+        public AppKit.NSAppearance effectiveAppearance() => throw new NotImplementedException();
     }
+    
+    public interface INSAppearanceCustomization<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSAppearanceCustomization<TInstanceType>;
     
     public static Foundation.NSString NSAppearanceNameAqua => throw new NotImplementedException();
     

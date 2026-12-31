@@ -12,9 +12,9 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSPortMessage(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSPortMessage.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSPortMessage initWithSendPortReceivePortComponents(Foundation.NSPort sendPort, Foundation.NSPort replyPort, Foundation.NSArray components) => throw new NotImplementedException();
+        public Darwin.instancetype initWithSendPortReceivePortComponents(Foundation.NSPort sendPort, Foundation.NSPort replyPort, Foundation.NSArray components) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool sendBeforeDate(Foundation.NSDate date) => throw new NotImplementedException();
@@ -28,5 +28,12 @@ public static unsafe partial class Foundation
         public uint msgid() => throw new NotImplementedException();
         
         public void setMsgid(uint msgid) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPortMessage(nint Handle) : Foundation.NSPortMessage.ObjCInterface<NSPortMessage>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

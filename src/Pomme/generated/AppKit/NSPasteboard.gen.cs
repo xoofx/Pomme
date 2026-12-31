@@ -71,7 +71,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSPasteboardReadingOptions NSPasteboardReadingAsKeyedArchive = NSPasteboardReadingOptions.NSPasteboardReadingAsKeyedArchive;
     
-    public readonly partial record struct NSPasteboard(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPasteboard.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSPasteboard pasteboardWithName(Foundation.NSString name) => throw new NotImplementedException();
         
@@ -84,7 +84,7 @@ public static unsafe partial class AppKit
         public long clearContents() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        public bool writeObjects(Foundation.NSArray<AppKit.INSPasteboardWriting.ObjCObject> objects) => throw new NotImplementedException();
+        public bool writeObjects(Foundation.NSArray<AppKit.ObjCObject_NSPasteboardWriting> objects) => throw new NotImplementedException();
         
         public Foundation.NSArray readObjectsForClassesOptions(Foundation.NSArray<ObjCRuntime.ObjCClass> classArray, Foundation.NSDictionary<AppKit.NSPasteboardReadingOptionKey, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
         
@@ -136,16 +136,25 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<AppKit.NSPasteboardType> types() => throw new NotImplementedException();
     }
     
-    public interface INSPasteboardWriting : ObjCRuntime.INSObject
+    public readonly partial record struct NSPasteboard(nint Handle) : AppKit.NSPasteboard.ObjCInterface<NSPasteboard>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        Foundation.NSArray<AppKit.NSPasteboardType> writableTypesForPasteboard(AppKit.NSPasteboard pasteboard);
-        
-        AppKit.NSPasteboardWritingOptions writingOptionsForTypePasteboard(AppKit.NSPasteboardType type, AppKit.NSPasteboard pasteboard);
-        
-        ObjCRuntime.ObjCObject pasteboardPropertyListForType(AppKit.NSPasteboardType type);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSPasteboardWriting(nint Handle) : ObjCRuntime.IObjCObject, INSPasteboardWriting<ObjCObject_NSPasteboardWriting>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSPasteboardWriting<TInstanceType>
+    {
+        public Foundation.NSArray<AppKit.NSPasteboardType> writableTypesForPasteboard(AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
+        
+        public AppKit.NSPasteboardWritingOptions writingOptionsForTypePasteboard(AppKit.NSPasteboardType type, AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject pasteboardPropertyListForType(AppKit.NSPasteboardType type) => throw new NotImplementedException();
+    }
+    
+    public interface INSPasteboardWriting<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSPasteboardWriting<TInstanceType>;
     
     public readonly partial record struct NSPasteboardType(nint Handle) : ObjCRuntime.IObjCObject
     {
@@ -161,16 +170,18 @@ public static unsafe partial class AppKit
         public static implicit operator NSPasteboardReadingOptionKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public interface INSPasteboardReading : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSPasteboardReading(nint Handle) : ObjCRuntime.IObjCObject, INSPasteboardReading<ObjCObject_NSPasteboardReading>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSPasteboardReading<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static Foundation.NSArray<AppKit.NSPasteboardType> readableTypesForPasteboard(AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
         
-        static Foundation.NSArray<AppKit.NSPasteboardType> readableTypesForPasteboard(AppKit.NSPasteboard pasteboard);
+        public static AppKit.NSPasteboardReadingOptions readingOptionsForTypePasteboard(AppKit.NSPasteboardType type, AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
         
-        static AppKit.NSPasteboardReadingOptions readingOptionsForTypePasteboard(AppKit.NSPasteboardType type, AppKit.NSPasteboard pasteboard);
-        
-        ObjCRuntime.ObjCObject initWithPasteboardPropertyListOfType(ObjCRuntime.ObjCObject propertyList, AppKit.NSPasteboardType type);
+        public ObjCRuntime.ObjCObject initWithPasteboardPropertyListOfType(ObjCRuntime.ObjCObject propertyList, AppKit.NSPasteboardType type) => throw new NotImplementedException();
     }
+    
+    public interface INSPasteboardReading<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSPasteboardReading<TInstanceType>;
     
     public readonly partial record struct NSPasteboardDetectionPattern(nint Handle) : ObjCRuntime.IObjCObject
     {
@@ -186,7 +197,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSPasteboardMetadataType (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSPasteboard
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPasteboard.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSArray<AppKit.NSPasteboardType> typesFilterableTo(AppKit.NSPasteboardType type) => throw new NotImplementedException();
         
@@ -197,32 +208,36 @@ public static unsafe partial class AppKit
         public static AppKit.NSPasteboard pasteboardByFilteringTypesInPasteboard(AppKit.NSPasteboard pboard) => throw new NotImplementedException();
     }
     
-    public interface INSPasteboardTypeOwner : ObjCRuntime.INSObject
-    {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        void pasteboardProvideDataForType(AppKit.NSPasteboard sender, AppKit.NSPasteboardType type);
-        
-        void pasteboardChangedOwner(AppKit.NSPasteboard sender);
-    }
+    public readonly partial record struct ObjCObject_NSPasteboardTypeOwner(nint Handle) : ObjCRuntime.IObjCObject, INSPasteboardTypeOwner<ObjCObject_NSPasteboardTypeOwner>;
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSPasteboardTypeOwner<TInstanceType>
     {
         public void pasteboardProvideDataForType(AppKit.NSPasteboard sender, AppKit.NSPasteboardType type) => throw new NotImplementedException();
         
         public void pasteboardChangedOwner(AppKit.NSPasteboard sender) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURL : AppKit.INSPasteboardWriting, AppKit.INSPasteboardReading
+    public interface INSPasteboardTypeOwner<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSPasteboardTypeOwner<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
+    {
+        public void pasteboardProvideDataForType(AppKit.NSPasteboard sender, AppKit.NSPasteboardType type) => throw new NotImplementedException();
+        
+        public void pasteboardChangedOwner(AppKit.NSPasteboard sender) => throw new NotImplementedException();
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURL.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSURL URLFromPasteboard(AppKit.NSPasteboard pasteBoard) => throw new NotImplementedException();
         
         public void writeToPasteboard(AppKit.NSPasteboard pasteBoard) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSString : AppKit.INSPasteboardWriting, AppKit.INSPasteboardReading;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSString.ObjCInterface<TInstanceType>
+    {
+    }
     
-    public readonly partial record struct NSPasteboard
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPasteboard.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool writeFileContents(Foundation.NSString filename) => throw new NotImplementedException();

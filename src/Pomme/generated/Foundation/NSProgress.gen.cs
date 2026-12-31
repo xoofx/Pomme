@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSProgress(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSProgress.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSProgress currentProgress() => throw new NotImplementedException();
         
@@ -22,7 +22,7 @@ public static unsafe partial class Foundation
         
         public static Foundation.NSProgress progressWithTotalUnitCountParentPendingUnitCount(long unitCount, Foundation.NSProgress parent, long portionOfParentTotalUnitCount) => throw new NotImplementedException();
         
-        public Foundation.NSProgress initWithParentUserInfo(Foundation.NSProgress parentProgressOrNil, Foundation.NSDictionary<Foundation.NSProgressUserInfoKey, ObjCRuntime.ObjCObject> userInfoOrNil) => throw new NotImplementedException();
+        public Darwin.instancetype initWithParentUserInfo(Foundation.NSProgress parentProgressOrNil, Foundation.NSDictionary<Foundation.NSProgressUserInfoKey, ObjCRuntime.ObjCObject> userInfoOrNil) => throw new NotImplementedException();
         
         public void becomeCurrentWithPendingUnitCount(long unitCount) => throw new NotImplementedException();
         
@@ -134,6 +134,13 @@ public static unsafe partial class Foundation
         public bool isOld() => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSProgress(nint Handle) : Foundation.NSProgress.ObjCInterface<NSProgress>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public readonly partial record struct NSProgressUserInfoKey(nint Handle) : ObjCRuntime.IObjCObject
     {
         public static implicit operator Foundation.NSString (NSProgressUserInfoKey from) => new(from.Handle);
@@ -141,12 +148,14 @@ public static unsafe partial class Foundation
         public static implicit operator NSProgressUserInfoKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public interface INSProgressReporting : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSProgressReporting(nint Handle) : ObjCRuntime.IObjCObject, INSProgressReporting<ObjCObject_NSProgressReporting>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSProgressReporting<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        Foundation.NSProgress progress();
+        public Foundation.NSProgress progress() => throw new NotImplementedException();
     }
+    
+    public interface INSProgressReporting<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSProgressReporting<TInstanceType>;
     
     public readonly partial record struct NSProgressKind(nint Handle) : ObjCRuntime.IObjCObject
     {

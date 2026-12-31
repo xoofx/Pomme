@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSPanGestureRecognizer(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPanGestureRecognizer.ObjCInterface<TInstanceType>
     {
         public Foundation.NSPoint translationInView(AppKit.NSView view) => throw new NotImplementedException();
         
@@ -27,5 +27,12 @@ public static unsafe partial class AppKit
         public long numberOfTouchesRequired() => throw new NotImplementedException();
         
         public void setNumberOfTouchesRequired(long numberOfTouchesRequired) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPanGestureRecognizer(nint Handle) : AppKit.NSPanGestureRecognizer.ObjCInterface<NSPanGestureRecognizer>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSGestureRecognizer.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

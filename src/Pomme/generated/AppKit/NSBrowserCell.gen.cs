@@ -12,13 +12,13 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSBrowserCell(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSBrowserCell.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSBrowserCell initTextCell(Foundation.NSString @string) => throw new NotImplementedException();
+        public Darwin.instancetype initTextCell(Foundation.NSString @string) => throw new NotImplementedException();
         
-        public AppKit.NSBrowserCell initImageCell(AppKit.NSImage image) => throw new NotImplementedException();
+        public Darwin.instancetype initImageCell(AppKit.NSImage image) => throw new NotImplementedException();
         
-        public AppKit.NSBrowserCell initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public AppKit.NSColor highlightColorInView(AppKit.NSView controlView) => throw new NotImplementedException();
         
@@ -47,5 +47,12 @@ public static unsafe partial class AppKit
         public AppKit.NSImage alternateImage() => throw new NotImplementedException();
         
         public void setAlternateImage(AppKit.NSImage alternateImage) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSBrowserCell(nint Handle) : AppKit.NSBrowserCell.ObjCInterface<NSBrowserCell>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSCell.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

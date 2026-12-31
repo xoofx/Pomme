@@ -42,15 +42,24 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSHapticFeedbackPerformanceTime NSHapticFeedbackPerformanceTimeDrawCompleted = NSHapticFeedbackPerformanceTime.NSHapticFeedbackPerformanceTimeDrawCompleted;
     
-    public interface INSHapticFeedbackPerformer : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSHapticFeedbackPerformer(nint Handle) : ObjCRuntime.IObjCObject, INSHapticFeedbackPerformer<ObjCObject_NSHapticFeedbackPerformer>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSHapticFeedbackPerformer<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        void performFeedbackPatternPerformanceTime(AppKit.NSHapticFeedbackPattern pattern, AppKit.NSHapticFeedbackPerformanceTime performanceTime);
+        public void performFeedbackPatternPerformanceTime(AppKit.NSHapticFeedbackPattern pattern, AppKit.NSHapticFeedbackPerformanceTime performanceTime) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSHapticFeedbackManager(nint Handle) : ObjCRuntime.IObjCObject
+    public interface INSHapticFeedbackPerformer<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSHapticFeedbackPerformer<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSHapticFeedbackManager.ObjCInterface<TInstanceType>
     {
-        public static AppKit.INSHapticFeedbackPerformer.ObjCObject defaultPerformer() => throw new NotImplementedException();
+        public static AppKit.ObjCObject_NSHapticFeedbackPerformer defaultPerformer() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSHapticFeedbackManager(nint Handle) : AppKit.NSHapticFeedbackManager.ObjCInterface<NSHapticFeedbackManager>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

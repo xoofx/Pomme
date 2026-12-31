@@ -12,17 +12,24 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSProtocolChecker(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSProtocolChecker.ObjCInterface<TInstanceType>
     {
-        public Darwin.Protocol protocol() => throw new NotImplementedException();
+        public ObjCRuntime.ObjCProtocol protocol() => throw new NotImplementedException();
         
         public ObjCRuntime.NSObject target() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSProtocolChecker
+    public readonly partial record struct NSProtocolChecker(nint Handle) : Foundation.NSProtocolChecker.ObjCInterface<NSProtocolChecker>
     {
-        public static Foundation.NSProtocolChecker protocolCheckerWithTargetProtocol(ObjCRuntime.NSObject anObject, Darwin.Protocol aProtocol) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Foundation.NSProtocolChecker initWithTargetProtocol(ObjCRuntime.NSObject anObject, Darwin.Protocol aProtocol) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSProxy.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSProtocolChecker.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype protocolCheckerWithTargetProtocol(ObjCRuntime.NSObject anObject, ObjCRuntime.ObjCProtocol aProtocol) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithTargetProtocol(ObjCRuntime.NSObject anObject, ObjCRuntime.ObjCProtocol aProtocol) => throw new NotImplementedException();
     }
 }

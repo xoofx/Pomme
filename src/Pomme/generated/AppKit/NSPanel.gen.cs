@@ -16,7 +16,7 @@ using System.Runtime.CompilerServices;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSPanel(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPanel.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isFloatingPanel() => throw new NotImplementedException();
@@ -32,6 +32,13 @@ public static unsafe partial class AppKit
         public bool worksWhenModal() => throw new NotImplementedException();
         
         public void setWorksWhenModal([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool worksWhenModal) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPanel(nint Handle) : AppKit.NSPanel.ObjCInterface<NSPanel>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSWindow.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     [global::System.Runtime.InteropServices.LibraryImport(AppKitLibraryName, EntryPoint = "NSRunAlertPanelRelativeToWindow")]

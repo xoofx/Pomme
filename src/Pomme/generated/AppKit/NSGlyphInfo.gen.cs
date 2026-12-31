@@ -39,7 +39,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSCharacterCollection NSAdobeKorea1CharacterCollection = NSCharacterCollection.NSAdobeKorea1CharacterCollection;
     
-    public readonly partial record struct NSGlyphInfo(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSGlyphInfo.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSGlyphInfo glyphInfoWithCGGlyphForFontBaseString(CoreGraphics.CGGlyph glyph, AppKit.NSFont font, Foundation.NSString @string) => throw new NotImplementedException();
         
@@ -48,7 +48,14 @@ public static unsafe partial class AppKit
         public Foundation.NSString baseString() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSGlyphInfo
+    public readonly partial record struct NSGlyphInfo(nint Handle) : AppKit.NSGlyphInfo.ObjCInterface<NSGlyphInfo>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSGlyphInfo.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSGlyphInfo glyphInfoWithGlyphNameForFontBaseString(Foundation.NSString glyphName, AppKit.NSFont font, Foundation.NSString @string) => throw new NotImplementedException();
         

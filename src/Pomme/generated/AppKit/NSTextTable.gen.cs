@@ -95,9 +95,9 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTextTableLayoutAlgorithm NSTextTableFixedLayoutAlgorithm = NSTextTableLayoutAlgorithm.NSTextTableFixedLayoutAlgorithm;
     
-    public readonly partial record struct NSTextBlock(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextBlock.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextBlock init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public void setValueTypeForDimension(double val, AppKit.NSTextBlockValueType type, AppKit.NSTextBlockDimension dimension) => throw new NotImplementedException();
         
@@ -140,7 +140,14 @@ public static unsafe partial class AppKit
         public void setBackgroundColor(AppKit.NSColor backgroundColor) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextTable(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSTextBlock(nint Handle) : AppKit.NSTextBlock.ObjCInterface<NSTextBlock>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextTable.ObjCInterface<TInstanceType>
     {
         public Foundation.NSRect rectForBlockLayoutAtPointInRectTextContainerCharacterRange(AppKit.NSTextTableBlock block, Foundation.NSPoint startingPoint, Foundation.NSRect rect, AppKit.NSTextContainer textContainer, Foundation.NSRange charRange) => throw new NotImplementedException();
         
@@ -167,9 +174,16 @@ public static unsafe partial class AppKit
         public void setHidesEmptyCells([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool hidesEmptyCells) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextTableBlock(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSTextTable(nint Handle) : AppKit.NSTextTable.ObjCInterface<NSTextTable>
     {
-        public AppKit.NSTextTableBlock initWithTableStartingRowRowSpanStartingColumnColumnSpan(AppKit.NSTextTable table, long row, long rowSpan, long col, long colSpan) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTextBlock.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextTableBlock.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithTableStartingRowRowSpanStartingColumnColumnSpan(AppKit.NSTextTable table, long row, long rowSpan, long col, long colSpan) => throw new NotImplementedException();
         
         public AppKit.NSTextTable table() => throw new NotImplementedException();
         
@@ -180,5 +194,12 @@ public static unsafe partial class AppKit
         public long startingColumn() => throw new NotImplementedException();
         
         public long columnSpan() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTextTableBlock(nint Handle) : AppKit.NSTextTableBlock.ObjCInterface<NSTextTableBlock>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTextBlock.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

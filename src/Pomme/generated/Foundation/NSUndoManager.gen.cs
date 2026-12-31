@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSUndoManager(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUndoManager.ObjCInterface<TInstanceType>
     {
         public void beginUndoGrouping() => throw new NotImplementedException();
         
@@ -99,6 +99,13 @@ public static unsafe partial class Foundation
         public Foundation.NSString undoMenuItemTitle() => throw new NotImplementedException();
         
         public Foundation.NSString redoMenuItemTitle() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSUndoManager(nint Handle) : Foundation.NSUndoManager.ObjCInterface<NSUndoManager>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSUndoManagerUserInfoKey(nint Handle) : ObjCRuntime.IObjCObject

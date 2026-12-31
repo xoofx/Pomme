@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSObjectController(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSObjectController.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSObjectController initWithContent(ObjCRuntime.ObjCObject content) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContent(ObjCRuntime.ObjCObject content) => throw new NotImplementedException();
         
-        public AppKit.NSObjectController initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void prepareContent() => throw new NotImplementedException();
         
@@ -31,7 +31,7 @@ public static unsafe partial class AppKit
         public void remove(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        public bool validateUserInterfaceItem(AppKit.INSValidatedUserInterfaceItem.ObjCObject item) => throw new NotImplementedException();
+        public bool validateUserInterfaceItem(AppKit.ObjCObject_NSValidatedUserInterfaceItem item) => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject content() => throw new NotImplementedException();
         
@@ -62,7 +62,14 @@ public static unsafe partial class AppKit
         public bool canRemove() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObjectController
+    public readonly partial record struct NSObjectController(nint Handle) : AppKit.NSObjectController.ObjCInterface<NSObjectController>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSController.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSObjectController.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool fetchWithRequestMergeError(CoreData.NSFetchRequest fetchRequest, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool merge, Foundation.NSError* error) => throw new NotImplementedException();

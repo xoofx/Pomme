@@ -133,11 +133,11 @@ public static unsafe partial class Foundation
     
     [global::System.Runtime.InteropServices.LibraryImport(FoundationLibraryName, EntryPoint = "NSStringFromProtocol")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial Foundation.NSString NSStringFromProtocol(Darwin.Protocol proto);
+    public static partial Foundation.NSString NSStringFromProtocol(ObjCRuntime.ObjCProtocol proto);
     
     [global::System.Runtime.InteropServices.LibraryImport(FoundationLibraryName, EntryPoint = "NSProtocolFromString")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial Darwin.Protocol NSProtocolFromString(Foundation.NSString namestr);
+    public static partial ObjCRuntime.ObjCProtocol NSProtocolFromString(Foundation.NSString namestr);
     
     [global::System.Runtime.InteropServices.LibraryImport(FoundationLibraryName, EntryPoint = "NSGetSizeAndAlignment")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]

@@ -5,6 +5,8 @@
     <Nullable>enable</Nullable>
     <IsPackable>true</IsPackable>
 
+    <LangVersion>preview</LangVersion>
+    
     <!-- Enable AOT analyzers -->
     <IsAotCompatible>true</IsAotCompatible>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

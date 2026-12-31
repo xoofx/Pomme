@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTableRowView(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSAccessibilityRow
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTableRowView.ObjCInterface<TInstanceType>
     {
         public void drawBackgroundInRect(Foundation.NSRect dirtyRect) => throw new NotImplementedException();
         
@@ -78,5 +78,12 @@ public static unsafe partial class AppKit
         public void setBackgroundColor(AppKit.NSColor backgroundColor) => throw new NotImplementedException();
         
         public long numberOfColumns() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTableRowView(nint Handle) : AppKit.NSTableRowView.ObjCInterface<NSTableRowView>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType>, AppKit.INSAccessibilityRow<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

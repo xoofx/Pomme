@@ -12,8 +12,15 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSColorSampler(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSColorSampler.ObjCInterface<TInstanceType>
     {
         public void showSamplerWithSelectionHandler(nint selectionHandler) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSColorSampler(nint Handle) : AppKit.NSColorSampler.ObjCInterface<NSColorSampler>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

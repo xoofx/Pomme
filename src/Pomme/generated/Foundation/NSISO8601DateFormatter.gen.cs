@@ -71,9 +71,9 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSISO8601DateFormatOptions NSISO8601DateFormatWithInternetDateTime = NSISO8601DateFormatOptions.NSISO8601DateFormatWithInternetDateTime;
     
-    public readonly partial record struct NSISO8601DateFormatter(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSISO8601DateFormatter.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSISO8601DateFormatter init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public Foundation.NSString stringFromDate(Foundation.NSDate date) => throw new NotImplementedException();
         
@@ -88,5 +88,12 @@ public static unsafe partial class Foundation
         public Foundation.NSISO8601DateFormatOptions formatOptions() => throw new NotImplementedException();
         
         public void setFormatOptions(Foundation.NSISO8601DateFormatOptions formatOptions) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSISO8601DateFormatter(nint Handle) : Foundation.NSISO8601DateFormatter.ObjCInterface<NSISO8601DateFormatter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSFormatter.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

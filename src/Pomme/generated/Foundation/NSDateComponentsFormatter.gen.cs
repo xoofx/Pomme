@@ -71,7 +71,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSDateComponentsFormatterZeroFormattingBehavior NSDateComponentsFormatterZeroFormattingBehaviorPad = NSDateComponentsFormatterZeroFormattingBehavior.NSDateComponentsFormatterZeroFormattingBehaviorPad;
     
-    public readonly partial record struct NSDateComponentsFormatter(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDateComponentsFormatter.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString stringForObjectValue(ObjCRuntime.ObjCObject obj) => throw new NotImplementedException();
         
@@ -133,5 +133,12 @@ public static unsafe partial class Foundation
         public Foundation.NSFormattingContext formattingContext() => throw new NotImplementedException();
         
         public void setFormattingContext(Foundation.NSFormattingContext formattingContext) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSDateComponentsFormatter(nint Handle) : Foundation.NSDateComponentsFormatter.ObjCInterface<NSDateComponentsFormatter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSFormatter.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

@@ -79,7 +79,7 @@ public static unsafe partial class CoreData
     
     public const CoreData.NSAttributeType NSCompositeAttributeType = NSAttributeType.NSCompositeAttributeType;
     
-    public readonly partial record struct NSAttributeDescription(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreData.NSAttributeDescription.ObjCInterface<TInstanceType>
     {
         public CoreData.NSAttributeType attributeType() => throw new NotImplementedException();
         
@@ -113,5 +113,12 @@ public static unsafe partial class CoreData
         public bool allowsCloudEncryption() => throw new NotImplementedException();
         
         public void setAllowsCloudEncryption([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool allowsCloudEncryption) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSAttributeDescription(nint Handle) : CoreData.NSAttributeDescription.ObjCInterface<NSAttributeDescription>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : CoreData.NSPropertyDescription.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

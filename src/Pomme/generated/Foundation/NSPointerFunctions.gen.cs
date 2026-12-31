@@ -70,9 +70,9 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSPointerFunctionsOptions NSPointerFunctionsCopyIn = NSPointerFunctionsOptions.NSPointerFunctionsCopyIn;
     
-    public readonly partial record struct NSPointerFunctions(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSPointerFunctions.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSPointerFunctions initWithOptions(Foundation.NSPointerFunctionsOptions options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithOptions(Foundation.NSPointerFunctionsOptions options) => throw new NotImplementedException();
         
         public static Foundation.NSPointerFunctions pointerFunctionsWithOptions(Foundation.NSPointerFunctionsOptions options) => throw new NotImplementedException();
         
@@ -109,5 +109,12 @@ public static unsafe partial class Foundation
         public bool usesWeakReadAndWriteBarriers() => throw new NotImplementedException();
         
         public void setUsesWeakReadAndWriteBarriers([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool usesWeakReadAndWriteBarriers) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPointerFunctions(nint Handle) : Foundation.NSPointerFunctions.ObjCInterface<NSPointerFunctions>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

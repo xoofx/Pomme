@@ -31,22 +31,24 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSURLHandleStatus NSURLHandleLoadFailed = NSURLHandleStatus.NSURLHandleLoadFailed;
     
-    public interface INSURLHandleClient : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_NSURLHandleClient(nint Handle) : ObjCRuntime.IObjCObject, INSURLHandleClient<ObjCObject_NSURLHandleClient>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSURLHandleClient<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void URLHandleResourceDataDidBecomeAvailable(Foundation.NSURLHandle sender, Foundation.NSData newBytes) => throw new NotImplementedException();
         
-        void URLHandleResourceDataDidBecomeAvailable(Foundation.NSURLHandle sender, Foundation.NSData newBytes);
+        public void URLHandleResourceDidBeginLoading(Foundation.NSURLHandle sender) => throw new NotImplementedException();
         
-        void URLHandleResourceDidBeginLoading(Foundation.NSURLHandle sender);
+        public void URLHandleResourceDidFinishLoading(Foundation.NSURLHandle sender) => throw new NotImplementedException();
         
-        void URLHandleResourceDidFinishLoading(Foundation.NSURLHandle sender);
+        public void URLHandleResourceDidCancelLoading(Foundation.NSURLHandle sender) => throw new NotImplementedException();
         
-        void URLHandleResourceDidCancelLoading(Foundation.NSURLHandle sender);
-        
-        void URLHandleResourceDidFailLoadingWithReason(Foundation.NSURLHandle sender, Foundation.NSString reason);
+        public void URLHandleResourceDidFailLoadingWithReason(Foundation.NSURLHandle sender, Foundation.NSString reason) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLHandle(nint Handle) : ObjCRuntime.IObjCObject
+    public interface INSURLHandleClient<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSURLHandleClient<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLHandle.ObjCInterface<TInstanceType>
     {
         public static void registerURLHandleClass(ObjCRuntime.ObjCClass anURLHandleSubclass) => throw new NotImplementedException();
         
@@ -56,9 +58,9 @@ public static unsafe partial class Foundation
         
         public Foundation.NSString failureReason() => throw new NotImplementedException();
         
-        public void addClient(Foundation.INSURLHandleClient.ObjCObject client) => throw new NotImplementedException();
+        public void addClient(Foundation.ObjCObject_NSURLHandleClient client) => throw new NotImplementedException();
         
-        public void removeClient(Foundation.INSURLHandleClient.ObjCObject client) => throw new NotImplementedException();
+        public void removeClient(Foundation.ObjCObject_NSURLHandleClient client) => throw new NotImplementedException();
         
         public void loadInBackground() => throw new NotImplementedException();
         
@@ -98,6 +100,13 @@ public static unsafe partial class Foundation
         public void beginLoadInBackground() => throw new NotImplementedException();
         
         public void endLoadInBackground() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSURLHandle(nint Handle) : Foundation.NSURLHandle.ObjCInterface<NSURLHandle>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public static Foundation.NSString NSHTTPPropertyStatusCodeKey => throw new NotImplementedException();

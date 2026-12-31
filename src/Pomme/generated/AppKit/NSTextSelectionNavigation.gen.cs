@@ -108,54 +108,56 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTextSelectionNavigationLayoutOrientation NSTextSelectionNavigationLayoutOrientationVertical = NSTextSelectionNavigationLayoutOrientation.NSTextSelectionNavigationLayoutOrientationVertical;
     
-    public interface INSTextSelectionDataSource : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSTextSelectionDataSource(nint Handle) : ObjCRuntime.IObjCObject, INSTextSelectionDataSource<ObjCObject_NSTextSelectionDataSource>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextSelectionDataSource<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void enumerateSubstringsFromLocationOptionsUsingBlock(AppKit.ObjCObject_NSTextLocation location, Foundation.NSStringEnumerationOptions options, nint block) => throw new NotImplementedException();
         
-        void enumerateSubstringsFromLocationOptionsUsingBlock(AppKit.INSTextLocation.ObjCObject location, Foundation.NSStringEnumerationOptions options, nint block);
+        public AppKit.NSTextRange textRangeForSelectionGranularityEnclosingLocation(AppKit.NSTextSelectionGranularity selectionGranularity, AppKit.ObjCObject_NSTextLocation location) => throw new NotImplementedException();
         
-        AppKit.NSTextRange textRangeForSelectionGranularityEnclosingLocation(AppKit.NSTextSelectionGranularity selectionGranularity, AppKit.INSTextLocation.ObjCObject location);
+        public AppKit.ObjCObject_NSTextLocation locationFromLocationWithOffset(AppKit.ObjCObject_NSTextLocation location, long offset) => throw new NotImplementedException();
         
-        AppKit.INSTextLocation.ObjCObject locationFromLocationWithOffset(AppKit.INSTextLocation.ObjCObject location, long offset);
+        public long offsetFromLocationToLocation(AppKit.ObjCObject_NSTextLocation from, AppKit.ObjCObject_NSTextLocation to) => throw new NotImplementedException();
         
-        long offsetFromLocationToLocation(AppKit.INSTextLocation.ObjCObject from, AppKit.INSTextLocation.ObjCObject to);
+        public AppKit.NSTextSelectionNavigationWritingDirection baseWritingDirectionAtLocation(AppKit.ObjCObject_NSTextLocation location) => throw new NotImplementedException();
         
-        AppKit.NSTextSelectionNavigationWritingDirection baseWritingDirectionAtLocation(AppKit.INSTextLocation.ObjCObject location);
+        public void enumerateCaretOffsetsInLineFragmentAtLocationUsingBlock(AppKit.ObjCObject_NSTextLocation location, nint block) => throw new NotImplementedException();
         
-        void enumerateCaretOffsetsInLineFragmentAtLocationUsingBlock(AppKit.INSTextLocation.ObjCObject location, nint block);
+        public AppKit.NSTextRange lineFragmentRangeForPointInContainerAtLocation(CoreFoundation.CGPoint point, AppKit.ObjCObject_NSTextLocation location) => throw new NotImplementedException();
         
-        AppKit.NSTextRange lineFragmentRangeForPointInContainerAtLocation(CoreFoundation.CGPoint point, AppKit.INSTextLocation.ObjCObject location);
+        public void enumerateContainerBoundariesFromLocationReverseUsingBlock(AppKit.ObjCObject_NSTextLocation location, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool reverse, nint block) => throw new NotImplementedException();
         
-        void enumerateContainerBoundariesFromLocationReverseUsingBlock(AppKit.INSTextLocation.ObjCObject location, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool reverse, nint block);
+        public AppKit.NSTextSelectionNavigationLayoutOrientation textLayoutOrientationAtLocation(AppKit.ObjCObject_NSTextLocation location) => throw new NotImplementedException();
         
-        AppKit.NSTextSelectionNavigationLayoutOrientation textLayoutOrientationAtLocation(AppKit.INSTextLocation.ObjCObject location);
-        
-        AppKit.NSTextRange documentRange();
+        public AppKit.NSTextRange documentRange() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextSelectionNavigation(nint Handle) : ObjCRuntime.IObjCObject
+    public interface INSTextSelectionDataSource<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTextSelectionDataSource<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextSelectionNavigation.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextSelectionNavigation initWithDataSource(AppKit.INSTextSelectionDataSource.ObjCObject dataSource) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDataSource(AppKit.ObjCObject_NSTextSelectionDataSource dataSource) => throw new NotImplementedException();
         
-        public static AppKit.NSTextSelectionNavigation @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
-        public AppKit.NSTextSelectionNavigation init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public void flushLayoutCache() => throw new NotImplementedException();
         
         public AppKit.NSTextSelection destinationSelectionForTextSelectionDirectionDestinationExtendingConfined(AppKit.NSTextSelection textSelection, AppKit.NSTextSelectionNavigationDirection direction, AppKit.NSTextSelectionNavigationDestination destination, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool extending, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool confined) => throw new NotImplementedException();
         
-        public Foundation.NSArray<AppKit.NSTextSelection> textSelectionsInteractingAtPointInContainerAtLocationAnchorsModifiersSelectingBounds(CoreFoundation.CGPoint point, AppKit.INSTextLocation.ObjCObject containerLocation, Foundation.NSArray<AppKit.NSTextSelection> anchors, AppKit.NSTextSelectionNavigationModifier modifiers, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool selecting, CoreFoundation.CGRect bounds) => throw new NotImplementedException();
+        public Foundation.NSArray<AppKit.NSTextSelection> textSelectionsInteractingAtPointInContainerAtLocationAnchorsModifiersSelectingBounds(CoreFoundation.CGPoint point, AppKit.ObjCObject_NSTextLocation containerLocation, Foundation.NSArray<AppKit.NSTextSelection> anchors, AppKit.NSTextSelectionNavigationModifier modifiers, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool selecting, CoreFoundation.CGRect bounds) => throw new NotImplementedException();
         
         public AppKit.NSTextSelection textSelectionForSelectionGranularityEnclosingTextSelection(AppKit.NSTextSelectionGranularity selectionGranularity, AppKit.NSTextSelection textSelection) => throw new NotImplementedException();
         
-        public AppKit.NSTextSelection textSelectionForSelectionGranularityEnclosingPointInContainerAtLocation(AppKit.NSTextSelectionGranularity selectionGranularity, CoreFoundation.CGPoint point, AppKit.INSTextLocation.ObjCObject location) => throw new NotImplementedException();
+        public AppKit.NSTextSelection textSelectionForSelectionGranularityEnclosingPointInContainerAtLocation(AppKit.NSTextSelectionGranularity selectionGranularity, CoreFoundation.CGPoint point, AppKit.ObjCObject_NSTextLocation location) => throw new NotImplementedException();
         
-        public AppKit.INSTextLocation.ObjCObject resolvedInsertionLocationForTextSelectionWritingDirection(AppKit.NSTextSelection textSelection, AppKit.NSTextSelectionNavigationWritingDirection writingDirection) => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextLocation resolvedInsertionLocationForTextSelectionWritingDirection(AppKit.NSTextSelection textSelection, AppKit.NSTextSelectionNavigationWritingDirection writingDirection) => throw new NotImplementedException();
         
         public Foundation.NSArray<AppKit.NSTextRange> deletionRangesForTextSelectionDirectionDestinationAllowsDecomposition(AppKit.NSTextSelection textSelection, AppKit.NSTextSelectionNavigationDirection direction, AppKit.NSTextSelectionNavigationDestination destination, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool allowsDecomposition) => throw new NotImplementedException();
         
-        public AppKit.INSTextSelectionDataSource.ObjCObject textSelectionDataSource() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextSelectionDataSource textSelectionDataSource() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool allowsNonContiguousRanges() => throw new NotImplementedException();
@@ -166,5 +168,12 @@ public static unsafe partial class AppKit
         public bool rotatesCoordinateSystemForLayoutOrientation() => throw new NotImplementedException();
         
         public void setRotatesCoordinateSystemForLayoutOrientation([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool rotatesCoordinateSystemForLayoutOrientation) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTextSelectionNavigation(nint Handle) : AppKit.NSTextSelectionNavigation.ObjCInterface<NSTextSelectionNavigation>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

@@ -23,9 +23,9 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTableViewRowActionStyle NSTableViewRowActionStyleDestructive = NSTableViewRowActionStyle.NSTableViewRowActionStyleDestructive;
     
-    public readonly partial record struct NSTableViewRowAction(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTableViewRowAction.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSTableViewRowAction rowActionWithStyleTitleHandler(AppKit.NSTableViewRowActionStyle style, Foundation.NSString title, nint handler) => throw new NotImplementedException();
+        public static Darwin.instancetype rowActionWithStyleTitleHandler(AppKit.NSTableViewRowActionStyle style, Foundation.NSString title, nint handler) => throw new NotImplementedException();
         
         public AppKit.NSTableViewRowActionStyle style() => throw new NotImplementedException();
         
@@ -40,5 +40,12 @@ public static unsafe partial class AppKit
         public AppKit.NSImage image() => throw new NotImplementedException();
         
         public void setImage(AppKit.NSImage image) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTableViewRowAction(nint Handle) : AppKit.NSTableViewRowAction.ObjCInterface<NSTableViewRowAction>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

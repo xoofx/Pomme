@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSOutlineView(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSAccessibilityOutline
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSOutlineView.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isExpandable(ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
@@ -67,13 +67,13 @@ public static unsafe partial class AppKit
         
         public void moveRowAtIndexToIndex(long oldIndex, long newIndex) => throw new NotImplementedException();
         
-        public AppKit.INSOutlineViewDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSOutlineViewDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSOutlineViewDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSOutlineViewDelegate @delegate) => throw new NotImplementedException();
         
-        public AppKit.INSOutlineViewDataSource.ObjCObject dataSource() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSOutlineViewDataSource dataSource() => throw new NotImplementedException();
         
-        public void setDataSource(AppKit.INSOutlineViewDataSource.ObjCObject dataSource) => throw new NotImplementedException();
+        public void setDataSource(AppKit.ObjCObject_NSOutlineViewDataSource dataSource) => throw new NotImplementedException();
         
         public AppKit.NSTableColumn outlineTableColumn() => throw new NotImplementedException();
         
@@ -108,141 +108,152 @@ public static unsafe partial class AppKit
         public void setStronglyReferencesItems([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool stronglyReferencesItems) => throw new NotImplementedException();
     }
     
-    public interface INSOutlineViewDelegate : AppKit.INSControlTextEditingDelegate
+    public readonly partial record struct NSOutlineView(nint Handle) : AppKit.NSOutlineView.ObjCInterface<NSOutlineView>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        AppKit.NSView outlineViewViewForTableColumnItem(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item);
-        
-        AppKit.NSTableRowView outlineViewRowViewForItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item);
-        
-        void outlineViewDidAddRowViewForRow(AppKit.NSOutlineView outlineView, AppKit.NSTableRowView rowView, long row);
-        
-        void outlineViewDidRemoveRowViewForRow(AppKit.NSOutlineView outlineView, AppKit.NSTableRowView rowView, long row);
-        
-        void outlineViewWillDisplayCellForTableColumnItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject cell, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool outlineViewShouldEditTableColumnItem(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool selectionShouldChangeInOutlineView(AppKit.NSOutlineView outlineView);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool outlineViewShouldSelectItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item);
-        
-        Foundation.NSIndexSet outlineViewSelectionIndexesForProposedSelection(AppKit.NSOutlineView outlineView, Foundation.NSIndexSet proposedSelectionIndexes);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool outlineViewShouldSelectTableColumn(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn);
-        
-        void outlineViewMouseDownInHeaderOfTableColumn(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn);
-        
-        void outlineViewDidClickTableColumn(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn);
-        
-        void outlineViewDidDragTableColumn(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn);
-        
-        Foundation.NSString outlineViewToolTipForCellRectTableColumnItemMouseLocation(AppKit.NSOutlineView outlineView, AppKit.NSCell cell, Foundation.NSRectPointer rect, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item, Foundation.NSPoint mouseLocation);
-        
-        double outlineViewHeightOfRowByItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item);
-        
-        AppKit.NSTintConfiguration outlineViewTintConfigurationForItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item);
-        
-        Foundation.NSString outlineViewTypeSelectStringForTableColumnItem(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item);
-        
-        ObjCRuntime.ObjCObject outlineViewNextTypeSelectMatchFromItemToItemForString(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject startItem, ObjCRuntime.ObjCObject endItem, Foundation.NSString searchString);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool outlineViewShouldTypeSelectForEventWithCurrentSearchString(AppKit.NSOutlineView outlineView, AppKit.NSEvent @event, Foundation.NSString searchString);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool outlineViewShouldShowCellExpansionForTableColumnItem(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool outlineViewShouldTrackCellForTableColumnItem(AppKit.NSOutlineView outlineView, AppKit.NSCell cell, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item);
-        
-        AppKit.NSCell outlineViewDataCellForTableColumnItem(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool outlineViewIsGroupItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool outlineViewShouldExpandItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool outlineViewShouldCollapseItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item);
-        
-        void outlineViewWillDisplayOutlineCellForTableColumnItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject cell, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item);
-        
-        double outlineViewSizeToFitWidthOfColumn(AppKit.NSOutlineView outlineView, long column);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool outlineViewShouldReorderColumnToColumn(AppKit.NSOutlineView outlineView, long columnIndex, long newColumnIndex);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool outlineViewShouldShowOutlineCellForItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool outlineViewUserCanChangeVisibilityOfTableColumn(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn column);
-        
-        void outlineViewUserDidChangeVisibilityOfTableColumns(AppKit.NSOutlineView outlineView, Foundation.NSArray<AppKit.NSTableColumn> columns);
-        
-        void outlineViewSelectionDidChange(Foundation.NSNotification notification);
-        
-        void outlineViewColumnDidMove(Foundation.NSNotification notification);
-        
-        void outlineViewColumnDidResize(Foundation.NSNotification notification);
-        
-        void outlineViewSelectionIsChanging(Foundation.NSNotification notification);
-        
-        void outlineViewItemWillExpand(Foundation.NSNotification notification);
-        
-        void outlineViewItemDidExpand(Foundation.NSNotification notification);
-        
-        void outlineViewItemWillCollapse(Foundation.NSNotification notification);
-        
-        void outlineViewItemDidCollapse(Foundation.NSNotification notification);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTableView.ObjCInterface<TInstanceType>, AppKit.INSAccessibilityOutline<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public interface INSOutlineViewDataSource : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSOutlineViewDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSOutlineViewDelegate<ObjCObject_NSOutlineViewDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSOutlineViewDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public AppKit.NSView outlineViewViewForTableColumnItem(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
         
-        long outlineViewNumberOfChildrenOfItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item);
+        public AppKit.NSTableRowView outlineViewRowViewForItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject outlineViewChildOfItem(AppKit.NSOutlineView outlineView, long index, ObjCRuntime.ObjCObject item);
+        public void outlineViewDidAddRowViewForRow(AppKit.NSOutlineView outlineView, AppKit.NSTableRowView rowView, long row) => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool outlineViewIsItemExpandable(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item);
+        public void outlineViewDidRemoveRowViewForRow(AppKit.NSOutlineView outlineView, AppKit.NSTableRowView rowView, long row) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject outlineViewObjectValueForTableColumnByItem(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item);
-        
-        void outlineViewSetObjectValueForTableColumnByItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject @object, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item);
-        
-        ObjCRuntime.ObjCObject outlineViewItemForPersistentObject(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject @object);
-        
-        ObjCRuntime.ObjCObject outlineViewPersistentObjectForItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item);
-        
-        void outlineViewSortDescriptorsDidChange(AppKit.NSOutlineView outlineView, Foundation.NSArray<Foundation.NSSortDescriptor> oldDescriptors);
-        
-        AppKit.INSPasteboardWriting.ObjCObject outlineViewPasteboardWriterForItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item);
-        
-        void outlineViewDraggingSessionWillBeginAtPointForItems(AppKit.NSOutlineView outlineView, AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint, Foundation.NSArray draggedItems);
-        
-        void outlineViewDraggingSessionEndedAtPointOperation(AppKit.NSOutlineView outlineView, AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint, AppKit.NSDragOperation operation);
+        public void outlineViewWillDisplayCellForTableColumnItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject cell, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool outlineViewWriteItemsToPasteboard(AppKit.NSOutlineView outlineView, Foundation.NSArray items, AppKit.NSPasteboard pasteboard);
-        
-        void outlineViewUpdateDraggingItemsForDrag(AppKit.NSOutlineView outlineView, AppKit.INSDraggingInfo.ObjCObject draggingInfo);
-        
-        AppKit.NSDragOperation outlineViewValidateDropProposedItemProposedChildIndex(AppKit.NSOutlineView outlineView, AppKit.INSDraggingInfo.ObjCObject info, ObjCRuntime.ObjCObject item, long index);
+        public bool outlineViewShouldEditTableColumnItem(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool outlineViewAcceptDropItemChildIndex(AppKit.NSOutlineView outlineView, AppKit.INSDraggingInfo.ObjCObject info, ObjCRuntime.ObjCObject item, long index);
+        public bool selectionShouldChangeInOutlineView(AppKit.NSOutlineView outlineView) => throw new NotImplementedException();
         
-        Foundation.NSArray<Foundation.NSString> outlineViewNamesOfPromisedFilesDroppedAtDestinationForDraggedItems(AppKit.NSOutlineView outlineView, Foundation.NSURL dropDestination, Foundation.NSArray items);
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool outlineViewShouldSelectItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        public Foundation.NSIndexSet outlineViewSelectionIndexesForProposedSelection(AppKit.NSOutlineView outlineView, Foundation.NSIndexSet proposedSelectionIndexes) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool outlineViewShouldSelectTableColumn(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn) => throw new NotImplementedException();
+        
+        public void outlineViewMouseDownInHeaderOfTableColumn(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn) => throw new NotImplementedException();
+        
+        public void outlineViewDidClickTableColumn(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn) => throw new NotImplementedException();
+        
+        public void outlineViewDidDragTableColumn(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn) => throw new NotImplementedException();
+        
+        public Foundation.NSString outlineViewToolTipForCellRectTableColumnItemMouseLocation(AppKit.NSOutlineView outlineView, AppKit.NSCell cell, Foundation.NSRectPointer rect, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item, Foundation.NSPoint mouseLocation) => throw new NotImplementedException();
+        
+        public double outlineViewHeightOfRowByItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        public AppKit.NSTintConfiguration outlineViewTintConfigurationForItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        public Foundation.NSString outlineViewTypeSelectStringForTableColumnItem(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject outlineViewNextTypeSelectMatchFromItemToItemForString(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject startItem, ObjCRuntime.ObjCObject endItem, Foundation.NSString searchString) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool outlineViewShouldTypeSelectForEventWithCurrentSearchString(AppKit.NSOutlineView outlineView, AppKit.NSEvent @event, Foundation.NSString searchString) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool outlineViewShouldShowCellExpansionForTableColumnItem(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool outlineViewShouldTrackCellForTableColumnItem(AppKit.NSOutlineView outlineView, AppKit.NSCell cell, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        public AppKit.NSCell outlineViewDataCellForTableColumnItem(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool outlineViewIsGroupItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool outlineViewShouldExpandItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool outlineViewShouldCollapseItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        public void outlineViewWillDisplayOutlineCellForTableColumnItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject cell, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        public double outlineViewSizeToFitWidthOfColumn(AppKit.NSOutlineView outlineView, long column) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool outlineViewShouldReorderColumnToColumn(AppKit.NSOutlineView outlineView, long columnIndex, long newColumnIndex) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool outlineViewShouldShowOutlineCellForItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool outlineViewUserCanChangeVisibilityOfTableColumn(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn column) => throw new NotImplementedException();
+        
+        public void outlineViewUserDidChangeVisibilityOfTableColumns(AppKit.NSOutlineView outlineView, Foundation.NSArray<AppKit.NSTableColumn> columns) => throw new NotImplementedException();
+        
+        public void outlineViewSelectionDidChange(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void outlineViewColumnDidMove(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void outlineViewColumnDidResize(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void outlineViewSelectionIsChanging(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void outlineViewItemWillExpand(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void outlineViewItemDidExpand(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void outlineViewItemWillCollapse(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void outlineViewItemDidCollapse(Foundation.NSNotification notification) => throw new NotImplementedException();
     }
+    
+    public interface INSOutlineViewDelegate<out TInstanceType> : AppKit.INSControlTextEditingDelegate<TInstanceType> where TInstanceType : INSOutlineViewDelegate<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSOutlineViewDataSource(nint Handle) : ObjCRuntime.IObjCObject, INSOutlineViewDataSource<ObjCObject_NSOutlineViewDataSource>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSOutlineViewDataSource<TInstanceType>
+    {
+        public long outlineViewNumberOfChildrenOfItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject outlineViewChildOfItem(AppKit.NSOutlineView outlineView, long index, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool outlineViewIsItemExpandable(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject outlineViewObjectValueForTableColumnByItem(AppKit.NSOutlineView outlineView, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        public void outlineViewSetObjectValueForTableColumnByItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject @object, AppKit.NSTableColumn tableColumn, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject outlineViewItemForPersistentObject(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject outlineViewPersistentObjectForItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        public void outlineViewSortDescriptorsDidChange(AppKit.NSOutlineView outlineView, Foundation.NSArray<Foundation.NSSortDescriptor> oldDescriptors) => throw new NotImplementedException();
+        
+        public AppKit.ObjCObject_NSPasteboardWriting outlineViewPasteboardWriterForItem(AppKit.NSOutlineView outlineView, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        public void outlineViewDraggingSessionWillBeginAtPointForItems(AppKit.NSOutlineView outlineView, AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint, Foundation.NSArray draggedItems) => throw new NotImplementedException();
+        
+        public void outlineViewDraggingSessionEndedAtPointOperation(AppKit.NSOutlineView outlineView, AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint, AppKit.NSDragOperation operation) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool outlineViewWriteItemsToPasteboard(AppKit.NSOutlineView outlineView, Foundation.NSArray items, AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
+        
+        public void outlineViewUpdateDraggingItemsForDrag(AppKit.NSOutlineView outlineView, AppKit.ObjCObject_NSDraggingInfo draggingInfo) => throw new NotImplementedException();
+        
+        public AppKit.NSDragOperation outlineViewValidateDropProposedItemProposedChildIndex(AppKit.NSOutlineView outlineView, AppKit.ObjCObject_NSDraggingInfo info, ObjCRuntime.ObjCObject item, long index) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool outlineViewAcceptDropItemChildIndex(AppKit.NSOutlineView outlineView, AppKit.ObjCObject_NSDraggingInfo info, ObjCRuntime.ObjCObject item, long index) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<Foundation.NSString> outlineViewNamesOfPromisedFilesDroppedAtDestinationForDraggedItems(AppKit.NSOutlineView outlineView, Foundation.NSURL dropDestination, Foundation.NSArray items) => throw new NotImplementedException();
+    }
+    
+    public interface INSOutlineViewDataSource<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSOutlineViewDataSource<TInstanceType>;
     
     public static Foundation.NSString NSOutlineViewDisclosureButtonKey => throw new NotImplementedException();
     

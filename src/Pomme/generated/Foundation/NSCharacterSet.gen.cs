@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSCharacterSet(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSMutableCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSCharacterSet.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSCharacterSet characterSetWithRange(Foundation.NSRange aRange) => throw new NotImplementedException();
         
@@ -22,7 +22,7 @@ public static unsafe partial class Foundation
         
         public static Foundation.NSCharacterSet characterSetWithContentsOfFile(Foundation.NSString fName) => throw new NotImplementedException();
         
-        public Foundation.NSCharacterSet initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool characterIsMember(Foundation.unichar aCharacter) => throw new NotImplementedException();
@@ -71,7 +71,14 @@ public static unsafe partial class Foundation
         public Foundation.NSCharacterSet invertedSet() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableCharacterSet(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSMutableCopying, Foundation.INSSecureCoding
+    public readonly partial record struct NSCharacterSet(nint Handle) : Foundation.NSCharacterSet.ObjCInterface<NSCharacterSet>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSMutableCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableCharacterSet.ObjCInterface<TInstanceType>
     {
         public void addCharactersInRange(Foundation.NSRange aRange) => throw new NotImplementedException();
         
@@ -124,5 +131,12 @@ public static unsafe partial class Foundation
         public static Foundation.NSMutableCharacterSet characterSetWithBitmapRepresentation(Foundation.NSData data) => throw new NotImplementedException();
         
         public static Foundation.NSMutableCharacterSet characterSetWithContentsOfFile(Foundation.NSString fName) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSMutableCharacterSet(nint Handle) : Foundation.NSMutableCharacterSet.ObjCInterface<NSMutableCharacterSet>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSCharacterSet.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSMutableCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

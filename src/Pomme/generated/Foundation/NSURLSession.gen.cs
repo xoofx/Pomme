@@ -211,7 +211,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSURLSessionTaskMetricsDomainResolutionProtocol NSURLSessionTaskMetricsDomainResolutionProtocolHTTPS = NSURLSessionTaskMetricsDomainResolutionProtocol.NSURLSessionTaskMetricsDomainResolutionProtocolHTTPS;
     
-    public readonly partial record struct NSURLSessionTask(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSProgressReporting
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLSessionTask.ObjCInterface<TInstanceType>
     {
         public void cancel() => throw new NotImplementedException();
         
@@ -219,9 +219,9 @@ public static unsafe partial class Foundation
         
         public void resume() => throw new NotImplementedException();
         
-        public Foundation.NSURLSessionTask init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public static Foundation.NSURLSessionTask @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public ulong taskIdentifier() => throw new NotImplementedException();
         
@@ -231,9 +231,9 @@ public static unsafe partial class Foundation
         
         public Foundation.NSURLResponse response() => throw new NotImplementedException();
         
-        public Foundation.INSURLSessionTaskDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSURLSessionTaskDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(Foundation.INSURLSessionTaskDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(Foundation.ObjCObject_NSURLSessionTaskDelegate @delegate) => throw new NotImplementedException();
         
         public Foundation.NSProgress progress() => throw new NotImplementedException();
         
@@ -275,22 +275,60 @@ public static unsafe partial class Foundation
         public void setPrefersIncrementalDelivery([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool prefersIncrementalDelivery) => throw new NotImplementedException();
     }
     
-    public interface INSURLSessionDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSURLSessionTask(nint Handle) : Foundation.NSURLSessionTask.ObjCInterface<NSURLSessionTask>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void URLSessionDidBecomeInvalidWithError(Foundation.NSURLSession session, Foundation.NSError error);
-        
-        void URLSessionDidReceiveChallengeCompletionHandler(Foundation.NSURLSession session, Foundation.NSURLAuthenticationChallenge challenge, nint completionHandler);
-        
-        void URLSessionDidFinishEventsForBackgroundURLSession(Foundation.NSURLSession session);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSProgressReporting<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSURLSession(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct ObjCObject_NSURLSessionTaskDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSURLSessionTaskDelegate<ObjCObject_NSURLSessionTaskDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSURLSessionTaskDelegate<TInstanceType>
+    {
+        public void URLSessionDidCreateTask(Foundation.NSURLSession session, Foundation.NSURLSessionTask task) => throw new NotImplementedException();
+        
+        public void URLSessionTaskWillBeginDelayedRequestCompletionHandler(Foundation.NSURLSession session, Foundation.NSURLSessionTask task, Foundation.NSURLRequest request, nint completionHandler) => throw new NotImplementedException();
+        
+        public void URLSessionTaskIsWaitingForConnectivity(Foundation.NSURLSession session, Foundation.NSURLSessionTask task) => throw new NotImplementedException();
+        
+        public void URLSessionTaskWillPerformHTTPRedirectionNewRequestCompletionHandler(Foundation.NSURLSession session, Foundation.NSURLSessionTask task, Foundation.NSHTTPURLResponse response, Foundation.NSURLRequest request, nint completionHandler) => throw new NotImplementedException();
+        
+        public void URLSessionTaskDidReceiveChallengeCompletionHandler(Foundation.NSURLSession session, Foundation.NSURLSessionTask task, Foundation.NSURLAuthenticationChallenge challenge, nint completionHandler) => throw new NotImplementedException();
+        
+        public void URLSessionTaskNeedNewBodyStream(Foundation.NSURLSession session, Foundation.NSURLSessionTask task, nint completionHandler) => throw new NotImplementedException();
+        
+        public void URLSessionTaskNeedNewBodyStreamFromOffsetCompletionHandler(Foundation.NSURLSession session, Foundation.NSURLSessionTask task, long offset, nint completionHandler) => throw new NotImplementedException();
+        
+        public void URLSessionTaskDidSendBodyDataTotalBytesSentTotalBytesExpectedToSend(Foundation.NSURLSession session, Foundation.NSURLSessionTask task, long bytesSent, long totalBytesSent, long totalBytesExpectedToSend) => throw new NotImplementedException();
+        
+        public void URLSessionTaskDidReceiveInformationalResponse(Foundation.NSURLSession session, Foundation.NSURLSessionTask task, Foundation.NSHTTPURLResponse response) => throw new NotImplementedException();
+        
+        public void URLSessionTaskDidFinishCollectingMetrics(Foundation.NSURLSession session, Foundation.NSURLSessionTask task, Foundation.NSURLSessionTaskMetrics metrics) => throw new NotImplementedException();
+        
+        public void URLSessionTaskDidCompleteWithError(Foundation.NSURLSession session, Foundation.NSURLSessionTask task, Foundation.NSError error) => throw new NotImplementedException();
+    }
+    
+    public interface INSURLSessionTaskDelegate<out TInstanceType> : Foundation.INSURLSessionDelegate<TInstanceType> where TInstanceType : INSURLSessionTaskDelegate<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSURLSessionDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSURLSessionDelegate<ObjCObject_NSURLSessionDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSURLSessionDelegate<TInstanceType>
+    {
+        public void URLSessionDidBecomeInvalidWithError(Foundation.NSURLSession session, Foundation.NSError error) => throw new NotImplementedException();
+        
+        public void URLSessionDidReceiveChallengeCompletionHandler(Foundation.NSURLSession session, Foundation.NSURLAuthenticationChallenge challenge, nint completionHandler) => throw new NotImplementedException();
+        
+        public void URLSessionDidFinishEventsForBackgroundURLSession(Foundation.NSURLSession session) => throw new NotImplementedException();
+    }
+    
+    public interface INSURLSessionDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSURLSessionDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLSession.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSURLSession sessionWithConfiguration(Foundation.NSURLSessionConfiguration configuration) => throw new NotImplementedException();
         
-        public static Foundation.NSURLSession sessionWithConfigurationDelegateDelegateQueue(Foundation.NSURLSessionConfiguration configuration, Foundation.INSURLSessionDelegate.ObjCObject @delegate, Foundation.NSOperationQueue queue) => throw new NotImplementedException();
+        public static Foundation.NSURLSession sessionWithConfigurationDelegateDelegateQueue(Foundation.NSURLSessionConfiguration configuration, Foundation.ObjCObject_NSURLSessionDelegate @delegate, Foundation.NSOperationQueue queue) => throw new NotImplementedException();
         
         public void finishTasksAndInvalidate() => throw new NotImplementedException();
         
@@ -332,15 +370,15 @@ public static unsafe partial class Foundation
         
         public Foundation.NSURLSessionWebSocketTask webSocketTaskWithRequest(Foundation.NSURLRequest request) => throw new NotImplementedException();
         
-        public Foundation.NSURLSession init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public static Foundation.NSURLSession @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public static Foundation.NSURLSession sharedSession() => throw new NotImplementedException();
         
         public Foundation.NSOperationQueue delegateQueue() => throw new NotImplementedException();
         
-        public Foundation.INSURLSessionDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSURLSessionDelegate @delegate() => throw new NotImplementedException();
         
         public Foundation.NSURLSessionConfiguration configuration() => throw new NotImplementedException();
         
@@ -349,13 +387,20 @@ public static unsafe partial class Foundation
         public void setSessionDescription(Foundation.NSString sessionDescription) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLSessionConfiguration(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    public readonly partial record struct NSURLSession(nint Handle) : Foundation.NSURLSession.ObjCInterface<NSURLSession>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLSessionConfiguration.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSURLSessionConfiguration backgroundSessionConfigurationWithIdentifier(Foundation.NSString identifier) => throw new NotImplementedException();
         
-        public Foundation.NSURLSessionConfiguration init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public static Foundation.NSURLSessionConfiguration @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public static Foundation.NSURLSessionConfiguration defaultSessionConfiguration() => throw new NotImplementedException();
         
@@ -491,32 +536,60 @@ public static unsafe partial class Foundation
         public void setUsesClassicLoadingMode([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool usesClassicLoadingMode) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLSessionDataTask(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSURLSessionConfiguration(nint Handle) : Foundation.NSURLSessionConfiguration.ObjCInterface<NSURLSessionConfiguration>
     {
-        public Foundation.NSURLSessionDataTask init() => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static Foundation.NSURLSessionDataTask @new() => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSURLSessionUploadTask(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLSessionDataTask.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSURLSessionUploadTask init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public static Foundation.NSURLSessionUploadTask @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSURLSessionDataTask(nint Handle) : Foundation.NSURLSessionDataTask.ObjCInterface<NSURLSessionDataTask>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSURLSessionTask.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLSessionUploadTask.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public void cancelByProducingResumeData(nint completionHandler) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLSessionDownloadTask(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSURLSessionUploadTask(nint Handle) : Foundation.NSURLSessionUploadTask.ObjCInterface<NSURLSessionUploadTask>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSURLSessionDataTask.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLSessionDownloadTask.ObjCInterface<TInstanceType>
     {
         public void cancelByProducingResumeData(nint completionHandler) => throw new NotImplementedException();
         
-        public Foundation.NSURLSessionDownloadTask init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public static Foundation.NSURLSessionDownloadTask @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLSessionStreamTask(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSURLSessionDownloadTask(nint Handle) : Foundation.NSURLSessionDownloadTask.ObjCInterface<NSURLSessionDownloadTask>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSURLSessionTask.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLSessionStreamTask.ObjCInterface<TInstanceType>
     {
         public void readDataOfMinLengthMaxLengthTimeoutCompletionHandler(ulong minBytes, ulong maxBytes, Foundation.NSTimeInterval timeout, nint completionHandler) => throw new NotImplementedException();
         
@@ -532,12 +605,19 @@ public static unsafe partial class Foundation
         
         public void stopSecureConnection() => throw new NotImplementedException();
         
-        public Foundation.NSURLSessionStreamTask init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public static Foundation.NSURLSessionStreamTask @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLSessionWebSocketTask(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSURLSessionStreamTask(nint Handle) : Foundation.NSURLSessionStreamTask.ObjCInterface<NSURLSessionStreamTask>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSURLSessionTask.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLSessionWebSocketTask.ObjCInterface<TInstanceType>
     {
         public void sendMessageCompletionHandler(Foundation.NSURLSessionWebSocketMessage message, nint completionHandler) => throw new NotImplementedException();
         
@@ -547,9 +627,9 @@ public static unsafe partial class Foundation
         
         public void cancelWithCloseCodeReason(Foundation.NSURLSessionWebSocketCloseCode closeCode, Foundation.NSData reason) => throw new NotImplementedException();
         
-        public Foundation.NSURLSessionWebSocketTask init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public static Foundation.NSURLSessionWebSocketTask @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public long maximumMessageSize() => throw new NotImplementedException();
         
@@ -560,15 +640,22 @@ public static unsafe partial class Foundation
         public Foundation.NSData closeReason() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLSessionWebSocketMessage(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSURLSessionWebSocketTask(nint Handle) : Foundation.NSURLSessionWebSocketTask.ObjCInterface<NSURLSessionWebSocketTask>
     {
-        public Foundation.NSURLSessionWebSocketMessage initWithData(Foundation.NSData data) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Foundation.NSURLSessionWebSocketMessage initWithString(Foundation.NSString @string) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSURLSessionTask.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLSessionWebSocketMessage.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithData(Foundation.NSData data) => throw new NotImplementedException();
         
-        public Foundation.NSURLSessionWebSocketMessage init() => throw new NotImplementedException();
+        public Darwin.instancetype initWithString(Foundation.NSString @string) => throw new NotImplementedException();
         
-        public static Foundation.NSURLSessionWebSocketMessage @new() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public Foundation.NSURLSessionWebSocketMessageType type() => throw new NotImplementedException();
         
@@ -577,38 +664,18 @@ public static unsafe partial class Foundation
         public Foundation.NSString @string() => throw new NotImplementedException();
     }
     
-    public interface INSURLSessionTaskDelegate : Foundation.INSURLSessionDelegate
+    public readonly partial record struct NSURLSessionWebSocketMessage(nint Handle) : Foundation.NSURLSessionWebSocketMessage.ObjCInterface<NSURLSessionWebSocketMessage>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void URLSessionDidCreateTask(Foundation.NSURLSession session, Foundation.NSURLSessionTask task);
-        
-        void URLSessionTaskWillBeginDelayedRequestCompletionHandler(Foundation.NSURLSession session, Foundation.NSURLSessionTask task, Foundation.NSURLRequest request, nint completionHandler);
-        
-        void URLSessionTaskIsWaitingForConnectivity(Foundation.NSURLSession session, Foundation.NSURLSessionTask task);
-        
-        void URLSessionTaskWillPerformHTTPRedirectionNewRequestCompletionHandler(Foundation.NSURLSession session, Foundation.NSURLSessionTask task, Foundation.NSHTTPURLResponse response, Foundation.NSURLRequest request, nint completionHandler);
-        
-        void URLSessionTaskDidReceiveChallengeCompletionHandler(Foundation.NSURLSession session, Foundation.NSURLSessionTask task, Foundation.NSURLAuthenticationChallenge challenge, nint completionHandler);
-        
-        void URLSessionTaskNeedNewBodyStream(Foundation.NSURLSession session, Foundation.NSURLSessionTask task, nint completionHandler);
-        
-        void URLSessionTaskNeedNewBodyStreamFromOffsetCompletionHandler(Foundation.NSURLSession session, Foundation.NSURLSessionTask task, long offset, nint completionHandler);
-        
-        void URLSessionTaskDidSendBodyDataTotalBytesSentTotalBytesExpectedToSend(Foundation.NSURLSession session, Foundation.NSURLSessionTask task, long bytesSent, long totalBytesSent, long totalBytesExpectedToSend);
-        
-        void URLSessionTaskDidReceiveInformationalResponse(Foundation.NSURLSession session, Foundation.NSURLSessionTask task, Foundation.NSHTTPURLResponse response);
-        
-        void URLSessionTaskDidFinishCollectingMetrics(Foundation.NSURLSession session, Foundation.NSURLSessionTask task, Foundation.NSURLSessionTaskMetrics metrics);
-        
-        void URLSessionTaskDidCompleteWithError(Foundation.NSURLSession session, Foundation.NSURLSessionTask task, Foundation.NSError error);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSURLSessionTaskMetrics(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLSessionTaskMetrics.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSURLSessionTaskMetrics init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public static Foundation.NSURLSessionTaskMetrics @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public Foundation.NSArray<Foundation.NSURLSessionTaskTransactionMetrics> transactionMetrics() => throw new NotImplementedException();
         
@@ -617,11 +684,18 @@ public static unsafe partial class Foundation
         public ulong redirectCount() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLSessionTaskTransactionMetrics(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSURLSessionTaskMetrics(nint Handle) : Foundation.NSURLSessionTaskMetrics.ObjCInterface<NSURLSessionTaskMetrics>
     {
-        public Foundation.NSURLSessionTaskTransactionMetrics init() => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static Foundation.NSURLSessionTaskTransactionMetrics @new() => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLSessionTaskTransactionMetrics.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public Foundation.NSURLRequest request() => throw new NotImplementedException();
         
@@ -698,7 +772,14 @@ public static unsafe partial class Foundation
         public Foundation.NSURLSessionTaskMetricsDomainResolutionProtocol domainResolutionProtocol() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLSession
+    public readonly partial record struct NSURLSessionTaskTransactionMetrics(nint Handle) : Foundation.NSURLSessionTaskTransactionMetrics.ObjCInterface<NSURLSessionTaskTransactionMetrics>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLSession.ObjCInterface<TInstanceType>
     {
         public Foundation.NSURLSessionDataTask dataTaskWithRequestCompletionHandler(Foundation.NSURLRequest request, nint completionHandler) => throw new NotImplementedException();
         
@@ -717,55 +798,63 @@ public static unsafe partial class Foundation
         public Foundation.NSURLSessionDownloadTask downloadTaskWithResumeDataCompletionHandler(Foundation.NSData resumeData, nint completionHandler) => throw new NotImplementedException();
     }
     
-    public interface INSURLSessionDataDelegate : Foundation.INSURLSessionTaskDelegate
+    public readonly partial record struct ObjCObject_NSURLSessionDataDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSURLSessionDataDelegate<ObjCObject_NSURLSessionDataDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSURLSessionDataDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void URLSessionDataTaskDidReceiveResponseCompletionHandler(Foundation.NSURLSession session, Foundation.NSURLSessionDataTask dataTask, Foundation.NSURLResponse response, nint completionHandler) => throw new NotImplementedException();
         
-        void URLSessionDataTaskDidReceiveResponseCompletionHandler(Foundation.NSURLSession session, Foundation.NSURLSessionDataTask dataTask, Foundation.NSURLResponse response, nint completionHandler);
+        public void URLSessionDataTaskDidBecomeDownloadTask(Foundation.NSURLSession session, Foundation.NSURLSessionDataTask dataTask, Foundation.NSURLSessionDownloadTask downloadTask) => throw new NotImplementedException();
         
-        void URLSessionDataTaskDidBecomeDownloadTask(Foundation.NSURLSession session, Foundation.NSURLSessionDataTask dataTask, Foundation.NSURLSessionDownloadTask downloadTask);
+        public void URLSessionDataTaskDidBecomeStreamTask(Foundation.NSURLSession session, Foundation.NSURLSessionDataTask dataTask, Foundation.NSURLSessionStreamTask streamTask) => throw new NotImplementedException();
         
-        void URLSessionDataTaskDidBecomeStreamTask(Foundation.NSURLSession session, Foundation.NSURLSessionDataTask dataTask, Foundation.NSURLSessionStreamTask streamTask);
+        public void URLSessionDataTaskDidReceiveData(Foundation.NSURLSession session, Foundation.NSURLSessionDataTask dataTask, Foundation.NSData data) => throw new NotImplementedException();
         
-        void URLSessionDataTaskDidReceiveData(Foundation.NSURLSession session, Foundation.NSURLSessionDataTask dataTask, Foundation.NSData data);
-        
-        void URLSessionDataTaskWillCacheResponseCompletionHandler(Foundation.NSURLSession session, Foundation.NSURLSessionDataTask dataTask, Foundation.NSCachedURLResponse proposedResponse, nint completionHandler);
+        public void URLSessionDataTaskWillCacheResponseCompletionHandler(Foundation.NSURLSession session, Foundation.NSURLSessionDataTask dataTask, Foundation.NSCachedURLResponse proposedResponse, nint completionHandler) => throw new NotImplementedException();
     }
     
-    public interface INSURLSessionDownloadDelegate : Foundation.INSURLSessionTaskDelegate
+    public interface INSURLSessionDataDelegate<out TInstanceType> : Foundation.INSURLSessionTaskDelegate<TInstanceType> where TInstanceType : INSURLSessionDataDelegate<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSURLSessionDownloadDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSURLSessionDownloadDelegate<ObjCObject_NSURLSessionDownloadDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSURLSessionDownloadDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void URLSessionDownloadTaskDidFinishDownloadingToURL(Foundation.NSURLSession session, Foundation.NSURLSessionDownloadTask downloadTask, Foundation.NSURL location) => throw new NotImplementedException();
         
-        void URLSessionDownloadTaskDidFinishDownloadingToURL(Foundation.NSURLSession session, Foundation.NSURLSessionDownloadTask downloadTask, Foundation.NSURL location);
+        public void URLSessionDownloadTaskDidWriteDataTotalBytesWrittenTotalBytesExpectedToWrite(Foundation.NSURLSession session, Foundation.NSURLSessionDownloadTask downloadTask, long bytesWritten, long totalBytesWritten, long totalBytesExpectedToWrite) => throw new NotImplementedException();
         
-        void URLSessionDownloadTaskDidWriteDataTotalBytesWrittenTotalBytesExpectedToWrite(Foundation.NSURLSession session, Foundation.NSURLSessionDownloadTask downloadTask, long bytesWritten, long totalBytesWritten, long totalBytesExpectedToWrite);
-        
-        void URLSessionDownloadTaskDidResumeAtOffsetExpectedTotalBytes(Foundation.NSURLSession session, Foundation.NSURLSessionDownloadTask downloadTask, long fileOffset, long expectedTotalBytes);
+        public void URLSessionDownloadTaskDidResumeAtOffsetExpectedTotalBytes(Foundation.NSURLSession session, Foundation.NSURLSessionDownloadTask downloadTask, long fileOffset, long expectedTotalBytes) => throw new NotImplementedException();
     }
     
-    public interface INSURLSessionStreamDelegate : Foundation.INSURLSessionTaskDelegate
+    public interface INSURLSessionDownloadDelegate<out TInstanceType> : Foundation.INSURLSessionTaskDelegate<TInstanceType> where TInstanceType : INSURLSessionDownloadDelegate<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSURLSessionStreamDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSURLSessionStreamDelegate<ObjCObject_NSURLSessionStreamDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSURLSessionStreamDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void URLSessionReadClosedForStreamTask(Foundation.NSURLSession session, Foundation.NSURLSessionStreamTask streamTask) => throw new NotImplementedException();
         
-        void URLSessionReadClosedForStreamTask(Foundation.NSURLSession session, Foundation.NSURLSessionStreamTask streamTask);
+        public void URLSessionWriteClosedForStreamTask(Foundation.NSURLSession session, Foundation.NSURLSessionStreamTask streamTask) => throw new NotImplementedException();
         
-        void URLSessionWriteClosedForStreamTask(Foundation.NSURLSession session, Foundation.NSURLSessionStreamTask streamTask);
+        public void URLSessionBetterRouteDiscoveredForStreamTask(Foundation.NSURLSession session, Foundation.NSURLSessionStreamTask streamTask) => throw new NotImplementedException();
         
-        void URLSessionBetterRouteDiscoveredForStreamTask(Foundation.NSURLSession session, Foundation.NSURLSessionStreamTask streamTask);
-        
-        void URLSessionStreamTaskDidBecomeInputStreamOutputStream(Foundation.NSURLSession session, Foundation.NSURLSessionStreamTask streamTask, Foundation.NSInputStream inputStream, Foundation.NSOutputStream outputStream);
+        public void URLSessionStreamTaskDidBecomeInputStreamOutputStream(Foundation.NSURLSession session, Foundation.NSURLSessionStreamTask streamTask, Foundation.NSInputStream inputStream, Foundation.NSOutputStream outputStream) => throw new NotImplementedException();
     }
     
-    public interface INSURLSessionWebSocketDelegate : Foundation.INSURLSessionTaskDelegate
+    public interface INSURLSessionStreamDelegate<out TInstanceType> : Foundation.INSURLSessionTaskDelegate<TInstanceType> where TInstanceType : INSURLSessionStreamDelegate<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSURLSessionWebSocketDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSURLSessionWebSocketDelegate<ObjCObject_NSURLSessionWebSocketDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSURLSessionWebSocketDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void URLSessionWebSocketTaskDidOpenWithProtocol(Foundation.NSURLSession session, Foundation.NSURLSessionWebSocketTask webSocketTask, Foundation.NSString protocol) => throw new NotImplementedException();
         
-        void URLSessionWebSocketTaskDidOpenWithProtocol(Foundation.NSURLSession session, Foundation.NSURLSessionWebSocketTask webSocketTask, Foundation.NSString protocol);
-        
-        void URLSessionWebSocketTaskDidCloseWithCodeReason(Foundation.NSURLSession session, Foundation.NSURLSessionWebSocketTask webSocketTask, Foundation.NSURLSessionWebSocketCloseCode closeCode, Foundation.NSData reason);
+        public void URLSessionWebSocketTaskDidCloseWithCodeReason(Foundation.NSURLSession session, Foundation.NSURLSessionWebSocketTask webSocketTask, Foundation.NSURLSessionWebSocketCloseCode closeCode, Foundation.NSData reason) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLSessionConfiguration
+    public interface INSURLSessionWebSocketDelegate<out TInstanceType> : Foundation.INSURLSessionTaskDelegate<TInstanceType> where TInstanceType : INSURLSessionWebSocketDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLSessionConfiguration.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSURLSessionConfiguration backgroundSessionConfiguration(Foundation.NSString identifier) => throw new NotImplementedException();
     }

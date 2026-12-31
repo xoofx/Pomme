@@ -50,11 +50,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSColorSystemEffect NSColorSystemEffectRollover = NSColorSystemEffect.NSColorSystemEffectRollover;
     
-    public readonly partial record struct NSColor(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding, AppKit.INSPasteboardReading, AppKit.INSPasteboardWriting
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSColor.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSColor init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public AppKit.NSColor initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public static AppKit.NSColor colorWithColorSpaceComponentsCount(AppKit.NSColorSpace space, double* components, long numberOfComponents) => throw new NotImplementedException();
         
@@ -326,7 +326,14 @@ public static unsafe partial class AppKit
         public static void setIgnoresAlpha([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool ignoresAlpha) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSColor
+    public readonly partial record struct NSColor(nint Handle) : AppKit.NSColor.ObjCInterface<NSColor>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, AppKit.INSPasteboardReading<TInstanceType>, AppKit.INSPasteboardWriting<TInstanceType>, AppKit.INSAccessibilityColor<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSColor.ObjCInterface<TInstanceType>
     {
         public AppKit.NSColor colorUsingColorSpaceNameDevice(AppKit.NSColorSpaceName name, Foundation.NSDictionary<AppKit.NSDeviceDescriptionKey, ObjCRuntime.ObjCObject> deviceDescription) => throw new NotImplementedException();
         
@@ -361,17 +368,17 @@ public static unsafe partial class AppKit
         public Foundation.NSString colorSpaceName() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSColor
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSColor.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSColor colorWithCIColor(CoreImage.CIColor color) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct CIColor
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreImage.CIColor.ObjCInterface<TInstanceType>
     {
-        public AppKit.CIColor initWithColor(AppKit.NSColor color) => throw new NotImplementedException();
+        public Darwin.instancetype initWithColor(AppKit.NSColor color) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCoder
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSCoder.ObjCInterface<TInstanceType>
     {
         public AppKit.NSColor decodeNXColor() => throw new NotImplementedException();
     }

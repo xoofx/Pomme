@@ -36,19 +36,19 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSFileWrapperWritingOptions NSFileWrapperWritingWithNameUpdating = NSFileWrapperWritingOptions.NSFileWrapperWritingWithNameUpdating;
     
-    public readonly partial record struct NSFileWrapper(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSFileWrapper.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSFileWrapper initWithURLOptionsError(Foundation.NSURL url, Foundation.NSFileWrapperReadingOptions options, Foundation.NSError* outError) => throw new NotImplementedException();
+        public Darwin.instancetype initWithURLOptionsError(Foundation.NSURL url, Foundation.NSFileWrapperReadingOptions options, Foundation.NSError* outError) => throw new NotImplementedException();
         
-        public Foundation.NSFileWrapper initDirectoryWithFileWrappers(Foundation.NSDictionary<Foundation.NSString, Foundation.NSFileWrapper> childrenByPreferredName) => throw new NotImplementedException();
+        public Darwin.instancetype initDirectoryWithFileWrappers(Foundation.NSDictionary<Foundation.NSString, Foundation.NSFileWrapper> childrenByPreferredName) => throw new NotImplementedException();
         
-        public Foundation.NSFileWrapper initRegularFileWithContents(Foundation.NSData contents) => throw new NotImplementedException();
+        public Darwin.instancetype initRegularFileWithContents(Foundation.NSData contents) => throw new NotImplementedException();
         
-        public Foundation.NSFileWrapper initSymbolicLinkWithDestinationURL(Foundation.NSURL url) => throw new NotImplementedException();
+        public Darwin.instancetype initSymbolicLinkWithDestinationURL(Foundation.NSURL url) => throw new NotImplementedException();
         
-        public Foundation.NSFileWrapper initWithSerializedRepresentation(Foundation.NSData serializeRepresentation) => throw new NotImplementedException();
+        public Darwin.instancetype initWithSerializedRepresentation(Foundation.NSData serializeRepresentation) => throw new NotImplementedException();
         
-        public Foundation.NSFileWrapper initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool matchesContentsOfURL(Foundation.NSURL url) => throw new NotImplementedException();
@@ -97,7 +97,14 @@ public static unsafe partial class Foundation
         public Foundation.NSURL symbolicLinkDestinationURL() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSFileWrapper
+    public readonly partial record struct NSFileWrapper(nint Handle) : Foundation.NSFileWrapper.ObjCInterface<NSFileWrapper>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSFileWrapper.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject initWithPath(Foundation.NSString path) => throw new NotImplementedException();
         

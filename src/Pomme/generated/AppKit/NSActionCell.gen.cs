@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSActionCell(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSActionCell.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject target() => throw new NotImplementedException();
         
@@ -25,5 +25,12 @@ public static unsafe partial class AppKit
         public long tag() => throw new NotImplementedException();
         
         public void setTag(long tag) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSActionCell(nint Handle) : AppKit.NSActionCell.ObjCInterface<NSActionCell>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSCell.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

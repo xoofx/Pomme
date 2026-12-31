@@ -12,13 +12,13 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSAdaptiveImageGlyph(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding, CoreText.ICTAdaptiveImageProviding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSAdaptiveImageGlyph.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSAdaptiveImageGlyph initWithImageContent(Foundation.NSData imageContent) => throw new NotImplementedException();
+        public Darwin.instancetype initWithImageContent(Foundation.NSData imageContent) => throw new NotImplementedException();
         
-        public AppKit.NSAdaptiveImageGlyph initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public AppKit.NSAdaptiveImageGlyph init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public Foundation.NSData imageContent() => throw new NotImplementedException();
         
@@ -29,8 +29,15 @@ public static unsafe partial class AppKit
         public static AppKit.UTType contentType() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSAttributedString
+    public readonly partial record struct NSAdaptiveImageGlyph(nint Handle) : AppKit.NSAdaptiveImageGlyph.ObjCInterface<NSAdaptiveImageGlyph>
     {
-        public static AppKit.NSAttributedString attributedStringWithAdaptiveImageGlyphAttributes(AppKit.NSAdaptiveImageGlyph adaptiveImageGlyph, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attributes) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, CoreText.ICTAdaptiveImageProviding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAttributedString.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype attributedStringWithAdaptiveImageGlyphAttributes(AppKit.NSAdaptiveImageGlyph adaptiveImageGlyph, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attributes) => throw new NotImplementedException();
     }
 }

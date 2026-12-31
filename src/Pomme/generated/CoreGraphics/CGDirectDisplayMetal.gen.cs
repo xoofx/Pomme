@@ -16,12 +16,15 @@ using System.Runtime.CompilerServices;
 
 public static unsafe partial class CoreGraphics
 {
-    public interface IMTLDevice : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_MTLDevice(nint Handle) : ObjCRuntime.IObjCObject, IMTLDevice<ObjCObject_MTLDevice>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreGraphics.IMTLDevice<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
     }
+    
+    public interface IMTLDevice<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : IMTLDevice<TInstanceType>;
     
     [global::System.Runtime.InteropServices.LibraryImport(CoreGraphicsLibraryName, EntryPoint = "CGDirectDisplayCopyCurrentMetalDevice")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial CoreGraphics.IMTLDevice.ObjCObject CGDirectDisplayCopyCurrentMetalDevice(CoreGraphics.CGDirectDisplayID display);
+    public static partial CoreGraphics.ObjCObject_MTLDevice CGDirectDisplayCopyCurrentMetalDevice(CoreGraphics.CGDirectDisplayID display);
 }

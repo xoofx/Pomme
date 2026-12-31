@@ -28,7 +28,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSMeasurementFormatterUnitOptions NSMeasurementFormatterUnitOptionsTemperatureWithoutUnit = NSMeasurementFormatterUnitOptions.NSMeasurementFormatterUnitOptionsTemperatureWithoutUnit;
     
-    public readonly partial record struct NSMeasurementFormatter(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMeasurementFormatter.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString stringFromMeasurement(Foundation.NSMeasurement measurement) => throw new NotImplementedException();
         
@@ -49,5 +49,12 @@ public static unsafe partial class Foundation
         public Foundation.NSNumberFormatter numberFormatter() => throw new NotImplementedException();
         
         public void setNumberFormatter(Foundation.NSNumberFormatter numberFormatter) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSMeasurementFormatter(nint Handle) : Foundation.NSMeasurementFormatter.ObjCInterface<NSMeasurementFormatter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSFormatter.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

@@ -12,10 +12,17 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSSwitch(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSAccessibilitySwitch
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSwitch.ObjCInterface<TInstanceType>
     {
         public AppKit.NSControlStateValue state() => throw new NotImplementedException();
         
         public void setState(AppKit.NSControlStateValue state) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSwitch(nint Handle) : AppKit.NSSwitch.ObjCInterface<NSSwitch>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSControl.ObjCInterface<TInstanceType>, AppKit.INSAccessibilitySwitch<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

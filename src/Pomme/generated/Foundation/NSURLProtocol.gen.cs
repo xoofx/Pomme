@@ -12,30 +12,32 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public interface INSURLProtocolClient : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSURLProtocolClient(nint Handle) : ObjCRuntime.IObjCObject, INSURLProtocolClient<ObjCObject_NSURLProtocolClient>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSURLProtocolClient<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void URLProtocolWasRedirectedToRequestRedirectResponse(Foundation.NSURLProtocol protocol, Foundation.NSURLRequest request, Foundation.NSURLResponse redirectResponse) => throw new NotImplementedException();
         
-        void URLProtocolWasRedirectedToRequestRedirectResponse(Foundation.NSURLProtocol protocol, Foundation.NSURLRequest request, Foundation.NSURLResponse redirectResponse);
+        public void URLProtocolCachedResponseIsValid(Foundation.NSURLProtocol protocol, Foundation.NSCachedURLResponse cachedResponse) => throw new NotImplementedException();
         
-        void URLProtocolCachedResponseIsValid(Foundation.NSURLProtocol protocol, Foundation.NSCachedURLResponse cachedResponse);
+        public void URLProtocolDidReceiveResponseCacheStoragePolicy(Foundation.NSURLProtocol protocol, Foundation.NSURLResponse response, Foundation.NSURLCacheStoragePolicy policy) => throw new NotImplementedException();
         
-        void URLProtocolDidReceiveResponseCacheStoragePolicy(Foundation.NSURLProtocol protocol, Foundation.NSURLResponse response, Foundation.NSURLCacheStoragePolicy policy);
+        public void URLProtocolDidLoadData(Foundation.NSURLProtocol protocol, Foundation.NSData data) => throw new NotImplementedException();
         
-        void URLProtocolDidLoadData(Foundation.NSURLProtocol protocol, Foundation.NSData data);
+        public void URLProtocolDidFinishLoading(Foundation.NSURLProtocol protocol) => throw new NotImplementedException();
         
-        void URLProtocolDidFinishLoading(Foundation.NSURLProtocol protocol);
+        public void URLProtocolDidFailWithError(Foundation.NSURLProtocol protocol, Foundation.NSError error) => throw new NotImplementedException();
         
-        void URLProtocolDidFailWithError(Foundation.NSURLProtocol protocol, Foundation.NSError error);
+        public void URLProtocolDidReceiveAuthenticationChallenge(Foundation.NSURLProtocol protocol, Foundation.NSURLAuthenticationChallenge challenge) => throw new NotImplementedException();
         
-        void URLProtocolDidReceiveAuthenticationChallenge(Foundation.NSURLProtocol protocol, Foundation.NSURLAuthenticationChallenge challenge);
-        
-        void URLProtocolDidCancelAuthenticationChallenge(Foundation.NSURLProtocol protocol, Foundation.NSURLAuthenticationChallenge challenge);
+        public void URLProtocolDidCancelAuthenticationChallenge(Foundation.NSURLProtocol protocol, Foundation.NSURLAuthenticationChallenge challenge) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLProtocol(nint Handle) : ObjCRuntime.IObjCObject
+    public interface INSURLProtocolClient<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSURLProtocolClient<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLProtocol.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSURLProtocol initWithRequestCachedResponseClient(Foundation.NSURLRequest request, Foundation.NSCachedURLResponse cachedResponse, Foundation.INSURLProtocolClient.ObjCObject client) => throw new NotImplementedException();
+        public Darwin.instancetype initWithRequestCachedResponseClient(Foundation.NSURLRequest request, Foundation.NSCachedURLResponse cachedResponse, Foundation.ObjCObject_NSURLProtocolClient client) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static bool canInitWithRequest(Foundation.NSURLRequest request) => throw new NotImplementedException();
@@ -60,19 +62,26 @@ public static unsafe partial class Foundation
         
         public static void unregisterClass(ObjCRuntime.ObjCClass protocolClass) => throw new NotImplementedException();
         
-        public Foundation.INSURLProtocolClient.ObjCObject client() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSURLProtocolClient client() => throw new NotImplementedException();
         
         public Foundation.NSURLRequest request() => throw new NotImplementedException();
         
         public Foundation.NSCachedURLResponse cachedResponse() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLProtocol
+    public readonly partial record struct NSURLProtocol(nint Handle) : Foundation.NSURLProtocol.ObjCInterface<NSURLProtocol>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLProtocol.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static bool canInitWithTask(Foundation.NSURLSessionTask task) => throw new NotImplementedException();
         
-        public Foundation.NSURLProtocol initWithTaskCachedResponseClient(Foundation.NSURLSessionTask task, Foundation.NSCachedURLResponse cachedResponse, Foundation.INSURLProtocolClient.ObjCObject client) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTaskCachedResponseClient(Foundation.NSURLSessionTask task, Foundation.NSCachedURLResponse cachedResponse, Foundation.ObjCObject_NSURLProtocolClient client) => throw new NotImplementedException();
         
         public Foundation.NSURLSessionTask task() => throw new NotImplementedException();
     }

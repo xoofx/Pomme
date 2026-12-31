@@ -12,13 +12,13 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSDistributedLock(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDistributedLock.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSDistributedLock lockWithPath(Foundation.NSString path) => throw new NotImplementedException();
         
-        public Foundation.NSDistributedLock init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSDistributedLock initWithPath(Foundation.NSString path) => throw new NotImplementedException();
+        public Darwin.instancetype initWithPath(Foundation.NSString path) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool tryLock() => throw new NotImplementedException();
@@ -28,5 +28,12 @@ public static unsafe partial class Foundation
         public void breakLock() => throw new NotImplementedException();
         
         public Foundation.NSDate lockDate() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSDistributedLock(nint Handle) : Foundation.NSDistributedLock.ObjCInterface<NSDistributedLock>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

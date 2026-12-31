@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSSlider(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSAccessibilitySlider
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSlider.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool acceptsFirstMouse(AppKit.NSEvent @event) => throw new NotImplementedException();
@@ -45,9 +45,18 @@ public static unsafe partial class AppKit
         public void setTrackFillColor(AppKit.NSColor trackFillColor) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSlider;
+    public readonly partial record struct NSSlider(nint Handle) : AppKit.NSSlider.ObjCInterface<NSSlider>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSControl.ObjCInterface<TInstanceType>, AppKit.INSAccessibilitySlider<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
     
-    public readonly partial record struct NSSlider
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSlider.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSlider.ObjCInterface<TInstanceType>
     {
         public double tickMarkValueAtIndex(long index) => throw new NotImplementedException();
         
@@ -71,14 +80,14 @@ public static unsafe partial class AppKit
         public void setAllowsTickMarkValuesOnly([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool allowsTickMarkValuesOnly) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSlider
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSlider.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSSlider sliderWithTargetAction(ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static Darwin.instancetype sliderWithTargetAction(ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
-        public static AppKit.NSSlider sliderWithValueMinValueMaxValueTargetAction(double value, double minValue, double maxValue, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static Darwin.instancetype sliderWithValueMinValueMaxValueTargetAction(double value, double minValue, double maxValue, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSlider
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSlider.ObjCInterface<TInstanceType>
     {
         public void setTitleCell(AppKit.NSCell cell) => throw new NotImplementedException();
         

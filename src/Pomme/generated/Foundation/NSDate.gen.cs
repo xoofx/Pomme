@@ -12,15 +12,22 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSDate(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDate.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSDate init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSDate initWithTimeIntervalSinceReferenceDate(Foundation.NSTimeInterval ti) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTimeIntervalSinceReferenceDate(Foundation.NSTimeInterval ti) => throw new NotImplementedException();
         
-        public Foundation.NSDate initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public Foundation.NSTimeInterval timeIntervalSinceReferenceDate() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSDate(nint Handle) : Foundation.NSDate.ObjCInterface<NSDate>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public partial record struct NSTimeInterval(double Value)
@@ -30,13 +37,13 @@ public static unsafe partial class Foundation
         public static implicit operator NSTimeInterval (double from) => new (from);
     }
     
-    public readonly partial record struct NSDate
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDate.ObjCInterface<TInstanceType>
     {
         public Foundation.NSTimeInterval timeIntervalSinceDate(Foundation.NSDate anotherDate) => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject addTimeInterval(Foundation.NSTimeInterval seconds) => throw new NotImplementedException();
         
-        public Foundation.NSDate dateByAddingTimeInterval(Foundation.NSTimeInterval ti) => throw new NotImplementedException();
+        public Darwin.instancetype dateByAddingTimeInterval(Foundation.NSTimeInterval ti) => throw new NotImplementedException();
         
         public Foundation.NSDate earlierDate(Foundation.NSDate anotherDate) => throw new NotImplementedException();
         
@@ -58,23 +65,23 @@ public static unsafe partial class Foundation
         public static Foundation.NSTimeInterval timeIntervalSinceReferenceDateStatic() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDate
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDate.ObjCInterface<TInstanceType>
     {
-        public static Foundation.NSDate date() => throw new NotImplementedException();
+        public static Darwin.instancetype date() => throw new NotImplementedException();
         
-        public static Foundation.NSDate dateWithTimeIntervalSinceNow(Foundation.NSTimeInterval secs) => throw new NotImplementedException();
+        public static Darwin.instancetype dateWithTimeIntervalSinceNow(Foundation.NSTimeInterval secs) => throw new NotImplementedException();
         
-        public static Foundation.NSDate dateWithTimeIntervalSinceReferenceDate(Foundation.NSTimeInterval ti) => throw new NotImplementedException();
+        public static Darwin.instancetype dateWithTimeIntervalSinceReferenceDate(Foundation.NSTimeInterval ti) => throw new NotImplementedException();
         
-        public static Foundation.NSDate dateWithTimeIntervalSince1970(Foundation.NSTimeInterval secs) => throw new NotImplementedException();
+        public static Darwin.instancetype dateWithTimeIntervalSince1970(Foundation.NSTimeInterval secs) => throw new NotImplementedException();
         
-        public static Foundation.NSDate dateWithTimeIntervalSinceDate(Foundation.NSTimeInterval secsToBeAdded, Foundation.NSDate date) => throw new NotImplementedException();
+        public static Darwin.instancetype dateWithTimeIntervalSinceDate(Foundation.NSTimeInterval secsToBeAdded, Foundation.NSDate date) => throw new NotImplementedException();
         
-        public Foundation.NSDate initWithTimeIntervalSinceNow(Foundation.NSTimeInterval secs) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTimeIntervalSinceNow(Foundation.NSTimeInterval secs) => throw new NotImplementedException();
         
-        public Foundation.NSDate initWithTimeIntervalSince1970(Foundation.NSTimeInterval secs) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTimeIntervalSince1970(Foundation.NSTimeInterval secs) => throw new NotImplementedException();
         
-        public Foundation.NSDate initWithTimeIntervalSinceDate(Foundation.NSTimeInterval secsToBeAdded, Foundation.NSDate date) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTimeIntervalSinceDate(Foundation.NSTimeInterval secsToBeAdded, Foundation.NSDate date) => throw new NotImplementedException();
         
         public static Foundation.NSDate distantFuture() => throw new NotImplementedException();
         

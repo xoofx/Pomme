@@ -75,57 +75,123 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSStreamEvent NSStreamEventEndEncountered = NSStreamEvent.NSStreamEventEndEncountered;
     
-    public readonly partial record struct NSInputStream(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSStream.ObjCInterface<TInstanceType>
+    {
+        public void open() => throw new NotImplementedException();
+        
+        public void close() => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject propertyForKey(Foundation.NSString key) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool setPropertyForKey(ObjCRuntime.ObjCObject property, Foundation.NSString key) => throw new NotImplementedException();
+        
+        public void scheduleInRunLoopForMode(Foundation.NSRunLoop aRunLoop, Foundation.NSRunLoopMode mode) => throw new NotImplementedException();
+        
+        public void removeFromRunLoopForMode(Foundation.NSRunLoop aRunLoop, Foundation.NSRunLoopMode mode) => throw new NotImplementedException();
+        
+        public Foundation.ObjCObject_NSStreamDelegate @delegate() => throw new NotImplementedException();
+        
+        public void setDelegate(Foundation.ObjCObject_NSStreamDelegate @delegate) => throw new NotImplementedException();
+        
+        public Foundation.NSStreamStatus streamStatus() => throw new NotImplementedException();
+        
+        public Foundation.NSError streamError() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSStream(nint Handle) : Foundation.NSStream.ObjCInterface<NSStream>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    public readonly partial record struct ObjCObject_NSStreamDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSStreamDelegate<ObjCObject_NSStreamDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSStreamDelegate<TInstanceType>
+    {
+        public void streamHandleEvent(Foundation.NSStream aStream, Foundation.NSStreamEvent eventCode) => throw new NotImplementedException();
+    }
+    
+    public interface INSStreamDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSStreamDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSInputStream.ObjCInterface<TInstanceType>
     {
         public long readMaxLength(byte* buffer, ulong len) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool getBufferLength(byte** buffer, ulong* len) => throw new NotImplementedException();
         
-        public Foundation.NSInputStream initWithData(Foundation.NSData data) => throw new NotImplementedException();
+        public Darwin.instancetype initWithData(Foundation.NSData data) => throw new NotImplementedException();
         
-        public Foundation.NSInputStream initWithURL(Foundation.NSURL url) => throw new NotImplementedException();
+        public Darwin.instancetype initWithURL(Foundation.NSURL url) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool hasBytesAvailable() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSOutputStream(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSInputStream(nint Handle) : Foundation.NSInputStream.ObjCInterface<NSInputStream>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSStream.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSOutputStream.ObjCInterface<TInstanceType>
     {
         public long writeMaxLength(byte* buffer, ulong len) => throw new NotImplementedException();
         
-        public Foundation.NSOutputStream initToMemory() => throw new NotImplementedException();
+        public Darwin.instancetype initToMemory() => throw new NotImplementedException();
         
-        public Foundation.NSOutputStream initToBufferCapacity(byte* buffer, ulong capacity) => throw new NotImplementedException();
+        public Darwin.instancetype initToBufferCapacity(byte* buffer, ulong capacity) => throw new NotImplementedException();
         
-        public Foundation.NSOutputStream initWithURLAppend(Foundation.NSURL url, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool shouldAppend) => throw new NotImplementedException();
+        public Darwin.instancetype initWithURLAppend(Foundation.NSURL url, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool shouldAppend) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool hasSpaceAvailable() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSStream(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSOutputStream(nint Handle) : Foundation.NSOutputStream.ObjCInterface<NSOutputStream>
     {
-        public void open() => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public void close() => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSStream.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSStream.ObjCInterface<TInstanceType>
+    {
+        public static void getStreamsToHostWithNamePortInputStreamOutputStream(Foundation.NSString hostname, long port, Foundation.NSInputStream* inputStream, Foundation.NSOutputStream* outputStream) => throw new NotImplementedException();
         
-        public ObjCRuntime.ObjCObject propertyForKey(Foundation.NSStreamPropertyKey key) => throw new NotImplementedException();
+        public static void getStreamsToHostPortInputStreamOutputStream(Foundation.NSHost host, long port, Foundation.NSInputStream* inputStream, Foundation.NSOutputStream* outputStream) => throw new NotImplementedException();
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSStream.ObjCInterface<TInstanceType>
+    {
+        public static void getBoundStreamsWithBufferSizeInputStreamOutputStream(ulong bufferSize, Foundation.NSInputStream* inputStream, Foundation.NSOutputStream* outputStream) => throw new NotImplementedException();
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSInputStream.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithFileAtPath(Foundation.NSString path) => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        public bool setPropertyForKey(ObjCRuntime.ObjCObject property, Foundation.NSStreamPropertyKey key) => throw new NotImplementedException();
+        public static Darwin.instancetype inputStreamWithData(Foundation.NSData data) => throw new NotImplementedException();
         
-        public void scheduleInRunLoopForMode(Foundation.NSRunLoop aRunLoop, Foundation.NSRunLoopMode mode) => throw new NotImplementedException();
+        public static Darwin.instancetype inputStreamWithFileAtPath(Foundation.NSString path) => throw new NotImplementedException();
         
-        public void removeFromRunLoopForMode(Foundation.NSRunLoop aRunLoop, Foundation.NSRunLoopMode mode) => throw new NotImplementedException();
+        public static Darwin.instancetype inputStreamWithURL(Foundation.NSURL url) => throw new NotImplementedException();
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSOutputStream.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initToFileAtPathAppend(Foundation.NSString path, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool shouldAppend) => throw new NotImplementedException();
         
-        public Foundation.INSStreamDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public static Darwin.instancetype outputStreamToMemory() => throw new NotImplementedException();
         
-        public void setDelegate(Foundation.INSStreamDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public static Darwin.instancetype outputStreamToBufferCapacity(byte* buffer, ulong capacity) => throw new NotImplementedException();
         
-        public Foundation.NSStreamStatus streamStatus() => throw new NotImplementedException();
+        public static Darwin.instancetype outputStreamToFileAtPathAppend(Foundation.NSString path, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool shouldAppend) => throw new NotImplementedException();
         
-        public Foundation.NSError streamError() => throw new NotImplementedException();
+        public static Darwin.instancetype outputStreamWithURLAppend(Foundation.NSURL url, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool shouldAppend) => throw new NotImplementedException();
     }
     
     public readonly partial record struct NSStreamPropertyKey(nint Handle) : ObjCRuntime.IObjCObject
@@ -133,49 +199,6 @@ public static unsafe partial class Foundation
         public static implicit operator Foundation.NSString (NSStreamPropertyKey from) => new(from.Handle);
         
         public static implicit operator NSStreamPropertyKey (Foundation.NSString from) => new (from.Handle);
-    }
-    
-    public interface INSStreamDelegate : ObjCRuntime.INSObject
-    {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        void streamHandleEvent(Foundation.NSStream aStream, Foundation.NSStreamEvent eventCode);
-    }
-    
-    public readonly partial record struct NSStream
-    {
-        public static void getStreamsToHostWithNamePortInputStreamOutputStream(Foundation.NSString hostname, long port, Foundation.NSInputStream* inputStream, Foundation.NSOutputStream* outputStream) => throw new NotImplementedException();
-        
-        public static void getStreamsToHostPortInputStreamOutputStream(Foundation.NSHost host, long port, Foundation.NSInputStream* inputStream, Foundation.NSOutputStream* outputStream) => throw new NotImplementedException();
-    }
-    
-    public readonly partial record struct NSStream
-    {
-        public static void getBoundStreamsWithBufferSizeInputStreamOutputStream(ulong bufferSize, Foundation.NSInputStream* inputStream, Foundation.NSOutputStream* outputStream) => throw new NotImplementedException();
-    }
-    
-    public readonly partial record struct NSInputStream
-    {
-        public Foundation.NSInputStream initWithFileAtPath(Foundation.NSString path) => throw new NotImplementedException();
-        
-        public static Foundation.NSInputStream inputStreamWithData(Foundation.NSData data) => throw new NotImplementedException();
-        
-        public static Foundation.NSInputStream inputStreamWithFileAtPath(Foundation.NSString path) => throw new NotImplementedException();
-        
-        public static Foundation.NSInputStream inputStreamWithURL(Foundation.NSURL url) => throw new NotImplementedException();
-    }
-    
-    public readonly partial record struct NSOutputStream
-    {
-        public Foundation.NSOutputStream initToFileAtPathAppend(Foundation.NSString path, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool shouldAppend) => throw new NotImplementedException();
-        
-        public static Foundation.NSOutputStream outputStreamToMemory() => throw new NotImplementedException();
-        
-        public static Foundation.NSOutputStream outputStreamToBufferCapacity(byte* buffer, ulong capacity) => throw new NotImplementedException();
-        
-        public static Foundation.NSOutputStream outputStreamToFileAtPathAppend(Foundation.NSString path, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool shouldAppend) => throw new NotImplementedException();
-        
-        public static Foundation.NSOutputStream outputStreamWithURLAppend(Foundation.NSURL url, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool shouldAppend) => throw new NotImplementedException();
     }
     
     public readonly partial record struct NSStreamSocketSecurityLevel(nint Handle) : ObjCRuntime.IObjCObject

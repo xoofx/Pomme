@@ -12,15 +12,15 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSDateInterval(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDateInterval.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSDateInterval init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSDateInterval initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public Foundation.NSDateInterval initWithStartDateDuration(Foundation.NSDate startDate, Foundation.NSTimeInterval duration) => throw new NotImplementedException();
+        public Darwin.instancetype initWithStartDateDuration(Foundation.NSDate startDate, Foundation.NSTimeInterval duration) => throw new NotImplementedException();
         
-        public Foundation.NSDateInterval initWithStartDateEndDate(Foundation.NSDate startDate, Foundation.NSDate endDate) => throw new NotImplementedException();
+        public Darwin.instancetype initWithStartDateEndDate(Foundation.NSDate startDate, Foundation.NSDate endDate) => throw new NotImplementedException();
         
         public Foundation.NSComparisonResult compare(Foundation.NSDateInterval dateInterval) => throw new NotImplementedException();
         
@@ -40,5 +40,12 @@ public static unsafe partial class Foundation
         public Foundation.NSDate endDate() => throw new NotImplementedException();
         
         public Foundation.NSTimeInterval duration() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSDateInterval(nint Handle) : Foundation.NSDateInterval.ObjCInterface<NSDateInterval>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

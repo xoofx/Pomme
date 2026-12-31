@@ -12,15 +12,15 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTextLineFragment(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextLineFragment.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextLineFragment initWithAttributedStringRange(Foundation.NSAttributedString attributedString, Foundation.NSRange range) => throw new NotImplementedException();
+        public Darwin.instancetype initWithAttributedStringRange(Foundation.NSAttributedString attributedString, Foundation.NSRange range) => throw new NotImplementedException();
         
-        public AppKit.NSTextLineFragment initWithCoder(Foundation.NSCoder aDecoder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder aDecoder) => throw new NotImplementedException();
         
-        public AppKit.NSTextLineFragment initWithStringAttributesRange(Foundation.NSString @string, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attributes, Foundation.NSRange range) => throw new NotImplementedException();
+        public Darwin.instancetype initWithStringAttributesRange(Foundation.NSString @string, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attributes, Foundation.NSRange range) => throw new NotImplementedException();
         
-        public AppKit.NSTextLineFragment init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public void drawAtPointInContext(CoreFoundation.CGPoint point, CoreGraphics.CGContextRef context) => throw new NotImplementedException();
         
@@ -37,5 +37,12 @@ public static unsafe partial class AppKit
         public CoreFoundation.CGRect typographicBounds() => throw new NotImplementedException();
         
         public CoreFoundation.CGPoint glyphOrigin() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTextLineFragment(nint Handle) : AppKit.NSTextLineFragment.ObjCInterface<NSTextLineFragment>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

@@ -12,33 +12,42 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSFilePromiseProvider(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSPasteboardWriting
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSFilePromiseProvider.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSFilePromiseProvider initWithFileTypeDelegate(Foundation.NSString fileType, AppKit.INSFilePromiseProviderDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFileTypeDelegate(Foundation.NSString fileType, AppKit.ObjCObject_NSFilePromiseProviderDelegate @delegate) => throw new NotImplementedException();
         
-        public AppKit.NSFilePromiseProvider init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public Foundation.NSString fileType() => throw new NotImplementedException();
         
         public void setFileType(Foundation.NSString fileType) => throw new NotImplementedException();
         
-        public AppKit.INSFilePromiseProviderDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSFilePromiseProviderDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSFilePromiseProviderDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSFilePromiseProviderDelegate @delegate) => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject userInfo() => throw new NotImplementedException();
         
         public void setUserInfo(ObjCRuntime.ObjCObject userInfo) => throw new NotImplementedException();
     }
     
-    public interface INSFilePromiseProviderDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSFilePromiseProvider(nint Handle) : AppKit.NSFilePromiseProvider.ObjCInterface<NSFilePromiseProvider>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        Foundation.NSString filePromiseProviderFileNameForType(AppKit.NSFilePromiseProvider filePromiseProvider, Foundation.NSString fileType);
-        
-        void filePromiseProviderWritePromiseToURLCompletionHandler(AppKit.NSFilePromiseProvider filePromiseProvider, Foundation.NSURL url, nint completionHandler);
-        
-        Foundation.NSOperationQueue operationQueueForFilePromiseProvider(AppKit.NSFilePromiseProvider filePromiseProvider);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, AppKit.INSPasteboardWriting<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSFilePromiseProviderDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSFilePromiseProviderDelegate<ObjCObject_NSFilePromiseProviderDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSFilePromiseProviderDelegate<TInstanceType>
+    {
+        public Foundation.NSString filePromiseProviderFileNameForType(AppKit.NSFilePromiseProvider filePromiseProvider, Foundation.NSString fileType) => throw new NotImplementedException();
+        
+        public void filePromiseProviderWritePromiseToURLCompletionHandler(AppKit.NSFilePromiseProvider filePromiseProvider, Foundation.NSURL url, nint completionHandler) => throw new NotImplementedException();
+        
+        public Foundation.NSOperationQueue operationQueueForFilePromiseProvider(AppKit.NSFilePromiseProvider filePromiseProvider) => throw new NotImplementedException();
+    }
+    
+    public interface INSFilePromiseProviderDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSFilePromiseProviderDelegate<TInstanceType>;
 }

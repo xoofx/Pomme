@@ -12,17 +12,17 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSWindowController(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSSeguePerforming
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWindowController.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSWindowController initWithWindow(AppKit.NSWindow window) => throw new NotImplementedException();
+        public Darwin.instancetype initWithWindow(AppKit.NSWindow window) => throw new NotImplementedException();
         
-        public AppKit.NSWindowController initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public AppKit.NSWindowController initWithWindowNibName(Foundation.NSString windowNibName) => throw new NotImplementedException();
+        public Darwin.instancetype initWithWindowNibName(Foundation.NSString windowNibName) => throw new NotImplementedException();
         
-        public AppKit.NSWindowController initWithWindowNibNameOwner(Foundation.NSString windowNibName, ObjCRuntime.ObjCObject owner) => throw new NotImplementedException();
+        public Darwin.instancetype initWithWindowNibNameOwner(Foundation.NSString windowNibName, ObjCRuntime.ObjCObject owner) => throw new NotImplementedException();
         
-        public AppKit.NSWindowController initWithWindowNibPathOwner(Foundation.NSString windowNibPath, ObjCRuntime.ObjCObject owner) => throw new NotImplementedException();
+        public Darwin.instancetype initWithWindowNibPathOwner(Foundation.NSString windowNibPath, ObjCRuntime.ObjCObject owner) => throw new NotImplementedException();
         
         public void setDocumentEdited([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool dirtyFlag) => throw new NotImplementedException();
         
@@ -55,9 +55,9 @@ public static unsafe partial class AppKit
         
         public void setShouldCascadeWindows([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool shouldCascadeWindows) => throw new NotImplementedException();
         
-        public Foundation.NSArray<AppKit.INSPreviewRepresentableActivityItem.ObjCObject> previewRepresentableActivityItems() => throw new NotImplementedException();
+        public Foundation.NSArray<AppKit.ObjCObject_NSPreviewRepresentableActivityItem> previewRepresentableActivityItems() => throw new NotImplementedException();
         
-        public void setPreviewRepresentableActivityItems(Foundation.NSArray<AppKit.INSPreviewRepresentableActivityItem.ObjCObject> previewRepresentableActivityItems) => throw new NotImplementedException();
+        public void setPreviewRepresentableActivityItems(Foundation.NSArray<AppKit.ObjCObject_NSPreviewRepresentableActivityItem> previewRepresentableActivityItems) => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject document() => throw new NotImplementedException();
         
@@ -80,12 +80,19 @@ public static unsafe partial class AppKit
         public bool isWindowLoaded() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSWindowController
+    public readonly partial record struct NSWindowController(nint Handle) : AppKit.NSWindowController.ObjCInterface<NSWindowController>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSResponder.ObjCInterface<TInstanceType>, AppKit.INSSeguePerforming<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWindowController.ObjCInterface<TInstanceType>
     {
         public AppKit.NSStoryboard storyboard() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSWindowController
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWindowController.ObjCInterface<TInstanceType>
     {
         public void dismissController(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
     }

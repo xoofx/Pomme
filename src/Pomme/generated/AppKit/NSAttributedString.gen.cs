@@ -90,16 +90,16 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSSpellingState NSSpellingStateGrammarFlag = NSSpellingState.NSSpellingStateGrammarFlag;
     
-    public readonly partial record struct NSMutableAttributedString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableAttributedString.ObjCInterface<TInstanceType>
     {
         public void fixAttributesInRange(Foundation.NSRange range) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSAttributedString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAttributedString.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSAttributedString initWithURLOptionsDocumentAttributesError(Foundation.NSURL url, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentReadingOptionKey, ObjCRuntime.ObjCObject> options, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithURLOptionsDocumentAttributesError(Foundation.NSURL url, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentReadingOptionKey, ObjCRuntime.ObjCObject> options, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public AppKit.NSAttributedString initWithDataOptionsDocumentAttributesError(Foundation.NSData data, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentReadingOptionKey, ObjCRuntime.ObjCObject> options, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDataOptionsDocumentAttributesError(Foundation.NSData data, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentReadingOptionKey, ObjCRuntime.ObjCObject> options, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict, Foundation.NSError* error) => throw new NotImplementedException();
         
         public Foundation.NSData dataFromRangeDocumentAttributesError(Foundation.NSRange range, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject> dict, Foundation.NSError* error) => throw new NotImplementedException();
         
@@ -120,7 +120,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSAttributedStringDocumentAttributeKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSMutableAttributedString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableAttributedString.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool readFromURLOptionsDocumentAttributesError(Foundation.NSURL url, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentReadingOptionKey, ObjCRuntime.ObjCObject> opts, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict, Foundation.NSError* error) => throw new NotImplementedException();
@@ -129,7 +129,7 @@ public static unsafe partial class AppKit
         public bool readFromDataOptionsDocumentAttributesError(Foundation.NSData data, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentReadingOptionKey, ObjCRuntime.ObjCObject> opts, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict, Foundation.NSError* error) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSAttributedString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAttributedString.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool containsAttachmentsInRange(Foundation.NSRange range) => throw new NotImplementedException();
@@ -138,7 +138,7 @@ public static unsafe partial class AppKit
         public bool prefersRTFDInRange(Foundation.NSRange range) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableAttributedString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableAttributedString.ObjCInterface<TInstanceType>
     {
         public void fixFontAttributeInRange(Foundation.NSRange range) => throw new NotImplementedException();
         
@@ -147,21 +147,21 @@ public static unsafe partial class AppKit
         public void fixAttachmentAttributeInRange(Foundation.NSRange range) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSAttributedString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAttributedString.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSAttributedString initWithRTFDocumentAttributes(Foundation.NSData data, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict) => throw new NotImplementedException();
+        public Darwin.instancetype initWithRTFDocumentAttributes(Foundation.NSData data, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict) => throw new NotImplementedException();
         
-        public AppKit.NSAttributedString initWithRTFDDocumentAttributes(Foundation.NSData data, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict) => throw new NotImplementedException();
+        public Darwin.instancetype initWithRTFDDocumentAttributes(Foundation.NSData data, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict) => throw new NotImplementedException();
         
-        public AppKit.NSAttributedString initWithHTMLDocumentAttributes(Foundation.NSData data, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict) => throw new NotImplementedException();
+        public Darwin.instancetype initWithHTMLDocumentAttributes(Foundation.NSData data, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict) => throw new NotImplementedException();
         
-        public AppKit.NSAttributedString initWithHTMLBaseURLDocumentAttributes(Foundation.NSData data, Foundation.NSURL @base, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict) => throw new NotImplementedException();
+        public Darwin.instancetype initWithHTMLBaseURLDocumentAttributes(Foundation.NSData data, Foundation.NSURL @base, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict) => throw new NotImplementedException();
         
-        public AppKit.NSAttributedString initWithDocFormatDocumentAttributes(Foundation.NSData data, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDocFormatDocumentAttributes(Foundation.NSData data, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict) => throw new NotImplementedException();
         
-        public AppKit.NSAttributedString initWithHTMLOptionsDocumentAttributes(Foundation.NSData data, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentReadingOptionKey, ObjCRuntime.ObjCObject> options, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict) => throw new NotImplementedException();
+        public Darwin.instancetype initWithHTMLOptionsDocumentAttributes(Foundation.NSData data, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentReadingOptionKey, ObjCRuntime.ObjCObject> options, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict) => throw new NotImplementedException();
         
-        public AppKit.NSAttributedString initWithRTFDFileWrapperDocumentAttributes(Foundation.NSFileWrapper wrapper, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict) => throw new NotImplementedException();
+        public Darwin.instancetype initWithRTFDFileWrapperDocumentAttributes(Foundation.NSFileWrapper wrapper, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject>* dict) => throw new NotImplementedException();
         
         public Foundation.NSData RTFFromRangeDocumentAttributes(Foundation.NSRange range, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject> dict) => throw new NotImplementedException();
         
@@ -172,7 +172,7 @@ public static unsafe partial class AppKit
         public Foundation.NSData docFormatFromRangeDocumentAttributes(Foundation.NSRange range, Foundation.NSDictionary<AppKit.NSAttributedStringDocumentAttributeKey, ObjCRuntime.ObjCObject> dict) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSAttributedString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAttributedString.ObjCInterface<TInstanceType>
     {
         public Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> fontAttributesInRange(Foundation.NSRange range) => throw new NotImplementedException();
         
@@ -195,14 +195,14 @@ public static unsafe partial class AppKit
         public long itemNumberInTextListAtIndex(AppKit.NSTextList list, ulong location) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSAttributedString : AppKit.INSPasteboardReading, AppKit.INSPasteboardWriting
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAttributedString.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSArray<Foundation.NSString> textTypes() => throw new NotImplementedException();
         
         public static Foundation.NSArray<Foundation.NSString> textUnfilteredTypes() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableAttributedString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableAttributedString.ObjCInterface<TInstanceType>
     {
         public void superscriptRange(Foundation.NSRange range) => throw new NotImplementedException();
         
@@ -217,7 +217,7 @@ public static unsafe partial class AppKit
         public void setBaseWritingDirectionRange(AppKit.NSWritingDirection writingDirection, Foundation.NSRange range) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSAttributedString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAttributedString.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSArray textFileTypes() => throw new NotImplementedException();
         
@@ -227,9 +227,9 @@ public static unsafe partial class AppKit
         
         public static Foundation.NSArray textUnfilteredPasteboardTypes() => throw new NotImplementedException();
         
-        public AppKit.NSAttributedString initWithURLDocumentAttributes(Foundation.NSURL url, Foundation.NSDictionary* dict) => throw new NotImplementedException();
+        public Darwin.instancetype initWithURLDocumentAttributes(Foundation.NSURL url, Foundation.NSDictionary* dict) => throw new NotImplementedException();
         
-        public AppKit.NSAttributedString initWithPathDocumentAttributes(Foundation.NSString path, Foundation.NSDictionary* dict) => throw new NotImplementedException();
+        public Darwin.instancetype initWithPathDocumentAttributes(Foundation.NSString path, Foundation.NSDictionary* dict) => throw new NotImplementedException();
         
         public Foundation.NSURL URLAtIndexEffectiveRange(ulong location, Foundation.NSRangePointer effectiveRange) => throw new NotImplementedException();
         
@@ -237,7 +237,7 @@ public static unsafe partial class AppKit
         public bool containsAttachments() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableAttributedString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableAttributedString.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool readFromURLOptionsDocumentAttributes(Foundation.NSURL url, Foundation.NSDictionary options, Foundation.NSDictionary* dict) => throw new NotImplementedException();

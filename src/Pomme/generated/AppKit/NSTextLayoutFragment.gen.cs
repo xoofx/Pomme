@@ -55,23 +55,23 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTextLayoutFragmentEnumerationOptions NSTextLayoutFragmentEnumerationOptionsEnsuresExtraLineFragment = NSTextLayoutFragmentEnumerationOptions.NSTextLayoutFragmentEnumerationOptionsEnsuresExtraLineFragment;
     
-    public readonly partial record struct NSTextLayoutFragment(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextLayoutFragment.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextLayoutFragment initWithTextElementRange(AppKit.NSTextElement textElement, AppKit.NSTextRange rangeInElement) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTextElementRange(AppKit.NSTextElement textElement, AppKit.NSTextRange rangeInElement) => throw new NotImplementedException();
         
-        public AppKit.NSTextLayoutFragment initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public AppKit.NSTextLayoutFragment init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public AppKit.NSTextLineFragment textLineFragmentForVerticalOffsetRequiresExactMatch(double verticalOffset, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool requiresExactMatch) => throw new NotImplementedException();
         
-        public AppKit.NSTextLineFragment textLineFragmentForTextLocationIsUpstreamAffinity(AppKit.INSTextLocation.ObjCObject textLocation, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isUpstreamAffinity) => throw new NotImplementedException();
+        public AppKit.NSTextLineFragment textLineFragmentForTextLocationIsUpstreamAffinity(AppKit.ObjCObject_NSTextLocation textLocation, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isUpstreamAffinity) => throw new NotImplementedException();
         
         public void invalidateLayout() => throw new NotImplementedException();
         
         public void drawAtPointInContext(CoreFoundation.CGPoint point, CoreGraphics.CGContextRef context) => throw new NotImplementedException();
         
-        public CoreFoundation.CGRect frameForTextAttachmentAtLocation(AppKit.INSTextLocation.ObjCObject location) => throw new NotImplementedException();
+        public CoreFoundation.CGRect frameForTextAttachmentAtLocation(AppKit.ObjCObject_NSTextLocation location) => throw new NotImplementedException();
         
         public AppKit.NSTextLayoutManager textLayoutManager() => throw new NotImplementedException();
         
@@ -100,5 +100,12 @@ public static unsafe partial class AppKit
         public double bottomMargin() => throw new NotImplementedException();
         
         public Foundation.NSArray<AppKit.NSTextAttachmentViewProvider> textAttachmentViewProviders() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTextLayoutFragment(nint Handle) : AppKit.NSTextLayoutFragment.ObjCInterface<NSTextLayoutFragment>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

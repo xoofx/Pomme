@@ -177,7 +177,7 @@ public static unsafe partial class AppKit
         public override string ToString() => "0x" + (nint.Size == 8 ? Handle.ToString("X16") : Handle.ToString("X8"));
     }
     
-    public readonly partial record struct NSApplication(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSUserInterfaceValidations, AppKit.INSMenuItemValidation, AppKit.INSAccessibilityElement, AppKit.INSAccessibility
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         public void hide(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         
@@ -252,9 +252,9 @@ public static unsafe partial class AppKit
         
         public static AppKit.NSApplication sharedApplication() => throw new NotImplementedException();
         
-        public AppKit.INSApplicationDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSApplicationDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSApplicationDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSApplicationDelegate @delegate) => throw new NotImplementedException();
         
         public AppKit.NSWindow mainWindow() => throw new NotImplementedException();
         
@@ -299,6 +299,13 @@ public static unsafe partial class AppKit
         public bool isProtectedDataAvailable() => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSApplication(nint Handle) : AppKit.NSApplication.ObjCInterface<NSApplication>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSResponder.ObjCInterface<TInstanceType>, AppKit.INSUserInterfaceValidations<TInstanceType>, AppKit.INSMenuItemValidation<TInstanceType>, AppKit.INSAccessibilityElement<TInstanceType>, AppKit.INSAccessibility<TInstanceType>, AppKit.INSAppearanceCustomization<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public partial record struct NSModalResponse(long Value)
     {
         public static implicit operator long (NSModalResponse from) => from.Value;
@@ -313,119 +320,139 @@ public static unsafe partial class AppKit
         public static implicit operator NSModalSession (nint from) => new (from);
     }
     
-    public interface INSApplicationDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSApplicationDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSApplicationDelegate<ObjCObject_NSApplicationDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSApplicationDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public AppKit.NSApplicationTerminateReply applicationShouldTerminate(AppKit.NSApplication sender) => throw new NotImplementedException();
         
-        AppKit.NSApplicationTerminateReply applicationShouldTerminate(AppKit.NSApplication sender);
-        
-        void applicationOpenURLs(AppKit.NSApplication application, Foundation.NSArray<Foundation.NSURL> urls);
+        public void applicationOpenURLs(AppKit.NSApplication application, Foundation.NSArray<Foundation.NSURL> urls) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool applicationOpenFile(AppKit.NSApplication sender, Foundation.NSString filename);
+        public bool applicationOpenFile(AppKit.NSApplication sender, Foundation.NSString filename) => throw new NotImplementedException();
         
-        void applicationOpenFiles(AppKit.NSApplication sender, Foundation.NSArray<Foundation.NSString> filenames);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool applicationOpenTempFile(AppKit.NSApplication sender, Foundation.NSString filename);
+        public void applicationOpenFiles(AppKit.NSApplication sender, Foundation.NSArray<Foundation.NSString> filenames) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool applicationShouldOpenUntitledFile(AppKit.NSApplication sender);
+        public bool applicationOpenTempFile(AppKit.NSApplication sender, Foundation.NSString filename) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool applicationOpenUntitledFile(AppKit.NSApplication sender);
+        public bool applicationShouldOpenUntitledFile(AppKit.NSApplication sender) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool applicationOpenFileWithoutUI(ObjCRuntime.ObjCObject sender, Foundation.NSString filename);
+        public bool applicationOpenUntitledFile(AppKit.NSApplication sender) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool applicationPrintFile(AppKit.NSApplication sender, Foundation.NSString filename);
-        
-        AppKit.NSApplicationPrintReply applicationPrintFilesWithSettingsShowPrintPanels(AppKit.NSApplication application, Foundation.NSArray<Foundation.NSString> fileNames, Foundation.NSDictionary<AppKit.NSPrintInfoAttributeKey, ObjCRuntime.ObjCObject> printSettings, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool showPrintPanels);
+        public bool applicationOpenFileWithoutUI(ObjCRuntime.ObjCObject sender, Foundation.NSString filename) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool applicationShouldTerminateAfterLastWindowClosed(AppKit.NSApplication sender);
+        public bool applicationPrintFile(AppKit.NSApplication sender, Foundation.NSString filename) => throw new NotImplementedException();
+        
+        public AppKit.NSApplicationPrintReply applicationPrintFilesWithSettingsShowPrintPanels(AppKit.NSApplication application, Foundation.NSArray<Foundation.NSString> fileNames, Foundation.NSDictionary<AppKit.NSPrintInfoAttributeKey, ObjCRuntime.ObjCObject> printSettings, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool showPrintPanels) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool applicationShouldHandleReopenHasVisibleWindows(AppKit.NSApplication sender, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool hasVisibleWindows);
-        
-        AppKit.NSMenu applicationDockMenu(AppKit.NSApplication sender);
-        
-        Foundation.NSError applicationWillPresentError(AppKit.NSApplication application, Foundation.NSError error);
-        
-        void applicationDidRegisterForRemoteNotificationsWithDeviceToken(AppKit.NSApplication application, Foundation.NSData deviceToken);
-        
-        void applicationDidFailToRegisterForRemoteNotificationsWithError(AppKit.NSApplication application, Foundation.NSError error);
-        
-        void applicationDidReceiveRemoteNotification(AppKit.NSApplication application, Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> userInfo);
+        public bool applicationShouldTerminateAfterLastWindowClosed(AppKit.NSApplication sender) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool applicationSupportsSecureRestorableState(AppKit.NSApplication app);
+        public bool applicationShouldHandleReopenHasVisibleWindows(AppKit.NSApplication sender, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool hasVisibleWindows) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject applicationHandlerForIntent(AppKit.NSApplication application, AppKit.INIntent intent);
+        public AppKit.NSMenu applicationDockMenu(AppKit.NSApplication sender) => throw new NotImplementedException();
         
-        void applicationWillEncodeRestorableState(AppKit.NSApplication app, Foundation.NSCoder coder);
+        public Foundation.NSError applicationWillPresentError(AppKit.NSApplication application, Foundation.NSError error) => throw new NotImplementedException();
         
-        void applicationDidDecodeRestorableState(AppKit.NSApplication app, Foundation.NSCoder coder);
+        public void applicationDidRegisterForRemoteNotificationsWithDeviceToken(AppKit.NSApplication application, Foundation.NSData deviceToken) => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool applicationWillContinueUserActivityWithType(AppKit.NSApplication application, Foundation.NSString userActivityType);
+        public void applicationDidFailToRegisterForRemoteNotificationsWithError(AppKit.NSApplication application, Foundation.NSError error) => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool applicationContinueUserActivityRestorationHandler(AppKit.NSApplication application, Foundation.NSUserActivity userActivity, nint restorationHandler);
-        
-        void applicationDidFailToContinueUserActivityWithTypeError(AppKit.NSApplication application, Foundation.NSString userActivityType, Foundation.NSError error);
-        
-        void applicationDidUpdateUserActivity(AppKit.NSApplication application, Foundation.NSUserActivity userActivity);
-        
-        void applicationUserDidAcceptCloudKitShareWithMetadata(AppKit.NSApplication application, AppKit.CKShareMetadata metadata);
+        public void applicationDidReceiveRemoteNotification(AppKit.NSApplication application, Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> userInfo) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool applicationDelegateHandlesKey(AppKit.NSApplication sender, Foundation.NSString key);
+        public bool applicationSupportsSecureRestorableState(AppKit.NSApplication app) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject applicationHandlerForIntent(AppKit.NSApplication application, AppKit.INIntent intent) => throw new NotImplementedException();
+        
+        public void applicationWillEncodeRestorableState(AppKit.NSApplication app, Foundation.NSCoder coder) => throw new NotImplementedException();
+        
+        public void applicationDidDecodeRestorableState(AppKit.NSApplication app, Foundation.NSCoder coder) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool applicationShouldAutomaticallyLocalizeKeyEquivalents(AppKit.NSApplication application);
+        public bool applicationWillContinueUserActivityWithType(AppKit.NSApplication application, Foundation.NSString userActivityType) => throw new NotImplementedException();
         
-        void applicationWillFinishLaunching(Foundation.NSNotification notification);
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool applicationContinueUserActivityRestorationHandler(AppKit.NSApplication application, Foundation.NSUserActivity userActivity, nint restorationHandler) => throw new NotImplementedException();
         
-        void applicationDidFinishLaunching(Foundation.NSNotification notification);
+        public void applicationDidFailToContinueUserActivityWithTypeError(AppKit.NSApplication application, Foundation.NSString userActivityType, Foundation.NSError error) => throw new NotImplementedException();
         
-        void applicationWillHide(Foundation.NSNotification notification);
+        public void applicationDidUpdateUserActivity(AppKit.NSApplication application, Foundation.NSUserActivity userActivity) => throw new NotImplementedException();
         
-        void applicationDidHide(Foundation.NSNotification notification);
+        public void applicationUserDidAcceptCloudKitShareWithMetadata(AppKit.NSApplication application, AppKit.CKShareMetadata metadata) => throw new NotImplementedException();
         
-        void applicationWillUnhide(Foundation.NSNotification notification);
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool applicationDelegateHandlesKey(AppKit.NSApplication sender, Foundation.NSString key) => throw new NotImplementedException();
         
-        void applicationDidUnhide(Foundation.NSNotification notification);
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool applicationShouldAutomaticallyLocalizeKeyEquivalents(AppKit.NSApplication application) => throw new NotImplementedException();
         
-        void applicationWillBecomeActive(Foundation.NSNotification notification);
+        public void applicationWillFinishLaunching(Foundation.NSNotification notification) => throw new NotImplementedException();
         
-        void applicationDidBecomeActive(Foundation.NSNotification notification);
+        public void applicationDidFinishLaunching(Foundation.NSNotification notification) => throw new NotImplementedException();
         
-        void applicationWillResignActive(Foundation.NSNotification notification);
+        public void applicationWillHide(Foundation.NSNotification notification) => throw new NotImplementedException();
         
-        void applicationDidResignActive(Foundation.NSNotification notification);
+        public void applicationDidHide(Foundation.NSNotification notification) => throw new NotImplementedException();
         
-        void applicationWillUpdate(Foundation.NSNotification notification);
+        public void applicationWillUnhide(Foundation.NSNotification notification) => throw new NotImplementedException();
         
-        void applicationDidUpdate(Foundation.NSNotification notification);
+        public void applicationDidUnhide(Foundation.NSNotification notification) => throw new NotImplementedException();
         
-        void applicationWillTerminate(Foundation.NSNotification notification);
+        public void applicationWillBecomeActive(Foundation.NSNotification notification) => throw new NotImplementedException();
         
-        void applicationDidChangeScreenParameters(Foundation.NSNotification notification);
+        public void applicationDidBecomeActive(Foundation.NSNotification notification) => throw new NotImplementedException();
         
-        void applicationDidChangeOcclusionState(Foundation.NSNotification notification);
+        public void applicationWillResignActive(Foundation.NSNotification notification) => throw new NotImplementedException();
         
-        void applicationProtectedDataWillBecomeUnavailable(Foundation.NSNotification notification);
+        public void applicationDidResignActive(Foundation.NSNotification notification) => throw new NotImplementedException();
         
-        void applicationProtectedDataDidBecomeAvailable(Foundation.NSNotification notification);
+        public void applicationWillUpdate(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void applicationDidUpdate(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void applicationWillTerminate(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void applicationDidChangeScreenParameters(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void applicationDidChangeOcclusionState(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void applicationProtectedDataWillBecomeUnavailable(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void applicationProtectedDataDidBecomeAvailable(Foundation.NSNotification notification) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct INIntent(nint Handle) : ObjCRuntime.IObjCObject;
+    public interface INSApplicationDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSApplicationDelegate<TInstanceType>;
     
-    public readonly partial record struct CKShareMetadata(nint Handle) : ObjCRuntime.IObjCObject;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INIntent.ObjCInterface<TInstanceType>
+    {
+    }
     
-    public readonly partial record struct NSApplication : AppKit.INSAppearanceCustomization
+    public readonly partial record struct INIntent(nint Handle) : AppKit.INIntent.ObjCInterface<INIntent>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.CKShareMetadata.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct CKShareMetadata(nint Handle) : AppKit.CKShareMetadata.ObjCInterface<CKShareMetadata>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         public AppKit.NSAppearance appearance() => throw new NotImplementedException();
         
@@ -434,7 +461,7 @@ public static unsafe partial class AppKit
         public AppKit.NSAppearance effectiveAppearance() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSApplication
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         public void sendEvent(AppKit.NSEvent @event) => throw new NotImplementedException();
         
@@ -447,7 +474,7 @@ public static unsafe partial class AppKit
         public AppKit.NSEvent currentEvent() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSApplication
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool sendActionToFrom(ObjCRuntime.ObjCSelector action, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
@@ -462,7 +489,7 @@ public static unsafe partial class AppKit
         public ObjCRuntime.ObjCObject validRequestorForSendTypeReturnType(AppKit.NSPasteboardType sendType, AppKit.NSPasteboardType returnType) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSApplication
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         public void arrangeInFront(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         
@@ -481,13 +508,13 @@ public static unsafe partial class AppKit
         public void setWindowsMenu(AppKit.NSMenu windowsMenu) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSApplication
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isFullKeyboardAccessEnabled() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSApplication
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         public void registerServicesMenuSendTypesReturnTypes(Foundation.NSArray<AppKit.NSPasteboardType> sendTypes, Foundation.NSArray<AppKit.NSPasteboardType> returnTypes) => throw new NotImplementedException();
         
@@ -496,25 +523,27 @@ public static unsafe partial class AppKit
         public void setServicesMenu(AppKit.NSMenu servicesMenu) => throw new NotImplementedException();
     }
     
-    public interface INSServicesMenuRequestor : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSServicesMenuRequestor(nint Handle) : ObjCRuntime.IObjCObject, INSServicesMenuRequestor<ObjCObject_NSServicesMenuRequestor>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSServicesMenuRequestor<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool writeSelectionToPasteboardTypes(AppKit.NSPasteboard pboard, Foundation.NSArray<AppKit.NSPasteboardType> types) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool writeSelectionToPasteboardTypes(AppKit.NSPasteboard pboard, Foundation.NSArray<AppKit.NSPasteboardType> types);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool readSelectionFromPasteboard(AppKit.NSPasteboard pboard);
+        public bool readSelectionFromPasteboard(AppKit.NSPasteboard pboard) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSApplication
+    public interface INSServicesMenuRequestor<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSServicesMenuRequestor<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject servicesProvider() => throw new NotImplementedException();
         
         public void setServicesProvider(ObjCRuntime.ObjCObject servicesProvider) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSApplication
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         public void orderFrontStandardAboutPanel(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         
@@ -528,19 +557,19 @@ public static unsafe partial class AppKit
         public static implicit operator NSAboutPanelOptionKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSApplication
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         public AppKit.NSUserInterfaceLayoutDirection userInterfaceLayoutDirection() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSApplication
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         public void disableRelaunchOnLogin() => throw new NotImplementedException();
         
         public void enableRelaunchOnLogin() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSApplication
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         public void registerForRemoteNotifications() => throw new NotImplementedException();
         
@@ -554,7 +583,7 @@ public static unsafe partial class AppKit
         public AppKit.NSRemoteNotificationType enabledRemoteNotificationTypes() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSApplication
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         public long runModalForWindowRelativeToWindow(AppKit.NSWindow window, AppKit.NSWindow docWindow) => throw new NotImplementedException();
         

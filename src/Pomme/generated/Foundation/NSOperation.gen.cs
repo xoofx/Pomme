@@ -35,7 +35,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSOperationQueuePriority NSOperationQueuePriorityVeryHigh = NSOperationQueuePriority.NSOperationQueuePriorityVeryHigh;
     
-    public readonly partial record struct NSOperationQueue(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSProgressReporting
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSOperationQueue.ObjCInterface<TInstanceType>
     {
         public void addOperation(Foundation.NSOperation op) => throw new NotImplementedException();
         
@@ -77,7 +77,14 @@ public static unsafe partial class Foundation
         public static Foundation.NSOperationQueue mainQueue() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSOperation(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSOperationQueue(nint Handle) : Foundation.NSOperationQueue.ObjCInterface<NSOperationQueue>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSProgressReporting<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSOperation.ObjCInterface<TInstanceType>
     {
         public void start() => throw new NotImplementedException();
         
@@ -132,27 +139,48 @@ public static unsafe partial class Foundation
         public void setName(Foundation.NSString name) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSBlockOperation(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSOperation(nint Handle) : Foundation.NSOperation.ObjCInterface<NSOperation>
     {
-        public static Foundation.NSBlockOperation blockOperationWithBlock(nint block) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSBlockOperation.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype blockOperationWithBlock(nint block) => throw new NotImplementedException();
         
         public void addExecutionBlock(nint block) => throw new NotImplementedException();
         
         public Foundation.NSArray<nint> executionBlocks() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSInvocationOperation(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSBlockOperation(nint Handle) : Foundation.NSBlockOperation.ObjCInterface<NSBlockOperation>
     {
-        public Foundation.NSInvocationOperation initWithTargetSelectorObject(ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector sel, ObjCRuntime.ObjCObject arg) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Foundation.NSInvocationOperation initWithInvocation(Foundation.NSInvocation inv) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSOperation.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSInvocationOperation.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithTargetSelectorObject(ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector sel, ObjCRuntime.ObjCObject arg) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithInvocation(Foundation.NSInvocation inv) => throw new NotImplementedException();
         
         public Foundation.NSInvocation invocation() => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject result() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSOperationQueue
+    public readonly partial record struct NSInvocationOperation(nint Handle) : Foundation.NSInvocationOperation.ObjCInterface<NSInvocationOperation>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSOperation.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSOperationQueue.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray<Foundation.NSOperation> operations() => throw new NotImplementedException();
         

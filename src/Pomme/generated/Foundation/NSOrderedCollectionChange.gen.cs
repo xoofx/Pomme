@@ -23,24 +23,17 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSCollectionChangeType NSCollectionChangeRemove = NSCollectionChangeType.NSCollectionChangeRemove;
     
-    public readonly partial record struct NSOrderedCollectionChange(nint Handle) : ObjCRuntime.IObjCObject
+    extension<ObjectType>(Foundation.NSOrderedCollectionChange<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public Foundation.NSOrderedCollectionChange<ObjectType> As<ObjectType>() where ObjectType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSOrderedCollectionChange<ObjectType>(nint Handle) : ObjCRuntime.IObjCObject where ObjectType : unmanaged
-    {
-        public static implicit operator Foundation.NSOrderedCollectionChange (Foundation.NSOrderedCollectionChange<ObjectType> from) => new (from.Handle);
-        
         public static Foundation.NSOrderedCollectionChange<ObjectType> changeWithObjectTypeIndex(ObjectType anObject, Foundation.NSCollectionChangeType type, ulong index) => throw new NotImplementedException();
         
         public static Foundation.NSOrderedCollectionChange<ObjectType> changeWithObjectTypeIndexAssociatedIndex(ObjectType anObject, Foundation.NSCollectionChangeType type, ulong index, ulong associatedIndex) => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject init() => throw new NotImplementedException();
         
-        public Foundation.NSOrderedCollectionChange<ObjectType> initWithObjectTypeIndex(ObjectType anObject, Foundation.NSCollectionChangeType type, ulong index) => throw new NotImplementedException();
+        public Darwin.instancetype initWithObjectTypeIndex(ObjectType anObject, Foundation.NSCollectionChangeType type, ulong index) => throw new NotImplementedException();
         
-        public Foundation.NSOrderedCollectionChange<ObjectType> initWithObjectTypeIndexAssociatedIndex(ObjectType anObject, Foundation.NSCollectionChangeType type, ulong index, ulong associatedIndex) => throw new NotImplementedException();
+        public Darwin.instancetype initWithObjectTypeIndexAssociatedIndex(ObjectType anObject, Foundation.NSCollectionChangeType type, ulong index, ulong associatedIndex) => throw new NotImplementedException();
         
         public ObjectType @object() => throw new NotImplementedException();
         
@@ -49,5 +42,12 @@ public static unsafe partial class Foundation
         public ulong index() => throw new NotImplementedException();
         
         public ulong associatedIndex() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSOrderedCollectionChange<ObjectType>(nint Handle) : Foundation.NSOrderedCollectionChange.ObjCInterface<NSOrderedCollectionChange> where ObjectType : unmanaged, ObjCRuntime.IObjCObject
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

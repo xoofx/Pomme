@@ -12,29 +12,29 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSSet(nint Handle) : ObjCRuntime.IObjCObject
+    extension<ObjectType>(Foundation.NSSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public Foundation.NSSet<ObjectType> As<ObjectType>() where ObjectType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSSet<ObjectType>(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSMutableCopying, Foundation.INSSecureCoding, Foundation.INSFastEnumeration where ObjectType : unmanaged
-    {
-        public static implicit operator Foundation.NSSet (Foundation.NSSet<ObjectType> from) => new (from.Handle);
-        
         public ObjectType member(ObjectType @object) => throw new NotImplementedException();
         
         public Foundation.NSEnumerator<ObjectType> objectEnumerator() => throw new NotImplementedException();
         
-        public Foundation.NSSet<ObjectType> init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSSet<ObjectType> initWithObjectsCount(ObjectType* objects, ulong cnt) => throw new NotImplementedException();
+        public Darwin.instancetype initWithObjectsCount(ObjectType* objects, ulong cnt) => throw new NotImplementedException();
         
-        public Foundation.NSSet<ObjectType> initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public ulong count() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSet<ObjectType>
+    public readonly partial record struct NSSet<ObjectType>(nint Handle) : Foundation.NSSet.ObjCInterface<NSSet> where ObjectType : unmanaged, ObjCRuntime.IObjCObject
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSMutableCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSFastEnumeration<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<ObjectType>(Foundation.NSSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public ObjectType anyObject() => throw new NotImplementedException();
         
@@ -75,50 +75,50 @@ public static unsafe partial class Foundation
         public Foundation.NSString description() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSet<ObjectType>
+    extension<ObjectType>(Foundation.NSSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public static Foundation.NSSet<ObjectType> set() => throw new NotImplementedException();
+        public static Darwin.instancetype set() => throw new NotImplementedException();
         
-        public static Foundation.NSSet<ObjectType> setWithObject(ObjectType @object) => throw new NotImplementedException();
+        public static Darwin.instancetype setWithObject(ObjectType @object) => throw new NotImplementedException();
         
-        public static Foundation.NSSet<ObjectType> setWithObjectsCount(ObjectType* objects, ulong cnt) => throw new NotImplementedException();
+        public static Darwin.instancetype setWithObjectsCount(ObjectType* objects, ulong cnt) => throw new NotImplementedException();
         
-        public static Foundation.NSSet<ObjectType> setWithObjects(ObjectType firstObj) => throw new NotImplementedException();
+        public static Darwin.instancetype setWithObjects(ObjectType firstObj) => throw new NotImplementedException();
         
-        public static Foundation.NSSet<ObjectType> setWithSet(Foundation.NSSet<ObjectType> set) => throw new NotImplementedException();
+        public static Darwin.instancetype setWithSet(Foundation.NSSet<ObjectType> set) => throw new NotImplementedException();
         
-        public static Foundation.NSSet<ObjectType> setWithArray(Foundation.NSArray<ObjectType> array) => throw new NotImplementedException();
+        public static Darwin.instancetype setWithArray(Foundation.NSArray<ObjectType> array) => throw new NotImplementedException();
         
-        public Foundation.NSSet<ObjectType> initWithObjects(ObjectType firstObj) => throw new NotImplementedException();
+        public Darwin.instancetype initWithObjects(ObjectType firstObj) => throw new NotImplementedException();
         
-        public Foundation.NSSet<ObjectType> initWithSet(Foundation.NSSet<ObjectType> set) => throw new NotImplementedException();
+        public Darwin.instancetype initWithSet(Foundation.NSSet<ObjectType> set) => throw new NotImplementedException();
         
-        public Foundation.NSSet<ObjectType> initWithSetCopyItems(Foundation.NSSet<ObjectType> set, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
+        public Darwin.instancetype initWithSetCopyItems(Foundation.NSSet<ObjectType> set, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         
-        public Foundation.NSSet<ObjectType> initWithArray(Foundation.NSArray<ObjectType> array) => throw new NotImplementedException();
+        public Darwin.instancetype initWithArray(Foundation.NSArray<ObjectType> array) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableSet(nint Handle) : ObjCRuntime.IObjCObject
+    extension<ObjectType>(Foundation.NSMutableSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public Foundation.NSMutableSet<ObjectType> As<ObjectType>() where ObjectType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSMutableSet<ObjectType>(nint Handle) : ObjCRuntime.IObjCObject where ObjectType : unmanaged
-    {
-        public static implicit operator Foundation.NSMutableSet (Foundation.NSMutableSet<ObjectType> from) => new (from.Handle);
-        
         public void addObject(ObjectType @object) => throw new NotImplementedException();
         
         public void removeObject(ObjectType @object) => throw new NotImplementedException();
         
-        public Foundation.NSMutableSet<ObjectType> initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public Foundation.NSMutableSet<ObjectType> init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSMutableSet<ObjectType> initWithCapacity(ulong numItems) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCapacity(ulong numItems) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableSet<ObjectType>
+    public readonly partial record struct NSMutableSet<ObjectType>(nint Handle) : Foundation.NSMutableSet.ObjCInterface<NSMutableSet> where ObjectType : unmanaged, ObjCRuntime.IObjCObject
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSSet.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<ObjectType>(Foundation.NSMutableSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public void addObjectsFromArray(Foundation.NSArray<ObjectType> array) => throw new NotImplementedException();
         
@@ -133,25 +133,18 @@ public static unsafe partial class Foundation
         public void setSet(Foundation.NSSet<ObjectType> otherSet) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableSet<ObjectType>
+    extension<ObjectType>(Foundation.NSMutableSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public static Foundation.NSMutableSet<ObjectType> setWithCapacity(ulong numItems) => throw new NotImplementedException();
+        public static Darwin.instancetype setWithCapacity(ulong numItems) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCountedSet(nint Handle) : ObjCRuntime.IObjCObject
+    extension<ObjectType>(Foundation.NSCountedSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public Foundation.NSCountedSet<ObjectType> As<ObjectType>() where ObjectType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSCountedSet<ObjectType>(nint Handle) : ObjCRuntime.IObjCObject where ObjectType : unmanaged
-    {
-        public static implicit operator Foundation.NSCountedSet (Foundation.NSCountedSet<ObjectType> from) => new (from.Handle);
+        public Darwin.instancetype initWithCapacity(ulong numItems) => throw new NotImplementedException();
         
-        public Foundation.NSCountedSet<ObjectType> initWithCapacity(ulong numItems) => throw new NotImplementedException();
+        public Darwin.instancetype initWithArray(Foundation.NSArray<ObjectType> array) => throw new NotImplementedException();
         
-        public Foundation.NSCountedSet<ObjectType> initWithArray(Foundation.NSArray<ObjectType> array) => throw new NotImplementedException();
-        
-        public Foundation.NSCountedSet<ObjectType> initWithSet(Foundation.NSSet<ObjectType> set) => throw new NotImplementedException();
+        public Darwin.instancetype initWithSet(Foundation.NSSet<ObjectType> set) => throw new NotImplementedException();
         
         public ulong countForObject(ObjectType @object) => throw new NotImplementedException();
         
@@ -160,5 +153,12 @@ public static unsafe partial class Foundation
         public void addObject(ObjectType @object) => throw new NotImplementedException();
         
         public void removeObject(ObjectType @object) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSCountedSet<ObjectType>(nint Handle) : Foundation.NSCountedSet.ObjCInterface<NSCountedSet> where ObjectType : unmanaged, ObjCRuntime.IObjCObject
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSMutableSet.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

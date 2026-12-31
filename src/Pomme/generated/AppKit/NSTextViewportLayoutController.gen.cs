@@ -12,23 +12,23 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTextViewportLayoutController(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextViewportLayoutController.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextViewportLayoutController initWithTextLayoutManager(AppKit.NSTextLayoutManager textLayoutManager) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTextLayoutManager(AppKit.NSTextLayoutManager textLayoutManager) => throw new NotImplementedException();
         
-        public static AppKit.NSTextViewportLayoutController @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
-        public AppKit.NSTextViewportLayoutController init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public void layoutViewport() => throw new NotImplementedException();
         
-        public double relocateViewportToTextLocation(AppKit.INSTextLocation.ObjCObject textLocation) => throw new NotImplementedException();
+        public double relocateViewportToTextLocation(AppKit.ObjCObject_NSTextLocation textLocation) => throw new NotImplementedException();
         
         public void adjustViewportByVerticalOffset(double verticalOffset) => throw new NotImplementedException();
         
-        public AppKit.INSTextViewportLayoutControllerDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextViewportLayoutControllerDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSTextViewportLayoutControllerDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSTextViewportLayoutControllerDelegate @delegate) => throw new NotImplementedException();
         
         public AppKit.NSTextLayoutManager textLayoutManager() => throw new NotImplementedException();
         
@@ -37,16 +37,25 @@ public static unsafe partial class AppKit
         public AppKit.NSTextRange viewportRange() => throw new NotImplementedException();
     }
     
-    public interface INSTextViewportLayoutControllerDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSTextViewportLayoutController(nint Handle) : AppKit.NSTextViewportLayoutController.ObjCInterface<NSTextViewportLayoutController>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        CoreFoundation.CGRect viewportBoundsForTextViewportLayoutController(AppKit.NSTextViewportLayoutController textViewportLayoutController);
-        
-        void textViewportLayoutControllerConfigureRenderingSurfaceForTextLayoutFragment(AppKit.NSTextViewportLayoutController textViewportLayoutController, AppKit.NSTextLayoutFragment textLayoutFragment);
-        
-        void textViewportLayoutControllerWillLayout(AppKit.NSTextViewportLayoutController textViewportLayoutController);
-        
-        void textViewportLayoutControllerDidLayout(AppKit.NSTextViewportLayoutController textViewportLayoutController);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSTextViewportLayoutControllerDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSTextViewportLayoutControllerDelegate<ObjCObject_NSTextViewportLayoutControllerDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextViewportLayoutControllerDelegate<TInstanceType>
+    {
+        public CoreFoundation.CGRect viewportBoundsForTextViewportLayoutController(AppKit.NSTextViewportLayoutController textViewportLayoutController) => throw new NotImplementedException();
+        
+        public void textViewportLayoutControllerConfigureRenderingSurfaceForTextLayoutFragment(AppKit.NSTextViewportLayoutController textViewportLayoutController, AppKit.NSTextLayoutFragment textLayoutFragment) => throw new NotImplementedException();
+        
+        public void textViewportLayoutControllerWillLayout(AppKit.NSTextViewportLayoutController textViewportLayoutController) => throw new NotImplementedException();
+        
+        public void textViewportLayoutControllerDidLayout(AppKit.NSTextViewportLayoutController textViewportLayoutController) => throw new NotImplementedException();
+    }
+    
+    public interface INSTextViewportLayoutControllerDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTextViewportLayoutControllerDelegate<TInstanceType>;
 }

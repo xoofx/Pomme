@@ -35,7 +35,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSImageInterpolation NSImageInterpolationHigh = NSImageInterpolation.NSImageInterpolationHigh;
     
-    public readonly partial record struct NSGraphicsContext(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSGraphicsContext.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSGraphicsContext graphicsContextWithAttributes(Foundation.NSDictionary<AppKit.NSGraphicsContextAttributeKey, ObjCRuntime.ObjCObject> attributes) => throw new NotImplementedException();
         
@@ -71,6 +71,13 @@ public static unsafe partial class AppKit
         public bool isFlipped() => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSGraphicsContext(nint Handle) : AppKit.NSGraphicsContext.ObjCInterface<NSGraphicsContext>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public readonly partial record struct NSGraphicsContextAttributeKey(nint Handle) : ObjCRuntime.IObjCObject
     {
         public static implicit operator Foundation.NSString (NSGraphicsContextAttributeKey from) => new(from.Handle);
@@ -78,7 +85,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSGraphicsContextAttributeKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSGraphicsContext
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSGraphicsContext.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool shouldAntialias() => throw new NotImplementedException();
@@ -102,14 +109,23 @@ public static unsafe partial class AppKit
         public void setColorRenderingIntent(AppKit.NSColorRenderingIntent colorRenderingIntent) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSGraphicsContext
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSGraphicsContext.ObjCInterface<TInstanceType>
     {
         public AppKit.CIContext CIContext() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct CIContext(nint Handle) : ObjCRuntime.IObjCObject;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.CIContext.ObjCInterface<TInstanceType>
+    {
+    }
     
-    public readonly partial record struct NSGraphicsContext
+    public readonly partial record struct CIContext(nint Handle) : AppKit.CIContext.ObjCInterface<CIContext>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSGraphicsContext.ObjCInterface<TInstanceType>
     {
         public static void setGraphicsState(long gState) => throw new NotImplementedException();
         

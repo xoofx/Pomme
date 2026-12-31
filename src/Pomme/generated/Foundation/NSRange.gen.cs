@@ -23,7 +23,7 @@ public static unsafe partial class Foundation
         public ulong length;
     }
     
-    public readonly partial record struct NSValue
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSValue.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSValue valueWithRange(Foundation.NSRange range) => throw new NotImplementedException();
         

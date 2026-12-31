@@ -12,15 +12,15 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSXMLDTD(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSXMLDTD.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSXMLDTD init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSXMLDTD initWithKindOptions(Foundation.NSXMLNodeKind kind, Foundation.NSXMLNodeOptions options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithKindOptions(Foundation.NSXMLNodeKind kind, Foundation.NSXMLNodeOptions options) => throw new NotImplementedException();
         
-        public Foundation.NSXMLDTD initWithContentsOfURLOptionsError(Foundation.NSURL url, Foundation.NSXMLNodeOptions mask, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfURLOptionsError(Foundation.NSURL url, Foundation.NSXMLNodeOptions mask, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSXMLDTD initWithDataOptionsError(Foundation.NSData data, Foundation.NSXMLNodeOptions mask, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDataOptionsError(Foundation.NSData data, Foundation.NSXMLNodeOptions mask, Foundation.NSError* error) => throw new NotImplementedException();
         
         public void insertChildAtIndex(Foundation.NSXMLNode child, ulong index) => throw new NotImplementedException();
         
@@ -51,5 +51,12 @@ public static unsafe partial class Foundation
         public Foundation.NSString systemID() => throw new NotImplementedException();
         
         public void setSystemID(Foundation.NSString systemID) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSXMLDTD(nint Handle) : Foundation.NSXMLDTD.ObjCInterface<NSXMLDTD>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSXMLNode.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

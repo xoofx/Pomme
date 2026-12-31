@@ -28,7 +28,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSMediaLibrary NSMediaLibraryMovie = NSMediaLibrary.NSMediaLibraryMovie;
     
-    public readonly partial record struct NSMediaLibraryBrowserController(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSMediaLibraryBrowserController.ObjCInterface<TInstanceType>
     {
         public void togglePanel(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         
@@ -46,5 +46,12 @@ public static unsafe partial class AppKit
         public AppKit.NSMediaLibrary mediaLibraries() => throw new NotImplementedException();
         
         public void setMediaLibraries(AppKit.NSMediaLibrary mediaLibraries) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSMediaLibraryBrowserController(nint Handle) : AppKit.NSMediaLibraryBrowserController.ObjCInterface<NSMediaLibraryBrowserController>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

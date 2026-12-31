@@ -12,14 +12,14 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSURLDownload(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLDownload.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static bool canResumeDownloadDecodedWithEncodingMIMEType(Foundation.NSString MIMEType) => throw new NotImplementedException();
         
-        public Foundation.NSURLDownload initWithRequestDelegate(Foundation.NSURLRequest request, Foundation.INSURLDownloadDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public Darwin.instancetype initWithRequestDelegate(Foundation.NSURLRequest request, Foundation.ObjCObject_NSURLDownloadDelegate @delegate) => throw new NotImplementedException();
         
-        public Foundation.NSURLDownload initWithResumeDataDelegatePath(Foundation.NSData resumeData, Foundation.INSURLDownloadDelegate.ObjCObject @delegate, Foundation.NSString path) => throw new NotImplementedException();
+        public Darwin.instancetype initWithResumeDataDelegatePath(Foundation.NSData resumeData, Foundation.ObjCObject_NSURLDownloadDelegate @delegate, Foundation.NSString path) => throw new NotImplementedException();
         
         public void cancel() => throw new NotImplementedException();
         
@@ -35,39 +35,48 @@ public static unsafe partial class Foundation
         public void setDeletesFileUponFailure([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool deletesFileUponFailure) => throw new NotImplementedException();
     }
     
-    public interface INSURLDownloadDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSURLDownload(nint Handle) : Foundation.NSURLDownload.ObjCInterface<NSURLDownload>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void downloadDidBegin(Foundation.NSURLDownload download);
-        
-        Foundation.NSURLRequest downloadWillSendRequestRedirectResponse(Foundation.NSURLDownload download, Foundation.NSURLRequest request, Foundation.NSURLResponse redirectResponse);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool downloadCanAuthenticateAgainstProtectionSpace(Foundation.NSURLDownload connection, Foundation.NSURLProtectionSpace protectionSpace);
-        
-        void downloadDidReceiveAuthenticationChallenge(Foundation.NSURLDownload download, Foundation.NSURLAuthenticationChallenge challenge);
-        
-        void downloadDidCancelAuthenticationChallenge(Foundation.NSURLDownload download, Foundation.NSURLAuthenticationChallenge challenge);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool downloadShouldUseCredentialStorage(Foundation.NSURLDownload download);
-        
-        void downloadDidReceiveResponse(Foundation.NSURLDownload download, Foundation.NSURLResponse response);
-        
-        void downloadWillResumeWithResponseFromByte(Foundation.NSURLDownload download, Foundation.NSURLResponse response, long startingByte);
-        
-        void downloadDidReceiveDataOfLength(Foundation.NSURLDownload download, ulong length);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool downloadShouldDecodeSourceDataOfMIMEType(Foundation.NSURLDownload download, Foundation.NSString encodingType);
-        
-        void downloadDecideDestinationWithSuggestedFilename(Foundation.NSURLDownload download, Foundation.NSString filename);
-        
-        void downloadDidCreateDestination(Foundation.NSURLDownload download, Foundation.NSString path);
-        
-        void downloadDidFinish(Foundation.NSURLDownload download);
-        
-        void downloadDidFailWithError(Foundation.NSURLDownload download, Foundation.NSError error);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSURLDownloadDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSURLDownloadDelegate<ObjCObject_NSURLDownloadDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSURLDownloadDelegate<TInstanceType>
+    {
+        public void downloadDidBegin(Foundation.NSURLDownload download) => throw new NotImplementedException();
+        
+        public Foundation.NSURLRequest downloadWillSendRequestRedirectResponse(Foundation.NSURLDownload download, Foundation.NSURLRequest request, Foundation.NSURLResponse redirectResponse) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool downloadCanAuthenticateAgainstProtectionSpace(Foundation.NSURLDownload connection, Foundation.NSURLProtectionSpace protectionSpace) => throw new NotImplementedException();
+        
+        public void downloadDidReceiveAuthenticationChallenge(Foundation.NSURLDownload download, Foundation.NSURLAuthenticationChallenge challenge) => throw new NotImplementedException();
+        
+        public void downloadDidCancelAuthenticationChallenge(Foundation.NSURLDownload download, Foundation.NSURLAuthenticationChallenge challenge) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool downloadShouldUseCredentialStorage(Foundation.NSURLDownload download) => throw new NotImplementedException();
+        
+        public void downloadDidReceiveResponse(Foundation.NSURLDownload download, Foundation.NSURLResponse response) => throw new NotImplementedException();
+        
+        public void downloadWillResumeWithResponseFromByte(Foundation.NSURLDownload download, Foundation.NSURLResponse response, long startingByte) => throw new NotImplementedException();
+        
+        public void downloadDidReceiveDataOfLength(Foundation.NSURLDownload download, ulong length) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool downloadShouldDecodeSourceDataOfMIMEType(Foundation.NSURLDownload download, Foundation.NSString encodingType) => throw new NotImplementedException();
+        
+        public void downloadDecideDestinationWithSuggestedFilename(Foundation.NSURLDownload download, Foundation.NSString filename) => throw new NotImplementedException();
+        
+        public void downloadDidCreateDestination(Foundation.NSURLDownload download, Foundation.NSString path) => throw new NotImplementedException();
+        
+        public void downloadDidFinish(Foundation.NSURLDownload download) => throw new NotImplementedException();
+        
+        public void downloadDidFailWithError(Foundation.NSURLDownload download, Foundation.NSError error) => throw new NotImplementedException();
+    }
+    
+    public interface INSURLDownloadDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSURLDownloadDelegate<TInstanceType>;
 }

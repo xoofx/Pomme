@@ -12,52 +12,54 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public interface INSFilePresenter : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSFilePresenter(nint Handle) : ObjCRuntime.IObjCObject, INSFilePresenter<ObjCObject_NSFilePresenter>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSFilePresenter<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void relinquishPresentedItemToReader(nint reader) => throw new NotImplementedException();
         
-        void relinquishPresentedItemToReader(nint reader);
+        public void relinquishPresentedItemToWriter(nint writer) => throw new NotImplementedException();
         
-        void relinquishPresentedItemToWriter(nint writer);
+        public void savePresentedItemChangesWithCompletionHandler(nint completionHandler) => throw new NotImplementedException();
         
-        void savePresentedItemChangesWithCompletionHandler(nint completionHandler);
+        public void accommodatePresentedItemDeletionWithCompletionHandler(nint completionHandler) => throw new NotImplementedException();
         
-        void accommodatePresentedItemDeletionWithCompletionHandler(nint completionHandler);
+        public void accommodatePresentedItemEvictionWithCompletionHandler(nint completionHandler) => throw new NotImplementedException();
         
-        void accommodatePresentedItemEvictionWithCompletionHandler(nint completionHandler);
+        public void presentedItemDidMoveToURL(Foundation.NSURL newURL) => throw new NotImplementedException();
         
-        void presentedItemDidMoveToURL(Foundation.NSURL newURL);
+        public void presentedItemDidChange() => throw new NotImplementedException();
         
-        void presentedItemDidChange();
+        public void presentedItemDidChangeUbiquityAttributes(Foundation.NSSet<Foundation.NSURLResourceKey> attributes) => throw new NotImplementedException();
         
-        void presentedItemDidChangeUbiquityAttributes(Foundation.NSSet<Foundation.NSURLResourceKey> attributes);
+        public void presentedItemDidGainVersion(Foundation.NSFileVersion version) => throw new NotImplementedException();
         
-        void presentedItemDidGainVersion(Foundation.NSFileVersion version);
+        public void presentedItemDidLoseVersion(Foundation.NSFileVersion version) => throw new NotImplementedException();
         
-        void presentedItemDidLoseVersion(Foundation.NSFileVersion version);
+        public void presentedItemDidResolveConflictVersion(Foundation.NSFileVersion version) => throw new NotImplementedException();
         
-        void presentedItemDidResolveConflictVersion(Foundation.NSFileVersion version);
+        public void accommodatePresentedSubitemDeletionAtURLCompletionHandler(Foundation.NSURL url, nint completionHandler) => throw new NotImplementedException();
         
-        void accommodatePresentedSubitemDeletionAtURLCompletionHandler(Foundation.NSURL url, nint completionHandler);
+        public void presentedSubitemDidAppearAtURL(Foundation.NSURL url) => throw new NotImplementedException();
         
-        void presentedSubitemDidAppearAtURL(Foundation.NSURL url);
+        public void presentedSubitemAtURLDidMoveToURL(Foundation.NSURL oldURL, Foundation.NSURL newURL) => throw new NotImplementedException();
         
-        void presentedSubitemAtURLDidMoveToURL(Foundation.NSURL oldURL, Foundation.NSURL newURL);
+        public void presentedSubitemDidChangeAtURL(Foundation.NSURL url) => throw new NotImplementedException();
         
-        void presentedSubitemDidChangeAtURL(Foundation.NSURL url);
+        public void presentedSubitemAtURLDidGainVersion(Foundation.NSURL url, Foundation.NSFileVersion version) => throw new NotImplementedException();
         
-        void presentedSubitemAtURLDidGainVersion(Foundation.NSURL url, Foundation.NSFileVersion version);
+        public void presentedSubitemAtURLDidLoseVersion(Foundation.NSURL url, Foundation.NSFileVersion version) => throw new NotImplementedException();
         
-        void presentedSubitemAtURLDidLoseVersion(Foundation.NSURL url, Foundation.NSFileVersion version);
+        public void presentedSubitemAtURLDidResolveConflictVersion(Foundation.NSURL url, Foundation.NSFileVersion version) => throw new NotImplementedException();
         
-        void presentedSubitemAtURLDidResolveConflictVersion(Foundation.NSURL url, Foundation.NSFileVersion version);
+        public Foundation.NSURL presentedItemURL() => throw new NotImplementedException();
         
-        Foundation.NSURL presentedItemURL();
+        public Foundation.NSOperationQueue presentedItemOperationQueue() => throw new NotImplementedException();
         
-        Foundation.NSOperationQueue presentedItemOperationQueue();
+        public Foundation.NSURL primaryPresentedItemURL() => throw new NotImplementedException();
         
-        Foundation.NSURL primaryPresentedItemURL();
-        
-        Foundation.NSSet<Foundation.NSURLResourceKey> observedPresentedItemUbiquityAttributes();
+        public Foundation.NSSet<Foundation.NSURLResourceKey> observedPresentedItemUbiquityAttributes() => throw new NotImplementedException();
     }
+    
+    public interface INSFilePresenter<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSFilePresenter<TInstanceType>;
 }

@@ -12,16 +12,32 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSMovie(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSMovie.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSMovie initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public AppKit.NSMovie init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public AppKit.NSMovie initWithMovie(AppKit.QTMovie movie) => throw new NotImplementedException();
+        public Darwin.instancetype initWithMovie(AppKit.QTMovie movie) => throw new NotImplementedException();
         
         public AppKit.QTMovie QTMovie() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct QTMovie(nint Handle) : ObjCRuntime.IObjCObject;
+    public readonly partial record struct NSMovie(nint Handle) : AppKit.NSMovie.ObjCInterface<NSMovie>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.QTMovie.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct QTMovie(nint Handle) : AppKit.QTMovie.ObjCInterface<QTMovie>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
 }

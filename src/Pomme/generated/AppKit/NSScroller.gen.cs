@@ -114,7 +114,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSScrollerArrow NSScrollerDecrementArrow = NSScrollerArrow.NSScrollerDecrementArrow;
     
-    public readonly partial record struct NSScroller(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScroller.ObjCInterface<TInstanceType>
     {
         public static double scrollerWidthForControlSizeScrollerStyle(AppKit.NSControlSize controlSize, AppKit.NSScrollerStyle scrollerStyle) => throw new NotImplementedException();
         
@@ -156,7 +156,14 @@ public static unsafe partial class AppKit
         public double knobProportion() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSScroller
+    public readonly partial record struct NSScroller(nint Handle) : AppKit.NSScroller.ObjCInterface<NSScroller>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSControl.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScroller.ObjCInterface<TInstanceType>
     {
         public static double scrollerWidthForControlSize(AppKit.NSControlSize controlSize) => throw new NotImplementedException();
         

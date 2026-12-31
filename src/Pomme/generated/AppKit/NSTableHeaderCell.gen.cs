@@ -12,10 +12,17 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTableHeaderCell(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTableHeaderCell.ObjCInterface<TInstanceType>
     {
         public void drawSortIndicatorWithFrameInViewAscendingPriority(Foundation.NSRect cellFrame, AppKit.NSView controlView, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool ascending, long priority) => throw new NotImplementedException();
         
         public Foundation.NSRect sortIndicatorRectForBounds(Foundation.NSRect rect) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTableHeaderCell(nint Handle) : AppKit.NSTableHeaderCell.ObjCInterface<NSTableHeaderCell>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTextFieldCell.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

@@ -12,43 +12,43 @@ namespace Pomme;
 
 public static unsafe partial class CoreImage
 {
-    public readonly partial record struct CIVector(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreImage.CIVector.ObjCInterface<TInstanceType>
     {
-        public static CoreImage.CIVector vectorWithValuesCount(double* values, nuint count) => throw new NotImplementedException();
+        public static Darwin.instancetype vectorWithValuesCount(double* values, nuint count) => throw new NotImplementedException();
         
-        public static CoreImage.CIVector vectorWithX(double x) => throw new NotImplementedException();
+        public static Darwin.instancetype vectorWithX(double x) => throw new NotImplementedException();
         
-        public static CoreImage.CIVector vectorWithXY(double x, double y) => throw new NotImplementedException();
+        public static Darwin.instancetype vectorWithXY(double x, double y) => throw new NotImplementedException();
         
-        public static CoreImage.CIVector vectorWithXYZ(double x, double y, double z) => throw new NotImplementedException();
+        public static Darwin.instancetype vectorWithXYZ(double x, double y, double z) => throw new NotImplementedException();
         
-        public static CoreImage.CIVector vectorWithXYZW(double x, double y, double z, double w) => throw new NotImplementedException();
+        public static Darwin.instancetype vectorWithXYZW(double x, double y, double z, double w) => throw new NotImplementedException();
         
-        public static CoreImage.CIVector vectorWithCGPoint(CoreFoundation.CGPoint p) => throw new NotImplementedException();
+        public static Darwin.instancetype vectorWithCGPoint(CoreFoundation.CGPoint p) => throw new NotImplementedException();
         
-        public static CoreImage.CIVector vectorWithCGRect(CoreFoundation.CGRect r) => throw new NotImplementedException();
+        public static Darwin.instancetype vectorWithCGRect(CoreFoundation.CGRect r) => throw new NotImplementedException();
         
-        public static CoreImage.CIVector vectorWithCGAffineTransform(CoreFoundation.CGAffineTransform t) => throw new NotImplementedException();
+        public static Darwin.instancetype vectorWithCGAffineTransform(CoreFoundation.CGAffineTransform t) => throw new NotImplementedException();
         
-        public static CoreImage.CIVector vectorWithString(Foundation.NSString representation) => throw new NotImplementedException();
+        public static Darwin.instancetype vectorWithString(Foundation.NSString representation) => throw new NotImplementedException();
         
-        public CoreImage.CIVector initWithValuesCount(double* values, nuint count) => throw new NotImplementedException();
+        public Darwin.instancetype initWithValuesCount(double* values, nuint count) => throw new NotImplementedException();
         
-        public CoreImage.CIVector initWithX(double x) => throw new NotImplementedException();
+        public Darwin.instancetype initWithX(double x) => throw new NotImplementedException();
         
-        public CoreImage.CIVector initWithXY(double x, double y) => throw new NotImplementedException();
+        public Darwin.instancetype initWithXY(double x, double y) => throw new NotImplementedException();
         
-        public CoreImage.CIVector initWithXYZ(double x, double y, double z) => throw new NotImplementedException();
+        public Darwin.instancetype initWithXYZ(double x, double y, double z) => throw new NotImplementedException();
         
-        public CoreImage.CIVector initWithXYZW(double x, double y, double z, double w) => throw new NotImplementedException();
+        public Darwin.instancetype initWithXYZW(double x, double y, double z, double w) => throw new NotImplementedException();
         
-        public CoreImage.CIVector initWithCGPoint(CoreFoundation.CGPoint p) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCGPoint(CoreFoundation.CGPoint p) => throw new NotImplementedException();
         
-        public CoreImage.CIVector initWithCGRect(CoreFoundation.CGRect r) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCGRect(CoreFoundation.CGRect r) => throw new NotImplementedException();
         
-        public CoreImage.CIVector initWithCGAffineTransform(CoreFoundation.CGAffineTransform r) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCGAffineTransform(CoreFoundation.CGAffineTransform r) => throw new NotImplementedException();
         
-        public CoreImage.CIVector initWithString(Foundation.NSString representation) => throw new NotImplementedException();
+        public Darwin.instancetype initWithString(Foundation.NSString representation) => throw new NotImplementedException();
         
         public double valueAtIndex(nuint index) => throw new NotImplementedException();
         
@@ -69,5 +69,12 @@ public static unsafe partial class CoreImage
         public CoreFoundation.CGAffineTransform CGAffineTransformValue() => throw new NotImplementedException();
         
         public Foundation.NSString stringRepresentation() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct CIVector(nint Handle) : CoreImage.CIVector.ObjCInterface<CIVector>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

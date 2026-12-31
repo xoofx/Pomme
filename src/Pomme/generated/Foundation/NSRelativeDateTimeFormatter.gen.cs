@@ -42,7 +42,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSRelativeDateTimeFormatterUnitsStyle NSRelativeDateTimeFormatterUnitsStyleAbbreviated = NSRelativeDateTimeFormatterUnitsStyle.NSRelativeDateTimeFormatterUnitsStyleAbbreviated;
     
-    public readonly partial record struct NSRelativeDateTimeFormatter(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSRelativeDateTimeFormatter.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString localizedStringFromDateComponents(Foundation.NSDateComponents dateComponents) => throw new NotImplementedException();
         
@@ -71,5 +71,12 @@ public static unsafe partial class Foundation
         public Foundation.NSLocale locale() => throw new NotImplementedException();
         
         public void setLocale(Foundation.NSLocale locale) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSRelativeDateTimeFormatter(nint Handle) : Foundation.NSRelativeDateTimeFormatter.ObjCInterface<NSRelativeDateTimeFormatter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSFormatter.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

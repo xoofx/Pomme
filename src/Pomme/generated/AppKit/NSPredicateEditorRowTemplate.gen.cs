@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSPredicateEditorRowTemplate(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPredicateEditorRowTemplate.ObjCInterface<TInstanceType>
     {
         public double matchForPredicate(Foundation.NSPredicate predicate) => throw new NotImplementedException();
         
@@ -22,11 +22,11 @@ public static unsafe partial class AppKit
         
         public Foundation.NSArray<Foundation.NSPredicate> displayableSubpredicatesOfPredicate(Foundation.NSPredicate predicate) => throw new NotImplementedException();
         
-        public AppKit.NSPredicateEditorRowTemplate initWithLeftExpressionsRightExpressionsModifierOperatorsOptions(Foundation.NSArray<Foundation.NSExpression> leftExpressions, Foundation.NSArray<Foundation.NSExpression> rightExpressions, Foundation.NSComparisonPredicateModifier modifier, Foundation.NSArray<Foundation.NSNumber> operators, ulong options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithLeftExpressionsRightExpressionsModifierOperatorsOptions(Foundation.NSArray<Foundation.NSExpression> leftExpressions, Foundation.NSArray<Foundation.NSExpression> rightExpressions, Foundation.NSComparisonPredicateModifier modifier, Foundation.NSArray<Foundation.NSNumber> operators, ulong options) => throw new NotImplementedException();
         
-        public AppKit.NSPredicateEditorRowTemplate initWithLeftExpressionsRightExpressionAttributeTypeModifierOperatorsOptions(Foundation.NSArray<Foundation.NSExpression> leftExpressions, CoreData.NSAttributeType attributeType, Foundation.NSComparisonPredicateModifier modifier, Foundation.NSArray<Foundation.NSNumber> operators, ulong options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithLeftExpressionsRightExpressionAttributeTypeModifierOperatorsOptions(Foundation.NSArray<Foundation.NSExpression> leftExpressions, CoreData.NSAttributeType attributeType, Foundation.NSComparisonPredicateModifier modifier, Foundation.NSArray<Foundation.NSNumber> operators, ulong options) => throw new NotImplementedException();
         
-        public AppKit.NSPredicateEditorRowTemplate initWithCompoundTypes(Foundation.NSArray<Foundation.NSNumber> compoundTypes) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCompoundTypes(Foundation.NSArray<Foundation.NSNumber> compoundTypes) => throw new NotImplementedException();
         
         public static Foundation.NSArray<AppKit.NSPredicateEditorRowTemplate> templatesWithAttributeKeyPathsInEntityDescription(Foundation.NSArray<Foundation.NSString> keyPaths, CoreData.NSEntityDescription entityDescription) => throw new NotImplementedException();
         
@@ -45,5 +45,12 @@ public static unsafe partial class AppKit
         public ulong options() => throw new NotImplementedException();
         
         public Foundation.NSArray<Foundation.NSNumber> compoundTypes() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPredicateEditorRowTemplate(nint Handle) : AppKit.NSPredicateEditorRowTemplate.ObjCInterface<NSPredicateEditorRowTemplate>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

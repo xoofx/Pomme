@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject valueForKey(Foundation.NSString key) => throw new NotImplementedException();
         
@@ -54,38 +54,38 @@ public static unsafe partial class Foundation
         public static bool accessInstanceVariablesDirectly() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSArray<ObjectType>
+    extension<ObjectType>(Foundation.NSArray<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public ObjCRuntime.ObjCObject valueForKey(Foundation.NSString key) => throw new NotImplementedException();
         
         public void setValueForKey(ObjCRuntime.ObjCObject value, Foundation.NSString key) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDictionary<KeyType, ObjectType>
+    extension<KeyType, ObjectType>(Foundation.NSDictionary<KeyType, ObjectType> @this) where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public ObjectType valueForKey(Foundation.NSString key) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableDictionary<KeyType, ObjectType>
+    extension<KeyType, ObjectType>(Foundation.NSMutableDictionary<KeyType, ObjectType> @this) where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public void setValueForKey(ObjectType value, Foundation.NSString key) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSOrderedSet<ObjectType>
+    extension<ObjectType>(Foundation.NSOrderedSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public ObjCRuntime.ObjCObject valueForKey(Foundation.NSString key) => throw new NotImplementedException();
         
         public void setValueForKey(ObjCRuntime.ObjCObject value, Foundation.NSString key) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSet<ObjectType>
+    extension<ObjectType>(Foundation.NSSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public ObjCRuntime.ObjCObject valueForKey(Foundation.NSString key) => throw new NotImplementedException();
         
         public void setValueForKey(ObjCRuntime.ObjCObject value, Foundation.NSString key) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static bool useStoredAccessor() => throw new NotImplementedException();

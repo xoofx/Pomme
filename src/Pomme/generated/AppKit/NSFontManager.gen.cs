@@ -106,7 +106,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSFontAction NSRemoveTraitFontAction = NSFontAction.NSRemoveTraitFontAction;
     
-    public readonly partial record struct NSFontManager(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSMenuItemValidation
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSFontManager.ObjCInterface<TInstanceType>
     {
         public static void setFontPanelFactory(ObjCRuntime.ObjCClass factoryId) => throw new NotImplementedException();
         
@@ -200,7 +200,14 @@ public static unsafe partial class AppKit
         public void setTarget(ObjCRuntime.ObjCObject target) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSFontManager
+    public readonly partial record struct NSFontManager(nint Handle) : AppKit.NSFontManager.ObjCInterface<NSFontManager>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, AppKit.INSMenuItemValidation<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSFontManager.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool fontNamedHasTraits(Foundation.NSString fName, AppKit.NSFontTraitMask someTraits) => throw new NotImplementedException();
@@ -220,13 +227,13 @@ public static unsafe partial class AppKit
         public void orderFrontStylesPanel(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool fontManagerWillIncludeFont(ObjCRuntime.ObjCObject sender, Foundation.NSString fontName) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public void changeFont(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
     }

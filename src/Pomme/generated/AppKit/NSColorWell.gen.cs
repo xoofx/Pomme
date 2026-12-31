@@ -27,9 +27,9 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSColorWellStyle NSColorWellStyleExpanded = NSColorWellStyle.NSColorWellStyleExpanded;
     
-    public readonly partial record struct NSColorWell(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSColorWell.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSColorWell colorWellWithStyle(AppKit.NSColorWellStyle style) => throw new NotImplementedException();
+        public static Darwin.instancetype colorWellWithStyle(AppKit.NSColorWellStyle style) => throw new NotImplementedException();
         
         public void deactivate() => throw new NotImplementedException();
         
@@ -71,5 +71,12 @@ public static unsafe partial class AppKit
         public bool supportsAlpha() => throw new NotImplementedException();
         
         public void setSupportsAlpha([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool supportsAlpha) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSColorWell(nint Handle) : AppKit.NSColorWell.ObjCInterface<NSColorWell>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSControl.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

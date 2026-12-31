@@ -50,15 +50,15 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSSplitViewItemCollapseBehavior NSSplitViewItemCollapseBehaviorUseConstraints = NSSplitViewItemCollapseBehavior.NSSplitViewItemCollapseBehaviorUseConstraints;
     
-    public readonly partial record struct NSSplitViewItem(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSAnimatablePropertyContainer, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSplitViewItem.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSSplitViewItem splitViewItemWithViewController(AppKit.NSViewController viewController) => throw new NotImplementedException();
+        public static Darwin.instancetype splitViewItemWithViewController(AppKit.NSViewController viewController) => throw new NotImplementedException();
         
-        public static AppKit.NSSplitViewItem sidebarWithViewController(AppKit.NSViewController viewController) => throw new NotImplementedException();
+        public static Darwin.instancetype sidebarWithViewController(AppKit.NSViewController viewController) => throw new NotImplementedException();
         
-        public static AppKit.NSSplitViewItem contentListWithViewController(AppKit.NSViewController viewController) => throw new NotImplementedException();
+        public static Darwin.instancetype contentListWithViewController(AppKit.NSViewController viewController) => throw new NotImplementedException();
         
-        public static AppKit.NSSplitViewItem inspectorWithViewController(AppKit.NSViewController viewController) => throw new NotImplementedException();
+        public static Darwin.instancetype inspectorWithViewController(AppKit.NSViewController viewController) => throw new NotImplementedException();
         
         public AppKit.NSSplitViewItemBehavior behavior() => throw new NotImplementedException();
         
@@ -118,6 +118,13 @@ public static unsafe partial class AppKit
         public AppKit.NSTitlebarSeparatorStyle titlebarSeparatorStyle() => throw new NotImplementedException();
         
         public void setTitlebarSeparatorStyle(AppKit.NSTitlebarSeparatorStyle titlebarSeparatorStyle) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSplitViewItem(nint Handle) : AppKit.NSSplitViewItem.ObjCInterface<NSSplitViewItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, AppKit.INSAnimatablePropertyContainer<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public static double NSSplitViewItemUnspecifiedDimension => throw new NotImplementedException();

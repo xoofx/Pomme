@@ -16,16 +16,19 @@ using System.Runtime.CompilerServices;
 
 public static unsafe partial class Security
 {
-    public interface IOS_sec_protocol_metadata : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_OS_sec_protocol_metadata(nint Handle) : ObjCRuntime.IObjCObject, IOS_sec_protocol_metadata<ObjCObject_OS_sec_protocol_metadata>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Security.IOS_sec_protocol_metadata<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
     }
+    
+    public interface IOS_sec_protocol_metadata<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : IOS_sec_protocol_metadata<TInstanceType>;
     
     public readonly partial record struct sec_protocol_metadata_t(nint Handle) : ObjCRuntime.IObjCObject
     {
-        public static implicit operator Security.IOS_sec_protocol_metadata.ObjCObject (sec_protocol_metadata_t from) => new(from.Handle);
+        public static implicit operator Security.ObjCObject_OS_sec_protocol_metadata (sec_protocol_metadata_t from) => new(from.Handle);
         
-        public static implicit operator sec_protocol_metadata_t (Security.IOS_sec_protocol_metadata.ObjCObject from) => new (from.Handle);
+        public static implicit operator sec_protocol_metadata_t (Security.ObjCObject_OS_sec_protocol_metadata from) => new (from.Handle);
     }
     
     [global::System.Runtime.InteropServices.LibraryImport(SecurityLibraryName, EntryPoint = "sec_protocol_metadata_get_negotiated_protocol")]

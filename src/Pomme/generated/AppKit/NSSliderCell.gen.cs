@@ -42,7 +42,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTickMarkPosition NSTickMarkPositionTrailing = NSTickMarkPosition.NSTickMarkPositionTrailing;
     
-    public readonly partial record struct NSSliderCell(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSliderCell.ObjCInterface<TInstanceType>
     {
         public Foundation.NSRect knobRectFlipped([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flipped) => throw new NotImplementedException();
         
@@ -83,9 +83,18 @@ public static unsafe partial class AppKit
         public double knobThickness() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSliderCell;
+    public readonly partial record struct NSSliderCell(nint Handle) : AppKit.NSSliderCell.ObjCInterface<NSSliderCell>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSActionCell.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
     
-    public readonly partial record struct NSSliderCell
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSliderCell.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSliderCell.ObjCInterface<TInstanceType>
     {
         public double tickMarkValueAtIndex(long index) => throw new NotImplementedException();
         
@@ -111,7 +120,7 @@ public static unsafe partial class AppKit
         public void setAllowsTickMarkValuesOnly([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool allowsTickMarkValuesOnly) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSliderCell
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSliderCell.ObjCInterface<TInstanceType>
     {
         public void setTitleCell(AppKit.NSCell cell) => throw new NotImplementedException();
         

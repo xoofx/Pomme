@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTableHeaderView(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSViewToolTipOwner
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTableHeaderView.ObjCInterface<TInstanceType>
     {
         public Foundation.NSRect headerRectOfColumn(long column) => throw new NotImplementedException();
         
@@ -27,5 +27,12 @@ public static unsafe partial class AppKit
         public double draggedDistance() => throw new NotImplementedException();
         
         public long resizedColumn() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTableHeaderView(nint Handle) : AppKit.NSTableHeaderView.ObjCInterface<NSTableHeaderView>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType>, AppKit.INSViewToolTipOwner<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

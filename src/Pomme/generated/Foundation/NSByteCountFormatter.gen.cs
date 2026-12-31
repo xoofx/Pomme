@@ -79,7 +79,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSByteCountFormatterCountStyle NSByteCountFormatterCountStyleBinary = NSByteCountFormatterCountStyle.NSByteCountFormatterCountStyleBinary;
     
-    public readonly partial record struct NSByteCountFormatter(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSByteCountFormatter.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSString stringFromByteCountCountStyle(long byteCount, Foundation.NSByteCountFormatterCountStyle countStyle) => throw new NotImplementedException();
         
@@ -132,5 +132,12 @@ public static unsafe partial class Foundation
         public Foundation.NSFormattingContext formattingContext() => throw new NotImplementedException();
         
         public void setFormattingContext(Foundation.NSFormattingContext formattingContext) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSByteCountFormatter(nint Handle) : Foundation.NSByteCountFormatter.ObjCInterface<NSByteCountFormatter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSFormatter.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

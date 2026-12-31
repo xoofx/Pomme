@@ -90,14 +90,16 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSColorPanelOptions NSColorPanelAllModesMask = NSColorPanelOptions.NSColorPanelAllModesMask;
     
-    public interface INSColorChanging : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSColorChanging(nint Handle) : ObjCRuntime.IObjCObject, INSColorChanging<ObjCObject_NSColorChanging>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSColorChanging<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        void changeColor(AppKit.NSColorPanel sender);
+        public void changeColor(AppKit.NSColorPanel sender) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSColorPanel(nint Handle) : ObjCRuntime.IObjCObject
+    public interface INSColorChanging<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSColorChanging<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSColorPanel.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static bool dragColorWithEventFromView(AppKit.NSColor color, AppKit.NSEvent @event, AppKit.NSView sourceView) => throw new NotImplementedException();
@@ -144,12 +146,19 @@ public static unsafe partial class AppKit
         public double alpha() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSApplication
+    public readonly partial record struct NSColorPanel(nint Handle) : AppKit.NSColorPanel.ObjCInterface<NSColorPanel>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSPanel.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         public void orderFrontColorPanel(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public void changeColor(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
     }

@@ -12,16 +12,23 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSCustomImageRep(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCustomImageRep.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSCustomImageRep initWithSizeFlippedDrawingHandler(Foundation.NSSize size, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool drawingHandlerShouldBeCalledWithFlippedContext, nint drawingHandler) => throw new NotImplementedException();
+        public Darwin.instancetype initWithSizeFlippedDrawingHandler(Foundation.NSSize size, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool drawingHandlerShouldBeCalledWithFlippedContext, nint drawingHandler) => throw new NotImplementedException();
         
-        public AppKit.NSCustomImageRep initWithDrawSelectorDelegate(ObjCRuntime.ObjCSelector selector, ObjCRuntime.ObjCObject @delegate) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDrawSelectorDelegate(ObjCRuntime.ObjCSelector selector, ObjCRuntime.ObjCObject @delegate) => throw new NotImplementedException();
         
         public nint drawingHandler() => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCSelector drawSelector() => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject @delegate() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSCustomImageRep(nint Handle) : AppKit.NSCustomImageRep.ObjCInterface<NSCustomImageRep>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSImageRep.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

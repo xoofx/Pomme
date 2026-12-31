@@ -30,27 +30,27 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSBinarySearchingOptions NSBinarySearchingInsertionIndex = NSBinarySearchingOptions.NSBinarySearchingInsertionIndex;
     
-    public readonly partial record struct NSArray(nint Handle) : ObjCRuntime.IObjCObject
+    extension<ObjectType>(Foundation.NSArray<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public Foundation.NSArray<ObjectType> As<ObjectType>() where ObjectType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSArray<ObjectType>(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSMutableCopying, Foundation.INSSecureCoding, Foundation.INSFastEnumeration where ObjectType : unmanaged
-    {
-        public static implicit operator Foundation.NSArray (Foundation.NSArray<ObjectType> from) => new (from.Handle);
-        
         public ObjectType objectAtIndex(ulong index) => throw new NotImplementedException();
         
-        public Foundation.NSArray<ObjectType> init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSArray<ObjectType> initWithObjectsCount(ObjectType* objects, ulong cnt) => throw new NotImplementedException();
+        public Darwin.instancetype initWithObjectsCount(ObjectType* objects, ulong cnt) => throw new NotImplementedException();
         
-        public Foundation.NSArray<ObjectType> initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public ulong count() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSArray<ObjectType>
+    public readonly partial record struct NSArray<ObjectType>(nint Handle) : Foundation.NSArray.ObjCInterface<NSArray> where ObjectType : unmanaged, ObjCRuntime.IObjCObject
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSMutableCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSFastEnumeration<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<ObjectType>(Foundation.NSArray<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public Foundation.NSArray<ObjectType> arrayByAddingObject(ObjectType anObject) => throw new NotImplementedException();
         
@@ -136,30 +136,30 @@ public static unsafe partial class Foundation
         public Foundation.NSData sortedArrayHint() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSArray<ObjectType>
+    extension<ObjectType>(Foundation.NSArray<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public static Foundation.NSArray<ObjectType> array() => throw new NotImplementedException();
+        public static Darwin.instancetype array() => throw new NotImplementedException();
         
-        public static Foundation.NSArray<ObjectType> arrayWithObject(ObjectType anObject) => throw new NotImplementedException();
+        public static Darwin.instancetype arrayWithObject(ObjectType anObject) => throw new NotImplementedException();
         
-        public static Foundation.NSArray<ObjectType> arrayWithObjectsCount(ObjectType* objects, ulong cnt) => throw new NotImplementedException();
+        public static Darwin.instancetype arrayWithObjectsCount(ObjectType* objects, ulong cnt) => throw new NotImplementedException();
         
-        public static Foundation.NSArray<ObjectType> arrayWithObjects(ObjectType firstObj) => throw new NotImplementedException();
+        public static Darwin.instancetype arrayWithObjects(ObjectType firstObj) => throw new NotImplementedException();
         
-        public static Foundation.NSArray<ObjectType> arrayWithArray(Foundation.NSArray<ObjectType> array) => throw new NotImplementedException();
+        public static Darwin.instancetype arrayWithArray(Foundation.NSArray<ObjectType> array) => throw new NotImplementedException();
         
-        public Foundation.NSArray<ObjectType> initWithObjects(ObjectType firstObj) => throw new NotImplementedException();
+        public Darwin.instancetype initWithObjects(ObjectType firstObj) => throw new NotImplementedException();
         
-        public Foundation.NSArray<ObjectType> initWithArray(Foundation.NSArray<ObjectType> array) => throw new NotImplementedException();
+        public Darwin.instancetype initWithArray(Foundation.NSArray<ObjectType> array) => throw new NotImplementedException();
         
-        public Foundation.NSArray<ObjectType> initWithArrayCopyItems(Foundation.NSArray<ObjectType> array, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
+        public Darwin.instancetype initWithArrayCopyItems(Foundation.NSArray<ObjectType> array, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         
         public Foundation.NSArray<ObjectType> initWithContentsOfURLError(Foundation.NSURL url, Foundation.NSError* error) => throw new NotImplementedException();
         
         public static Foundation.NSArray<ObjectType> arrayWithContentsOfURLError(Foundation.NSURL url, Foundation.NSError* error) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSArray<ObjectType>
+    extension<ObjectType>(Foundation.NSArray<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public Foundation.NSOrderedCollectionDifference<ObjectType> differenceFromArrayWithOptionsUsingEquivalenceTest(Foundation.NSArray<ObjectType> other, Foundation.NSOrderedCollectionDifferenceCalculationOptions options, nint block) => throw new NotImplementedException();
         
@@ -170,7 +170,7 @@ public static unsafe partial class Foundation
         public Foundation.NSArray<ObjectType> arrayByApplyingDifference(Foundation.NSOrderedCollectionDifference<ObjectType> difference) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSArray<ObjectType>
+    extension<ObjectType>(Foundation.NSArray<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public void getObjects(ObjectType* objects) => throw new NotImplementedException();
         
@@ -189,15 +189,8 @@ public static unsafe partial class Foundation
         public bool writeToURLAtomically(Foundation.NSURL url, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool atomically) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableArray(nint Handle) : ObjCRuntime.IObjCObject
+    extension<ObjectType>(Foundation.NSMutableArray<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public Foundation.NSMutableArray<ObjectType> As<ObjectType>() where ObjectType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSMutableArray<ObjectType>(nint Handle) : ObjCRuntime.IObjCObject where ObjectType : unmanaged
-    {
-        public static implicit operator Foundation.NSMutableArray (Foundation.NSMutableArray<ObjectType> from) => new (from.Handle);
-        
         public void addObject(ObjectType anObject) => throw new NotImplementedException();
         
         public void insertObjectAtIndex(ObjectType anObject, ulong index) => throw new NotImplementedException();
@@ -208,14 +201,21 @@ public static unsafe partial class Foundation
         
         public void replaceObjectAtIndexWithObject(ulong index, ObjectType anObject) => throw new NotImplementedException();
         
-        public Foundation.NSMutableArray<ObjectType> init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSMutableArray<ObjectType> initWithCapacity(ulong numItems) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCapacity(ulong numItems) => throw new NotImplementedException();
         
-        public Foundation.NSMutableArray<ObjectType> initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableArray<ObjectType>
+    public readonly partial record struct NSMutableArray<ObjectType>(nint Handle) : Foundation.NSMutableArray.ObjCInterface<NSMutableArray> where ObjectType : unmanaged, ObjCRuntime.IObjCObject
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSArray.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<ObjectType>(Foundation.NSMutableArray<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public void addObjectsFromArray(Foundation.NSArray<ObjectType> otherArray) => throw new NotImplementedException();
         
@@ -260,9 +260,9 @@ public static unsafe partial class Foundation
         public void sortWithOptionsUsingComparator(Foundation.NSSortOptions opts, Foundation.NSComparator cmptr) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableArray<ObjectType>
+    extension<ObjectType>(Foundation.NSMutableArray<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public static Foundation.NSMutableArray<ObjectType> arrayWithCapacity(ulong numItems) => throw new NotImplementedException();
+        public static Darwin.instancetype arrayWithCapacity(ulong numItems) => throw new NotImplementedException();
         
         public static Foundation.NSMutableArray<ObjectType> arrayWithContentsOfFile(Foundation.NSString path) => throw new NotImplementedException();
         
@@ -273,7 +273,7 @@ public static unsafe partial class Foundation
         public Foundation.NSMutableArray<ObjectType> initWithContentsOfURL(Foundation.NSURL url) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableArray<ObjectType>
+    extension<ObjectType>(Foundation.NSMutableArray<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public void applyDifference(Foundation.NSOrderedCollectionDifference<ObjectType> difference) => throw new NotImplementedException();
     }

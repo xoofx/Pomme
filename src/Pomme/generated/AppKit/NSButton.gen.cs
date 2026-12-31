@@ -12,17 +12,17 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSButton(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSUserInterfaceValidations, AppKit.INSAccessibilityButton, AppKit.INSUserInterfaceCompression
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSButton.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSButton buttonWithTitleImageTargetAction(Foundation.NSString title, AppKit.NSImage image, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static Darwin.instancetype buttonWithTitleImageTargetAction(Foundation.NSString title, AppKit.NSImage image, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
-        public static AppKit.NSButton buttonWithTitleTargetAction(Foundation.NSString title, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static Darwin.instancetype buttonWithTitleTargetAction(Foundation.NSString title, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
-        public static AppKit.NSButton buttonWithImageTargetAction(AppKit.NSImage image, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static Darwin.instancetype buttonWithImageTargetAction(AppKit.NSImage image, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
-        public static AppKit.NSButton checkboxWithTitleTargetAction(Foundation.NSString title, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static Darwin.instancetype checkboxWithTitleTargetAction(Foundation.NSString title, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
-        public static AppKit.NSButton radioButtonWithTitleTargetAction(Foundation.NSString title, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static Darwin.instancetype radioButtonWithTitleTargetAction(Foundation.NSString title, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
         public void setButtonType(AppKit.NSButtonType type) => throw new NotImplementedException();
         
@@ -147,7 +147,14 @@ public static unsafe partial class AppKit
         public AppKit.NSUserInterfaceCompressionOptions activeCompressionOptions() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSButton
+    public readonly partial record struct NSButton(nint Handle) : AppKit.NSButton.ObjCInterface<NSButton>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSControl.ObjCInterface<TInstanceType>, AppKit.INSUserInterfaceValidations<TInstanceType>, AppKit.INSAccessibilityButton<TInstanceType>, AppKit.INSUserInterfaceCompression<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSButton.ObjCInterface<TInstanceType>
     {
         public void setTitleWithMnemonic(Foundation.NSString stringWithAmpersand) => throw new NotImplementedException();
     }

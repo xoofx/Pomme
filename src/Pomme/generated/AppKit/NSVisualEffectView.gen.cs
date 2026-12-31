@@ -117,7 +117,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSVisualEffectState NSVisualEffectStateInactive = NSVisualEffectState.NSVisualEffectStateInactive;
     
-    public readonly partial record struct NSVisualEffectView(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSVisualEffectView.ObjCInterface<TInstanceType>
     {
         public void viewDidMoveToWindow() => throw new NotImplementedException();
         
@@ -145,5 +145,12 @@ public static unsafe partial class AppKit
         public bool isEmphasized() => throw new NotImplementedException();
         
         public void setEmphasized([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool emphasized) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSVisualEffectView(nint Handle) : AppKit.NSVisualEffectView.ObjCInterface<NSVisualEffectView>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

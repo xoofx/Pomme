@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSPortCoder(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSPortCoder.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isBycopy() => throw new NotImplementedException();
@@ -33,7 +33,14 @@ public static unsafe partial class Foundation
         public void dispatch() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    public readonly partial record struct NSPortCoder(nint Handle) : Foundation.NSPortCoder.ObjCInterface<NSPortCoder>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSCoder.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject replacementObjectForPortCoder(Foundation.NSPortCoder coder) => throw new NotImplementedException();
         

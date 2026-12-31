@@ -12,14 +12,14 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSApplication
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray<AppKit.NSDocument> orderedDocuments() => throw new NotImplementedException();
         
         public Foundation.NSArray<AppKit.NSWindow> orderedWindows() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool applicationDelegateHandlesKey(AppKit.NSApplication sender, Foundation.NSString key) => throw new NotImplementedException();

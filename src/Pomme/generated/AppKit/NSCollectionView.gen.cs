@@ -90,20 +90,22 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSCollectionViewScrollPosition NSCollectionViewScrollPositionNearestVerticalEdge = NSCollectionViewScrollPosition.NSCollectionViewScrollPositionNearestVerticalEdge;
     
-    public interface INSCollectionViewElement : ObjCRuntime.INSObject, AppKit.INSUserInterfaceItemIdentification
+    public readonly partial record struct ObjCObject_NSCollectionViewElement(nint Handle) : ObjCRuntime.IObjCObject, INSCollectionViewElement<ObjCObject_NSCollectionViewElement>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSCollectionViewElement<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void prepareForReuse() => throw new NotImplementedException();
         
-        void prepareForReuse();
+        public void applyLayoutAttributes(AppKit.NSCollectionViewLayoutAttributes layoutAttributes) => throw new NotImplementedException();
         
-        void applyLayoutAttributes(AppKit.NSCollectionViewLayoutAttributes layoutAttributes);
+        public void willTransitionFromLayoutToLayout(AppKit.NSCollectionViewLayout oldLayout, AppKit.NSCollectionViewLayout newLayout) => throw new NotImplementedException();
         
-        void willTransitionFromLayoutToLayout(AppKit.NSCollectionViewLayout oldLayout, AppKit.NSCollectionViewLayout newLayout);
+        public void didTransitionFromLayoutToLayout(AppKit.NSCollectionViewLayout oldLayout, AppKit.NSCollectionViewLayout newLayout) => throw new NotImplementedException();
         
-        void didTransitionFromLayoutToLayout(AppKit.NSCollectionViewLayout oldLayout, AppKit.NSCollectionViewLayout newLayout);
-        
-        AppKit.NSCollectionViewLayoutAttributes preferredLayoutAttributesFittingAttributes(AppKit.NSCollectionViewLayoutAttributes layoutAttributes);
+        public AppKit.NSCollectionViewLayoutAttributes preferredLayoutAttributesFittingAttributes(AppKit.NSCollectionViewLayoutAttributes layoutAttributes) => throw new NotImplementedException();
     }
+    
+    public interface INSCollectionViewElement<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType>, AppKit.INSUserInterfaceItemIdentification<TInstanceType> where TInstanceType : INSCollectionViewElement<TInstanceType>;
     
     public readonly partial record struct NSCollectionViewSupplementaryElementKind(nint Handle) : ObjCRuntime.IObjCObject
     {
@@ -112,7 +114,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSCollectionViewSupplementaryElementKind (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSCollectionView(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSDraggingSource, AppKit.INSDraggingDestination
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionView.ObjCInterface<TInstanceType>
     {
         public void reloadData() => throw new NotImplementedException();
         
@@ -158,9 +160,9 @@ public static unsafe partial class AppKit
         
         public Foundation.NSIndexPath indexPathForItemAtPoint(Foundation.NSPoint point) => throw new NotImplementedException();
         
-        public AppKit.INSCollectionViewElement.ObjCObject supplementaryViewForElementKindAtIndexPath(AppKit.NSCollectionViewSupplementaryElementKind elementKind, Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSCollectionViewElement supplementaryViewForElementKindAtIndexPath(AppKit.NSCollectionViewSupplementaryElementKind elementKind, Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
         
-        public Foundation.NSArray<AppKit.INSCollectionViewElement.ObjCObject> visibleSupplementaryViewsOfKind(AppKit.NSCollectionViewSupplementaryElementKind elementKind) => throw new NotImplementedException();
+        public Foundation.NSArray<AppKit.ObjCObject_NSCollectionViewElement> visibleSupplementaryViewsOfKind(AppKit.NSCollectionViewSupplementaryElementKind elementKind) => throw new NotImplementedException();
         
         public Foundation.NSSet<Foundation.NSIndexPath> indexPathsForVisibleSupplementaryElementsOfKind(AppKit.NSCollectionViewSupplementaryElementKind elementKind) => throw new NotImplementedException();
         
@@ -192,21 +194,21 @@ public static unsafe partial class AppKit
         
         public AppKit.NSImage draggingImageForItemsAtIndexesWithEventOffset(Foundation.NSIndexSet indexes, AppKit.NSEvent @event, Foundation.NSPointPointer dragImageOffset) => throw new NotImplementedException();
         
-        public AppKit.INSCollectionViewDataSource.ObjCObject dataSource() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSCollectionViewDataSource dataSource() => throw new NotImplementedException();
         
-        public void setDataSource(AppKit.INSCollectionViewDataSource.ObjCObject dataSource) => throw new NotImplementedException();
+        public void setDataSource(AppKit.ObjCObject_NSCollectionViewDataSource dataSource) => throw new NotImplementedException();
         
-        public AppKit.INSCollectionViewPrefetching.ObjCObject prefetchDataSource() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSCollectionViewPrefetching prefetchDataSource() => throw new NotImplementedException();
         
-        public void setPrefetchDataSource(AppKit.INSCollectionViewPrefetching.ObjCObject prefetchDataSource) => throw new NotImplementedException();
+        public void setPrefetchDataSource(AppKit.ObjCObject_NSCollectionViewPrefetching prefetchDataSource) => throw new NotImplementedException();
         
         public Foundation.NSArray<ObjCRuntime.ObjCObject> content() => throw new NotImplementedException();
         
         public void setContent(Foundation.NSArray<ObjCRuntime.ObjCObject> content) => throw new NotImplementedException();
         
-        public AppKit.INSCollectionViewDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSCollectionViewDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSCollectionViewDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSCollectionViewDelegate @delegate) => throw new NotImplementedException();
         
         public AppKit.NSView backgroundView() => throw new NotImplementedException();
         
@@ -254,7 +256,14 @@ public static unsafe partial class AppKit
         public void setSelectionIndexPaths(Foundation.NSSet<Foundation.NSIndexPath> selectionIndexPaths) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCollectionViewItem(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, AppKit.INSCollectionViewElement
+    public readonly partial record struct NSCollectionView(nint Handle) : AppKit.NSCollectionView.ObjCInterface<NSCollectionView>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType>, AppKit.INSDraggingSource<TInstanceType>, AppKit.INSDraggingDestination<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionViewItem.ObjCInterface<TInstanceType>
     {
         public AppKit.NSCollectionView collectionView() => throw new NotImplementedException();
         
@@ -278,107 +287,122 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<AppKit.NSDraggingImageComponent> draggingImageComponents() => throw new NotImplementedException();
     }
     
-    public interface INSCollectionViewDataSource : ObjCRuntime.INSObject
+    public readonly partial record struct NSCollectionViewItem(nint Handle) : AppKit.NSCollectionViewItem.ObjCInterface<NSCollectionViewItem>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        long collectionViewNumberOfItemsInSection(AppKit.NSCollectionView collectionView, long section);
-        
-        AppKit.NSCollectionViewItem collectionViewItemForRepresentedObjectAtIndexPath(AppKit.NSCollectionView collectionView, Foundation.NSIndexPath indexPath);
-        
-        long numberOfSectionsInCollectionView(AppKit.NSCollectionView collectionView);
-        
-        AppKit.NSView collectionViewViewForSupplementaryElementOfKindAtIndexPath(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewSupplementaryElementKind kind, Foundation.NSIndexPath indexPath);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSViewController.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, AppKit.INSCollectionViewElement<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public interface INSCollectionViewPrefetching : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSCollectionViewDataSource(nint Handle) : ObjCRuntime.IObjCObject, INSCollectionViewDataSource<ObjCObject_NSCollectionViewDataSource>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSCollectionViewDataSource<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public long collectionViewNumberOfItemsInSection(AppKit.NSCollectionView collectionView, long section) => throw new NotImplementedException();
         
-        void collectionViewPrefetchItemsAtIndexPaths(AppKit.NSCollectionView collectionView, Foundation.NSArray<Foundation.NSIndexPath> indexPaths);
+        public AppKit.NSCollectionViewItem collectionViewItemForRepresentedObjectAtIndexPath(AppKit.NSCollectionView collectionView, Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
         
-        void collectionViewCancelPrefetchingForItemsAtIndexPaths(AppKit.NSCollectionView collectionView, Foundation.NSArray<Foundation.NSIndexPath> indexPaths);
+        public long numberOfSectionsInCollectionView(AppKit.NSCollectionView collectionView) => throw new NotImplementedException();
+        
+        public AppKit.NSView collectionViewViewForSupplementaryElementOfKindAtIndexPath(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewSupplementaryElementKind kind, Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
     }
     
-    public interface INSCollectionViewDelegate : ObjCRuntime.INSObject
+    public interface INSCollectionViewDataSource<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSCollectionViewDataSource<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSCollectionViewPrefetching(nint Handle) : ObjCRuntime.IObjCObject, INSCollectionViewPrefetching<ObjCObject_NSCollectionViewPrefetching>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSCollectionViewPrefetching<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void collectionViewPrefetchItemsAtIndexPaths(AppKit.NSCollectionView collectionView, Foundation.NSArray<Foundation.NSIndexPath> indexPaths) => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool collectionViewCanDragItemsAtIndexPathsWithEvent(AppKit.NSCollectionView collectionView, Foundation.NSSet<Foundation.NSIndexPath> indexPaths, AppKit.NSEvent @event);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool collectionViewCanDragItemsAtIndexesWithEvent(AppKit.NSCollectionView collectionView, Foundation.NSIndexSet indexes, AppKit.NSEvent @event);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool collectionViewWriteItemsAtIndexPathsToPasteboard(AppKit.NSCollectionView collectionView, Foundation.NSSet<Foundation.NSIndexPath> indexPaths, AppKit.NSPasteboard pasteboard);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool collectionViewWriteItemsAtIndexesToPasteboard(AppKit.NSCollectionView collectionView, Foundation.NSIndexSet indexes, AppKit.NSPasteboard pasteboard);
-        
-        Foundation.NSArray<Foundation.NSString> collectionViewNamesOfPromisedFilesDroppedAtDestinationForDraggedItemsAtIndexPaths(AppKit.NSCollectionView collectionView, Foundation.NSURL dropURL, Foundation.NSSet<Foundation.NSIndexPath> indexPaths);
-        
-        Foundation.NSArray<Foundation.NSString> collectionViewNamesOfPromisedFilesDroppedAtDestinationForDraggedItemsAtIndexes(AppKit.NSCollectionView collectionView, Foundation.NSURL dropURL, Foundation.NSIndexSet indexes);
-        
-        AppKit.NSImage collectionViewDraggingImageForItemsAtIndexPathsWithEventOffset(AppKit.NSCollectionView collectionView, Foundation.NSSet<Foundation.NSIndexPath> indexPaths, AppKit.NSEvent @event, Foundation.NSPointPointer dragImageOffset);
-        
-        AppKit.NSImage collectionViewDraggingImageForItemsAtIndexesWithEventOffset(AppKit.NSCollectionView collectionView, Foundation.NSIndexSet indexes, AppKit.NSEvent @event, Foundation.NSPointPointer dragImageOffset);
-        
-        AppKit.NSDragOperation collectionViewValidateDropProposedIndexPathDropOperation(AppKit.NSCollectionView collectionView, AppKit.INSDraggingInfo.ObjCObject draggingInfo, Foundation.NSIndexPath* proposedDropIndexPath, AppKit.NSCollectionViewDropOperation* proposedDropOperation);
-        
-        AppKit.NSDragOperation collectionViewValidateDropProposedIndexDropOperation(AppKit.NSCollectionView collectionView, AppKit.INSDraggingInfo.ObjCObject draggingInfo, long* proposedDropIndex, AppKit.NSCollectionViewDropOperation* proposedDropOperation);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool collectionViewAcceptDropIndexPathDropOperation(AppKit.NSCollectionView collectionView, AppKit.INSDraggingInfo.ObjCObject draggingInfo, Foundation.NSIndexPath indexPath, AppKit.NSCollectionViewDropOperation dropOperation);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool collectionViewAcceptDropIndexDropOperation(AppKit.NSCollectionView collectionView, AppKit.INSDraggingInfo.ObjCObject draggingInfo, long index, AppKit.NSCollectionViewDropOperation dropOperation);
-        
-        AppKit.INSPasteboardWriting.ObjCObject collectionViewPasteboardWriterForItemAtIndexPath(AppKit.NSCollectionView collectionView, Foundation.NSIndexPath indexPath);
-        
-        AppKit.INSPasteboardWriting.ObjCObject collectionViewPasteboardWriterForItemAtIndex(AppKit.NSCollectionView collectionView, ulong index);
-        
-        void collectionViewDraggingSessionWillBeginAtPointForItemsAtIndexPaths(AppKit.NSCollectionView collectionView, AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint, Foundation.NSSet<Foundation.NSIndexPath> indexPaths);
-        
-        void collectionViewDraggingSessionWillBeginAtPointForItemsAtIndexes(AppKit.NSCollectionView collectionView, AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint, Foundation.NSIndexSet indexes);
-        
-        void collectionViewDraggingSessionEndedAtPointDragOperation(AppKit.NSCollectionView collectionView, AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint, AppKit.NSDragOperation operation);
-        
-        void collectionViewUpdateDraggingItemsForDrag(AppKit.NSCollectionView collectionView, AppKit.INSDraggingInfo.ObjCObject draggingInfo);
-        
-        Foundation.NSSet<Foundation.NSIndexPath> collectionViewShouldChangeItemsAtIndexPathsToHighlightState(AppKit.NSCollectionView collectionView, Foundation.NSSet<Foundation.NSIndexPath> indexPaths, AppKit.NSCollectionViewItemHighlightState highlightState);
-        
-        void collectionViewDidChangeItemsAtIndexPathsToHighlightState(AppKit.NSCollectionView collectionView, Foundation.NSSet<Foundation.NSIndexPath> indexPaths, AppKit.NSCollectionViewItemHighlightState highlightState);
-        
-        Foundation.NSSet<Foundation.NSIndexPath> collectionViewShouldSelectItemsAtIndexPaths(AppKit.NSCollectionView collectionView, Foundation.NSSet<Foundation.NSIndexPath> indexPaths);
-        
-        Foundation.NSSet<Foundation.NSIndexPath> collectionViewShouldDeselectItemsAtIndexPaths(AppKit.NSCollectionView collectionView, Foundation.NSSet<Foundation.NSIndexPath> indexPaths);
-        
-        void collectionViewDidSelectItemsAtIndexPaths(AppKit.NSCollectionView collectionView, Foundation.NSSet<Foundation.NSIndexPath> indexPaths);
-        
-        void collectionViewDidDeselectItemsAtIndexPaths(AppKit.NSCollectionView collectionView, Foundation.NSSet<Foundation.NSIndexPath> indexPaths);
-        
-        void collectionViewWillDisplayItemForRepresentedObjectAtIndexPath(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewItem item, Foundation.NSIndexPath indexPath);
-        
-        void collectionViewWillDisplaySupplementaryViewForElementKindAtIndexPath(AppKit.NSCollectionView collectionView, AppKit.NSView view, AppKit.NSCollectionViewSupplementaryElementKind elementKind, Foundation.NSIndexPath indexPath);
-        
-        void collectionViewDidEndDisplayingItemForRepresentedObjectAtIndexPath(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewItem item, Foundation.NSIndexPath indexPath);
-        
-        void collectionViewDidEndDisplayingSupplementaryViewForElementOfKindAtIndexPath(AppKit.NSCollectionView collectionView, AppKit.NSView view, AppKit.NSCollectionViewSupplementaryElementKind elementKind, Foundation.NSIndexPath indexPath);
-        
-        AppKit.NSCollectionViewTransitionLayout collectionViewTransitionLayoutForOldLayoutNewLayout(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewLayout fromLayout, AppKit.NSCollectionViewLayout toLayout);
+        public void collectionViewCancelPrefetchingForItemsAtIndexPaths(AppKit.NSCollectionView collectionView, Foundation.NSArray<Foundation.NSIndexPath> indexPaths) => throw new NotImplementedException();
     }
     
-    public interface INSCollectionViewSectionHeaderView : AppKit.INSCollectionViewElement
+    public interface INSCollectionViewPrefetching<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSCollectionViewPrefetching<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSCollectionViewDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSCollectionViewDelegate<ObjCObject_NSCollectionViewDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSCollectionViewDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool collectionViewCanDragItemsAtIndexPathsWithEvent(AppKit.NSCollectionView collectionView, Foundation.NSSet<Foundation.NSIndexPath> indexPaths, AppKit.NSEvent @event) => throw new NotImplementedException();
         
-        AppKit.NSButton sectionCollapseButton();
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool collectionViewCanDragItemsAtIndexesWithEvent(AppKit.NSCollectionView collectionView, Foundation.NSIndexSet indexes, AppKit.NSEvent @event) => throw new NotImplementedException();
         
-        void setSectionCollapseButton(AppKit.NSButton sectionCollapseButton);
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool collectionViewWriteItemsAtIndexPathsToPasteboard(AppKit.NSCollectionView collectionView, Foundation.NSSet<Foundation.NSIndexPath> indexPaths, AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool collectionViewWriteItemsAtIndexesToPasteboard(AppKit.NSCollectionView collectionView, Foundation.NSIndexSet indexes, AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<Foundation.NSString> collectionViewNamesOfPromisedFilesDroppedAtDestinationForDraggedItemsAtIndexPaths(AppKit.NSCollectionView collectionView, Foundation.NSURL dropURL, Foundation.NSSet<Foundation.NSIndexPath> indexPaths) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<Foundation.NSString> collectionViewNamesOfPromisedFilesDroppedAtDestinationForDraggedItemsAtIndexes(AppKit.NSCollectionView collectionView, Foundation.NSURL dropURL, Foundation.NSIndexSet indexes) => throw new NotImplementedException();
+        
+        public AppKit.NSImage collectionViewDraggingImageForItemsAtIndexPathsWithEventOffset(AppKit.NSCollectionView collectionView, Foundation.NSSet<Foundation.NSIndexPath> indexPaths, AppKit.NSEvent @event, Foundation.NSPointPointer dragImageOffset) => throw new NotImplementedException();
+        
+        public AppKit.NSImage collectionViewDraggingImageForItemsAtIndexesWithEventOffset(AppKit.NSCollectionView collectionView, Foundation.NSIndexSet indexes, AppKit.NSEvent @event, Foundation.NSPointPointer dragImageOffset) => throw new NotImplementedException();
+        
+        public AppKit.NSDragOperation collectionViewValidateDropProposedIndexPathDropOperation(AppKit.NSCollectionView collectionView, AppKit.ObjCObject_NSDraggingInfo draggingInfo, Foundation.NSIndexPath* proposedDropIndexPath, AppKit.NSCollectionViewDropOperation* proposedDropOperation) => throw new NotImplementedException();
+        
+        public AppKit.NSDragOperation collectionViewValidateDropProposedIndexDropOperation(AppKit.NSCollectionView collectionView, AppKit.ObjCObject_NSDraggingInfo draggingInfo, long* proposedDropIndex, AppKit.NSCollectionViewDropOperation* proposedDropOperation) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool collectionViewAcceptDropIndexPathDropOperation(AppKit.NSCollectionView collectionView, AppKit.ObjCObject_NSDraggingInfo draggingInfo, Foundation.NSIndexPath indexPath, AppKit.NSCollectionViewDropOperation dropOperation) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool collectionViewAcceptDropIndexDropOperation(AppKit.NSCollectionView collectionView, AppKit.ObjCObject_NSDraggingInfo draggingInfo, long index, AppKit.NSCollectionViewDropOperation dropOperation) => throw new NotImplementedException();
+        
+        public AppKit.ObjCObject_NSPasteboardWriting collectionViewPasteboardWriterForItemAtIndexPath(AppKit.NSCollectionView collectionView, Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
+        
+        public AppKit.ObjCObject_NSPasteboardWriting collectionViewPasteboardWriterForItemAtIndex(AppKit.NSCollectionView collectionView, ulong index) => throw new NotImplementedException();
+        
+        public void collectionViewDraggingSessionWillBeginAtPointForItemsAtIndexPaths(AppKit.NSCollectionView collectionView, AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint, Foundation.NSSet<Foundation.NSIndexPath> indexPaths) => throw new NotImplementedException();
+        
+        public void collectionViewDraggingSessionWillBeginAtPointForItemsAtIndexes(AppKit.NSCollectionView collectionView, AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint, Foundation.NSIndexSet indexes) => throw new NotImplementedException();
+        
+        public void collectionViewDraggingSessionEndedAtPointDragOperation(AppKit.NSCollectionView collectionView, AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint, AppKit.NSDragOperation operation) => throw new NotImplementedException();
+        
+        public void collectionViewUpdateDraggingItemsForDrag(AppKit.NSCollectionView collectionView, AppKit.ObjCObject_NSDraggingInfo draggingInfo) => throw new NotImplementedException();
+        
+        public Foundation.NSSet<Foundation.NSIndexPath> collectionViewShouldChangeItemsAtIndexPathsToHighlightState(AppKit.NSCollectionView collectionView, Foundation.NSSet<Foundation.NSIndexPath> indexPaths, AppKit.NSCollectionViewItemHighlightState highlightState) => throw new NotImplementedException();
+        
+        public void collectionViewDidChangeItemsAtIndexPathsToHighlightState(AppKit.NSCollectionView collectionView, Foundation.NSSet<Foundation.NSIndexPath> indexPaths, AppKit.NSCollectionViewItemHighlightState highlightState) => throw new NotImplementedException();
+        
+        public Foundation.NSSet<Foundation.NSIndexPath> collectionViewShouldSelectItemsAtIndexPaths(AppKit.NSCollectionView collectionView, Foundation.NSSet<Foundation.NSIndexPath> indexPaths) => throw new NotImplementedException();
+        
+        public Foundation.NSSet<Foundation.NSIndexPath> collectionViewShouldDeselectItemsAtIndexPaths(AppKit.NSCollectionView collectionView, Foundation.NSSet<Foundation.NSIndexPath> indexPaths) => throw new NotImplementedException();
+        
+        public void collectionViewDidSelectItemsAtIndexPaths(AppKit.NSCollectionView collectionView, Foundation.NSSet<Foundation.NSIndexPath> indexPaths) => throw new NotImplementedException();
+        
+        public void collectionViewDidDeselectItemsAtIndexPaths(AppKit.NSCollectionView collectionView, Foundation.NSSet<Foundation.NSIndexPath> indexPaths) => throw new NotImplementedException();
+        
+        public void collectionViewWillDisplayItemForRepresentedObjectAtIndexPath(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewItem item, Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
+        
+        public void collectionViewWillDisplaySupplementaryViewForElementKindAtIndexPath(AppKit.NSCollectionView collectionView, AppKit.NSView view, AppKit.NSCollectionViewSupplementaryElementKind elementKind, Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
+        
+        public void collectionViewDidEndDisplayingItemForRepresentedObjectAtIndexPath(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewItem item, Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
+        
+        public void collectionViewDidEndDisplayingSupplementaryViewForElementOfKindAtIndexPath(AppKit.NSCollectionView collectionView, AppKit.NSView view, AppKit.NSCollectionViewSupplementaryElementKind elementKind, Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
+        
+        public AppKit.NSCollectionViewTransitionLayout collectionViewTransitionLayoutForOldLayoutNewLayout(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewLayout fromLayout, AppKit.NSCollectionViewLayout toLayout) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSIndexPath
+    public interface INSCollectionViewDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSCollectionViewDelegate<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSCollectionViewSectionHeaderView(nint Handle) : ObjCRuntime.IObjCObject, INSCollectionViewSectionHeaderView<ObjCObject_NSCollectionViewSectionHeaderView>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSCollectionViewSectionHeaderView<TInstanceType>
+    {
+        public AppKit.NSButton sectionCollapseButton() => throw new NotImplementedException();
+        
+        public void setSectionCollapseButton(AppKit.NSButton sectionCollapseButton) => throw new NotImplementedException();
+    }
+    
+    public interface INSCollectionViewSectionHeaderView<out TInstanceType> : AppKit.INSCollectionViewElement<TInstanceType> where TInstanceType : INSCollectionViewSectionHeaderView<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSIndexPath.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSIndexPath indexPathForItemInSection(long item, long section) => throw new NotImplementedException();
         
@@ -387,16 +411,16 @@ public static unsafe partial class AppKit
         public long section() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSet
+    extension<ObjectType>(Foundation.NSSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public static AppKit.NSSet setWithCollectionViewIndexPath(Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
+        public static Darwin.instancetype setWithCollectionViewIndexPath(Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
         
-        public static AppKit.NSSet setWithCollectionViewIndexPaths(Foundation.NSArray<Foundation.NSIndexPath> indexPaths) => throw new NotImplementedException();
+        public static Darwin.instancetype setWithCollectionViewIndexPaths(Foundation.NSArray<Foundation.NSIndexPath> indexPaths) => throw new NotImplementedException();
         
         public void enumerateIndexPathsWithOptionsUsingBlock(Foundation.NSEnumerationOptions opts, nint block) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCollectionView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionView.ObjCInterface<TInstanceType>
     {
         public AppKit.NSCollectionViewItem newItemForRepresentedObject(ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();
         

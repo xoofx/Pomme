@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSOpenGLView(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSOpenGLView.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSOpenGLPixelFormat defaultPixelFormat() => throw new NotImplementedException();
         
-        public AppKit.NSOpenGLView initWithFramePixelFormat(Foundation.NSRect frameRect, AppKit.NSOpenGLPixelFormat format) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFramePixelFormat(Foundation.NSRect frameRect, AppKit.NSOpenGLPixelFormat format) => throw new NotImplementedException();
         
         public void clearGLContext() => throw new NotImplementedException();
         
@@ -45,7 +45,14 @@ public static unsafe partial class AppKit
         public void setWantsExtendedDynamicRangeOpenGLSurface([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool wantsExtendedDynamicRangeOpenGLSurface) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    public readonly partial record struct NSOpenGLView(nint Handle) : AppKit.NSOpenGLView.ObjCInterface<NSOpenGLView>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool wantsBestResolutionOpenGLSurface() => throw new NotImplementedException();
@@ -53,7 +60,7 @@ public static unsafe partial class AppKit
         public void setWantsBestResolutionOpenGLSurface([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool wantsBestResolutionOpenGLSurface) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool wantsExtendedDynamicRangeOpenGLSurface() => throw new NotImplementedException();

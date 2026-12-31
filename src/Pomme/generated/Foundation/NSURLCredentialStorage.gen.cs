@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSURLCredentialStorage(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLCredentialStorage.ObjCInterface<TInstanceType>
     {
         public Foundation.NSDictionary<Foundation.NSString, Foundation.NSURLCredential> credentialsForProtectionSpace(Foundation.NSURLProtectionSpace space) => throw new NotImplementedException();
         
@@ -31,7 +31,14 @@ public static unsafe partial class Foundation
         public Foundation.NSDictionary<Foundation.NSURLProtectionSpace, Foundation.NSDictionary<Foundation.NSString, Foundation.NSURLCredential>> allCredentials() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLCredentialStorage
+    public readonly partial record struct NSURLCredentialStorage(nint Handle) : Foundation.NSURLCredentialStorage.ObjCInterface<NSURLCredentialStorage>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLCredentialStorage.ObjCInterface<TInstanceType>
     {
         public void getCredentialsForProtectionSpaceTaskCompletionHandler(Foundation.NSURLProtectionSpace protectionSpace, Foundation.NSURLSessionTask task, nint completionHandler) => throw new NotImplementedException();
         

@@ -102,11 +102,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSOpenGLContextParameter NSOpenGLContextParameterSurfaceSurfaceVolatile = NSOpenGLContextParameter.NSOpenGLContextParameterSurfaceSurfaceVolatile;
     
-    public readonly partial record struct NSOpenGLPixelFormat(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSOpenGLPixelFormat.ObjCInterface<TInstanceType>
     {
         public AppKit.NSOpenGLPixelFormat initWithCGLPixelFormatObj(OpenGL.CGLPixelFormatObj format) => throw new NotImplementedException();
         
-        public AppKit.NSOpenGLPixelFormat initWithAttributes(AppKit.NSOpenGLPixelFormatAttribute* attribs) => throw new NotImplementedException();
+        public Darwin.instancetype initWithAttributes(AppKit.NSOpenGLPixelFormatAttribute* attribs) => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject initWithData(Foundation.NSData attribs) => throw new NotImplementedException();
         
@@ -121,6 +121,13 @@ public static unsafe partial class AppKit
         public OpenGL._CGLPixelFormatObject CGLPixelFormatObj() => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSOpenGLPixelFormat(nint Handle) : AppKit.NSOpenGLPixelFormat.ObjCInterface<NSOpenGLPixelFormat>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public partial record struct NSOpenGLPixelFormatAttribute(uint Value)
     {
         public static implicit operator uint (NSOpenGLPixelFormatAttribute from) => from.Value;
@@ -128,9 +135,9 @@ public static unsafe partial class AppKit
         public static implicit operator NSOpenGLPixelFormatAttribute (uint from) => new (from);
     }
     
-    public readonly partial record struct NSOpenGLPixelBuffer(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSOpenGLPixelBuffer.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSOpenGLPixelBuffer initWithTextureTargetTextureInternalFormatTextureMaxMipMapLevelPixelsWidePixelsHigh(OpenGL.GLenum target, OpenGL.GLenum format, OpenGL.GLint maxLevel, OpenGL.GLsizei pixelsWide, OpenGL.GLsizei pixelsHigh) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTextureTargetTextureInternalFormatTextureMaxMipMapLevelPixelsWidePixelsHigh(OpenGL.GLenum target, OpenGL.GLenum format, OpenGL.GLint maxLevel, OpenGL.GLsizei pixelsWide, OpenGL.GLsizei pixelsHigh) => throw new NotImplementedException();
         
         public AppKit.NSOpenGLPixelBuffer initWithCGLPBufferObj(OpenGL.CGLPBufferObj pbuffer) => throw new NotImplementedException();
         
@@ -147,9 +154,16 @@ public static unsafe partial class AppKit
         public OpenGL.GLint textureMaxMipMapLevel() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSOpenGLContext(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSLocking
+    public readonly partial record struct NSOpenGLPixelBuffer(nint Handle) : AppKit.NSOpenGLPixelBuffer.ObjCInterface<NSOpenGLPixelBuffer>
     {
-        public AppKit.NSOpenGLContext initWithFormatShareContext(AppKit.NSOpenGLPixelFormat format, AppKit.NSOpenGLContext share) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSOpenGLContext.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithFormatShareContext(AppKit.NSOpenGLPixelFormat format, AppKit.NSOpenGLContext share) => throw new NotImplementedException();
         
         public AppKit.NSOpenGLContext initWithCGLContextObj(OpenGL.CGLContextObj context) => throw new NotImplementedException();
         
@@ -190,7 +204,14 @@ public static unsafe partial class AppKit
         public OpenGL._CGLContextObject CGLContextObj() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSOpenGLContext
+    public readonly partial record struct NSOpenGLContext(nint Handle) : AppKit.NSOpenGLContext.ObjCInterface<NSOpenGLContext>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSLocking<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSOpenGLContext.ObjCInterface<TInstanceType>
     {
         public void setPixelBufferCubeMapFaceMipMapLevelCurrentVirtualScreen(AppKit.NSOpenGLPixelBuffer pixelBuffer, OpenGL.GLenum face, OpenGL.GLint level, OpenGL.GLint screen) => throw new NotImplementedException();
         

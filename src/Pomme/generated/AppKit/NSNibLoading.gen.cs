@@ -12,20 +12,20 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSBundle
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSBundle.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool loadNibNamedOwnerTopLevelObjects(AppKit.NSNibName nibName, ObjCRuntime.ObjCObject owner, Foundation.NSArray* topLevelObjects) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public void awakeFromNib() => throw new NotImplementedException();
         
         public void prepareForInterfaceBuilder() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSBundle
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSBundle.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static bool loadNibFileExternalNameTableWithZoneStatic(Foundation.NSString fileName, Foundation.NSDictionary context, ObjCRuntime.NSZone zone) => throw new NotImplementedException();

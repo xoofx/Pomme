@@ -12,23 +12,23 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSSortDescriptor(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSSortDescriptor.ObjCInterface<TInstanceType>
     {
-        public static Foundation.NSSortDescriptor sortDescriptorWithKeyAscending(Foundation.NSString key, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool ascending) => throw new NotImplementedException();
+        public static Darwin.instancetype sortDescriptorWithKeyAscending(Foundation.NSString key, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool ascending) => throw new NotImplementedException();
         
-        public static Foundation.NSSortDescriptor sortDescriptorWithKeyAscendingSelector(Foundation.NSString key, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool ascending, ObjCRuntime.ObjCSelector selector) => throw new NotImplementedException();
+        public static Darwin.instancetype sortDescriptorWithKeyAscendingSelector(Foundation.NSString key, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool ascending, ObjCRuntime.ObjCSelector selector) => throw new NotImplementedException();
         
-        public Foundation.NSSortDescriptor initWithKeyAscending(Foundation.NSString key, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool ascending) => throw new NotImplementedException();
+        public Darwin.instancetype initWithKeyAscending(Foundation.NSString key, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool ascending) => throw new NotImplementedException();
         
-        public Foundation.NSSortDescriptor initWithKeyAscendingSelector(Foundation.NSString key, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool ascending, ObjCRuntime.ObjCSelector selector) => throw new NotImplementedException();
+        public Darwin.instancetype initWithKeyAscendingSelector(Foundation.NSString key, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool ascending, ObjCRuntime.ObjCSelector selector) => throw new NotImplementedException();
         
-        public Foundation.NSSortDescriptor initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void allowEvaluation() => throw new NotImplementedException();
         
-        public static Foundation.NSSortDescriptor sortDescriptorWithKeyAscendingComparator(Foundation.NSString key, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool ascending, Foundation.NSComparator cmptr) => throw new NotImplementedException();
+        public static Darwin.instancetype sortDescriptorWithKeyAscendingComparator(Foundation.NSString key, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool ascending, Foundation.NSComparator cmptr) => throw new NotImplementedException();
         
-        public Foundation.NSSortDescriptor initWithKeyAscendingComparator(Foundation.NSString key, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool ascending, Foundation.NSComparator cmptr) => throw new NotImplementedException();
+        public Darwin.instancetype initWithKeyAscendingComparator(Foundation.NSString key, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool ascending, Foundation.NSComparator cmptr) => throw new NotImplementedException();
         
         public Foundation.NSComparisonResult compareObjectToObject(ObjCRuntime.ObjCObject object1, ObjCRuntime.ObjCObject object2) => throw new NotImplementedException();
         
@@ -44,27 +44,34 @@ public static unsafe partial class Foundation
         public ObjCRuntime.ObjCObject reversedSortDescriptor() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSet<ObjectType>
+    public readonly partial record struct NSSortDescriptor(nint Handle) : Foundation.NSSortDescriptor.ObjCInterface<NSSortDescriptor>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<ObjectType>(Foundation.NSSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public Foundation.NSArray<ObjectType> sortedArrayUsingDescriptors(Foundation.NSArray<Foundation.NSSortDescriptor> sortDescriptors) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSArray<ObjectType>
+    extension<ObjectType>(Foundation.NSArray<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public Foundation.NSArray<ObjectType> sortedArrayUsingDescriptors(Foundation.NSArray<Foundation.NSSortDescriptor> sortDescriptors) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableArray<ObjectType>
+    extension<ObjectType>(Foundation.NSMutableArray<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public void sortUsingDescriptors(Foundation.NSArray<Foundation.NSSortDescriptor> sortDescriptors) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSOrderedSet<ObjectType>
+    extension<ObjectType>(Foundation.NSOrderedSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public Foundation.NSArray<ObjectType> sortedArrayUsingDescriptors(Foundation.NSArray<Foundation.NSSortDescriptor> sortDescriptors) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableOrderedSet<ObjectType>
+    extension<ObjectType>(Foundation.NSMutableOrderedSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public void sortUsingDescriptors(Foundation.NSArray<Foundation.NSSortDescriptor> sortDescriptors) => throw new NotImplementedException();
     }

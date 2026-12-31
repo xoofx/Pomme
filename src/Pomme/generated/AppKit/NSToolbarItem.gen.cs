@@ -12,9 +12,9 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSToolbarItem(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSToolbarItem.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSToolbarItem initWithItemIdentifier(Foundation.NSString itemIdentifier) => throw new NotImplementedException();
+        public Darwin.instancetype initWithItemIdentifier(Foundation.NSString itemIdentifier) => throw new NotImplementedException();
         
         public void validate() => throw new NotImplementedException();
         
@@ -110,28 +110,41 @@ public static unsafe partial class AppKit
         public bool allowsDuplicatesInToolbar() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSToolbarItem : AppKit.INSMenuItemValidation, AppKit.INSValidatedUserInterfaceItem;
-    
-    public interface INSToolbarItemValidation : ObjCRuntime.INSObject
+    public readonly partial record struct NSToolbarItem(nint Handle) : AppKit.NSToolbarItem.ObjCInterface<NSToolbarItem>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool validateToolbarItem(AppKit.NSToolbarItem item);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, AppKit.INSMenuItemValidation<TInstanceType>, AppKit.INSValidatedUserInterfaceItem<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSToolbarItem.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct ObjCObject_NSToolbarItemValidation(nint Handle) : ObjCRuntime.IObjCObject, INSToolbarItemValidation<ObjCObject_NSToolbarItemValidation>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSToolbarItemValidation<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool validateToolbarItem(AppKit.NSToolbarItem item) => throw new NotImplementedException();
     }
     
-    public interface INSCloudSharingValidation : ObjCRuntime.INSObject
+    public interface INSToolbarItemValidation<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSToolbarItemValidation<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        AppKit.CKShare cloudShareForUserInterfaceItem(AppKit.INSValidatedUserInterfaceItem.ObjCObject item);
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool validateToolbarItem(AppKit.NSToolbarItem item) => throw new NotImplementedException();
     }
+    
+    public readonly partial record struct ObjCObject_NSCloudSharingValidation(nint Handle) : ObjCRuntime.IObjCObject, INSCloudSharingValidation<ObjCObject_NSCloudSharingValidation>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSCloudSharingValidation<TInstanceType>
+    {
+        public AppKit.CKShare cloudShareForUserInterfaceItem(AppKit.ObjCObject_NSValidatedUserInterfaceItem item) => throw new NotImplementedException();
+    }
+    
+    public interface INSCloudSharingValidation<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSCloudSharingValidation<TInstanceType>;
     
     public partial record struct NSToolbarItemVisibilityPriority(long Value)
     {

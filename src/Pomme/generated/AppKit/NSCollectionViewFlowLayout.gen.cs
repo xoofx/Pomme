@@ -23,7 +23,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSCollectionViewScrollDirection NSCollectionViewScrollDirectionHorizontal = NSCollectionViewScrollDirection.NSCollectionViewScrollDirectionHorizontal;
     
-    public readonly partial record struct NSCollectionViewFlowLayoutInvalidationContext(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionViewFlowLayoutInvalidationContext.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool invalidateFlowLayoutDelegateMetrics() => throw new NotImplementedException();
@@ -36,24 +36,33 @@ public static unsafe partial class AppKit
         public void setInvalidateFlowLayoutAttributes([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool invalidateFlowLayoutAttributes) => throw new NotImplementedException();
     }
     
-    public interface INSCollectionViewDelegateFlowLayout : AppKit.INSCollectionViewDelegate
+    public readonly partial record struct NSCollectionViewFlowLayoutInvalidationContext(nint Handle) : AppKit.NSCollectionViewFlowLayoutInvalidationContext.ObjCInterface<NSCollectionViewFlowLayoutInvalidationContext>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        Foundation.NSSize collectionViewLayoutSizeForItemAtIndexPath(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewLayout collectionViewLayout, Foundation.NSIndexPath indexPath);
-        
-        Foundation.NSEdgeInsets collectionViewLayoutInsetForSectionAtIndex(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewLayout collectionViewLayout, long section);
-        
-        double collectionViewLayoutMinimumLineSpacingForSectionAtIndex(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewLayout collectionViewLayout, long section);
-        
-        double collectionViewLayoutMinimumInteritemSpacingForSectionAtIndex(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewLayout collectionViewLayout, long section);
-        
-        Foundation.NSSize collectionViewLayoutReferenceSizeForHeaderInSection(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewLayout collectionViewLayout, long section);
-        
-        Foundation.NSSize collectionViewLayoutReferenceSizeForFooterInSection(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewLayout collectionViewLayout, long section);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSCollectionViewLayoutInvalidationContext.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSCollectionViewFlowLayout(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct ObjCObject_NSCollectionViewDelegateFlowLayout(nint Handle) : ObjCRuntime.IObjCObject, INSCollectionViewDelegateFlowLayout<ObjCObject_NSCollectionViewDelegateFlowLayout>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSCollectionViewDelegateFlowLayout<TInstanceType>
+    {
+        public Foundation.NSSize collectionViewLayoutSizeForItemAtIndexPath(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewLayout collectionViewLayout, Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
+        
+        public Foundation.NSEdgeInsets collectionViewLayoutInsetForSectionAtIndex(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewLayout collectionViewLayout, long section) => throw new NotImplementedException();
+        
+        public double collectionViewLayoutMinimumLineSpacingForSectionAtIndex(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewLayout collectionViewLayout, long section) => throw new NotImplementedException();
+        
+        public double collectionViewLayoutMinimumInteritemSpacingForSectionAtIndex(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewLayout collectionViewLayout, long section) => throw new NotImplementedException();
+        
+        public Foundation.NSSize collectionViewLayoutReferenceSizeForHeaderInSection(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewLayout collectionViewLayout, long section) => throw new NotImplementedException();
+        
+        public Foundation.NSSize collectionViewLayoutReferenceSizeForFooterInSection(AppKit.NSCollectionView collectionView, AppKit.NSCollectionViewLayout collectionViewLayout, long section) => throw new NotImplementedException();
+    }
+    
+    public interface INSCollectionViewDelegateFlowLayout<out TInstanceType> : AppKit.INSCollectionViewDelegate<TInstanceType> where TInstanceType : INSCollectionViewDelegateFlowLayout<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionViewFlowLayout.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool sectionAtIndexIsCollapsed(ulong sectionIndex) => throw new NotImplementedException();
@@ -103,6 +112,13 @@ public static unsafe partial class AppKit
         public bool sectionFootersPinToVisibleBounds() => throw new NotImplementedException();
         
         public void setSectionFootersPinToVisibleBounds([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool sectionFootersPinToVisibleBounds) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSCollectionViewFlowLayout(nint Handle) : AppKit.NSCollectionViewFlowLayout.ObjCInterface<NSCollectionViewFlowLayout>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSCollectionViewLayout.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public static Foundation.NSString NSCollectionElementKindSectionHeader => throw new NotImplementedException();

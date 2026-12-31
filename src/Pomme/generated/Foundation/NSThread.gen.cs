@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSThread(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSThread.ObjCInterface<TInstanceType>
     {
         public static void detachNewThreadWithBlock(nint block) => throw new NotImplementedException();
         
@@ -32,11 +32,11 @@ public static unsafe partial class Foundation
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static bool setThreadPriorityStatic(double p) => throw new NotImplementedException();
         
-        public Foundation.NSThread init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSThread initWithTargetSelectorObject(ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector selector, ObjCRuntime.ObjCObject argument) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTargetSelectorObject(ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector selector, ObjCRuntime.ObjCObject argument) => throw new NotImplementedException();
         
-        public Foundation.NSThread initWithBlock(nint block) => throw new NotImplementedException();
+        public Darwin.instancetype initWithBlock(nint block) => throw new NotImplementedException();
         
         public void cancel() => throw new NotImplementedException();
         
@@ -86,7 +86,14 @@ public static unsafe partial class Foundation
         public bool isCancelled() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    public readonly partial record struct NSThread(nint Handle) : Foundation.NSThread.ObjCInterface<NSThread>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public void performSelectorOnMainThreadWithObjectWaitUntilDoneModes(ObjCRuntime.ObjCSelector aSelector, ObjCRuntime.ObjCObject arg, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool wait, Foundation.NSArray<Foundation.NSString> array) => throw new NotImplementedException();
         

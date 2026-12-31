@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSMenuToolbarItem(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSMenuToolbarItem.ObjCInterface<TInstanceType>
     {
         public AppKit.NSMenu menu() => throw new NotImplementedException();
         
@@ -22,5 +22,12 @@ public static unsafe partial class AppKit
         public bool showsIndicator() => throw new NotImplementedException();
         
         public void setShowsIndicator([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool showsIndicator) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSMenuToolbarItem(nint Handle) : AppKit.NSMenuToolbarItem.ObjCInterface<NSMenuToolbarItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSToolbarItem.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

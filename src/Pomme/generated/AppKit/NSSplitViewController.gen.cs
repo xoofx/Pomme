@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSSplitViewController(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSSplitViewDelegate, AppKit.INSUserInterfaceValidations
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSplitViewController.ObjCInterface<TInstanceType>
     {
         public void addSplitViewItem(AppKit.NSSplitViewItem splitViewItem) => throw new NotImplementedException();
         
@@ -23,7 +23,7 @@ public static unsafe partial class AppKit
         public AppKit.NSSplitViewItem splitViewItemForViewController(AppKit.NSViewController viewController) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        public bool validateUserInterfaceItem(AppKit.INSValidatedUserInterfaceItem.ObjCObject item) => throw new NotImplementedException();
+        public bool validateUserInterfaceItem(AppKit.ObjCObject_NSValidatedUserInterfaceItem item) => throw new NotImplementedException();
         
         public void viewDidLoad() => throw new NotImplementedException();
         
@@ -53,7 +53,14 @@ public static unsafe partial class AppKit
         public void setMinimumThicknessForInlineSidebars(double minimumThicknessForInlineSidebars) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSplitViewController
+    public readonly partial record struct NSSplitViewController(nint Handle) : AppKit.NSSplitViewController.ObjCInterface<NSSplitViewController>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSViewController.ObjCInterface<TInstanceType>, AppKit.INSSplitViewDelegate<TInstanceType>, AppKit.INSUserInterfaceValidations<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSplitViewController.ObjCInterface<TInstanceType>
     {
         public void toggleSidebar(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         

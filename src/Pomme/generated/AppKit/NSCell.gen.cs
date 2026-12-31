@@ -124,29 +124,6 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSImageScaling NSScaleNone = NSImageScaling.NSScaleNone;
     
-    public enum NSCellStyleMask : ulong
-    {
-        NSNoCellMask = unchecked((ulong)0),
-        
-        NSContentsCellMask = unchecked((ulong)1),
-        
-        NSPushInCellMask = unchecked((ulong)2),
-        
-        NSChangeGrayCellMask = unchecked((ulong)4),
-        
-        NSChangeBackgroundCellMask = unchecked((ulong)8),
-    }
-    
-    public const AppKit.NSCellStyleMask NSNoCellMask = NSCellStyleMask.NSNoCellMask;
-    
-    public const AppKit.NSCellStyleMask NSContentsCellMask = NSCellStyleMask.NSContentsCellMask;
-    
-    public const AppKit.NSCellStyleMask NSPushInCellMask = NSCellStyleMask.NSPushInCellMask;
-    
-    public const AppKit.NSCellStyleMask NSChangeGrayCellMask = NSCellStyleMask.NSChangeGrayCellMask;
-    
-    public const AppKit.NSCellStyleMask NSChangeBackgroundCellMask = NSCellStyleMask.NSChangeBackgroundCellMask;
-    
     public enum NSCellType : ulong
     {
         NSNullCellType = unchecked((ulong)0),
@@ -233,6 +210,29 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSCellAttribute NSCellAllowsMixedState = NSCellAttribute.NSCellAllowsMixedState;
     
+    public enum NSCellStyleMask : ulong
+    {
+        NSNoCellMask = unchecked((ulong)0),
+        
+        NSContentsCellMask = unchecked((ulong)1),
+        
+        NSPushInCellMask = unchecked((ulong)2),
+        
+        NSChangeGrayCellMask = unchecked((ulong)4),
+        
+        NSChangeBackgroundCellMask = unchecked((ulong)8),
+    }
+    
+    public const AppKit.NSCellStyleMask NSNoCellMask = NSCellStyleMask.NSNoCellMask;
+    
+    public const AppKit.NSCellStyleMask NSContentsCellMask = NSCellStyleMask.NSContentsCellMask;
+    
+    public const AppKit.NSCellStyleMask NSPushInCellMask = NSCellStyleMask.NSPushInCellMask;
+    
+    public const AppKit.NSCellStyleMask NSChangeGrayCellMask = NSCellStyleMask.NSChangeGrayCellMask;
+    
+    public const AppKit.NSCellStyleMask NSChangeBackgroundCellMask = NSCellStyleMask.NSChangeBackgroundCellMask;
+    
     [Flags]
     public enum NSCellHitResult : ulong
     {
@@ -272,15 +272,15 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSBackgroundStyle NSBackgroundStyleLowered = NSBackgroundStyle.NSBackgroundStyleLowered;
     
-    public readonly partial record struct NSCell(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSCoding, AppKit.INSUserInterfaceItemIdentification, AppKit.INSAccessibilityElement, AppKit.INSAccessibility
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCell.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSCell init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public AppKit.NSCell initTextCell(Foundation.NSString @string) => throw new NotImplementedException();
+        public Darwin.instancetype initTextCell(Foundation.NSString @string) => throw new NotImplementedException();
         
-        public AppKit.NSCell initImageCell(AppKit.NSImage image) => throw new NotImplementedException();
+        public Darwin.instancetype initImageCell(AppKit.NSImage image) => throw new NotImplementedException();
         
-        public AppKit.NSCell initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public long sendActionOn(AppKit.NSEventMask mask) => throw new NotImplementedException();
         
@@ -524,7 +524,14 @@ public static unsafe partial class AppKit
         public void setUsesSingleLineMode([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool usesSingleLineMode) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCell
+    public readonly partial record struct NSCell(nint Handle) : AppKit.NSCell.ObjCInterface<NSCell>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSCoding<TInstanceType>, AppKit.INSUserInterfaceItemIdentification<TInstanceType>, AppKit.INSAccessibilityElement<TInstanceType>, AppKit.INSAccessibility<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCell.ObjCInterface<TInstanceType>
     {
         public void performClick(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         
@@ -555,7 +562,7 @@ public static unsafe partial class AppKit
         public bool wantsNotificationForMarkedText() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCell
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCell.ObjCInterface<TInstanceType>
     {
         public Foundation.NSAttributedString attributedStringValue() => throw new NotImplementedException();
         
@@ -572,7 +579,7 @@ public static unsafe partial class AppKit
         public void setImportsGraphics([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool importsGraphics) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCell
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCell.ObjCInterface<TInstanceType>
     {
         public void setNextState() => throw new NotImplementedException();
         
@@ -584,19 +591,19 @@ public static unsafe partial class AppKit
         public long nextState() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCell
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCell.ObjCInterface<TInstanceType>
     {
         public AppKit.NSCellHitResult hitTestForEventInRectOfView(AppKit.NSEvent @event, Foundation.NSRect cellFrame, AppKit.NSView controlView) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCell
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCell.ObjCInterface<TInstanceType>
     {
         public Foundation.NSRect expansionFrameWithFrameInView(Foundation.NSRect cellFrame, AppKit.NSView view) => throw new NotImplementedException();
         
         public void drawWithExpansionFrameInView(Foundation.NSRect cellFrame, AppKit.NSView view) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCell
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCell.ObjCInterface<TInstanceType>
     {
         public AppKit.NSBackgroundStyle backgroundStyle() => throw new NotImplementedException();
         
@@ -605,7 +612,7 @@ public static unsafe partial class AppKit
         public AppKit.NSBackgroundStyle interiorBackgroundStyle() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCell
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCell.ObjCInterface<TInstanceType>
     {
         public long entryType() => throw new NotImplementedException();
         

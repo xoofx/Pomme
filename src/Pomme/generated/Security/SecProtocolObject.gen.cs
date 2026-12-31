@@ -16,16 +16,19 @@ using System.Runtime.CompilerServices;
 
 public static unsafe partial class Security
 {
-    public interface IOS_sec_object : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_OS_sec_object(nint Handle) : ObjCRuntime.IObjCObject, IOS_sec_object<ObjCObject_OS_sec_object>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Security.IOS_sec_object<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
     }
+    
+    public interface IOS_sec_object<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : IOS_sec_object<TInstanceType>;
     
     public readonly partial record struct sec_object_t(nint Handle) : ObjCRuntime.IObjCObject
     {
-        public static implicit operator Security.IOS_sec_object.ObjCObject (sec_object_t from) => new(from.Handle);
+        public static implicit operator Security.ObjCObject_OS_sec_object (sec_object_t from) => new(from.Handle);
         
-        public static implicit operator sec_object_t (Security.IOS_sec_object.ObjCObject from) => new (from.Handle);
+        public static implicit operator sec_object_t (Security.ObjCObject_OS_sec_object from) => new (from.Handle);
     }
     
     [global::System.Runtime.InteropServices.LibraryImport(SecurityLibraryName, EntryPoint = "sec_retain")]

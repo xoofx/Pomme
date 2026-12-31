@@ -12,15 +12,15 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSMenuItem(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSCoding, AppKit.INSValidatedUserInterfaceItem, AppKit.INSUserInterfaceItemIdentification, AppKit.INSAccessibilityElement, AppKit.INSAccessibility
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSMenuItem.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSMenuItem separatorItem() => throw new NotImplementedException();
         
-        public static AppKit.NSMenuItem sectionHeaderWithTitle(Foundation.NSString title) => throw new NotImplementedException();
+        public static Darwin.instancetype sectionHeaderWithTitle(Foundation.NSString title) => throw new NotImplementedException();
         
-        public AppKit.NSMenuItem initWithTitleActionKeyEquivalent(Foundation.NSString @string, ObjCRuntime.ObjCSelector selector, Foundation.NSString charCode) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTitleActionKeyEquivalent(Foundation.NSString @string, ObjCRuntime.ObjCSelector selector, Foundation.NSString charCode) => throw new NotImplementedException();
         
-        public AppKit.NSMenuItem initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static bool usesUserKeyEquivalents() => throw new NotImplementedException();
@@ -159,12 +159,19 @@ public static unsafe partial class AppKit
         public void setBadge(AppKit.NSMenuItemBadge badge) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    public readonly partial record struct NSMenuItem(nint Handle) : AppKit.NSMenuItem.ObjCInterface<NSMenuItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSCoding<TInstanceType>, AppKit.INSValidatedUserInterfaceItem<TInstanceType>, AppKit.INSUserInterfaceItemIdentification<TInstanceType>, AppKit.INSAccessibilityElement<TInstanceType>, AppKit.INSAccessibility<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public AppKit.NSMenuItem enclosingMenuItem() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMenuItem
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSMenuItem.ObjCInterface<TInstanceType>
     {
         public void setMnemonicLocation(ulong location) => throw new NotImplementedException();
         

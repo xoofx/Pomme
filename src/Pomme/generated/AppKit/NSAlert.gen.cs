@@ -27,7 +27,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSAlertStyle NSAlertStyleCritical = NSAlertStyle.NSAlertStyleCritical;
     
-    public readonly partial record struct NSAlert(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSAlert.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSAlert alertWithError(Foundation.NSError error) => throw new NotImplementedException();
         
@@ -66,9 +66,9 @@ public static unsafe partial class AppKit
         
         public void setHelpAnchor(AppKit.NSHelpAnchorName helpAnchor) => throw new NotImplementedException();
         
-        public AppKit.INSAlertDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSAlertDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSAlertDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSAlertDelegate @delegate) => throw new NotImplementedException();
         
         public AppKit.NSView accessoryView() => throw new NotImplementedException();
         
@@ -84,15 +84,24 @@ public static unsafe partial class AppKit
         public AppKit.NSWindow window() => throw new NotImplementedException();
     }
     
-    public interface INSAlertDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSAlert(nint Handle) : AppKit.NSAlert.ObjCInterface<NSAlert>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool alertShowHelp(AppKit.NSAlert alert);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSAlert
+    public readonly partial record struct ObjCObject_NSAlertDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSAlertDelegate<ObjCObject_NSAlertDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAlertDelegate<TInstanceType>
+    {
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool alertShowHelp(AppKit.NSAlert alert) => throw new NotImplementedException();
+    }
+    
+    public interface INSAlertDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSAlertDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSAlert.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSAlert alertWithMessageTextDefaultButtonAlternateButtonOtherButtonInformativeTextWithFormat(Foundation.NSString message, Foundation.NSString defaultButton, Foundation.NSString alternateButton, Foundation.NSString otherButton, Foundation.NSString format) => throw new NotImplementedException();
         

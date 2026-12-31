@@ -62,9 +62,9 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSStackViewDistribution NSStackViewDistributionEqualCentering = NSStackViewDistribution.NSStackViewDistributionEqualCentering;
     
-    public readonly partial record struct NSStackView(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSStackView.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSStackView stackViewWithViews(Foundation.NSArray<AppKit.NSView> views) => throw new NotImplementedException();
+        public static Darwin.instancetype stackViewWithViews(Foundation.NSArray<AppKit.NSView> views) => throw new NotImplementedException();
         
         public void setCustomSpacingAfterView(double spacing, AppKit.NSView view) => throw new NotImplementedException();
         
@@ -88,9 +88,9 @@ public static unsafe partial class AppKit
         
         public void setHuggingPriorityForOrientation(AppKit.NSLayoutPriority huggingPriority, AppKit.NSLayoutConstraintOrientation orientation) => throw new NotImplementedException();
         
-        public AppKit.INSStackViewDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSStackViewDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSStackViewDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSStackViewDelegate @delegate) => throw new NotImplementedException();
         
         public AppKit.NSUserInterfaceLayoutOrientation orientation() => throw new NotImplementedException();
         
@@ -122,6 +122,13 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<AppKit.NSView> detachedViews() => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSStackView(nint Handle) : AppKit.NSStackView.ObjCInterface<NSStackView>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public partial record struct NSStackViewVisibilityPriority(float Value)
     {
         public static implicit operator float (NSStackViewVisibilityPriority from) => from.Value;
@@ -129,16 +136,18 @@ public static unsafe partial class AppKit
         public static implicit operator NSStackViewVisibilityPriority (float from) => new (from);
     }
     
-    public interface INSStackViewDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSStackViewDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSStackViewDelegate<ObjCObject_NSStackViewDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSStackViewDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void stackViewWillDetachViews(AppKit.NSStackView stackView, Foundation.NSArray<AppKit.NSView> views) => throw new NotImplementedException();
         
-        void stackViewWillDetachViews(AppKit.NSStackView stackView, Foundation.NSArray<AppKit.NSView> views);
-        
-        void stackViewDidReattachViews(AppKit.NSStackView stackView, Foundation.NSArray<AppKit.NSView> views);
+        public void stackViewDidReattachViews(AppKit.NSStackView stackView, Foundation.NSArray<AppKit.NSView> views) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSStackView
+    public interface INSStackViewDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSStackViewDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSStackView.ObjCInterface<TInstanceType>
     {
         public void addViewInGravity(AppKit.NSView view, AppKit.NSStackViewGravity gravity) => throw new NotImplementedException();
         
@@ -153,7 +162,7 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<AppKit.NSView> views() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSStackView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSStackView.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool hasEqualSpacing() => throw new NotImplementedException();

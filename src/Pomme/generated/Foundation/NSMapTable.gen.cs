@@ -16,18 +16,11 @@ using System.Runtime.CompilerServices;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSMapTable(nint Handle) : ObjCRuntime.IObjCObject
+    extension<KeyType, ObjectType>(Foundation.NSMapTable<KeyType, ObjectType> @this) where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public Foundation.NSMapTable<KeyType, ObjectType> As<KeyType, ObjectType>() where KeyType : unmanaged where ObjectType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSMapTable<KeyType, ObjectType>(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding, Foundation.INSFastEnumeration where KeyType : unmanaged where ObjectType : unmanaged
-    {
-        public static implicit operator Foundation.NSMapTable (Foundation.NSMapTable<KeyType, ObjectType> from) => new (from.Handle);
+        public Darwin.instancetype initWithKeyOptionsValueOptionsCapacity(Foundation.NSPointerFunctionsOptions keyOptions, Foundation.NSPointerFunctionsOptions valueOptions, ulong initialCapacity) => throw new NotImplementedException();
         
-        public Foundation.NSMapTable<KeyType, ObjectType> initWithKeyOptionsValueOptionsCapacity(Foundation.NSPointerFunctionsOptions keyOptions, Foundation.NSPointerFunctionsOptions valueOptions, ulong initialCapacity) => throw new NotImplementedException();
-        
-        public Foundation.NSMapTable<KeyType, ObjectType> initWithKeyPointerFunctionsValuePointerFunctionsCapacity(Foundation.NSPointerFunctions keyFunctions, Foundation.NSPointerFunctions valueFunctions, ulong initialCapacity) => throw new NotImplementedException();
+        public Darwin.instancetype initWithKeyPointerFunctionsValuePointerFunctionsCapacity(Foundation.NSPointerFunctions keyFunctions, Foundation.NSPointerFunctions valueFunctions, ulong initialCapacity) => throw new NotImplementedException();
         
         public static Foundation.NSMapTable<KeyType, ObjectType> mapTableWithKeyOptionsValueOptions(Foundation.NSPointerFunctionsOptions keyOptions, Foundation.NSPointerFunctionsOptions valueOptions) => throw new NotImplementedException();
         
@@ -66,6 +59,13 @@ public static unsafe partial class Foundation
         public Foundation.NSPointerFunctions valuePointerFunctions() => throw new NotImplementedException();
         
         public ulong count() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSMapTable<KeyType, ObjectType>(nint Handle) : Foundation.NSMapTable.ObjCInterface<NSMapTable> where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSFastEnumeration<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public partial struct NSMapEnumerator

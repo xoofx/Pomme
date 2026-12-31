@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSSearchToolbarItem(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSearchToolbarItem.ObjCInterface<TInstanceType>
     {
         public void beginSearchInteraction() => throw new NotImplementedException();
         
@@ -34,5 +34,12 @@ public static unsafe partial class AppKit
         public double preferredWidthForSearchField() => throw new NotImplementedException();
         
         public void setPreferredWidthForSearchField(double preferredWidthForSearchField) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSearchToolbarItem(nint Handle) : AppKit.NSSearchToolbarItem.ObjCInterface<NSSearchToolbarItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSToolbarItem.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

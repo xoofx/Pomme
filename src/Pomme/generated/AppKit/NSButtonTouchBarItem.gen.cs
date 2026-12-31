@@ -12,13 +12,13 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSButtonTouchBarItem(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSButtonTouchBarItem.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSButtonTouchBarItem buttonTouchBarItemWithIdentifierTitleTargetAction(AppKit.NSTouchBarItemIdentifier identifier, Foundation.NSString title, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static Darwin.instancetype buttonTouchBarItemWithIdentifierTitleTargetAction(AppKit.NSTouchBarItemIdentifier identifier, Foundation.NSString title, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
-        public static AppKit.NSButtonTouchBarItem buttonTouchBarItemWithIdentifierImageTargetAction(AppKit.NSTouchBarItemIdentifier identifier, AppKit.NSImage image, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static Darwin.instancetype buttonTouchBarItemWithIdentifierImageTargetAction(AppKit.NSTouchBarItemIdentifier identifier, AppKit.NSImage image, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
-        public static AppKit.NSButtonTouchBarItem buttonTouchBarItemWithIdentifierTitleImageTargetAction(AppKit.NSTouchBarItemIdentifier identifier, Foundation.NSString title, AppKit.NSImage image, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static Darwin.instancetype buttonTouchBarItemWithIdentifierTitleImageTargetAction(AppKit.NSTouchBarItemIdentifier identifier, Foundation.NSString title, AppKit.NSImage image, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
         public Foundation.NSString title() => throw new NotImplementedException();
         
@@ -48,5 +48,12 @@ public static unsafe partial class AppKit
         public Foundation.NSString customizationLabel() => throw new NotImplementedException();
         
         public void setCustomizationLabel(Foundation.NSString customizationLabel) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSButtonTouchBarItem(nint Handle) : AppKit.NSButtonTouchBarItem.ObjCInterface<NSButtonTouchBarItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTouchBarItem.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

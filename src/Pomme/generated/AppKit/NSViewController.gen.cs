@@ -51,11 +51,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSViewControllerTransitionOptions NSViewControllerTransitionAllowUserInteraction = NSViewControllerTransitionOptions.NSViewControllerTransitionAllowUserInteraction;
     
-    public readonly partial record struct NSViewController(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSEditor, AppKit.INSSeguePerforming, AppKit.INSUserInterfaceItemIdentification
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSViewController.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSViewController initWithNibNameBundle(Foundation.NSString nibNameOrNil, Foundation.NSBundle nibBundleOrNil) => throw new NotImplementedException();
+        public Darwin.instancetype initWithNibNameBundle(Foundation.NSString nibNameOrNil, Foundation.NSBundle nibBundleOrNil) => throw new NotImplementedException();
         
-        public AppKit.NSViewController initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void loadView() => throw new NotImplementedException();
         
@@ -110,9 +110,16 @@ public static unsafe partial class AppKit
         public void setPreferredContentSize(Foundation.NSSize preferredContentSize) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSViewController
+    public readonly partial record struct NSViewController(nint Handle) : AppKit.NSViewController.ObjCInterface<NSViewController>
     {
-        public void presentViewControllerAnimator(AppKit.NSViewController viewController, AppKit.INSViewControllerPresentationAnimator.ObjCObject animator) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSResponder.ObjCInterface<TInstanceType>, AppKit.INSEditor<TInstanceType>, AppKit.INSSeguePerforming<TInstanceType>, AppKit.INSUserInterfaceItemIdentification<TInstanceType>, Foundation.INSExtensionRequestHandling<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSViewController.ObjCInterface<TInstanceType>
+    {
+        public void presentViewControllerAnimator(AppKit.NSViewController viewController, AppKit.ObjCObject_NSViewControllerPresentationAnimator animator) => throw new NotImplementedException();
         
         public void dismissViewController(AppKit.NSViewController viewController) => throw new NotImplementedException();
         
@@ -123,16 +130,18 @@ public static unsafe partial class AppKit
         public AppKit.NSViewController presentingViewController() => throw new NotImplementedException();
     }
     
-    public interface INSViewControllerPresentationAnimator : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSViewControllerPresentationAnimator(nint Handle) : ObjCRuntime.IObjCObject, INSViewControllerPresentationAnimator<ObjCObject_NSViewControllerPresentationAnimator>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSViewControllerPresentationAnimator<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void animatePresentationOfViewControllerFromViewController(AppKit.NSViewController viewController, AppKit.NSViewController fromViewController) => throw new NotImplementedException();
         
-        void animatePresentationOfViewControllerFromViewController(AppKit.NSViewController viewController, AppKit.NSViewController fromViewController);
-        
-        void animateDismissalOfViewControllerFromViewController(AppKit.NSViewController viewController, AppKit.NSViewController fromViewController);
+        public void animateDismissalOfViewControllerFromViewController(AppKit.NSViewController viewController, AppKit.NSViewController fromViewController) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSViewController
+    public interface INSViewControllerPresentationAnimator<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSViewControllerPresentationAnimator<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSViewController.ObjCInterface<TInstanceType>
     {
         public void presentViewControllerAsSheet(AppKit.NSViewController viewController) => throw new NotImplementedException();
         
@@ -145,7 +154,7 @@ public static unsafe partial class AppKit
         public void transitionFromViewControllerToViewControllerOptionsCompletionHandler(AppKit.NSViewController fromViewController, AppKit.NSViewController toViewController, AppKit.NSViewControllerTransitionOptions options, nint completion) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSViewController
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSViewController.ObjCInterface<TInstanceType>
     {
         public void addChildViewController(AppKit.NSViewController childViewController) => throw new NotImplementedException();
         
@@ -166,12 +175,12 @@ public static unsafe partial class AppKit
         public void setChildViewControllers(Foundation.NSArray<AppKit.NSViewController> childViewControllers) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSViewController
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSViewController.ObjCInterface<TInstanceType>
     {
         public AppKit.NSStoryboard storyboard() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSViewController : Foundation.INSExtensionRequestHandling
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSViewController.ObjCInterface<TInstanceType>
     {
         public Foundation.NSExtensionContext extensionContext() => throw new NotImplementedException();
         

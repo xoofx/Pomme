@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTextField(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSUserInterfaceValidations, AppKit.INSAccessibilityNavigableStaticText, AppKit.INSTextContent
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextField.ObjCInterface<TInstanceType>
     {
         public void selectText(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         
@@ -69,9 +69,9 @@ public static unsafe partial class AppKit
         
         public void setSelectable([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool selectable) => throw new NotImplementedException();
         
-        public AppKit.INSTextFieldDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextFieldDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSTextFieldDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSTextFieldDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool acceptsFirstResponder() => throw new NotImplementedException();
@@ -108,19 +108,28 @@ public static unsafe partial class AppKit
         public void setAllowsWritingToolsAffordance([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool allowsWritingToolsAffordance) => throw new NotImplementedException();
     }
     
-    public interface INSTextFieldDelegate : AppKit.INSControlTextEditingDelegate
+    public readonly partial record struct NSTextField(nint Handle) : AppKit.NSTextField.ObjCInterface<NSTextField>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        Foundation.NSArray textFieldTextViewCandidatesForSelectedRange(AppKit.NSTextField textField, AppKit.NSTextView textView, Foundation.NSRange selectedRange);
-        
-        Foundation.NSArray<Foundation.NSTextCheckingResult> textFieldTextViewCandidatesForSelectedRange(AppKit.NSTextField textField, AppKit.NSTextView textView, Foundation.NSArray<Foundation.NSTextCheckingResult> candidates, Foundation.NSRange selectedRange);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool textFieldTextViewShouldSelectCandidateAtIndex(AppKit.NSTextField textField, AppKit.NSTextView textView, ulong index);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSControl.ObjCInterface<TInstanceType>, AppKit.INSUserInterfaceValidations<TInstanceType>, AppKit.INSAccessibilityNavigableStaticText<TInstanceType>, AppKit.INSTextContent<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSTextField
+    public readonly partial record struct ObjCObject_NSTextFieldDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSTextFieldDelegate<ObjCObject_NSTextFieldDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextFieldDelegate<TInstanceType>
+    {
+        public Foundation.NSArray textFieldTextViewCandidatesForSelectedRange(AppKit.NSTextField textField, AppKit.NSTextView textView, Foundation.NSRange selectedRange) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<Foundation.NSTextCheckingResult> textFieldTextViewCandidatesForSelectedRange(AppKit.NSTextField textField, AppKit.NSTextView textView, Foundation.NSArray<Foundation.NSTextCheckingResult> candidates, Foundation.NSRange selectedRange) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool textFieldTextViewShouldSelectCandidateAtIndex(AppKit.NSTextField textField, AppKit.NSTextView textView, ulong index) => throw new NotImplementedException();
+    }
+    
+    public interface INSTextFieldDelegate<out TInstanceType> : AppKit.INSControlTextEditingDelegate<TInstanceType> where TInstanceType : INSTextFieldDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextField.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isAutomaticTextCompletionEnabled() => throw new NotImplementedException();
@@ -133,18 +142,18 @@ public static unsafe partial class AppKit
         public void setAllowsCharacterPickerTouchBarItem([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool allowsCharacterPickerTouchBarItem) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextField
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextField.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSTextField labelWithString(Foundation.NSString stringValue) => throw new NotImplementedException();
+        public static Darwin.instancetype labelWithString(Foundation.NSString stringValue) => throw new NotImplementedException();
         
-        public static AppKit.NSTextField wrappingLabelWithString(Foundation.NSString stringValue) => throw new NotImplementedException();
+        public static Darwin.instancetype wrappingLabelWithString(Foundation.NSString stringValue) => throw new NotImplementedException();
         
-        public static AppKit.NSTextField labelWithAttributedString(Foundation.NSAttributedString attributedStringValue) => throw new NotImplementedException();
+        public static Darwin.instancetype labelWithAttributedString(Foundation.NSAttributedString attributedStringValue) => throw new NotImplementedException();
         
-        public static AppKit.NSTextField textFieldWithString(Foundation.NSString stringValue) => throw new NotImplementedException();
+        public static Darwin.instancetype textFieldWithString(Foundation.NSString stringValue) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextField
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextField.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool allowsEditingTextAttributes() => throw new NotImplementedException();
@@ -157,7 +166,7 @@ public static unsafe partial class AppKit
         public void setImportsGraphics([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool importsGraphics) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextField
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextField.ObjCInterface<TInstanceType>
     {
         public void setTitleWithMnemonic(Foundation.NSString stringWithAmpersand) => throw new NotImplementedException();
     }

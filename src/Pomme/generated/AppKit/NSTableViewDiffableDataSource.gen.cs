@@ -12,20 +12,13 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTableViewDiffableDataSource(nint Handle) : ObjCRuntime.IObjCObject
+    extension<SectionIdentifierType, ItemIdentifierType>(AppKit.NSTableViewDiffableDataSource<SectionIdentifierType, ItemIdentifierType> @this) where SectionIdentifierType : unmanaged, ObjCRuntime.IObjCObject where ItemIdentifierType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public AppKit.NSTableViewDiffableDataSource<SectionIdentifierType, ItemIdentifierType> As<SectionIdentifierType, ItemIdentifierType>() where SectionIdentifierType : unmanaged where ItemIdentifierType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSTableViewDiffableDataSource<SectionIdentifierType, ItemIdentifierType>(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSTableViewDataSource where SectionIdentifierType : unmanaged where ItemIdentifierType : unmanaged
-    {
-        public static implicit operator AppKit.NSTableViewDiffableDataSource (AppKit.NSTableViewDiffableDataSource<SectionIdentifierType, ItemIdentifierType> from) => new (from.Handle);
+        public Darwin.instancetype initWithTableViewCellProvider(AppKit.NSTableView tableView, nint cellProvider) => throw new NotImplementedException();
         
-        public AppKit.NSTableViewDiffableDataSource<SectionIdentifierType, ItemIdentifierType> initWithTableViewCellProvider(AppKit.NSTableView tableView, nint cellProvider) => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public AppKit.NSTableViewDiffableDataSource<SectionIdentifierType, ItemIdentifierType> init() => throw new NotImplementedException();
-        
-        public static AppKit.NSTableViewDiffableDataSource<SectionIdentifierType, ItemIdentifierType> @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public AppKit.NSDiffableDataSourceSnapshot<SectionIdentifierType, ItemIdentifierType> snapshot() => throw new NotImplementedException();
         
@@ -52,6 +45,13 @@ public static unsafe partial class AppKit
         public AppKit.NSTableViewAnimationOptions defaultRowAnimation() => throw new NotImplementedException();
         
         public void setDefaultRowAnimation(AppKit.NSTableViewAnimationOptions defaultRowAnimation) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTableViewDiffableDataSource<SectionIdentifierType, ItemIdentifierType>(nint Handle) : AppKit.NSTableViewDiffableDataSource.ObjCInterface<NSTableViewDiffableDataSource> where SectionIdentifierType : unmanaged, ObjCRuntime.IObjCObject where ItemIdentifierType : unmanaged, ObjCRuntime.IObjCObject
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, AppKit.INSTableViewDataSource<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial struct NSTableViewDiffableDataSourceCellProvider : IEquatable<NSTableViewDiffableDataSourceCellProvider>

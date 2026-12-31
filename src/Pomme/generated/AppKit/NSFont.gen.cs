@@ -42,7 +42,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSMultibyteGlyphPacking NSNativeShortGlyphPacking = NSMultibyteGlyphPacking.NSNativeShortGlyphPacking;
     
-    public readonly partial record struct NSFont(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSFont.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSFont fontWithNameSize(Foundation.NSString fontName, double fontSize) => throw new NotImplementedException();
         
@@ -159,7 +159,14 @@ public static unsafe partial class AppKit
         public bool isVertical() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSFont
+    public readonly partial record struct NSFont(nint Handle) : AppKit.NSFont.ObjCInterface<NSFont>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSFont.ObjCInterface<TInstanceType>
     {
         public AppKit.NSGlyph glyphWithName(Foundation.NSString name) => throw new NotImplementedException();
         
@@ -189,7 +196,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSGlyph (uint from) => new (from);
     }
     
-    public readonly partial record struct NSFont
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSFont.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSFont preferredFontForTextStyleOptions(AppKit.NSFontTextStyle style, Foundation.NSDictionary<AppKit.NSFontTextStyleOptionKey, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
     }

@@ -46,17 +46,17 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTextSelectionGranularity NSTextSelectionGranularitySentence = NSTextSelectionGranularity.NSTextSelectionGranularitySentence;
     
-    public readonly partial record struct NSTextSelection(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextSelection.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextSelection initWithRangesAffinityGranularity(Foundation.NSArray<AppKit.NSTextRange> textRanges, AppKit.NSTextSelectionAffinity affinity, AppKit.NSTextSelectionGranularity granularity) => throw new NotImplementedException();
+        public Darwin.instancetype initWithRangesAffinityGranularity(Foundation.NSArray<AppKit.NSTextRange> textRanges, AppKit.NSTextSelectionAffinity affinity, AppKit.NSTextSelectionGranularity granularity) => throw new NotImplementedException();
         
-        public AppKit.NSTextSelection initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public AppKit.NSTextSelection initWithRangeAffinityGranularity(AppKit.NSTextRange range, AppKit.NSTextSelectionAffinity affinity, AppKit.NSTextSelectionGranularity granularity) => throw new NotImplementedException();
+        public Darwin.instancetype initWithRangeAffinityGranularity(AppKit.NSTextRange range, AppKit.NSTextSelectionAffinity affinity, AppKit.NSTextSelectionGranularity granularity) => throw new NotImplementedException();
         
-        public AppKit.NSTextSelection initWithLocationAffinity(AppKit.INSTextLocation.ObjCObject location, AppKit.NSTextSelectionAffinity affinity) => throw new NotImplementedException();
+        public Darwin.instancetype initWithLocationAffinity(AppKit.ObjCObject_NSTextLocation location, AppKit.NSTextSelectionAffinity affinity) => throw new NotImplementedException();
         
-        public AppKit.NSTextSelection init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public AppKit.NSTextSelection textSelectionWithTextRanges(Foundation.NSArray<AppKit.NSTextRange> textRanges) => throw new NotImplementedException();
         
@@ -78,12 +78,19 @@ public static unsafe partial class AppKit
         
         public void setLogical([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool logical) => throw new NotImplementedException();
         
-        public AppKit.INSTextLocation.ObjCObject secondarySelectionLocation() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextLocation secondarySelectionLocation() => throw new NotImplementedException();
         
-        public void setSecondarySelectionLocation(AppKit.INSTextLocation.ObjCObject secondarySelectionLocation) => throw new NotImplementedException();
+        public void setSecondarySelectionLocation(AppKit.ObjCObject_NSTextLocation secondarySelectionLocation) => throw new NotImplementedException();
         
         public Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> typingAttributes() => throw new NotImplementedException();
         
         public void setTypingAttributes(Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> typingAttributes) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTextSelection(nint Handle) : AppKit.NSTextSelection.ObjCInterface<NSTextSelection>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

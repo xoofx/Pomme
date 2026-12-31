@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSMethodSignature(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMethodSignature.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSMethodSignature signatureWithObjCTypes(byte* types) => throw new NotImplementedException();
         
@@ -28,5 +28,12 @@ public static unsafe partial class Foundation
         public byte* methodReturnType() => throw new NotImplementedException();
         
         public ulong methodReturnLength() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSMethodSignature(nint Handle) : Foundation.NSMethodSignature.ObjCInterface<NSMethodSignature>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

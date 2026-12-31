@@ -12,27 +12,36 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSPreviewRepresentableActivityItem : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSPreviewRepresentableActivityItem(nint Handle) : ObjCRuntime.IObjCObject, INSPreviewRepresentableActivityItem<ObjCObject_NSPreviewRepresentableActivityItem>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSPreviewRepresentableActivityItem<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public ObjCRuntime.ObjCObject item() => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject item();
+        public Foundation.NSString title() => throw new NotImplementedException();
         
-        Foundation.NSString title();
+        public Foundation.NSItemProvider imageProvider() => throw new NotImplementedException();
         
-        Foundation.NSItemProvider imageProvider();
-        
-        Foundation.NSItemProvider iconProvider();
+        public Foundation.NSItemProvider iconProvider() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSPreviewRepresentingActivityItem(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSPreviewRepresentableActivityItem
+    public interface INSPreviewRepresentableActivityItem<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSPreviewRepresentableActivityItem<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPreviewRepresentingActivityItem.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSPreviewRepresentingActivityItem initWithItemTitleImageIcon(ObjCRuntime.ObjCObject item, Foundation.NSString title, AppKit.NSImage image, AppKit.NSImage icon) => throw new NotImplementedException();
+        public Darwin.instancetype initWithItemTitleImageIcon(ObjCRuntime.ObjCObject item, Foundation.NSString title, AppKit.NSImage image, AppKit.NSImage icon) => throw new NotImplementedException();
         
-        public AppKit.NSPreviewRepresentingActivityItem initWithItemTitleImageProviderIconProvider(ObjCRuntime.ObjCObject item, Foundation.NSString title, Foundation.NSItemProvider imageProvider, Foundation.NSItemProvider iconProvider) => throw new NotImplementedException();
+        public Darwin.instancetype initWithItemTitleImageProviderIconProvider(ObjCRuntime.ObjCObject item, Foundation.NSString title, Foundation.NSItemProvider imageProvider, Foundation.NSItemProvider iconProvider) => throw new NotImplementedException();
         
-        public AppKit.NSPreviewRepresentingActivityItem init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public static AppKit.NSPreviewRepresentingActivityItem @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPreviewRepresentingActivityItem(nint Handle) : AppKit.NSPreviewRepresentingActivityItem.ObjCInterface<NSPreviewRepresentingActivityItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, AppKit.INSPreviewRepresentableActivityItem<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

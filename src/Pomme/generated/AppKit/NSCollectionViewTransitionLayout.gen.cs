@@ -12,9 +12,9 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSCollectionViewTransitionLayout(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionViewTransitionLayout.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSCollectionViewTransitionLayout initWithCurrentLayoutNextLayout(AppKit.NSCollectionViewLayout currentLayout, AppKit.NSCollectionViewLayout newLayout) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCurrentLayoutNextLayout(AppKit.NSCollectionViewLayout currentLayout, AppKit.NSCollectionViewLayout newLayout) => throw new NotImplementedException();
         
         public void updateValueForAnimatedKey(double value, Foundation.NSString key) => throw new NotImplementedException();
         
@@ -27,6 +27,13 @@ public static unsafe partial class AppKit
         public AppKit.NSCollectionViewLayout currentLayout() => throw new NotImplementedException();
         
         public AppKit.NSCollectionViewLayout nextLayout() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSCollectionViewTransitionLayout(nint Handle) : AppKit.NSCollectionViewTransitionLayout.ObjCInterface<NSCollectionViewTransitionLayout>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSCollectionViewLayout.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSCollectionViewTransitionLayoutAnimatedKey(nint Handle) : ObjCRuntime.IObjCObject

@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSPointerArray(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSFastEnumeration, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSPointerArray.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSPointerArray initWithOptions(Foundation.NSPointerFunctionsOptions options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithOptions(Foundation.NSPointerFunctionsOptions options) => throw new NotImplementedException();
         
-        public Foundation.NSPointerArray initWithPointerFunctions(Foundation.NSPointerFunctions functions) => throw new NotImplementedException();
+        public Darwin.instancetype initWithPointerFunctions(Foundation.NSPointerFunctions functions) => throw new NotImplementedException();
         
         public static Foundation.NSPointerArray pointerArrayWithOptions(Foundation.NSPointerFunctionsOptions options) => throw new NotImplementedException();
         
@@ -41,7 +41,14 @@ public static unsafe partial class Foundation
         public void setCount(ulong count) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSPointerArray
+    public readonly partial record struct NSPointerArray(nint Handle) : Foundation.NSPointerArray.ObjCInterface<NSPointerArray>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSFastEnumeration<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSPointerArray.ObjCInterface<TInstanceType>
     {
         public static ObjCRuntime.ObjCObject pointerArrayWithStrongObjects() => throw new NotImplementedException();
         

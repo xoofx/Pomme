@@ -626,9 +626,9 @@ public static unsafe partial class CoreText
     
     [global::System.Runtime.InteropServices.LibraryImport(CoreTextLibraryName, EntryPoint = "CTFontGetTypographicBoundsForAdaptiveImageProvider")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial CoreFoundation.CGRect CTFontGetTypographicBoundsForAdaptiveImageProvider(CoreText.CTFontRef font, CoreText.ICTAdaptiveImageProviding.ObjCObject provider);
+    public static partial CoreFoundation.CGRect CTFontGetTypographicBoundsForAdaptiveImageProvider(CoreText.CTFontRef font, CoreText.ObjCObject_CTAdaptiveImageProviding provider);
     
     [global::System.Runtime.InteropServices.LibraryImport(CoreTextLibraryName, EntryPoint = "CTFontDrawImageFromAdaptiveImageProviderAtPoint")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial void CTFontDrawImageFromAdaptiveImageProviderAtPoint(CoreText.CTFontRef font, CoreText.ICTAdaptiveImageProviding.ObjCObject provider, CoreFoundation.CGPoint point, CoreGraphics.CGContextRef context);
+    public static partial void CTFontDrawImageFromAdaptiveImageProviderAtPoint(CoreText.CTFontRef font, CoreText.ObjCObject_CTAdaptiveImageProviding provider, CoreFoundation.CGPoint point, CoreGraphics.CGContextRef context);
 }

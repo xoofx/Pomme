@@ -136,110 +136,118 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSSpringLoadingOptions NSSpringLoadingNoHover = NSSpringLoadingOptions.NSSpringLoadingNoHover;
     
-    public interface INSDraggingDestination : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSDraggingDestination(nint Handle) : ObjCRuntime.IObjCObject, INSDraggingDestination<ObjCObject_NSDraggingDestination>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSDraggingDestination<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public AppKit.NSDragOperation draggingEntered(AppKit.ObjCObject_NSDraggingInfo sender) => throw new NotImplementedException();
         
-        AppKit.NSDragOperation draggingEntered(AppKit.INSDraggingInfo.ObjCObject sender);
+        public AppKit.NSDragOperation draggingUpdated(AppKit.ObjCObject_NSDraggingInfo sender) => throw new NotImplementedException();
         
-        AppKit.NSDragOperation draggingUpdated(AppKit.INSDraggingInfo.ObjCObject sender);
-        
-        void draggingExited(AppKit.INSDraggingInfo.ObjCObject sender);
+        public void draggingExited(AppKit.ObjCObject_NSDraggingInfo sender) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool prepareForDragOperation(AppKit.INSDraggingInfo.ObjCObject sender);
+        public bool prepareForDragOperation(AppKit.ObjCObject_NSDraggingInfo sender) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool performDragOperation(AppKit.INSDraggingInfo.ObjCObject sender);
+        public bool performDragOperation(AppKit.ObjCObject_NSDraggingInfo sender) => throw new NotImplementedException();
         
-        void concludeDragOperation(AppKit.INSDraggingInfo.ObjCObject sender);
+        public void concludeDragOperation(AppKit.ObjCObject_NSDraggingInfo sender) => throw new NotImplementedException();
         
-        void draggingEnded(AppKit.INSDraggingInfo.ObjCObject sender);
+        public void draggingEnded(AppKit.ObjCObject_NSDraggingInfo sender) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool wantsPeriodicDraggingUpdates();
+        public bool wantsPeriodicDraggingUpdates() => throw new NotImplementedException();
         
-        void updateDraggingItemsForDrag(AppKit.INSDraggingInfo.ObjCObject sender);
+        public void updateDraggingItemsForDrag(AppKit.ObjCObject_NSDraggingInfo sender) => throw new NotImplementedException();
     }
     
-    public interface INSDraggingInfo : ObjCRuntime.INSObject
+    public interface INSDraggingDestination<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSDraggingDestination<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSDraggingInfo(nint Handle) : ObjCRuntime.IObjCObject, INSDraggingInfo<ObjCObject_NSDraggingInfo>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSDraggingInfo<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void slideDraggedImageTo(Foundation.NSPoint screenPoint) => throw new NotImplementedException();
         
-        void slideDraggedImageTo(Foundation.NSPoint screenPoint);
+        public Foundation.NSArray<Foundation.NSString> namesOfPromisedFilesDroppedAtDestination(Foundation.NSURL dropDestination) => throw new NotImplementedException();
         
-        Foundation.NSArray<Foundation.NSString> namesOfPromisedFilesDroppedAtDestination(Foundation.NSURL dropDestination);
+        public void enumerateDraggingItemsWithOptionsForViewClassesSearchOptionsUsingBlock(AppKit.NSDraggingItemEnumerationOptions enumOpts, AppKit.NSView view, Foundation.NSArray<ObjCRuntime.ObjCClass> classArray, Foundation.NSDictionary<AppKit.NSPasteboardReadingOptionKey, ObjCRuntime.ObjCObject> searchOptions, nint block) => throw new NotImplementedException();
         
-        void enumerateDraggingItemsWithOptionsForViewClassesSearchOptionsUsingBlock(AppKit.NSDraggingItemEnumerationOptions enumOpts, AppKit.NSView view, Foundation.NSArray<ObjCRuntime.ObjCClass> classArray, Foundation.NSDictionary<AppKit.NSPasteboardReadingOptionKey, ObjCRuntime.ObjCObject> searchOptions, nint block);
+        public void resetSpringLoading() => throw new NotImplementedException();
         
-        void resetSpringLoading();
+        public AppKit.NSWindow draggingDestinationWindow() => throw new NotImplementedException();
         
-        AppKit.NSWindow draggingDestinationWindow();
+        public AppKit.NSDragOperation draggingSourceOperationMask() => throw new NotImplementedException();
         
-        AppKit.NSDragOperation draggingSourceOperationMask();
+        public Foundation.NSPoint draggingLocation() => throw new NotImplementedException();
         
-        Foundation.NSPoint draggingLocation();
+        public Foundation.NSPoint draggedImageLocation() => throw new NotImplementedException();
         
-        Foundation.NSPoint draggedImageLocation();
+        public AppKit.NSImage draggedImage() => throw new NotImplementedException();
         
-        AppKit.NSImage draggedImage();
+        public AppKit.NSPasteboard draggingPasteboard() => throw new NotImplementedException();
         
-        AppKit.NSPasteboard draggingPasteboard();
+        public ObjCRuntime.ObjCObject draggingSource() => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject draggingSource();
+        public long draggingSequenceNumber() => throw new NotImplementedException();
         
-        long draggingSequenceNumber();
+        public AppKit.NSDraggingFormation draggingFormation() => throw new NotImplementedException();
         
-        AppKit.NSDraggingFormation draggingFormation();
-        
-        void setDraggingFormation(AppKit.NSDraggingFormation draggingFormation);
+        public void setDraggingFormation(AppKit.NSDraggingFormation draggingFormation) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool animatesToDestination();
+        public bool animatesToDestination() => throw new NotImplementedException();
         
-        void setAnimatesToDestination([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool animatesToDestination);
+        public void setAnimatesToDestination([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool animatesToDestination) => throw new NotImplementedException();
         
-        long numberOfValidItemsForDrop();
+        public long numberOfValidItemsForDrop() => throw new NotImplementedException();
         
-        void setNumberOfValidItemsForDrop(long numberOfValidItemsForDrop);
+        public void setNumberOfValidItemsForDrop(long numberOfValidItemsForDrop) => throw new NotImplementedException();
         
-        AppKit.NSSpringLoadingHighlight springLoadingHighlight();
+        public AppKit.NSSpringLoadingHighlight springLoadingHighlight() => throw new NotImplementedException();
     }
     
-    public interface INSDraggingSource : ObjCRuntime.INSObject
+    public interface INSDraggingInfo<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSDraggingInfo<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSDraggingSource(nint Handle) : ObjCRuntime.IObjCObject, INSDraggingSource<ObjCObject_NSDraggingSource>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSDraggingSource<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public AppKit.NSDragOperation draggingSessionSourceOperationMaskForDraggingContext(AppKit.NSDraggingSession session, AppKit.NSDraggingContext context) => throw new NotImplementedException();
         
-        AppKit.NSDragOperation draggingSessionSourceOperationMaskForDraggingContext(AppKit.NSDraggingSession session, AppKit.NSDraggingContext context);
+        public void draggingSessionWillBeginAtPoint(AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint) => throw new NotImplementedException();
         
-        void draggingSessionWillBeginAtPoint(AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint);
+        public void draggingSessionMovedToPoint(AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint) => throw new NotImplementedException();
         
-        void draggingSessionMovedToPoint(AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint);
-        
-        void draggingSessionEndedAtPointOperation(AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint, AppKit.NSDragOperation operation);
+        public void draggingSessionEndedAtPointOperation(AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint, AppKit.NSDragOperation operation) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool ignoreModifierKeysForDraggingSession(AppKit.NSDraggingSession session);
+        public bool ignoreModifierKeysForDraggingSession(AppKit.NSDraggingSession session) => throw new NotImplementedException();
     }
     
-    public interface INSSpringLoadingDestination : ObjCRuntime.INSObject
+    public interface INSDraggingSource<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSDraggingSource<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSSpringLoadingDestination(nint Handle) : ObjCRuntime.IObjCObject, INSSpringLoadingDestination<ObjCObject_NSSpringLoadingDestination>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSSpringLoadingDestination<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void springLoadingActivatedDraggingInfo([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool activated, AppKit.ObjCObject_NSDraggingInfo draggingInfo) => throw new NotImplementedException();
         
-        void springLoadingActivatedDraggingInfo([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool activated, AppKit.INSDraggingInfo.ObjCObject draggingInfo);
+        public void springLoadingHighlightChanged(AppKit.ObjCObject_NSDraggingInfo draggingInfo) => throw new NotImplementedException();
         
-        void springLoadingHighlightChanged(AppKit.INSDraggingInfo.ObjCObject draggingInfo);
+        public AppKit.NSSpringLoadingOptions springLoadingEntered(AppKit.ObjCObject_NSDraggingInfo draggingInfo) => throw new NotImplementedException();
         
-        AppKit.NSSpringLoadingOptions springLoadingEntered(AppKit.INSDraggingInfo.ObjCObject draggingInfo);
+        public AppKit.NSSpringLoadingOptions springLoadingUpdated(AppKit.ObjCObject_NSDraggingInfo draggingInfo) => throw new NotImplementedException();
         
-        AppKit.NSSpringLoadingOptions springLoadingUpdated(AppKit.INSDraggingInfo.ObjCObject draggingInfo);
+        public void springLoadingExited(AppKit.ObjCObject_NSDraggingInfo draggingInfo) => throw new NotImplementedException();
         
-        void springLoadingExited(AppKit.INSDraggingInfo.ObjCObject draggingInfo);
-        
-        void draggingEnded(AppKit.INSDraggingInfo.ObjCObject draggingInfo);
+        public void draggingEnded(AppKit.ObjCObject_NSDraggingInfo draggingInfo) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    public interface INSSpringLoadingDestination<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSSpringLoadingDestination<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray<Foundation.NSString> namesOfPromisedFilesDroppedAtDestination(Foundation.NSURL dropDestination) => throw new NotImplementedException();
         

@@ -169,8 +169,8 @@ public class GeneratorApp
         
         cppOptions.Plugins.Add(new PommeFunctionRemover());
 
-        cppOptions.Plugins.RemoveAt(cppOptions.Plugins.FindIndex(x => x is DefaultGetCSharpNamePlugin));
-        cppOptions.Plugins.Add(new PommeGetCSharpNamePlugin());
+        //cppOptions.Plugins.RemoveAt(cppOptions.Plugins.FindIndex(x => x is DefaultGetCSharpNamePlugin));
+        //cppOptions.Plugins.Add(new PommeGetCSharpNamePlugin());
 
         cppOptions.Plugins.Add(new PommeCppCompilationConverter());
 
@@ -190,6 +190,7 @@ public class GeneratorApp
         var boolAsByte = new CSharpTypeWithAttributes(CSharpPrimitiveType.Bool());
         boolAsByte.Attributes.Add(cppOptions.DefaultMarshalForBool!);
 
+        typedefConverter.StandardCTypes.Add("Protocol", () => new CSharpFreeType("ObjCRuntime.ObjCProtocol"));
         typedefConverter.StandardCTypes.Add("BOOL", () => boolAsByte);
         typedefConverter.StandardCTypes.Add("Boolean", () => boolAsByte);
         typedefConverter.StandardCTypes.Add("SInt32", CSharpPrimitiveType.Int);
@@ -285,21 +286,6 @@ public class GeneratorApp
         Darwin,
         ObjCRuntime,
         Framework
-    }
-
-
-    public class PommeGetCSharpNamePlugin : DefaultGetCSharpNamePlugin
-    {
-        protected override string GetCSharpName(CSharpConverter converter, CppElement element, CSharpElement? context)
-        {
-            // Prefix all protocol by I to avoid conflict with ObjC interfaces that can have the same name
-            if (element is CppClass cppClass && cppClass.ClassKind == CppClassKind.ObjCProtocol)
-            {
-                return $"I{cppClass.Name}";
-            }
-
-            return base.GetCSharpName(converter, element, context);
-        }
     }
 
     private class PommeDefaultContainerResolver : DefaultContainerResolver

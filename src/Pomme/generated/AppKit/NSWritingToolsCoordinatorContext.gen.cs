@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSWritingToolsCoordinatorContext(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWritingToolsCoordinatorContext.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSWritingToolsCoordinatorContext initWithAttributedStringRange(Foundation.NSAttributedString attributedString, Foundation.NSRange range) => throw new NotImplementedException();
+        public Darwin.instancetype initWithAttributedStringRange(Foundation.NSAttributedString attributedString, Foundation.NSRange range) => throw new NotImplementedException();
         
-        public AppKit.NSWritingToolsCoordinatorContext init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public Foundation.NSAttributedString attributedString() => throw new NotImplementedException();
         
@@ -25,5 +25,12 @@ public static unsafe partial class AppKit
         public Foundation.NSUUID identifier() => throw new NotImplementedException();
         
         public Foundation.NSRange resolvedRange() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSWritingToolsCoordinatorContext(nint Handle) : AppKit.NSWritingToolsCoordinatorContext.ObjCInterface<NSWritingToolsCoordinatorContext>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

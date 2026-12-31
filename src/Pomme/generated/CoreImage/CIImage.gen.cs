@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class CoreImage
 {
-    public readonly partial record struct CIImage(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreImage.CIImage.ObjCInterface<TInstanceType>
     {
         public static CoreImage.CIImage imageWithCGImage(CoreGraphics.CGImage image) => throw new NotImplementedException();
         
@@ -30,7 +30,7 @@ public static unsafe partial class CoreImage
         
         public static CoreImage.CIImage imageWithTextureSizeFlippedOptions(uint name, CoreFoundation.CGSize size, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flipped, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
         
-        public static CoreImage.CIImage imageWithMTLTextureOptions(CoreImage.IMTLTexture.ObjCObject texture, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+        public static CoreImage.CIImage imageWithMTLTextureOptions(CoreImage.ObjCObject_MTLTexture texture, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
         
         public static CoreImage.CIImage imageWithContentsOfURL(Foundation.NSURL url) => throw new NotImplementedException();
         
@@ -56,47 +56,47 @@ public static unsafe partial class CoreImage
         
         public static CoreImage.CIImage emptyImage() => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithCGImage(CoreGraphics.CGImage image) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCGImage(CoreGraphics.CGImage image) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithCGImageOptions(CoreGraphics.CGImage image, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCGImageOptions(CoreGraphics.CGImage image, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithCGImageSourceIndexOptions(ImageIO.CGImageSource source, nuint index, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> dict) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCGImageSourceIndexOptions(ImageIO.CGImageSource source, nuint index, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> dict) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithCGLayer(CoreGraphics.CGLayer layer) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCGLayer(CoreGraphics.CGLayer layer) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithCGLayerOptions(CoreGraphics.CGLayer layer, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCGLayerOptions(CoreGraphics.CGLayer layer, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithData(Foundation.NSData data) => throw new NotImplementedException();
+        public Darwin.instancetype initWithData(Foundation.NSData data) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithDataOptions(Foundation.NSData data, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDataOptions(Foundation.NSData data, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithBitmapDataBytesPerRowSizeFormatColorSpace(Foundation.NSData data, nuint bytesPerRow, CoreFoundation.CGSize size, int format, CoreGraphics.CGColorSpace colorSpace) => throw new NotImplementedException();
+        public Darwin.instancetype initWithBitmapDataBytesPerRowSizeFormatColorSpace(Foundation.NSData data, nuint bytesPerRow, CoreFoundation.CGSize size, int format, CoreGraphics.CGColorSpace colorSpace) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithTextureSizeFlippedColorSpace(uint name, CoreFoundation.CGSize size, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flipped, CoreGraphics.CGColorSpace colorSpace) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTextureSizeFlippedColorSpace(uint name, CoreFoundation.CGSize size, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flipped, CoreGraphics.CGColorSpace colorSpace) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithTextureSizeFlippedOptions(uint name, CoreFoundation.CGSize size, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flipped, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTextureSizeFlippedOptions(uint name, CoreFoundation.CGSize size, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flipped, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithMTLTextureOptions(CoreImage.IMTLTexture.ObjCObject texture, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithMTLTextureOptions(CoreImage.ObjCObject_MTLTexture texture, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithContentsOfURL(Foundation.NSURL url) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfURL(Foundation.NSURL url) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithContentsOfURLOptions(Foundation.NSURL url, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfURLOptions(Foundation.NSURL url, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithIOSurface(CoreGraphics.IOSurfaceRef surface) => throw new NotImplementedException();
+        public Darwin.instancetype initWithIOSurface(CoreGraphics.IOSurfaceRef surface) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithIOSurfaceOptions(CoreGraphics.IOSurfaceRef surface, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithIOSurfaceOptions(CoreGraphics.IOSurfaceRef surface, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithIOSurfacePlaneFormatOptions(CoreGraphics.IOSurfaceRef surface, nuint plane, int format, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithIOSurfacePlaneFormatOptions(CoreGraphics.IOSurfaceRef surface, nuint plane, int format, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithCVImageBuffer(CoreVideo.__CVBuffer imageBuffer) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCVImageBuffer(CoreVideo.__CVBuffer imageBuffer) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithCVImageBufferOptions(CoreVideo.__CVBuffer imageBuffer, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCVImageBufferOptions(CoreVideo.__CVBuffer imageBuffer, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithCVPixelBuffer(CoreVideo.__CVBuffer pixelBuffer) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCVPixelBuffer(CoreVideo.__CVBuffer pixelBuffer) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithCVPixelBufferOptions(CoreVideo.__CVBuffer pixelBuffer, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCVPixelBufferOptions(CoreVideo.__CVBuffer pixelBuffer, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithColor(CoreImage.CIColor color) => throw new NotImplementedException();
+        public Darwin.instancetype initWithColor(CoreImage.CIColor color) => throw new NotImplementedException();
         
         public CoreImage.CIImage imageByApplyingTransform(CoreFoundation.CGAffineTransform matrix) => throw new NotImplementedException();
         
@@ -189,7 +189,14 @@ public static unsafe partial class CoreImage
         
         public CoreGraphics.CGImage CGImage() => throw new NotImplementedException();
         
-        public CoreImage.IMTLTexture.ObjCObject metalTexture() => throw new NotImplementedException();
+        public CoreImage.ObjCObject_MTLTexture metalTexture() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct CIImage(nint Handle) : CoreImage.CIImage.ObjCInterface<CIImage>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct CIImageOption(nint Handle) : ObjCRuntime.IObjCObject
@@ -199,14 +206,26 @@ public static unsafe partial class CoreImage
         public static implicit operator CIImageOption (Foundation.NSString from) => new (from.Handle);
     }
     
-    public interface IMTLTexture : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_MTLTexture(nint Handle) : ObjCRuntime.IObjCObject, IMTLTexture<ObjCObject_MTLTexture>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreImage.IMTLTexture<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
     }
     
-    public readonly partial record struct CIFilterShape(nint Handle) : ObjCRuntime.IObjCObject;
+    public interface IMTLTexture<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : IMTLTexture<TInstanceType>;
     
-    public readonly partial record struct CIImage
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreImage.CIFilterShape.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct CIFilterShape(nint Handle) : CoreImage.CIFilterShape.ObjCInterface<CIFilterShape>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreImage.CIImage.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray<AppKit.CIFilter> autoAdjustmentFilters() => throw new NotImplementedException();
         
@@ -220,57 +239,84 @@ public static unsafe partial class CoreImage
         public static implicit operator CIImageAutoAdjustmentOption (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct CIImage
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreImage.CIImage.ObjCInterface<TInstanceType>
     {
         public CoreImage.CIImage imageByConvertingWorkingSpaceToLab() => throw new NotImplementedException();
         
         public CoreImage.CIImage imageByConvertingLabToWorkingSpace() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct CIImage
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreImage.CIImage.ObjCInterface<TInstanceType>
     {
-        public CoreImage.CIImage initWithDepthDataOptions(CoreImage.AVDepthData data, Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDepthDataOptions(CoreImage.AVDepthData data, Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithDepthData(CoreImage.AVDepthData data) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDepthData(CoreImage.AVDepthData data) => throw new NotImplementedException();
         
-        public static CoreImage.CIImage imageWithDepthDataOptions(CoreImage.AVDepthData data, Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+        public static Darwin.instancetype imageWithDepthDataOptions(CoreImage.AVDepthData data, Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
         
-        public static CoreImage.CIImage imageWithDepthData(CoreImage.AVDepthData data) => throw new NotImplementedException();
+        public static Darwin.instancetype imageWithDepthData(CoreImage.AVDepthData data) => throw new NotImplementedException();
         
         public CoreImage.AVDepthData depthData() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct AVDepthData(nint Handle) : ObjCRuntime.IObjCObject;
-    
-    public readonly partial record struct CIImage
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreImage.AVDepthData.ObjCInterface<TInstanceType>
     {
-        public CoreImage.CIImage initWithPortaitEffectsMatteOptions(CoreImage.AVPortraitEffectsMatte matte, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct AVDepthData(nint Handle) : CoreImage.AVDepthData.ObjCInterface<AVDepthData>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithPortaitEffectsMatte(CoreImage.AVPortraitEffectsMatte matte) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreImage.CIImage.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithPortaitEffectsMatteOptions(CoreImage.AVPortraitEffectsMatte matte, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
         
-        public static CoreImage.CIImage imageWithPortaitEffectsMatteOptions(CoreImage.AVPortraitEffectsMatte matte, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithPortaitEffectsMatte(CoreImage.AVPortraitEffectsMatte matte) => throw new NotImplementedException();
         
-        public static CoreImage.CIImage imageWithPortaitEffectsMatte(CoreImage.AVPortraitEffectsMatte matte) => throw new NotImplementedException();
+        public static Darwin.instancetype imageWithPortaitEffectsMatteOptions(CoreImage.AVPortraitEffectsMatte matte, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+        
+        public static Darwin.instancetype imageWithPortaitEffectsMatte(CoreImage.AVPortraitEffectsMatte matte) => throw new NotImplementedException();
         
         public CoreImage.AVPortraitEffectsMatte portraitEffectsMatte() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct AVPortraitEffectsMatte(nint Handle) : ObjCRuntime.IObjCObject;
-    
-    public readonly partial record struct CIImage
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreImage.AVPortraitEffectsMatte.ObjCInterface<TInstanceType>
     {
-        public CoreImage.CIImage initWithSemanticSegmentationMatteOptions(CoreImage.AVSemanticSegmentationMatte matte, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct AVPortraitEffectsMatte(nint Handle) : CoreImage.AVPortraitEffectsMatte.ObjCInterface<AVPortraitEffectsMatte>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public CoreImage.CIImage initWithSemanticSegmentationMatte(CoreImage.AVSemanticSegmentationMatte matte) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreImage.CIImage.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithSemanticSegmentationMatteOptions(CoreImage.AVSemanticSegmentationMatte matte, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
         
-        public static CoreImage.CIImage imageWithSemanticSegmentationMatteOptions(CoreImage.AVSemanticSegmentationMatte matte, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithSemanticSegmentationMatte(CoreImage.AVSemanticSegmentationMatte matte) => throw new NotImplementedException();
         
-        public static CoreImage.CIImage imageWithSemanticSegmentationMatte(CoreImage.AVSemanticSegmentationMatte matte) => throw new NotImplementedException();
+        public static Darwin.instancetype imageWithSemanticSegmentationMatteOptions(CoreImage.AVSemanticSegmentationMatte matte, Foundation.NSDictionary<CoreImage.CIImageOption, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+        
+        public static Darwin.instancetype imageWithSemanticSegmentationMatte(CoreImage.AVSemanticSegmentationMatte matte) => throw new NotImplementedException();
         
         public CoreImage.AVSemanticSegmentationMatte semanticSegmentationMatte() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct AVSemanticSegmentationMatte(nint Handle) : ObjCRuntime.IObjCObject;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreImage.AVSemanticSegmentationMatte.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct AVSemanticSegmentationMatte(nint Handle) : CoreImage.AVSemanticSegmentationMatte.ObjCInterface<AVSemanticSegmentationMatte>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
     
     public partial record struct CIFormat(int Value)
     {

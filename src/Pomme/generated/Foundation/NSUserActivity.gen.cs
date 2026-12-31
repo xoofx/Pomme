@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSUserActivity(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUserActivity.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSUserActivity initWithActivityType(Foundation.NSString activityType) => throw new NotImplementedException();
+        public Darwin.instancetype initWithActivityType(Foundation.NSString activityType) => throw new NotImplementedException();
         
-        public Foundation.NSUserActivity init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public void addUserInfoEntriesFromDictionary(Foundation.NSDictionary otherDictionary) => throw new NotImplementedException();
         
@@ -72,9 +72,9 @@ public static unsafe partial class Foundation
         
         public void setSupportsContinuationStreams([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool supportsContinuationStreams) => throw new NotImplementedException();
         
-        public Foundation.INSUserActivityDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSUserActivityDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(Foundation.INSUserActivityDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(Foundation.ObjCObject_NSUserActivityDelegate @delegate) => throw new NotImplementedException();
         
         public Foundation.NSString targetContentIdentifier() => throw new NotImplementedException();
         
@@ -105,6 +105,13 @@ public static unsafe partial class Foundation
         public void setPersistentIdentifier(Foundation.NSString persistentIdentifier) => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSUserActivity(nint Handle) : Foundation.NSUserActivity.ObjCInterface<NSUserActivity>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public readonly partial record struct NSUserActivityPersistentIdentifier(nint Handle) : ObjCRuntime.IObjCObject
     {
         public static implicit operator Foundation.NSString (NSUserActivityPersistentIdentifier from) => new(from.Handle);
@@ -112,16 +119,18 @@ public static unsafe partial class Foundation
         public static implicit operator NSUserActivityPersistentIdentifier (Foundation.NSString from) => new (from.Handle);
     }
     
-    public interface INSUserActivityDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSUserActivityDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSUserActivityDelegate<ObjCObject_NSUserActivityDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSUserActivityDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void userActivityWillSave(Foundation.NSUserActivity userActivity) => throw new NotImplementedException();
         
-        void userActivityWillSave(Foundation.NSUserActivity userActivity);
+        public void userActivityWasContinued(Foundation.NSUserActivity userActivity) => throw new NotImplementedException();
         
-        void userActivityWasContinued(Foundation.NSUserActivity userActivity);
-        
-        void userActivityDidReceiveInputStreamOutputStream(Foundation.NSUserActivity userActivity, Foundation.NSInputStream inputStream, Foundation.NSOutputStream outputStream);
+        public void userActivityDidReceiveInputStreamOutputStream(Foundation.NSUserActivity userActivity, Foundation.NSInputStream inputStream, Foundation.NSOutputStream outputStream) => throw new NotImplementedException();
     }
+    
+    public interface INSUserActivityDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSUserActivityDelegate<TInstanceType>;
     
     public static Foundation.NSString NSUserActivityTypeBrowsingWeb => throw new NotImplementedException();
 }

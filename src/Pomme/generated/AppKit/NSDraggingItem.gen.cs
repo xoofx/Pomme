@@ -12,11 +12,39 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSDraggingItem(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSDraggingImageComponent.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSDraggingItem initWithPasteboardWriter(AppKit.INSPasteboardWriting.ObjCObject pasteboardWriter) => throw new NotImplementedException();
+        public static AppKit.NSDraggingImageComponent draggingImageComponentWithKey(Foundation.NSString key) => throw new NotImplementedException();
         
-        public AppKit.NSDraggingItem init() => throw new NotImplementedException();
+        public Darwin.instancetype initWithKey(Foundation.NSString key) => throw new NotImplementedException();
+        
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public Foundation.NSString key() => throw new NotImplementedException();
+        
+        public void setKey(Foundation.NSString key) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject contents() => throw new NotImplementedException();
+        
+        public void setContents(ObjCRuntime.ObjCObject contents) => throw new NotImplementedException();
+        
+        public Foundation.NSRect frame() => throw new NotImplementedException();
+        
+        public void setFrame(Foundation.NSRect frame) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSDraggingImageComponent(nint Handle) : AppKit.NSDraggingImageComponent.ObjCInterface<NSDraggingImageComponent>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSDraggingItem.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithPasteboardWriter(AppKit.ObjCObject_NSPasteboardWriting pasteboardWriter) => throw new NotImplementedException();
+        
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public void setDraggingFrameContents(Foundation.NSRect frame, ObjCRuntime.ObjCObject contents) => throw new NotImplementedException();
         
@@ -33,25 +61,11 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<AppKit.NSDraggingImageComponent> imageComponents() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDraggingImageComponent(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSDraggingItem(nint Handle) : AppKit.NSDraggingItem.ObjCInterface<NSDraggingItem>
     {
-        public static AppKit.NSDraggingImageComponent draggingImageComponentWithKey(Foundation.NSString key) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public AppKit.NSDraggingImageComponent initWithKey(Foundation.NSString key) => throw new NotImplementedException();
-        
-        public AppKit.NSDraggingImageComponent init() => throw new NotImplementedException();
-        
-        public Foundation.NSString key() => throw new NotImplementedException();
-        
-        public void setKey(Foundation.NSString key) => throw new NotImplementedException();
-        
-        public ObjCRuntime.ObjCObject contents() => throw new NotImplementedException();
-        
-        public void setContents(ObjCRuntime.ObjCObject contents) => throw new NotImplementedException();
-        
-        public Foundation.NSRect frame() => throw new NotImplementedException();
-        
-        public void setFrame(Foundation.NSRect frame) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSDraggingImageComponentKey(nint Handle) : ObjCRuntime.IObjCObject

@@ -24,30 +24,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTextContentManagerEnumerationOptions NSTextContentManagerEnumerationOptionsReverse = NSTextContentManagerEnumerationOptions.NSTextContentManagerEnumerationOptionsReverse;
     
-    public interface INSTextElementProvider : ObjCRuntime.INSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextContentManager.ObjCInterface<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        AppKit.INSTextLocation.ObjCObject enumerateTextElementsFromLocationOptionsUsingBlock(AppKit.INSTextLocation.ObjCObject textLocation, AppKit.NSTextContentManagerEnumerationOptions options, nint block);
-        
-        void replaceContentsInRangeWithTextElements(AppKit.NSTextRange range, Foundation.NSArray<AppKit.NSTextElement> textElements);
-        
-        void synchronizeToBackingStore(nint completionHandler);
-        
-        AppKit.INSTextLocation.ObjCObject locationFromLocationWithOffset(AppKit.INSTextLocation.ObjCObject location, long offset);
-        
-        long offsetFromLocationToLocation(AppKit.INSTextLocation.ObjCObject from, AppKit.INSTextLocation.ObjCObject to);
-        
-        AppKit.NSTextRange adjustedRangeFromRangeForEditingTextSelection(AppKit.NSTextRange textRange, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool forEditingTextSelection);
-        
-        AppKit.NSTextRange documentRange();
-    }
-    
-    public readonly partial record struct NSTextContentManager(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSTextElementProvider, Foundation.INSSecureCoding
-    {
-        public AppKit.NSTextContentManager init() => throw new NotImplementedException();
-        
-        public AppKit.NSTextContentManager initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void addTextLayoutManager(AppKit.NSTextLayoutManager textLayoutManager) => throw new NotImplementedException();
         
@@ -61,9 +42,9 @@ public static unsafe partial class AppKit
         
         public void recordEditActionInRangeNewTextRange(AppKit.NSTextRange originalTextRange, AppKit.NSTextRange newTextRange) => throw new NotImplementedException();
         
-        public AppKit.INSTextContentManagerDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextContentManagerDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSTextContentManagerDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSTextContentManagerDelegate @delegate) => throw new NotImplementedException();
         
         public Foundation.NSArray<AppKit.NSTextLayoutManager> textLayoutManagers() => throw new NotImplementedException();
         
@@ -85,41 +66,80 @@ public static unsafe partial class AppKit
         public void setAutomaticallySynchronizesToBackingStore([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool automaticallySynchronizesToBackingStore) => throw new NotImplementedException();
     }
     
-    public interface INSTextContentManagerDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSTextContentManager(nint Handle) : AppKit.NSTextContentManager.ObjCInterface<NSTextContentManager>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        AppKit.NSTextElement textContentManagerTextElementAtLocation(AppKit.NSTextContentManager textContentManager, AppKit.INSTextLocation.ObjCObject location);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool textContentManagerShouldEnumerateTextElementOptions(AppKit.NSTextContentManager textContentManager, AppKit.NSTextElement textElement, AppKit.NSTextContentManagerEnumerationOptions options);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, AppKit.INSTextElementProvider<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSTextContentStorage(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSTextStorageObserving
+    public readonly partial record struct ObjCObject_NSTextElementProvider(nint Handle) : ObjCRuntime.IObjCObject, INSTextElementProvider<ObjCObject_NSTextElementProvider>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextElementProvider<TInstanceType>
+    {
+        public AppKit.ObjCObject_NSTextLocation enumerateTextElementsFromLocationOptionsUsingBlock(AppKit.ObjCObject_NSTextLocation textLocation, AppKit.NSTextContentManagerEnumerationOptions options, nint block) => throw new NotImplementedException();
+        
+        public void replaceContentsInRangeWithTextElements(AppKit.NSTextRange range, Foundation.NSArray<AppKit.NSTextElement> textElements) => throw new NotImplementedException();
+        
+        public void synchronizeToBackingStore(nint completionHandler) => throw new NotImplementedException();
+        
+        public AppKit.ObjCObject_NSTextLocation locationFromLocationWithOffset(AppKit.ObjCObject_NSTextLocation location, long offset) => throw new NotImplementedException();
+        
+        public long offsetFromLocationToLocation(AppKit.ObjCObject_NSTextLocation from, AppKit.ObjCObject_NSTextLocation to) => throw new NotImplementedException();
+        
+        public AppKit.NSTextRange adjustedRangeFromRangeForEditingTextSelection(AppKit.NSTextRange textRange, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool forEditingTextSelection) => throw new NotImplementedException();
+        
+        public AppKit.NSTextRange documentRange() => throw new NotImplementedException();
+    }
+    
+    public interface INSTextElementProvider<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTextElementProvider<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSTextContentManagerDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSTextContentManagerDelegate<ObjCObject_NSTextContentManagerDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextContentManagerDelegate<TInstanceType>
+    {
+        public AppKit.NSTextElement textContentManagerTextElementAtLocation(AppKit.NSTextContentManager textContentManager, AppKit.ObjCObject_NSTextLocation location) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool textContentManagerShouldEnumerateTextElementOptions(AppKit.NSTextContentManager textContentManager, AppKit.NSTextElement textElement, AppKit.NSTextContentManagerEnumerationOptions options) => throw new NotImplementedException();
+    }
+    
+    public interface INSTextContentManagerDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTextContentManagerDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextContentStorage.ObjCInterface<TInstanceType>
     {
         public Foundation.NSAttributedString attributedStringForTextElement(AppKit.NSTextElement textElement) => throw new NotImplementedException();
         
         public AppKit.NSTextElement textElementForAttributedString(Foundation.NSAttributedString attributedString) => throw new NotImplementedException();
         
-        public AppKit.INSTextLocation.ObjCObject locationFromLocationWithOffset(AppKit.INSTextLocation.ObjCObject location, long offset) => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextLocation locationFromLocationWithOffset(AppKit.ObjCObject_NSTextLocation location, long offset) => throw new NotImplementedException();
         
-        public long offsetFromLocationToLocation(AppKit.INSTextLocation.ObjCObject from, AppKit.INSTextLocation.ObjCObject to) => throw new NotImplementedException();
+        public long offsetFromLocationToLocation(AppKit.ObjCObject_NSTextLocation from, AppKit.ObjCObject_NSTextLocation to) => throw new NotImplementedException();
         
         public AppKit.NSTextRange adjustedRangeFromRangeForEditingTextSelection(AppKit.NSTextRange textRange, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool forEditingTextSelection) => throw new NotImplementedException();
         
-        public AppKit.INSTextContentStorageDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextContentStorageDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSTextContentStorageDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSTextContentStorageDelegate @delegate) => throw new NotImplementedException();
         
         public Foundation.NSAttributedString attributedString() => throw new NotImplementedException();
         
         public void setAttributedString(Foundation.NSAttributedString attributedString) => throw new NotImplementedException();
     }
     
-    public interface INSTextContentStorageDelegate : AppKit.INSTextContentManagerDelegate
+    public readonly partial record struct NSTextContentStorage(nint Handle) : AppKit.NSTextContentStorage.ObjCInterface<NSTextContentStorage>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        AppKit.NSTextParagraph textContentStorageTextParagraphWithRange(AppKit.NSTextContentStorage textContentStorage, Foundation.NSRange range);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTextContentManager.ObjCInterface<TInstanceType>, AppKit.INSTextStorageObserving<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSTextContentStorageDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSTextContentStorageDelegate<ObjCObject_NSTextContentStorageDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextContentStorageDelegate<TInstanceType>
+    {
+        public AppKit.NSTextParagraph textContentStorageTextParagraphWithRange(AppKit.NSTextContentStorage textContentStorage, Foundation.NSRange range) => throw new NotImplementedException();
+    }
+    
+    public interface INSTextContentStorageDelegate<out TInstanceType> : AppKit.INSTextContentManagerDelegate<TInstanceType> where TInstanceType : INSTextContentStorageDelegate<TInstanceType>;
 }

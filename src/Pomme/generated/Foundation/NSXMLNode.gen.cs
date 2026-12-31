@@ -67,13 +67,13 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSXMLNodeKind NSXMLNotationDeclarationKind = NSXMLNodeKind.NSXMLNotationDeclarationKind;
     
-    public readonly partial record struct NSXMLNode(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSXMLNode.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSXMLNode init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSXMLNode initWithKind(Foundation.NSXMLNodeKind kind) => throw new NotImplementedException();
+        public Darwin.instancetype initWithKind(Foundation.NSXMLNodeKind kind) => throw new NotImplementedException();
         
-        public Foundation.NSXMLNode initWithKindOptions(Foundation.NSXMLNodeKind kind, Foundation.NSXMLNodeOptions options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithKindOptions(Foundation.NSXMLNodeKind kind, Foundation.NSXMLNodeOptions options) => throw new NotImplementedException();
         
         public static ObjCRuntime.ObjCObject document() => throw new NotImplementedException();
         
@@ -170,5 +170,12 @@ public static unsafe partial class Foundation
         public Foundation.NSString description() => throw new NotImplementedException();
         
         public Foundation.NSString XMLString() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSXMLNode(nint Handle) : Foundation.NSXMLNode.ObjCInterface<NSXMLNode>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

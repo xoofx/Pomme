@@ -55,11 +55,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTextLayoutManagerSegmentOptions NSTextLayoutManagerSegmentOptionsUpstreamAffinity = NSTextLayoutManagerSegmentOptions.NSTextLayoutManagerSegmentOptionsUpstreamAffinity;
     
-    public readonly partial record struct NSTextLayoutManager(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding, AppKit.INSTextSelectionDataSource
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextLayoutManager.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextLayoutManager init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public AppKit.NSTextLayoutManager initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void replaceTextContentManager(AppKit.NSTextContentManager textContentManager) => throw new NotImplementedException();
         
@@ -71,11 +71,11 @@ public static unsafe partial class AppKit
         
         public AppKit.NSTextLayoutFragment textLayoutFragmentForPosition(CoreFoundation.CGPoint position) => throw new NotImplementedException();
         
-        public AppKit.NSTextLayoutFragment textLayoutFragmentForLocation(AppKit.INSTextLocation.ObjCObject location) => throw new NotImplementedException();
+        public AppKit.NSTextLayoutFragment textLayoutFragmentForLocation(AppKit.ObjCObject_NSTextLocation location) => throw new NotImplementedException();
         
-        public AppKit.INSTextLocation.ObjCObject enumerateTextLayoutFragmentsFromLocationOptionsUsingBlock(AppKit.INSTextLocation.ObjCObject location, AppKit.NSTextLayoutFragmentEnumerationOptions options, nint block) => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextLocation enumerateTextLayoutFragmentsFromLocationOptionsUsingBlock(AppKit.ObjCObject_NSTextLocation location, AppKit.NSTextLayoutFragmentEnumerationOptions options, nint block) => throw new NotImplementedException();
         
-        public void enumerateRenderingAttributesFromLocationReverseUsingBlock(AppKit.INSTextLocation.ObjCObject location, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool reverse, nint block) => throw new NotImplementedException();
+        public void enumerateRenderingAttributesFromLocationReverseUsingBlock(AppKit.ObjCObject_NSTextLocation location, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool reverse, nint block) => throw new NotImplementedException();
         
         public void setRenderingAttributesForTextRange(Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> renderingAttributes, AppKit.NSTextRange textRange) => throw new NotImplementedException();
         
@@ -85,7 +85,7 @@ public static unsafe partial class AppKit
         
         public void invalidateRenderingAttributesForTextRange(AppKit.NSTextRange textRange) => throw new NotImplementedException();
         
-        public Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> renderingAttributesForLinkAtLocation(ObjCRuntime.ObjCObject link, AppKit.INSTextLocation.ObjCObject location) => throw new NotImplementedException();
+        public Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> renderingAttributesForLinkAtLocation(ObjCRuntime.ObjCObject link, AppKit.ObjCObject_NSTextLocation location) => throw new NotImplementedException();
         
         public void enumerateTextSegmentsInRangeTypeOptionsUsingBlock(AppKit.NSTextRange textRange, AppKit.NSTextLayoutManagerSegmentType type, AppKit.NSTextLayoutManagerSegmentOptions options, nint block) => throw new NotImplementedException();
         
@@ -93,9 +93,9 @@ public static unsafe partial class AppKit
         
         public void replaceContentsInRangeWithAttributedString(AppKit.NSTextRange range, Foundation.NSAttributedString attributedString) => throw new NotImplementedException();
         
-        public AppKit.INSTextLayoutManagerDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextLayoutManagerDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSTextLayoutManagerDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSTextLayoutManagerDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool usesFontLeading() => throw new NotImplementedException();
@@ -141,15 +141,24 @@ public static unsafe partial class AppKit
         public static Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> linkRenderingAttributes() => throw new NotImplementedException();
     }
     
-    public interface INSTextLayoutManagerDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSTextLayoutManager(nint Handle) : AppKit.NSTextLayoutManager.ObjCInterface<NSTextLayoutManager>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        AppKit.NSTextLayoutFragment textLayoutManagerTextLayoutFragmentForLocationInTextElement(AppKit.NSTextLayoutManager textLayoutManager, AppKit.INSTextLocation.ObjCObject location, AppKit.NSTextElement textElement);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, AppKit.INSTextSelectionDataSource<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    public readonly partial record struct ObjCObject_NSTextLayoutManagerDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSTextLayoutManagerDelegate<ObjCObject_NSTextLayoutManagerDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextLayoutManagerDelegate<TInstanceType>
+    {
+        public AppKit.NSTextLayoutFragment textLayoutManagerTextLayoutFragmentForLocationInTextElement(AppKit.NSTextLayoutManager textLayoutManager, AppKit.ObjCObject_NSTextLocation location, AppKit.NSTextElement textElement) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool textLayoutManagerShouldBreakLineBeforeLocationHyphenating(AppKit.NSTextLayoutManager textLayoutManager, AppKit.INSTextLocation.ObjCObject location, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool hyphenating);
+        public bool textLayoutManagerShouldBreakLineBeforeLocationHyphenating(AppKit.NSTextLayoutManager textLayoutManager, AppKit.ObjCObject_NSTextLocation location, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool hyphenating) => throw new NotImplementedException();
         
-        Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> textLayoutManagerRenderingAttributesForLinkAtLocationDefaultAttributes(AppKit.NSTextLayoutManager textLayoutManager, ObjCRuntime.ObjCObject link, AppKit.INSTextLocation.ObjCObject location, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> renderingAttributes);
+        public Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> textLayoutManagerRenderingAttributesForLinkAtLocationDefaultAttributes(AppKit.NSTextLayoutManager textLayoutManager, ObjCRuntime.ObjCObject link, AppKit.ObjCObject_NSTextLocation location, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> renderingAttributes) => throw new NotImplementedException();
     }
+    
+    public interface INSTextLayoutManagerDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTextLayoutManagerDelegate<TInstanceType>;
 }

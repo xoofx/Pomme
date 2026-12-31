@@ -78,13 +78,20 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTextTabType NSDecimalTabStopType = NSTextTabType.NSDecimalTabStopType;
     
-    public readonly partial record struct NSTextTab(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSCoding, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextTab.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSCharacterSet columnTerminatorsForLocale(Foundation.NSLocale aLocale) => throw new NotImplementedException();
         
         public double location() => throw new NotImplementedException();
         
         public Foundation.NSDictionary<AppKit.NSTextTabOptionKey, ObjCRuntime.ObjCObject> options() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTextTab(nint Handle) : AppKit.NSTextTab.ObjCInterface<NSTextTab>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSCoding<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSTextTabOptionKey(nint Handle) : ObjCRuntime.IObjCObject
@@ -94,7 +101,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSTextTabOptionKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSParagraphStyle(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSMutableCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSParagraphStyle.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSWritingDirection defaultWritingDirectionForLanguage(Foundation.NSString languageName) => throw new NotImplementedException();
         
@@ -139,7 +146,14 @@ public static unsafe partial class AppKit
         public AppKit.NSLineBreakStrategy lineBreakStrategy() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableParagraphStyle(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSParagraphStyle(nint Handle) : AppKit.NSParagraphStyle.ObjCInterface<NSParagraphStyle>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSMutableCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSMutableParagraphStyle.ObjCInterface<TInstanceType>
     {
         public void addTabStop(AppKit.NSTextTab anObject) => throw new NotImplementedException();
         
@@ -222,14 +236,21 @@ public static unsafe partial class AppKit
         public void setTextLists(Foundation.NSArray<AppKit.NSTextList> textLists) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextTab
+    public readonly partial record struct NSMutableParagraphStyle(nint Handle) : AppKit.NSMutableParagraphStyle.ObjCInterface<NSMutableParagraphStyle>
     {
-        public AppKit.NSTextTab initWithTextAlignmentLocationOptions(AppKit.NSTextAlignment alignment, double loc, Foundation.NSDictionary<AppKit.NSTextTabOptionKey, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSParagraphStyle.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextTab.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithTextAlignmentLocationOptions(AppKit.NSTextAlignment alignment, double loc, Foundation.NSDictionary<AppKit.NSTextTabOptionKey, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
         
         public AppKit.NSTextAlignment alignment() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSParagraphStyle
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSParagraphStyle.ObjCInterface<TInstanceType>
     {
         public AppKit.NSTextAlignment alignment() => throw new NotImplementedException();
         
@@ -240,7 +261,7 @@ public static unsafe partial class AppKit
         public long headerLevel() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableParagraphStyle
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSMutableParagraphStyle.ObjCInterface<TInstanceType>
     {
         public AppKit.NSTextAlignment alignment() => throw new NotImplementedException();
         
@@ -259,9 +280,9 @@ public static unsafe partial class AppKit
         public void setHeaderLevel(long headerLevel) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextTab
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextTab.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextTab initWithTypeLocation(AppKit.NSTextTabType type, double loc) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTypeLocation(AppKit.NSTextTabType type, double loc) => throw new NotImplementedException();
         
         public AppKit.NSTextTabType tabStopType() => throw new NotImplementedException();
     }

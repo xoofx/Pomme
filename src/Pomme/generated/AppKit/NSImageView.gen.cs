@@ -31,9 +31,9 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSImageDynamicRange NSImageDynamicRangeHigh = NSImageDynamicRange.NSImageDynamicRangeHigh;
     
-    public readonly partial record struct NSImageView(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSAccessibilityImage, AppKit.INSMenuItemValidation
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSImageView.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSImageView imageViewWithImage(AppKit.NSImage image) => throw new NotImplementedException();
+        public static Darwin.instancetype imageViewWithImage(AppKit.NSImage image) => throw new NotImplementedException();
         
         public AppKit.NSImage image() => throw new NotImplementedException();
         
@@ -85,7 +85,14 @@ public static unsafe partial class AppKit
         public AppKit.NSImageDynamicRange imageDynamicRange() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSImageView
+    public readonly partial record struct NSImageView(nint Handle) : AppKit.NSImageView.ObjCInterface<NSImageView>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSControl.ObjCInterface<TInstanceType>, AppKit.INSAccessibilityImage<TInstanceType>, AppKit.INSMenuItemValidation<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSImageView.ObjCInterface<TInstanceType>
     {
         public void addSymbolEffect(Symbols.NSSymbolEffect symbolEffect) => throw new NotImplementedException();
         

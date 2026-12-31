@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSScriptClassDescription(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSScriptClassDescription.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSScriptClassDescription classDescriptionForClass(ObjCRuntime.ObjCClass aClass) => throw new NotImplementedException();
         
-        public Foundation.NSScriptClassDescription initWithSuiteNameClassNameDictionary(Foundation.NSString suiteName, Foundation.NSString className, Foundation.NSDictionary classDeclaration) => throw new NotImplementedException();
+        public Darwin.instancetype initWithSuiteNameClassNameDictionary(Foundation.NSString suiteName, Foundation.NSString className, Foundation.NSDictionary classDeclaration) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool matchesAppleEventCode(Darwin.FourCharCode appleEventCode) => throw new NotImplementedException();
@@ -62,13 +62,20 @@ public static unsafe partial class Foundation
         public Foundation.NSString defaultSubcontainerAttributeKey() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSScriptClassDescription
+    public readonly partial record struct NSScriptClassDescription(nint Handle) : Foundation.NSScriptClassDescription.ObjCInterface<NSScriptClassDescription>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSClassDescription.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSScriptClassDescription.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isReadOnlyKey(Foundation.NSString key) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public Darwin.FourCharCode classCode() => throw new NotImplementedException();
         

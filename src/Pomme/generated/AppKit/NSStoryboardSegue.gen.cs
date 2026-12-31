@@ -12,23 +12,25 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSSeguePerforming : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSSeguePerforming(nint Handle) : ObjCRuntime.IObjCObject, INSSeguePerforming<ObjCObject_NSSeguePerforming>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSSeguePerforming<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void prepareForSegueSender(AppKit.NSStoryboardSegue segue, ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         
-        void prepareForSegueSender(AppKit.NSStoryboardSegue segue, ObjCRuntime.ObjCObject sender);
-        
-        void performSegueWithIdentifierSender(AppKit.NSStoryboardSegueIdentifier identifier, ObjCRuntime.ObjCObject sender);
+        public void performSegueWithIdentifierSender(AppKit.NSStoryboardSegueIdentifier identifier, ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool shouldPerformSegueWithIdentifierSender(AppKit.NSStoryboardSegueIdentifier identifier, ObjCRuntime.ObjCObject sender);
+        public bool shouldPerformSegueWithIdentifierSender(AppKit.NSStoryboardSegueIdentifier identifier, ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSStoryboardSegue(nint Handle) : ObjCRuntime.IObjCObject
+    public interface INSSeguePerforming<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSSeguePerforming<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSStoryboardSegue.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSStoryboardSegue segueWithIdentifierSourceDestinationPerformHandler(AppKit.NSStoryboardSegueIdentifier identifier, ObjCRuntime.ObjCObject sourceController, ObjCRuntime.ObjCObject destinationController, nint performHandler) => throw new NotImplementedException();
+        public static Darwin.instancetype segueWithIdentifierSourceDestinationPerformHandler(AppKit.NSStoryboardSegueIdentifier identifier, ObjCRuntime.ObjCObject sourceController, ObjCRuntime.ObjCObject destinationController, nint performHandler) => throw new NotImplementedException();
         
-        public AppKit.NSStoryboardSegue initWithIdentifierSourceDestination(AppKit.NSStoryboardSegueIdentifier identifier, ObjCRuntime.ObjCObject sourceController, ObjCRuntime.ObjCObject destinationController) => throw new NotImplementedException();
+        public Darwin.instancetype initWithIdentifierSourceDestination(AppKit.NSStoryboardSegueIdentifier identifier, ObjCRuntime.ObjCObject sourceController, ObjCRuntime.ObjCObject destinationController) => throw new NotImplementedException();
         
         public void perform() => throw new NotImplementedException();
         
@@ -37,6 +39,13 @@ public static unsafe partial class AppKit
         public ObjCRuntime.ObjCObject sourceController() => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject destinationController() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSStoryboardSegue(nint Handle) : AppKit.NSStoryboardSegue.ObjCInterface<NSStoryboardSegue>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSStoryboardSegueIdentifier(nint Handle) : ObjCRuntime.IObjCObject

@@ -92,11 +92,11 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSMatchingFlags NSMatchingInternalError = NSMatchingFlags.NSMatchingInternalError;
     
-    public readonly partial record struct NSRegularExpression(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSRegularExpression.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSRegularExpression regularExpressionWithPatternOptionsError(Foundation.NSString pattern, Foundation.NSRegularExpressionOptions options, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSRegularExpression initWithPatternOptionsError(Foundation.NSString pattern, Foundation.NSRegularExpressionOptions options, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithPatternOptionsError(Foundation.NSString pattern, Foundation.NSRegularExpressionOptions options, Foundation.NSError* error) => throw new NotImplementedException();
         
         public static Foundation.NSString escapedPatternForString(Foundation.NSString @string) => throw new NotImplementedException();
         
@@ -107,7 +107,14 @@ public static unsafe partial class Foundation
         public ulong numberOfCaptureGroups() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSRegularExpression
+    public readonly partial record struct NSRegularExpression(nint Handle) : Foundation.NSRegularExpression.ObjCInterface<NSRegularExpression>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSRegularExpression.ObjCInterface<TInstanceType>
     {
         public void enumerateMatchesInStringOptionsRangeUsingBlock(Foundation.NSString @string, Foundation.NSMatchingOptions options, Foundation.NSRange range, nint block) => throw new NotImplementedException();
         
@@ -120,7 +127,7 @@ public static unsafe partial class Foundation
         public Foundation.NSRange rangeOfFirstMatchInStringOptionsRange(Foundation.NSString @string, Foundation.NSMatchingOptions options, Foundation.NSRange range) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSRegularExpression
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSRegularExpression.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString stringByReplacingMatchesInStringOptionsRangeWithTemplate(Foundation.NSString @string, Foundation.NSMatchingOptions options, Foundation.NSRange range, Foundation.NSString templ) => throw new NotImplementedException();
         
@@ -131,12 +138,19 @@ public static unsafe partial class Foundation
         public static Foundation.NSString escapedTemplateForString(Foundation.NSString @string) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDataDetector(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDataDetector.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSDataDetector dataDetectorWithTypesError(Foundation.NSTextCheckingTypes checkingTypes, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSDataDetector initWithTypesError(Foundation.NSTextCheckingTypes checkingTypes, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTypesError(Foundation.NSTextCheckingTypes checkingTypes, Foundation.NSError* error) => throw new NotImplementedException();
         
         public Foundation.NSTextCheckingTypes checkingTypes() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSDataDetector(nint Handle) : Foundation.NSDataDetector.ObjCInterface<NSDataDetector>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSRegularExpression.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

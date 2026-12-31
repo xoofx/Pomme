@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSHelpManager(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSHelpManager.ObjCInterface<TInstanceType>
     {
         public void setContextHelpForObject(Foundation.NSAttributedString attrString, ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();
         
@@ -38,6 +38,13 @@ public static unsafe partial class AppKit
         public static void setContextHelpModeActive([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool contextHelpModeActive) => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSHelpManager(nint Handle) : AppKit.NSHelpManager.ObjCInterface<NSHelpManager>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public readonly partial record struct NSHelpAnchorName(nint Handle) : ObjCRuntime.IObjCObject
     {
         public static implicit operator Foundation.NSString (NSHelpAnchorName from) => new(from.Handle);
@@ -52,7 +59,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSHelpBookName (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSBundle
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSBundle.ObjCInterface<TInstanceType>
     {
         public Foundation.NSAttributedString contextHelpForKey(AppKit.NSHelpManagerContextHelpKey key) => throw new NotImplementedException();
     }
@@ -64,7 +71,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSHelpManagerContextHelpKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSApplication
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         public void activateContextHelpMode(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         

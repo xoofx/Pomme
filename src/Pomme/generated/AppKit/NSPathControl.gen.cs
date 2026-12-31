@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSPathControl(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPathControl.ObjCInterface<TInstanceType>
     {
         public void setDraggingSourceOperationMaskForLocal(AppKit.NSDragOperation mask, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isLocal) => throw new NotImplementedException();
         
@@ -55,36 +55,45 @@ public static unsafe partial class AppKit
         
         public void setBackgroundColor(AppKit.NSColor backgroundColor) => throw new NotImplementedException();
         
-        public AppKit.INSPathControlDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSPathControlDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSPathControlDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSPathControlDelegate @delegate) => throw new NotImplementedException();
         
         public AppKit.NSMenu menu() => throw new NotImplementedException();
         
         public void setMenu(AppKit.NSMenu menu) => throw new NotImplementedException();
     }
     
-    public interface INSPathControlDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSPathControl(nint Handle) : AppKit.NSPathControl.ObjCInterface<NSPathControl>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool pathControlShouldDragItemWithPasteboard(AppKit.NSPathControl pathControl, AppKit.NSPathControlItem pathItem, AppKit.NSPasteboard pasteboard);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool pathControlShouldDragPathComponentCellWithPasteboard(AppKit.NSPathControl pathControl, AppKit.NSPathComponentCell pathComponentCell, AppKit.NSPasteboard pasteboard);
-        
-        AppKit.NSDragOperation pathControlValidateDrop(AppKit.NSPathControl pathControl, AppKit.INSDraggingInfo.ObjCObject info);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool pathControlAcceptDrop(AppKit.NSPathControl pathControl, AppKit.INSDraggingInfo.ObjCObject info);
-        
-        void pathControlWillDisplayOpenPanel(AppKit.NSPathControl pathControl, AppKit.NSOpenPanel openPanel);
-        
-        void pathControlWillPopUpMenu(AppKit.NSPathControl pathControl, AppKit.NSMenu menu);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSControl.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSPathControl
+    public readonly partial record struct ObjCObject_NSPathControlDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSPathControlDelegate<ObjCObject_NSPathControlDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSPathControlDelegate<TInstanceType>
+    {
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool pathControlShouldDragItemWithPasteboard(AppKit.NSPathControl pathControl, AppKit.NSPathControlItem pathItem, AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool pathControlShouldDragPathComponentCellWithPasteboard(AppKit.NSPathControl pathControl, AppKit.NSPathComponentCell pathComponentCell, AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
+        
+        public AppKit.NSDragOperation pathControlValidateDrop(AppKit.NSPathControl pathControl, AppKit.ObjCObject_NSDraggingInfo info) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool pathControlAcceptDrop(AppKit.NSPathControl pathControl, AppKit.ObjCObject_NSDraggingInfo info) => throw new NotImplementedException();
+        
+        public void pathControlWillDisplayOpenPanel(AppKit.NSPathControl pathControl, AppKit.NSOpenPanel openPanel) => throw new NotImplementedException();
+        
+        public void pathControlWillPopUpMenu(AppKit.NSPathControl pathControl, AppKit.NSMenu menu) => throw new NotImplementedException();
+    }
+    
+    public interface INSPathControlDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSPathControlDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPathControl.ObjCInterface<TInstanceType>
     {
         public AppKit.NSPathComponentCell clickedPathComponentCell() => throw new NotImplementedException();
         

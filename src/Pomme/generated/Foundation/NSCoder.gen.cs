@@ -27,7 +27,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSDecodingFailurePolicy NSDecodingFailurePolicySetErrorAndReturn = NSDecodingFailurePolicy.NSDecodingFailurePolicySetErrorAndReturn;
     
-    public readonly partial record struct NSCoder(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSCoder.ObjCInterface<TInstanceType>
     {
         public void encodeValueOfObjCTypeAt(byte* type, void* addr) => throw new NotImplementedException();
         
@@ -40,7 +40,14 @@ public static unsafe partial class Foundation
         public long versionForClassName(Foundation.NSString className) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCoder
+    public readonly partial record struct NSCoder(nint Handle) : Foundation.NSCoder.ObjCInterface<NSCoder>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSCoder.ObjCInterface<TInstanceType>
     {
         public void encodeObject(ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();
         
@@ -159,14 +166,14 @@ public static unsafe partial class Foundation
         public Foundation.NSError error() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCoder
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSCoder.ObjCInterface<TInstanceType>
     {
         public void encodeNXObject(ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject decodeNXObject() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCoder
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSCoder.ObjCInterface<TInstanceType>
     {
         public void decodeValueOfObjCTypeAt(byte* type, void* data) => throw new NotImplementedException();
     }

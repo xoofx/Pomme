@@ -27,11 +27,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTabState NSPressedTab = NSTabState.NSPressedTab;
     
-    public readonly partial record struct NSTabViewItem(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTabViewItem.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSTabViewItem tabViewItemWithViewController(AppKit.NSViewController viewController) => throw new NotImplementedException();
+        public static Darwin.instancetype tabViewItemWithViewController(AppKit.NSViewController viewController) => throw new NotImplementedException();
         
-        public AppKit.NSTabViewItem initWithIdentifier(ObjCRuntime.ObjCObject identifier) => throw new NotImplementedException();
+        public Darwin.instancetype initWithIdentifier(ObjCRuntime.ObjCObject identifier) => throw new NotImplementedException();
         
         public void drawLabelInRect([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool shouldTruncateLabel, Foundation.NSRect labelRect) => throw new NotImplementedException();
         
@@ -72,5 +72,12 @@ public static unsafe partial class AppKit
         public Foundation.NSString toolTip() => throw new NotImplementedException();
         
         public void setToolTip(Foundation.NSString toolTip) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTabViewItem(nint Handle) : AppKit.NSTabViewItem.ObjCInterface<NSTabViewItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

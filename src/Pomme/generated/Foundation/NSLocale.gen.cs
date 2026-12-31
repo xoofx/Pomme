@@ -35,18 +35,25 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSLocaleLanguageDirection NSLocaleLanguageDirectionBottomToTop = NSLocaleLanguageDirection.NSLocaleLanguageDirectionBottomToTop;
     
-    public readonly partial record struct NSLocale(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSLocale.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject objectForKey(Foundation.NSString key) => throw new NotImplementedException();
         
         public Foundation.NSString displayNameForKeyValue(Foundation.NSString key, ObjCRuntime.ObjCObject value) => throw new NotImplementedException();
         
-        public Foundation.NSLocale initWithLocaleIdentifier(Foundation.NSString @string) => throw new NotImplementedException();
+        public Darwin.instancetype initWithLocaleIdentifier(Foundation.NSString @string) => throw new NotImplementedException();
         
-        public Foundation.NSLocale initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSLocale
+    public readonly partial record struct NSLocale(nint Handle) : Foundation.NSLocale.ObjCInterface<NSLocale>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSLocale.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString localizedStringForLocaleIdentifier(Foundation.NSString localeIdentifier) => throw new NotImplementedException();
         
@@ -108,11 +115,11 @@ public static unsafe partial class Foundation
         public Foundation.NSString alternateQuotationEndDelimiter() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSLocale
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSLocale.ObjCInterface<TInstanceType>
     {
-        public static Foundation.NSLocale localeWithLocaleIdentifier(Foundation.NSString ident) => throw new NotImplementedException();
+        public static Darwin.instancetype localeWithLocaleIdentifier(Foundation.NSString ident) => throw new NotImplementedException();
         
-        public Foundation.NSLocale init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public static Foundation.NSLocale autoupdatingCurrentLocale() => throw new NotImplementedException();
         
@@ -121,7 +128,7 @@ public static unsafe partial class Foundation
         public static Foundation.NSLocale systemLocale() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSLocale
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSLocale.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSDictionary<Foundation.NSString, Foundation.NSString> componentsFromLocaleIdentifier(Foundation.NSString @string) => throw new NotImplementedException();
         

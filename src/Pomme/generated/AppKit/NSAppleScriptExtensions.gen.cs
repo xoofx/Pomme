@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSAppleScript
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAppleScript.ObjCInterface<TInstanceType>
     {
         public Foundation.NSAttributedString richTextSource() => throw new NotImplementedException();
     }

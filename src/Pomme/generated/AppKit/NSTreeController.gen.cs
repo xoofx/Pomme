@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTreeController(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTreeController.ObjCInterface<TInstanceType>
     {
         public void rearrangeObjects() => throw new NotImplementedException();
         
@@ -114,5 +114,12 @@ public static unsafe partial class AppKit
         public Foundation.NSIndexPath selectionIndexPath() => throw new NotImplementedException();
         
         public Foundation.NSArray<AppKit.NSTreeNode> selectedNodes() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTreeController(nint Handle) : AppKit.NSTreeController.ObjCInterface<NSTreeController>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSObjectController.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

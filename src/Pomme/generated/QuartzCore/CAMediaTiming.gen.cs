@@ -12,43 +12,45 @@ namespace Pomme;
 
 public static unsafe partial class QuartzCore
 {
-    public interface ICAMediaTiming : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_CAMediaTiming(nint Handle) : ObjCRuntime.IObjCObject, ICAMediaTiming<ObjCObject_CAMediaTiming>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : QuartzCore.ICAMediaTiming<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public CoreFoundation.CFTimeInterval beginTime() => throw new NotImplementedException();
         
-        CoreFoundation.CFTimeInterval beginTime();
+        public void setBeginTime(CoreFoundation.CFTimeInterval beginTime) => throw new NotImplementedException();
         
-        void setBeginTime(CoreFoundation.CFTimeInterval beginTime);
+        public CoreFoundation.CFTimeInterval duration() => throw new NotImplementedException();
         
-        CoreFoundation.CFTimeInterval duration();
+        public void setDuration(CoreFoundation.CFTimeInterval duration) => throw new NotImplementedException();
         
-        void setDuration(CoreFoundation.CFTimeInterval duration);
+        public float speed() => throw new NotImplementedException();
         
-        float speed();
+        public void setSpeed(float speed) => throw new NotImplementedException();
         
-        void setSpeed(float speed);
+        public CoreFoundation.CFTimeInterval timeOffset() => throw new NotImplementedException();
         
-        CoreFoundation.CFTimeInterval timeOffset();
+        public void setTimeOffset(CoreFoundation.CFTimeInterval timeOffset) => throw new NotImplementedException();
         
-        void setTimeOffset(CoreFoundation.CFTimeInterval timeOffset);
+        public float repeatCount() => throw new NotImplementedException();
         
-        float repeatCount();
+        public void setRepeatCount(float repeatCount) => throw new NotImplementedException();
         
-        void setRepeatCount(float repeatCount);
+        public CoreFoundation.CFTimeInterval repeatDuration() => throw new NotImplementedException();
         
-        CoreFoundation.CFTimeInterval repeatDuration();
-        
-        void setRepeatDuration(CoreFoundation.CFTimeInterval repeatDuration);
+        public void setRepeatDuration(CoreFoundation.CFTimeInterval repeatDuration) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool autoreverses();
+        public bool autoreverses() => throw new NotImplementedException();
         
-        void setAutoreverses([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool autoreverses);
+        public void setAutoreverses([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool autoreverses) => throw new NotImplementedException();
         
-        QuartzCore.CAMediaTimingFillMode fillMode();
+        public QuartzCore.CAMediaTimingFillMode fillMode() => throw new NotImplementedException();
         
-        void setFillMode(QuartzCore.CAMediaTimingFillMode fillMode);
+        public void setFillMode(QuartzCore.CAMediaTimingFillMode fillMode) => throw new NotImplementedException();
     }
+    
+    public interface ICAMediaTiming<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : ICAMediaTiming<TInstanceType>;
     
     public readonly partial record struct CAMediaTimingFillMode(nint Handle) : ObjCRuntime.IObjCObject
     {

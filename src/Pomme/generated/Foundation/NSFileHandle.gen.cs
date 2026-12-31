@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSFileHandle(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSFileHandle.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSFileHandle initWithFileDescriptorCloseOnDealloc(int fd, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool closeopt) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFileDescriptorCloseOnDealloc(int fd, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool closeopt) => throw new NotImplementedException();
         
-        public Foundation.NSFileHandle initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public Foundation.NSData readDataToEndOfFileAndReturnError(Foundation.NSError* error) => throw new NotImplementedException();
         
@@ -46,19 +46,26 @@ public static unsafe partial class Foundation
         public Foundation.NSData availableData() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSFileHandle
+    public readonly partial record struct NSFileHandle(nint Handle) : Foundation.NSFileHandle.ObjCInterface<NSFileHandle>
     {
-        public static Foundation.NSFileHandle fileHandleForReadingAtPath(Foundation.NSString path) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static Foundation.NSFileHandle fileHandleForWritingAtPath(Foundation.NSString path) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSFileHandle.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype fileHandleForReadingAtPath(Foundation.NSString path) => throw new NotImplementedException();
         
-        public static Foundation.NSFileHandle fileHandleForUpdatingAtPath(Foundation.NSString path) => throw new NotImplementedException();
+        public static Darwin.instancetype fileHandleForWritingAtPath(Foundation.NSString path) => throw new NotImplementedException();
         
-        public static Foundation.NSFileHandle fileHandleForReadingFromURLError(Foundation.NSURL url, Foundation.NSError* error) => throw new NotImplementedException();
+        public static Darwin.instancetype fileHandleForUpdatingAtPath(Foundation.NSString path) => throw new NotImplementedException();
         
-        public static Foundation.NSFileHandle fileHandleForWritingToURLError(Foundation.NSURL url, Foundation.NSError* error) => throw new NotImplementedException();
+        public static Darwin.instancetype fileHandleForReadingFromURLError(Foundation.NSURL url, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public static Foundation.NSFileHandle fileHandleForUpdatingURLError(Foundation.NSURL url, Foundation.NSError* error) => throw new NotImplementedException();
+        public static Darwin.instancetype fileHandleForWritingToURLError(Foundation.NSURL url, Foundation.NSError* error) => throw new NotImplementedException();
+        
+        public static Darwin.instancetype fileHandleForUpdatingURLError(Foundation.NSURL url, Foundation.NSError* error) => throw new NotImplementedException();
         
         public static Foundation.NSFileHandle fileHandleWithStandardInput() => throw new NotImplementedException();
         
@@ -69,7 +76,7 @@ public static unsafe partial class Foundation
         public static Foundation.NSFileHandle fileHandleWithNullDevice() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSFileHandle
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSFileHandle.ObjCInterface<TInstanceType>
     {
         public void readInBackgroundAndNotifyForModes(Foundation.NSArray<Foundation.NSRunLoopMode> modes) => throw new NotImplementedException();
         
@@ -96,14 +103,14 @@ public static unsafe partial class Foundation
         public void setWriteabilityHandler(nint writeabilityHandler) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSFileHandle
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSFileHandle.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSFileHandle initWithFileDescriptor(int fd) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFileDescriptor(int fd) => throw new NotImplementedException();
         
         public int fileDescriptor() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSFileHandle
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSFileHandle.ObjCInterface<TInstanceType>
     {
         public Foundation.NSData readDataToEndOfFile() => throw new NotImplementedException();
         
@@ -124,13 +131,20 @@ public static unsafe partial class Foundation
         public void closeFile() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSPipe(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSPipe.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSPipe pipe() => throw new NotImplementedException();
         
         public Foundation.NSFileHandle fileHandleForReading() => throw new NotImplementedException();
         
         public Foundation.NSFileHandle fileHandleForWriting() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPipe(nint Handle) : Foundation.NSPipe.ObjCInterface<NSPipe>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public static Foundation.NSExceptionName NSFileHandleOperationException => throw new NotImplementedException();

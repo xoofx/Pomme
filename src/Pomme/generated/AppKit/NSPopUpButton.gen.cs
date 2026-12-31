@@ -12,17 +12,17 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSPopUpButton(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPopUpButton.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSPopUpButton popUpButtonWithMenuTargetAction(AppKit.NSMenu menu, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static Darwin.instancetype popUpButtonWithMenuTargetAction(AppKit.NSMenu menu, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
-        public static AppKit.NSPopUpButton pullDownButtonWithTitleMenu(Foundation.NSString title, AppKit.NSMenu menu) => throw new NotImplementedException();
+        public static Darwin.instancetype pullDownButtonWithTitleMenu(Foundation.NSString title, AppKit.NSMenu menu) => throw new NotImplementedException();
         
-        public static AppKit.NSPopUpButton pullDownButtonWithImageMenu(AppKit.NSImage image, AppKit.NSMenu menu) => throw new NotImplementedException();
+        public static Darwin.instancetype pullDownButtonWithImageMenu(AppKit.NSImage image, AppKit.NSMenu menu) => throw new NotImplementedException();
         
-        public static AppKit.NSPopUpButton pullDownButtonWithTitleImageMenu(Foundation.NSString title, AppKit.NSImage image, AppKit.NSMenu menu) => throw new NotImplementedException();
+        public static Darwin.instancetype pullDownButtonWithTitleImageMenu(Foundation.NSString title, AppKit.NSImage image, AppKit.NSMenu menu) => throw new NotImplementedException();
         
-        public AppKit.NSPopUpButton initWithFramePullsDown(Foundation.NSRect buttonFrame, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFramePullsDown(Foundation.NSRect buttonFrame, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         
         public void addItemWithTitle(Foundation.NSString title) => throw new NotImplementedException();
         
@@ -108,5 +108,12 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<Foundation.NSString> itemTitles() => throw new NotImplementedException();
         
         public Foundation.NSString titleOfSelectedItem() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPopUpButton(nint Handle) : AppKit.NSPopUpButton.ObjCInterface<NSPopUpButton>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSButton.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

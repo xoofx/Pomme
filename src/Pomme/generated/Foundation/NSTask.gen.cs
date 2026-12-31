@@ -23,9 +23,9 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSTaskTerminationReason NSTaskTerminationReasonUncaughtSignal = NSTaskTerminationReason.NSTaskTerminationReasonUncaughtSignal;
     
-    public readonly partial record struct NSTask(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSTask.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSTask init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool launchAndReturnError(Foundation.NSError* error) => throw new NotImplementedException();
@@ -90,14 +90,21 @@ public static unsafe partial class Foundation
         public void setQualityOfService(Foundation.NSQualityOfService qualityOfService) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTask
+    public readonly partial record struct NSTask(nint Handle) : Foundation.NSTask.ObjCInterface<NSTask>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSTask.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSTask launchedTaskWithExecutableURLArgumentsErrorTerminationHandler(Foundation.NSURL url, Foundation.NSArray<Foundation.NSString> arguments, Foundation.NSError* error, nint terminationHandler) => throw new NotImplementedException();
         
         public void waitUntilExit() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTask
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSTask.ObjCInterface<TInstanceType>
     {
         public void launch() => throw new NotImplementedException();
         

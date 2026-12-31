@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSDocument
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSDocument.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject handleSaveScriptCommand(Foundation.NSScriptCommand command) => throw new NotImplementedException();
         

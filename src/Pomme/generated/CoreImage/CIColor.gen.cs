@@ -12,29 +12,29 @@ namespace Pomme;
 
 public static unsafe partial class CoreImage
 {
-    public readonly partial record struct CIColor(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreImage.CIColor.ObjCInterface<TInstanceType>
     {
-        public static CoreImage.CIColor colorWithCGColor(CoreGraphics.CGColor c) => throw new NotImplementedException();
+        public static Darwin.instancetype colorWithCGColor(CoreGraphics.CGColor c) => throw new NotImplementedException();
         
-        public static CoreImage.CIColor colorWithRedGreenBlueAlpha(double r, double g, double b, double a) => throw new NotImplementedException();
+        public static Darwin.instancetype colorWithRedGreenBlueAlpha(double r, double g, double b, double a) => throw new NotImplementedException();
         
-        public static CoreImage.CIColor colorWithRedGreenBlue(double r, double g, double b) => throw new NotImplementedException();
+        public static Darwin.instancetype colorWithRedGreenBlue(double r, double g, double b) => throw new NotImplementedException();
         
-        public static CoreImage.CIColor colorWithRedGreenBlueAlphaColorSpace(double r, double g, double b, double a, CoreGraphics.CGColorSpace colorSpace) => throw new NotImplementedException();
+        public static Darwin.instancetype colorWithRedGreenBlueAlphaColorSpace(double r, double g, double b, double a, CoreGraphics.CGColorSpace colorSpace) => throw new NotImplementedException();
         
-        public static CoreImage.CIColor colorWithRedGreenBlueColorSpace(double r, double g, double b, CoreGraphics.CGColorSpace colorSpace) => throw new NotImplementedException();
+        public static Darwin.instancetype colorWithRedGreenBlueColorSpace(double r, double g, double b, CoreGraphics.CGColorSpace colorSpace) => throw new NotImplementedException();
         
-        public static CoreImage.CIColor colorWithString(Foundation.NSString representation) => throw new NotImplementedException();
+        public static Darwin.instancetype colorWithString(Foundation.NSString representation) => throw new NotImplementedException();
         
-        public CoreImage.CIColor initWithCGColor(CoreGraphics.CGColor c) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCGColor(CoreGraphics.CGColor c) => throw new NotImplementedException();
         
-        public CoreImage.CIColor initWithRedGreenBlueAlpha(double r, double g, double b, double a) => throw new NotImplementedException();
+        public Darwin.instancetype initWithRedGreenBlueAlpha(double r, double g, double b, double a) => throw new NotImplementedException();
         
-        public CoreImage.CIColor initWithRedGreenBlue(double r, double g, double b) => throw new NotImplementedException();
+        public Darwin.instancetype initWithRedGreenBlue(double r, double g, double b) => throw new NotImplementedException();
         
-        public CoreImage.CIColor initWithRedGreenBlueAlphaColorSpace(double r, double g, double b, double a, CoreGraphics.CGColorSpace colorSpace) => throw new NotImplementedException();
+        public Darwin.instancetype initWithRedGreenBlueAlphaColorSpace(double r, double g, double b, double a, CoreGraphics.CGColorSpace colorSpace) => throw new NotImplementedException();
         
-        public CoreImage.CIColor initWithRedGreenBlueColorSpace(double r, double g, double b, CoreGraphics.CGColorSpace colorSpace) => throw new NotImplementedException();
+        public Darwin.instancetype initWithRedGreenBlueColorSpace(double r, double g, double b, CoreGraphics.CGColorSpace colorSpace) => throw new NotImplementedException();
         
         public nuint numberOfComponents() => throw new NotImplementedException();
         
@@ -71,5 +71,12 @@ public static unsafe partial class CoreImage
         public static CoreImage.CIColor yellowColor() => throw new NotImplementedException();
         
         public static CoreImage.CIColor clearColor() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct CIColor(nint Handle) : CoreImage.CIColor.ObjCInterface<CIColor>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

@@ -42,11 +42,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSPickerTouchBarItemControlRepresentation NSPickerTouchBarItemControlRepresentationCollapsed = NSPickerTouchBarItemControlRepresentation.NSPickerTouchBarItemControlRepresentationCollapsed;
     
-    public readonly partial record struct NSPickerTouchBarItem(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPickerTouchBarItem.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSPickerTouchBarItem pickerTouchBarItemWithIdentifierLabelsSelectionModeTargetAction(AppKit.NSTouchBarItemIdentifier identifier, Foundation.NSArray<Foundation.NSString> labels, AppKit.NSPickerTouchBarItemSelectionMode selectionMode, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static Darwin.instancetype pickerTouchBarItemWithIdentifierLabelsSelectionModeTargetAction(AppKit.NSTouchBarItemIdentifier identifier, Foundation.NSArray<Foundation.NSString> labels, AppKit.NSPickerTouchBarItemSelectionMode selectionMode, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
-        public static AppKit.NSPickerTouchBarItem pickerTouchBarItemWithIdentifierImagesSelectionModeTargetAction(AppKit.NSTouchBarItemIdentifier identifier, Foundation.NSArray<AppKit.NSImage> images, AppKit.NSPickerTouchBarItemSelectionMode selectionMode, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static Darwin.instancetype pickerTouchBarItemWithIdentifierImagesSelectionModeTargetAction(AppKit.NSTouchBarItemIdentifier identifier, Foundation.NSArray<AppKit.NSImage> images, AppKit.NSPickerTouchBarItemSelectionMode selectionMode, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
         public void setImageAtIndex(AppKit.NSImage image, long index) => throw new NotImplementedException();
         
@@ -105,5 +105,12 @@ public static unsafe partial class AppKit
         public Foundation.NSString customizationLabel() => throw new NotImplementedException();
         
         public void setCustomizationLabel(Foundation.NSString customizationLabel) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPickerTouchBarItem(nint Handle) : AppKit.NSPickerTouchBarItem.ObjCInterface<NSPickerTouchBarItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTouchBarItem.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

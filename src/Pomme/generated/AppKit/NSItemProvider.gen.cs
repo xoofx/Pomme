@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSItemProvider
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSItemProvider.ObjCInterface<TInstanceType>
     {
         public Foundation.NSRect sourceFrame() => throw new NotImplementedException();
         

@@ -12,75 +12,77 @@ namespace Pomme;
 
 public static unsafe partial class ObjCRuntime
 {
-    public interface INSObject : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_NSObject(nint Handle) : ObjCRuntime.IObjCObject, INSObject<ObjCObject_NSObject>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.INSObject<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool isEqual(ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCClass @class() => throw new NotImplementedException();
+        
+        public Darwin.instancetype self() => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject performSelector(ObjCRuntime.ObjCSelector aSelector) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject performSelectorWithObject(ObjCRuntime.ObjCSelector aSelector, ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject performSelectorWithObjectWithObject(ObjCRuntime.ObjCSelector aSelector, ObjCRuntime.ObjCObject object1, ObjCRuntime.ObjCObject object2) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isEqual(ObjCRuntime.ObjCObject @object);
-        
-        ObjCRuntime.ObjCClass @class();
-        
-        Darwin.instancetype self();
-        
-        ObjCRuntime.ObjCObject performSelector(ObjCRuntime.ObjCSelector aSelector);
-        
-        ObjCRuntime.ObjCObject performSelectorWithObject(ObjCRuntime.ObjCSelector aSelector, ObjCRuntime.ObjCObject @object);
-        
-        ObjCRuntime.ObjCObject performSelectorWithObjectWithObject(ObjCRuntime.ObjCSelector aSelector, ObjCRuntime.ObjCObject object1, ObjCRuntime.ObjCObject object2);
+        public bool isProxy() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isProxy();
+        public bool isKindOfClass(ObjCRuntime.ObjCClass aClass) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isKindOfClass(ObjCRuntime.ObjCClass aClass);
+        public bool isMemberOfClass(ObjCRuntime.ObjCClass aClass) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isMemberOfClass(ObjCRuntime.ObjCClass aClass);
+        public bool conformsToProtocol(ObjCRuntime.ObjCProtocol aProtocol) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool conformsToProtocol(Darwin.Protocol aProtocol);
+        public bool respondsToSelector(ObjCRuntime.ObjCSelector aSelector) => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool respondsToSelector(ObjCRuntime.ObjCSelector aSelector);
+        public Darwin.instancetype retain() => throw new NotImplementedException();
         
-        Darwin.instancetype retain();
+        public void release() => throw new NotImplementedException();
         
-        void release();
+        public Darwin.instancetype autorelease() => throw new NotImplementedException();
         
-        Darwin.instancetype autorelease();
+        public ulong retainCount() => throw new NotImplementedException();
         
-        ulong retainCount();
+        public ObjCRuntime.NSZone zone() => throw new NotImplementedException();
         
-        ObjCRuntime.NSZone zone();
+        public ulong hash() => throw new NotImplementedException();
         
-        ulong hash();
+        public ObjCRuntime.ObjCClass superclass() => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCClass superclass();
+        public Foundation.NSString description() => throw new NotImplementedException();
         
-        Foundation.NSString description();
-        
-        Foundation.NSString debugDescription();
+        public Foundation.NSString debugDescription() => throw new NotImplementedException();
     }
+    
+    public interface INSObject<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSObject<TInstanceType>;
     
     public readonly partial record struct NSZone(nint Handle)
     {
         public override string ToString() => "0x" + (nint.Size == 8 ? Handle.ToString("X16") : Handle.ToString("X8"));
     }
     
-    public readonly partial record struct NSObject(nint Handle) : ObjCRuntime.IObjCObject, ObjCRuntime.INSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public static void load() => throw new NotImplementedException();
         
         public static void initialize() => throw new NotImplementedException();
         
-        public ObjCRuntime.NSObject init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public static ObjCRuntime.NSObject @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
-        public static ObjCRuntime.NSObject allocWithZone(ObjCRuntime.NSZone zone) => throw new NotImplementedException();
+        public static Darwin.instancetype allocWithZone(ObjCRuntime.NSZone zone) => throw new NotImplementedException();
         
-        public static ObjCRuntime.NSObject alloc() => throw new NotImplementedException();
+        public static Darwin.instancetype alloc() => throw new NotImplementedException();
         
         public void dealloc() => throw new NotImplementedException();
         
@@ -98,7 +100,7 @@ public static unsafe partial class ObjCRuntime
         public static bool instancesRespondToSelector(ObjCRuntime.ObjCSelector aSelector) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        public static bool conformsToProtocol(Darwin.Protocol protocol) => throw new NotImplementedException();
+        public static bool conformsToProtocol(ObjCRuntime.ObjCProtocol protocol) => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCMethodImp methodForSelector(ObjCRuntime.ObjCSelector aSelector) => throw new NotImplementedException();
         
@@ -138,5 +140,12 @@ public static unsafe partial class ObjCRuntime
         public static Foundation.NSString description() => throw new NotImplementedException();
         
         public static Foundation.NSString debugDescription() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSObject(nint Handle) : ObjCRuntime.NSObject.ObjCInterface<NSObject>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface, ObjCRuntime.INSObject<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

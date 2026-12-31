@@ -48,7 +48,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSLengthFormatterUnit NSLengthFormatterUnitMile = NSLengthFormatterUnit.NSLengthFormatterUnitMile;
     
-    public readonly partial record struct NSLengthFormatter(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSLengthFormatter.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString stringFromValueUnit(double value, Foundation.NSLengthFormatterUnit unit) => throw new NotImplementedException();
         
@@ -73,5 +73,12 @@ public static unsafe partial class Foundation
         public bool isForPersonHeightUse() => throw new NotImplementedException();
         
         public void setForPersonHeightUse([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool forPersonHeightUse) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSLengthFormatter(nint Handle) : Foundation.NSLengthFormatter.ObjCInterface<NSLengthFormatter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSFormatter.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

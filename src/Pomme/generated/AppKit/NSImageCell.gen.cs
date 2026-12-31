@@ -74,7 +74,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSImageFrameStyle NSImageFrameButton = NSImageFrameStyle.NSImageFrameButton;
     
-    public readonly partial record struct NSImageCell(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSImageCell.ObjCInterface<TInstanceType>
     {
         public AppKit.NSImageAlignment imageAlignment() => throw new NotImplementedException();
         
@@ -87,5 +87,12 @@ public static unsafe partial class AppKit
         public AppKit.NSImageFrameStyle imageFrameStyle() => throw new NotImplementedException();
         
         public void setImageFrameStyle(AppKit.NSImageFrameStyle imageFrameStyle) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSImageCell(nint Handle) : AppKit.NSImageCell.ObjCInterface<NSImageCell>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSCell.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

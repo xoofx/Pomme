@@ -12,28 +12,30 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSTextLocation : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSTextLocation(nint Handle) : ObjCRuntime.IObjCObject, INSTextLocation<ObjCObject_NSTextLocation>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextLocation<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        Foundation.NSComparisonResult compare(AppKit.INSTextLocation.ObjCObject location);
+        public Foundation.NSComparisonResult compare(AppKit.ObjCObject_NSTextLocation location) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextRange(nint Handle) : ObjCRuntime.IObjCObject
+    public interface INSTextLocation<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTextLocation<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextRange.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextRange initWithLocationEndLocation(AppKit.INSTextLocation.ObjCObject location, AppKit.INSTextLocation.ObjCObject endLocation) => throw new NotImplementedException();
+        public Darwin.instancetype initWithLocationEndLocation(AppKit.ObjCObject_NSTextLocation location, AppKit.ObjCObject_NSTextLocation endLocation) => throw new NotImplementedException();
         
-        public AppKit.NSTextRange initWithLocation(AppKit.INSTextLocation.ObjCObject location) => throw new NotImplementedException();
+        public Darwin.instancetype initWithLocation(AppKit.ObjCObject_NSTextLocation location) => throw new NotImplementedException();
         
-        public AppKit.NSTextRange init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public static AppKit.NSTextRange @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isEqualToTextRange(AppKit.NSTextRange textRange) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        public bool containsLocation(AppKit.INSTextLocation.ObjCObject location) => throw new NotImplementedException();
+        public bool containsLocation(AppKit.ObjCObject_NSTextLocation location) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool containsRange(AppKit.NSTextRange textRange) => throw new NotImplementedException();
@@ -41,15 +43,22 @@ public static unsafe partial class AppKit
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool intersectsWithTextRange(AppKit.NSTextRange textRange) => throw new NotImplementedException();
         
-        public AppKit.NSTextRange textRangeByIntersectingWithTextRange(AppKit.NSTextRange textRange) => throw new NotImplementedException();
+        public Darwin.instancetype textRangeByIntersectingWithTextRange(AppKit.NSTextRange textRange) => throw new NotImplementedException();
         
-        public AppKit.NSTextRange textRangeByFormingUnionWithTextRange(AppKit.NSTextRange textRange) => throw new NotImplementedException();
+        public Darwin.instancetype textRangeByFormingUnionWithTextRange(AppKit.NSTextRange textRange) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isEmpty() => throw new NotImplementedException();
         
-        public AppKit.INSTextLocation.ObjCObject location() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextLocation location() => throw new NotImplementedException();
         
-        public AppKit.INSTextLocation.ObjCObject endLocation() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextLocation endLocation() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTextRange(nint Handle) : AppKit.NSTextRange.ObjCInterface<NSTextRange>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

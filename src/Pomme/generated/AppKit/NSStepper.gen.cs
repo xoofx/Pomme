@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSStepper(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSAccessibilityStepper
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSStepper.ObjCInterface<TInstanceType>
     {
         public double minValue() => throw new NotImplementedException();
         
@@ -35,5 +35,12 @@ public static unsafe partial class AppKit
         public bool autorepeat() => throw new NotImplementedException();
         
         public void setAutorepeat([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool autorepeat) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSStepper(nint Handle) : AppKit.NSStepper.ObjCInterface<NSStepper>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSControl.ObjCInterface<TInstanceType>, AppKit.INSAccessibilityStepper<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

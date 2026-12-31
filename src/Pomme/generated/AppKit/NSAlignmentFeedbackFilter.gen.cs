@@ -12,25 +12,35 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSAlignmentFeedbackToken : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSAlignmentFeedbackToken(nint Handle) : ObjCRuntime.IObjCObject, INSAlignmentFeedbackToken<ObjCObject_NSAlignmentFeedbackToken>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAlignmentFeedbackToken<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
     }
     
-    public readonly partial record struct NSAlignmentFeedbackFilter(nint Handle) : ObjCRuntime.IObjCObject
+    public interface INSAlignmentFeedbackToken<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSAlignmentFeedbackToken<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSAlignmentFeedbackFilter.ObjCInterface<TInstanceType>
     {
         public void updateWithEvent(AppKit.NSEvent @event) => throw new NotImplementedException();
         
         public void updateWithPanRecognizer(AppKit.NSPanGestureRecognizer panRecognizer) => throw new NotImplementedException();
         
-        public AppKit.INSAlignmentFeedbackToken.ObjCObject alignmentFeedbackTokenForMovementInViewPreviousPointAlignedPointDefaultPoint(AppKit.NSView view, Foundation.NSPoint previousPoint, Foundation.NSPoint alignedPoint, Foundation.NSPoint defaultPoint) => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSAlignmentFeedbackToken alignmentFeedbackTokenForMovementInViewPreviousPointAlignedPointDefaultPoint(AppKit.NSView view, Foundation.NSPoint previousPoint, Foundation.NSPoint alignedPoint, Foundation.NSPoint defaultPoint) => throw new NotImplementedException();
         
-        public AppKit.INSAlignmentFeedbackToken.ObjCObject alignmentFeedbackTokenForHorizontalMovementInViewPreviousXAlignedXDefaultX(AppKit.NSView view, double previousX, double alignedX, double defaultX) => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSAlignmentFeedbackToken alignmentFeedbackTokenForHorizontalMovementInViewPreviousXAlignedXDefaultX(AppKit.NSView view, double previousX, double alignedX, double defaultX) => throw new NotImplementedException();
         
-        public AppKit.INSAlignmentFeedbackToken.ObjCObject alignmentFeedbackTokenForVerticalMovementInViewPreviousYAlignedYDefaultY(AppKit.NSView view, double previousY, double alignedY, double defaultY) => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSAlignmentFeedbackToken alignmentFeedbackTokenForVerticalMovementInViewPreviousYAlignedYDefaultY(AppKit.NSView view, double previousY, double alignedY, double defaultY) => throw new NotImplementedException();
         
-        public void performFeedbackPerformanceTime(Foundation.NSArray<AppKit.INSAlignmentFeedbackToken.ObjCObject> alignmentFeedbackTokens, AppKit.NSHapticFeedbackPerformanceTime performanceTime) => throw new NotImplementedException();
+        public void performFeedbackPerformanceTime(Foundation.NSArray<AppKit.ObjCObject_NSAlignmentFeedbackToken> alignmentFeedbackTokens, AppKit.NSHapticFeedbackPerformanceTime performanceTime) => throw new NotImplementedException();
         
         public static AppKit.NSEventMask inputEventMask() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSAlignmentFeedbackFilter(nint Handle) : AppKit.NSAlignmentFeedbackFilter.ObjCInterface<NSAlignmentFeedbackFilter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

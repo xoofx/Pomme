@@ -42,7 +42,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSPropertyListFormat NSPropertyListBinaryFormat_v1_0 = NSPropertyListFormat.NSPropertyListBinaryFormat_v1_0;
     
-    public readonly partial record struct NSPropertyListSerialization(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSPropertyListSerialization.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static bool propertyListIsValidForFormat(ObjCRuntime.ObjCObject plist, Foundation.NSPropertyListFormat format) => throw new NotImplementedException();
@@ -58,6 +58,13 @@ public static unsafe partial class Foundation
         public static Foundation.NSData dataFromPropertyListFormatErrorDescription(ObjCRuntime.ObjCObject plist, Foundation.NSPropertyListFormat format, Foundation.NSString* errorString) => throw new NotImplementedException();
         
         public static ObjCRuntime.ObjCObject propertyListFromDataMutabilityOptionFormatErrorDescription(Foundation.NSData data, Foundation.NSPropertyListMutabilityOptions opt, Foundation.NSPropertyListFormat* format, Foundation.NSString* errorString) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPropertyListSerialization(nint Handle) : Foundation.NSPropertyListSerialization.ObjCInterface<NSPropertyListSerialization>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public partial record struct NSPropertyListWriteOptions(ulong Value)

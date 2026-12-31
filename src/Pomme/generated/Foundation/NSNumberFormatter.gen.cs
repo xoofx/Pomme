@@ -120,7 +120,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSNumberFormatterRoundingMode NSNumberFormatterRoundHalfUp = NSNumberFormatterRoundingMode.NSNumberFormatterRoundHalfUp;
     
-    public readonly partial record struct NSNumberFormatter(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSNumberFormatter.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool getObjectValueForStringRangeError(ObjCRuntime.ObjCObject obj, Foundation.NSString @string, Foundation.NSRange* rangep, Foundation.NSError* error) => throw new NotImplementedException();
@@ -375,7 +375,14 @@ public static unsafe partial class Foundation
         public void setPartialStringValidationEnabled([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool partialStringValidationEnabled) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSNumberFormatter
+    public readonly partial record struct NSNumberFormatter(nint Handle) : Foundation.NSNumberFormatter.ObjCInterface<NSNumberFormatter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSFormatter.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSNumberFormatter.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool hasThousandSeparators() => throw new NotImplementedException();

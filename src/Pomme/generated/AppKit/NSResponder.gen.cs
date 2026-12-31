@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSResponder(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSResponder.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSResponder init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public AppKit.NSResponder initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool tryToPerformWith(ObjCRuntime.ObjCSelector action, ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();
@@ -131,217 +131,228 @@ public static unsafe partial class AppKit
         public void setMenu(AppKit.NSMenu menu) => throw new NotImplementedException();
     }
     
-    public interface INSStandardKeyBindingResponding : ObjCRuntime.INSObject
+    public readonly partial record struct NSResponder(nint Handle) : AppKit.NSResponder.ObjCInterface<NSResponder>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void insertText(ObjCRuntime.ObjCObject insertString);
-        
-        void doCommandBySelector(ObjCRuntime.ObjCSelector selector);
-        
-        void moveForward(ObjCRuntime.ObjCObject sender);
-        
-        void moveRight(ObjCRuntime.ObjCObject sender);
-        
-        void moveBackward(ObjCRuntime.ObjCObject sender);
-        
-        void moveLeft(ObjCRuntime.ObjCObject sender);
-        
-        void moveUp(ObjCRuntime.ObjCObject sender);
-        
-        void moveDown(ObjCRuntime.ObjCObject sender);
-        
-        void moveWordForward(ObjCRuntime.ObjCObject sender);
-        
-        void moveWordBackward(ObjCRuntime.ObjCObject sender);
-        
-        void moveToBeginningOfLine(ObjCRuntime.ObjCObject sender);
-        
-        void moveToEndOfLine(ObjCRuntime.ObjCObject sender);
-        
-        void moveToBeginningOfParagraph(ObjCRuntime.ObjCObject sender);
-        
-        void moveToEndOfParagraph(ObjCRuntime.ObjCObject sender);
-        
-        void moveToEndOfDocument(ObjCRuntime.ObjCObject sender);
-        
-        void moveToBeginningOfDocument(ObjCRuntime.ObjCObject sender);
-        
-        void pageDown(ObjCRuntime.ObjCObject sender);
-        
-        void pageUp(ObjCRuntime.ObjCObject sender);
-        
-        void centerSelectionInVisibleArea(ObjCRuntime.ObjCObject sender);
-        
-        void moveBackwardAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveForwardAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveWordForwardAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveWordBackwardAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveUpAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveDownAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveToBeginningOfLineAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveToEndOfLineAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveToBeginningOfParagraphAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveToEndOfParagraphAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveToEndOfDocumentAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveToBeginningOfDocumentAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void pageDownAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void pageUpAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveParagraphForwardAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveParagraphBackwardAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveWordRight(ObjCRuntime.ObjCObject sender);
-        
-        void moveWordLeft(ObjCRuntime.ObjCObject sender);
-        
-        void moveRightAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveLeftAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveWordRightAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveWordLeftAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveToLeftEndOfLine(ObjCRuntime.ObjCObject sender);
-        
-        void moveToRightEndOfLine(ObjCRuntime.ObjCObject sender);
-        
-        void moveToLeftEndOfLineAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void moveToRightEndOfLineAndModifySelection(ObjCRuntime.ObjCObject sender);
-        
-        void scrollPageUp(ObjCRuntime.ObjCObject sender);
-        
-        void scrollPageDown(ObjCRuntime.ObjCObject sender);
-        
-        void scrollLineUp(ObjCRuntime.ObjCObject sender);
-        
-        void scrollLineDown(ObjCRuntime.ObjCObject sender);
-        
-        void scrollToBeginningOfDocument(ObjCRuntime.ObjCObject sender);
-        
-        void scrollToEndOfDocument(ObjCRuntime.ObjCObject sender);
-        
-        void transpose(ObjCRuntime.ObjCObject sender);
-        
-        void transposeWords(ObjCRuntime.ObjCObject sender);
-        
-        void selectAll(ObjCRuntime.ObjCObject sender);
-        
-        void selectParagraph(ObjCRuntime.ObjCObject sender);
-        
-        void selectLine(ObjCRuntime.ObjCObject sender);
-        
-        void selectWord(ObjCRuntime.ObjCObject sender);
-        
-        void indent(ObjCRuntime.ObjCObject sender);
-        
-        void insertTab(ObjCRuntime.ObjCObject sender);
-        
-        void insertBacktab(ObjCRuntime.ObjCObject sender);
-        
-        void insertNewline(ObjCRuntime.ObjCObject sender);
-        
-        void insertParagraphSeparator(ObjCRuntime.ObjCObject sender);
-        
-        void insertNewlineIgnoringFieldEditor(ObjCRuntime.ObjCObject sender);
-        
-        void insertTabIgnoringFieldEditor(ObjCRuntime.ObjCObject sender);
-        
-        void insertLineBreak(ObjCRuntime.ObjCObject sender);
-        
-        void insertContainerBreak(ObjCRuntime.ObjCObject sender);
-        
-        void insertSingleQuoteIgnoringSubstitution(ObjCRuntime.ObjCObject sender);
-        
-        void insertDoubleQuoteIgnoringSubstitution(ObjCRuntime.ObjCObject sender);
-        
-        void changeCaseOfLetter(ObjCRuntime.ObjCObject sender);
-        
-        void uppercaseWord(ObjCRuntime.ObjCObject sender);
-        
-        void lowercaseWord(ObjCRuntime.ObjCObject sender);
-        
-        void capitalizeWord(ObjCRuntime.ObjCObject sender);
-        
-        void deleteForward(ObjCRuntime.ObjCObject sender);
-        
-        void deleteBackward(ObjCRuntime.ObjCObject sender);
-        
-        void deleteBackwardByDecomposingPreviousCharacter(ObjCRuntime.ObjCObject sender);
-        
-        void deleteWordForward(ObjCRuntime.ObjCObject sender);
-        
-        void deleteWordBackward(ObjCRuntime.ObjCObject sender);
-        
-        void deleteToBeginningOfLine(ObjCRuntime.ObjCObject sender);
-        
-        void deleteToEndOfLine(ObjCRuntime.ObjCObject sender);
-        
-        void deleteToBeginningOfParagraph(ObjCRuntime.ObjCObject sender);
-        
-        void deleteToEndOfParagraph(ObjCRuntime.ObjCObject sender);
-        
-        void yank(ObjCRuntime.ObjCObject sender);
-        
-        void complete(ObjCRuntime.ObjCObject sender);
-        
-        void setMark(ObjCRuntime.ObjCObject sender);
-        
-        void deleteToMark(ObjCRuntime.ObjCObject sender);
-        
-        void selectToMark(ObjCRuntime.ObjCObject sender);
-        
-        void swapWithMark(ObjCRuntime.ObjCObject sender);
-        
-        void cancelOperation(ObjCRuntime.ObjCObject sender);
-        
-        void makeBaseWritingDirectionNatural(ObjCRuntime.ObjCObject sender);
-        
-        void makeBaseWritingDirectionLeftToRight(ObjCRuntime.ObjCObject sender);
-        
-        void makeBaseWritingDirectionRightToLeft(ObjCRuntime.ObjCObject sender);
-        
-        void makeTextWritingDirectionNatural(ObjCRuntime.ObjCObject sender);
-        
-        void makeTextWritingDirectionLeftToRight(ObjCRuntime.ObjCObject sender);
-        
-        void makeTextWritingDirectionRightToLeft(ObjCRuntime.ObjCObject sender);
-        
-        void quickLookPreviewItems(ObjCRuntime.ObjCObject sender);
-        
-        void showContextMenuForSelection(ObjCRuntime.ObjCObject sender);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType>, AppKit.INSStandardKeyBindingResponding<TInstanceType>, AppKit.INSUserActivityRestoring<TInstanceType>, AppKit.INSTouchBarProvider<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSResponder : AppKit.INSStandardKeyBindingResponding;
+    public readonly partial record struct ObjCObject_NSStandardKeyBindingResponding(nint Handle) : ObjCRuntime.IObjCObject, INSStandardKeyBindingResponding<ObjCObject_NSStandardKeyBindingResponding>;
     
-    public readonly partial record struct NSResponder
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSStandardKeyBindingResponding<TInstanceType>
+    {
+        public void insertText(ObjCRuntime.ObjCObject insertString) => throw new NotImplementedException();
+        
+        public void doCommandBySelector(ObjCRuntime.ObjCSelector selector) => throw new NotImplementedException();
+        
+        public void moveForward(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveRight(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveBackward(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveLeft(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveUp(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveDown(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveWordForward(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveWordBackward(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveToBeginningOfLine(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveToEndOfLine(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveToBeginningOfParagraph(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveToEndOfParagraph(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveToEndOfDocument(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveToBeginningOfDocument(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void pageDown(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void pageUp(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void centerSelectionInVisibleArea(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveBackwardAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveForwardAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveWordForwardAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveWordBackwardAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveUpAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveDownAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveToBeginningOfLineAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveToEndOfLineAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveToBeginningOfParagraphAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveToEndOfParagraphAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveToEndOfDocumentAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveToBeginningOfDocumentAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void pageDownAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void pageUpAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveParagraphForwardAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveParagraphBackwardAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveWordRight(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveWordLeft(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveRightAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveLeftAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveWordRightAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveWordLeftAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveToLeftEndOfLine(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveToRightEndOfLine(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveToLeftEndOfLineAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void moveToRightEndOfLineAndModifySelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void scrollPageUp(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void scrollPageDown(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void scrollLineUp(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void scrollLineDown(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void scrollToBeginningOfDocument(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void scrollToEndOfDocument(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void transpose(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void transposeWords(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void selectAll(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void selectParagraph(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void selectLine(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void selectWord(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void indent(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void insertTab(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void insertBacktab(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void insertNewline(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void insertParagraphSeparator(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void insertNewlineIgnoringFieldEditor(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void insertTabIgnoringFieldEditor(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void insertLineBreak(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void insertContainerBreak(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void insertSingleQuoteIgnoringSubstitution(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void insertDoubleQuoteIgnoringSubstitution(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void changeCaseOfLetter(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void uppercaseWord(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void lowercaseWord(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void capitalizeWord(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void deleteForward(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void deleteBackward(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void deleteBackwardByDecomposingPreviousCharacter(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void deleteWordForward(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void deleteWordBackward(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void deleteToBeginningOfLine(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void deleteToEndOfLine(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void deleteToBeginningOfParagraph(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void deleteToEndOfParagraph(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void yank(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void complete(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void setMark(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void deleteToMark(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void selectToMark(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void swapWithMark(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void cancelOperation(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void makeBaseWritingDirectionNatural(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void makeBaseWritingDirectionLeftToRight(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void makeBaseWritingDirectionRightToLeft(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void makeTextWritingDirectionNatural(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void makeTextWritingDirectionLeftToRight(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void makeTextWritingDirectionRightToLeft(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void quickLookPreviewItems(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void showContextMenuForSelection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+    }
+    
+    public interface INSStandardKeyBindingResponding<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSStandardKeyBindingResponding<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSResponder.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSResponder.ObjCInterface<TInstanceType>
     {
         public Foundation.NSUndoManager undoManager() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSResponder
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSResponder.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool validateProposedFirstResponderForEvent(AppKit.NSResponder responder, AppKit.NSEvent @event) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSResponder
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSResponder.ObjCInterface<TInstanceType>
     {
         public void presentErrorModalForWindowDelegateDidPresentSelectorContextInfo(Foundation.NSError error, AppKit.NSWindow window, ObjCRuntime.ObjCObject @delegate, ObjCRuntime.ObjCSelector didPresentSelector, void* contextInfo) => throw new NotImplementedException();
         
@@ -351,22 +362,22 @@ public static unsafe partial class AppKit
         public Foundation.NSError willPresentError(Foundation.NSError error) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSResponder
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSResponder.ObjCInterface<TInstanceType>
     {
         public void performTextFinderAction(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSResponder
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSResponder.ObjCInterface<TInstanceType>
     {
         public void newWindowForTab(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSResponder
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSResponder.ObjCInterface<TInstanceType>
     {
         public void showWritingTools(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSResponder
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSResponder.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool performMnemonic(Foundation.NSString @string) => throw new NotImplementedException();

@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSLayoutGuide(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding, AppKit.INSUserInterfaceItemIdentification
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSLayoutGuide.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray<AppKit.NSLayoutConstraint> constraintsAffectingLayoutForOrientation(AppKit.NSLayoutConstraintOrientation orientation) => throw new NotImplementedException();
         
@@ -50,7 +50,14 @@ public static unsafe partial class AppKit
         public bool hasAmbiguousLayout() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    public readonly partial record struct NSLayoutGuide(nint Handle) : AppKit.NSLayoutGuide.ObjCInterface<NSLayoutGuide>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType>, AppKit.INSUserInterfaceItemIdentification<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public void addLayoutGuide(AppKit.NSLayoutGuide guide) => throw new NotImplementedException();
         

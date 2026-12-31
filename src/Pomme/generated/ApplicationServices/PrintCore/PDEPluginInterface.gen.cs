@@ -14,67 +14,73 @@ public static unsafe partial class ApplicationServices
 {
     public static unsafe partial class PrintCore
     {
-        public interface IPDEPlugIn : ObjCRuntime.INSObject
+        public readonly partial record struct ObjCObject_PDEPlugIn(nint Handle) : ObjCRuntime.IObjCObject, IPDEPlugIn<ObjCObject_PDEPlugIn>;
+        
+        extension<TInstanceType>(TInstanceType @this) where TInstanceType : ApplicationServices.PrintCore.IPDEPlugIn<TInstanceType>
         {
-            public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+            public Darwin.instancetype initWithBundle(Foundation.NSBundle theBundle) => throw new NotImplementedException();
             
-            Darwin.instancetype initWithBundle(Foundation.NSBundle theBundle);
-            
-            Foundation.NSArray<ApplicationServices.PrintCore.IPDEPanel.ObjCObject> PDEPanelsForTypeWithHostInfo(Foundation.NSString pdeType, ApplicationServices.PrintCore.IPDEPlugInCallbackProtocol.ObjCObject host);
+            public Foundation.NSArray<ApplicationServices.PrintCore.ObjCObject_PDEPanel> PDEPanelsForTypeWithHostInfo(Foundation.NSString pdeType, ApplicationServices.PrintCore.ObjCObject_PDEPlugInCallbackProtocol host) => throw new NotImplementedException();
         }
         
-        public interface IPDEPanel : ObjCRuntime.INSObject
+        public interface IPDEPlugIn<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : IPDEPlugIn<TInstanceType>;
+        
+        public readonly partial record struct ObjCObject_PDEPanel(nint Handle) : ObjCRuntime.IObjCObject, IPDEPanel<ObjCObject_PDEPanel>;
+        
+        extension<TInstanceType>(TInstanceType @this) where TInstanceType : ApplicationServices.PrintCore.IPDEPanel<TInstanceType>
         {
-            public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-            
-            void willShow();
+            public void willShow() => throw new NotImplementedException();
             
             [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-            bool shouldHide();
+            public bool shouldHide() => throw new NotImplementedException();
             
             [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-            bool saveValuesAndReturnError(Foundation.NSError* error);
+            public bool saveValuesAndReturnError(Foundation.NSError* error) => throw new NotImplementedException();
             
             [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-            bool restoreValuesAndReturnError(Foundation.NSError* error);
+            public bool restoreValuesAndReturnError(Foundation.NSError* error) => throw new NotImplementedException();
             
-            Foundation.NSArray<Foundation.NSString> supportedPPDOptionKeys();
+            public Foundation.NSArray<Foundation.NSString> supportedPPDOptionKeys() => throw new NotImplementedException();
             
-            void PPDOptionKeyValueDidChangePpdChoice(Foundation.NSString option, Foundation.NSString choice);
+            public void PPDOptionKeyValueDidChangePpdChoice(Foundation.NSString option, Foundation.NSString choice) => throw new NotImplementedException();
             
-            AppKit.NSView panelView();
+            public AppKit.NSView panelView() => throw new NotImplementedException();
             
-            Foundation.NSString panelName();
+            public Foundation.NSString panelName() => throw new NotImplementedException();
             
-            Foundation.NSString panelKind();
+            public Foundation.NSString panelKind() => throw new NotImplementedException();
             
-            Foundation.NSDictionary<Foundation.NSString, Foundation.NSString> summaryInfo();
-            
-            [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-            bool shouldShowHelp();
+            public Foundation.NSDictionary<Foundation.NSString, Foundation.NSString> summaryInfo() => throw new NotImplementedException();
             
             [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-            bool shouldPrint();
+            public bool shouldShowHelp() => throw new NotImplementedException();
             
-            void printWindowWillClose([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool userCanceled);
+            [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+            public bool shouldPrint() => throw new NotImplementedException();
+            
+            public void printWindowWillClose([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool userCanceled) => throw new NotImplementedException();
         }
         
-        public interface IPDEPlugInCallbackProtocol : ObjCRuntime.IObjCProtocol
+        public interface IPDEPanel<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : IPDEPanel<TInstanceType>;
+        
+        public readonly partial record struct ObjCObject_PDEPlugInCallbackProtocol(nint Handle) : ObjCRuntime.IObjCObject, IPDEPlugInCallbackProtocol<ObjCObject_PDEPlugInCallbackProtocol>;
+        
+        extension<TInstanceType>(TInstanceType @this) where TInstanceType : ApplicationServices.PrintCore.IPDEPlugInCallbackProtocol<TInstanceType>
         {
-            public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+            public ApplicationServices.PrintCore.PMPrintSession printSession() => throw new NotImplementedException();
             
-            ApplicationServices.PrintCore.PMPrintSession printSession();
+            public ApplicationServices.PrintCore.PMPrintSettings printSettings() => throw new NotImplementedException();
             
-            ApplicationServices.PrintCore.PMPrintSettings printSettings();
+            public ApplicationServices.PrintCore.PMPageFormat pageFormat() => throw new NotImplementedException();
             
-            ApplicationServices.PrintCore.PMPageFormat pageFormat();
+            public ApplicationServices.PrintCore.PMPrinter PMPrinter() => throw new NotImplementedException();
             
-            ApplicationServices.PrintCore.PMPrinter PMPrinter();
-            
-            Darwin.ppd_file_s* ppdFile();
+            public Darwin.ppd_file_s* ppdFile() => throw new NotImplementedException();
             
             [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-            bool willChangePPDOptionKeyValuePpdChoice(Foundation.NSString option, Foundation.NSString choice);
+            public bool willChangePPDOptionKeyValuePpdChoice(Foundation.NSString option, Foundation.NSString choice) => throw new NotImplementedException();
         }
+        
+        public interface IPDEPlugInCallbackProtocol<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : IPDEPlugInCallbackProtocol<TInstanceType>;
     }
 }

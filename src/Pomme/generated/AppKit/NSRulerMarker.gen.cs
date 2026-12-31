@@ -12,13 +12,13 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSRulerMarker(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSRulerMarker.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSRulerMarker initWithRulerViewMarkerLocationImageImageOrigin(AppKit.NSRulerView ruler, double location, AppKit.NSImage image, Foundation.NSPoint imageOrigin) => throw new NotImplementedException();
+        public Darwin.instancetype initWithRulerViewMarkerLocationImageImageOrigin(AppKit.NSRulerView ruler, double location, AppKit.NSImage image, Foundation.NSPoint imageOrigin) => throw new NotImplementedException();
         
-        public AppKit.NSRulerMarker initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public AppKit.NSRulerMarker init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public void drawRect(Foundation.NSRect rect) => throw new NotImplementedException();
         
@@ -52,12 +52,19 @@ public static unsafe partial class AppKit
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isDragging() => throw new NotImplementedException();
         
-        public Foundation.INSCopying.ObjCObject representedObject() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSCopying representedObject() => throw new NotImplementedException();
         
-        public void setRepresentedObject(Foundation.INSCopying.ObjCObject representedObject) => throw new NotImplementedException();
+        public void setRepresentedObject(Foundation.ObjCObject_NSCopying representedObject) => throw new NotImplementedException();
         
         public Foundation.NSRect imageRectInRuler() => throw new NotImplementedException();
         
         public double thicknessRequiredInRuler() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSRulerMarker(nint Handle) : AppKit.NSRulerMarker.ObjCInterface<NSRulerMarker>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

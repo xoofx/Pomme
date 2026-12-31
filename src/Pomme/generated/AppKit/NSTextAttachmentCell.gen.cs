@@ -12,40 +12,51 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSTextAttachmentCell : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSTextAttachmentCell(nint Handle) : ObjCRuntime.IObjCObject, INSTextAttachmentCell<ObjCObject_NSTextAttachmentCell>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextAttachmentCell<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        void drawWithFrameInView(Foundation.NSRect cellFrame, AppKit.NSView controlView);
+        public void drawWithFrameInView(Foundation.NSRect cellFrame, AppKit.NSView controlView) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool wantsToTrackMouse();
+        public bool wantsToTrackMouse() => throw new NotImplementedException();
         
-        void highlightWithFrameInView([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag, Foundation.NSRect cellFrame, AppKit.NSView controlView);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool trackMouseInRectOfViewUntilMouseUp(AppKit.NSEvent theEvent, Foundation.NSRect cellFrame, AppKit.NSView controlView, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag);
-        
-        Foundation.NSSize cellSize();
-        
-        Foundation.NSPoint cellBaselineOffset();
-        
-        void drawWithFrameInViewCharacterIndex(Foundation.NSRect cellFrame, AppKit.NSView controlView, ulong charIndex);
-        
-        void drawWithFrameInViewCharacterIndexLayoutManager(Foundation.NSRect cellFrame, AppKit.NSView controlView, ulong charIndex, AppKit.NSLayoutManager layoutManager);
+        public void highlightWithFrameInView([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag, Foundation.NSRect cellFrame, AppKit.NSView controlView) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool wantsToTrackMouseForEventInRectOfViewAtCharacterIndex(AppKit.NSEvent theEvent, Foundation.NSRect cellFrame, AppKit.NSView controlView, ulong charIndex);
+        public bool trackMouseInRectOfViewUntilMouseUp(AppKit.NSEvent theEvent, Foundation.NSRect cellFrame, AppKit.NSView controlView, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
+        
+        public Foundation.NSSize cellSize() => throw new NotImplementedException();
+        
+        public Foundation.NSPoint cellBaselineOffset() => throw new NotImplementedException();
+        
+        public void drawWithFrameInViewCharacterIndex(Foundation.NSRect cellFrame, AppKit.NSView controlView, ulong charIndex) => throw new NotImplementedException();
+        
+        public void drawWithFrameInViewCharacterIndexLayoutManager(Foundation.NSRect cellFrame, AppKit.NSView controlView, ulong charIndex, AppKit.NSLayoutManager layoutManager) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool trackMouseInRectOfViewAtCharacterIndexUntilMouseUp(AppKit.NSEvent theEvent, Foundation.NSRect cellFrame, AppKit.NSView controlView, ulong charIndex, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag);
+        public bool wantsToTrackMouseForEventInRectOfViewAtCharacterIndex(AppKit.NSEvent theEvent, Foundation.NSRect cellFrame, AppKit.NSView controlView, ulong charIndex) => throw new NotImplementedException();
         
-        Foundation.NSRect cellFrameForTextContainerProposedLineFragmentGlyphPositionCharacterIndex(AppKit.NSTextContainer textContainer, Foundation.NSRect lineFrag, Foundation.NSPoint position, ulong charIndex);
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool trackMouseInRectOfViewAtCharacterIndexUntilMouseUp(AppKit.NSEvent theEvent, Foundation.NSRect cellFrame, AppKit.NSView controlView, ulong charIndex, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         
-        AppKit.NSTextAttachment attachment();
+        public Foundation.NSRect cellFrameForTextContainerProposedLineFragmentGlyphPositionCharacterIndex(AppKit.NSTextContainer textContainer, Foundation.NSRect lineFrag, Foundation.NSPoint position, ulong charIndex) => throw new NotImplementedException();
         
-        void setAttachment(AppKit.NSTextAttachment attachment);
+        public AppKit.NSTextAttachment attachment() => throw new NotImplementedException();
+        
+        public void setAttachment(AppKit.NSTextAttachment attachment) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextAttachmentCell(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSTextAttachmentCell;
+    public interface INSTextAttachmentCell<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTextAttachmentCell<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextAttachmentCell.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSTextAttachmentCell(nint Handle) : AppKit.NSTextAttachmentCell.ObjCInterface<NSTextAttachmentCell>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSCell.ObjCInterface<TInstanceType>, AppKit.INSTextAttachmentCell<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
 }

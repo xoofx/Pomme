@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSAccessibilityCustomAction(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSAccessibilityCustomAction.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSAccessibilityCustomAction initWithNameHandler(Foundation.NSString name, nint handler) => throw new NotImplementedException();
+        public Darwin.instancetype initWithNameHandler(Foundation.NSString name, nint handler) => throw new NotImplementedException();
         
-        public AppKit.NSAccessibilityCustomAction initWithNameTargetSelector(Foundation.NSString name, ObjCRuntime.INSObject.ObjCObject target, ObjCRuntime.ObjCSelector selector) => throw new NotImplementedException();
+        public Darwin.instancetype initWithNameTargetSelector(Foundation.NSString name, ObjCRuntime.ObjCObject_NSObject target, ObjCRuntime.ObjCSelector selector) => throw new NotImplementedException();
         
         public Foundation.NSString name() => throw new NotImplementedException();
         
@@ -26,12 +26,19 @@ public static unsafe partial class AppKit
         
         public void setHandler(nint handler) => throw new NotImplementedException();
         
-        public ObjCRuntime.INSObject.ObjCObject target() => throw new NotImplementedException();
+        public ObjCRuntime.ObjCObject_NSObject target() => throw new NotImplementedException();
         
-        public void setTarget(ObjCRuntime.INSObject.ObjCObject target) => throw new NotImplementedException();
+        public void setTarget(ObjCRuntime.ObjCObject_NSObject target) => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCSelector selector() => throw new NotImplementedException();
         
         public void setSelector(ObjCRuntime.ObjCSelector selector) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSAccessibilityCustomAction(nint Handle) : AppKit.NSAccessibilityCustomAction.ObjCInterface<NSAccessibilityCustomAction>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

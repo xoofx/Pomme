@@ -84,17 +84,17 @@ public static unsafe partial class QuartzCore
     
     public const QuartzCore.CAAutoresizingMask kCALayerMaxYMargin = CAAutoresizingMask.kCALayerMaxYMargin;
     
-    public readonly partial record struct CALayer(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding, QuartzCore.ICAMediaTiming
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : QuartzCore.CALayer.ObjCInterface<TInstanceType>
     {
-        public static QuartzCore.CALayer layer() => throw new NotImplementedException();
+        public static Darwin.instancetype layer() => throw new NotImplementedException();
         
-        public QuartzCore.CALayer init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public QuartzCore.CALayer initWithLayer(ObjCRuntime.ObjCObject layer) => throw new NotImplementedException();
+        public Darwin.instancetype initWithLayer(ObjCRuntime.ObjCObject layer) => throw new NotImplementedException();
         
-        public QuartzCore.CALayer presentationLayer() => throw new NotImplementedException();
+        public Darwin.instancetype presentationLayer() => throw new NotImplementedException();
         
-        public QuartzCore.CALayer modelLayer() => throw new NotImplementedException();
+        public Darwin.instancetype modelLayer() => throw new NotImplementedException();
         
         public static ObjCRuntime.ObjCObject defaultValueForKey(Foundation.NSString key) => throw new NotImplementedException();
         
@@ -172,9 +172,9 @@ public static unsafe partial class QuartzCore
         
         public void resizeWithOldSuperlayerSize(CoreFoundation.CGSize size) => throw new NotImplementedException();
         
-        public static QuartzCore.ICAAction.ObjCObject defaultActionForKey(Foundation.NSString @event) => throw new NotImplementedException();
+        public static QuartzCore.ObjCObject_CAAction defaultActionForKey(Foundation.NSString @event) => throw new NotImplementedException();
         
-        public QuartzCore.ICAAction.ObjCObject actionForKey(Foundation.NSString @event) => throw new NotImplementedException();
+        public QuartzCore.ObjCObject_CAAction actionForKey(Foundation.NSString @event) => throw new NotImplementedException();
         
         public void addAnimationForKey(QuartzCore.CAAnimation anim, Foundation.NSString key) => throw new NotImplementedException();
         
@@ -400,63 +400,87 @@ public static unsafe partial class QuartzCore
         
         public void setAutoresizingMask(QuartzCore.CAAutoresizingMask autoresizingMask) => throw new NotImplementedException();
         
-        public QuartzCore.ICALayoutManager.ObjCObject layoutManager() => throw new NotImplementedException();
+        public QuartzCore.ObjCObject_CALayoutManager layoutManager() => throw new NotImplementedException();
         
-        public void setLayoutManager(QuartzCore.ICALayoutManager.ObjCObject layoutManager) => throw new NotImplementedException();
+        public void setLayoutManager(QuartzCore.ObjCObject_CALayoutManager layoutManager) => throw new NotImplementedException();
         
-        public Foundation.NSDictionary<Foundation.NSString, QuartzCore.ICAAction.ObjCObject> actions() => throw new NotImplementedException();
+        public Foundation.NSDictionary<Foundation.NSString, QuartzCore.ObjCObject_CAAction> actions() => throw new NotImplementedException();
         
-        public void setActions(Foundation.NSDictionary<Foundation.NSString, QuartzCore.ICAAction.ObjCObject> actions) => throw new NotImplementedException();
+        public void setActions(Foundation.NSDictionary<Foundation.NSString, QuartzCore.ObjCObject_CAAction> actions) => throw new NotImplementedException();
         
         public Foundation.NSString name() => throw new NotImplementedException();
         
         public void setName(Foundation.NSString name) => throw new NotImplementedException();
         
-        public QuartzCore.ICALayerDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public QuartzCore.ObjCObject_CALayerDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(QuartzCore.ICALayerDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(QuartzCore.ObjCObject_CALayerDelegate @delegate) => throw new NotImplementedException();
         
         public Foundation.NSDictionary style() => throw new NotImplementedException();
         
         public void setStyle(Foundation.NSDictionary style) => throw new NotImplementedException();
     }
     
-    public interface ICAAction : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct CALayer(nint Handle) : QuartzCore.CALayer.ObjCInterface<CALayer>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void runActionForKeyObjectArguments(Foundation.NSString @event, ObjCRuntime.ObjCObject anObject, Foundation.NSDictionary dict);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, QuartzCore.ICAMediaTiming<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct CAAnimation(nint Handle) : ObjCRuntime.IObjCObject;
+    public readonly partial record struct ObjCObject_CAAction(nint Handle) : ObjCRuntime.IObjCObject, ICAAction<ObjCObject_CAAction>;
     
-    public interface ICALayoutManager : ObjCRuntime.INSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : QuartzCore.ICAAction<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        CoreFoundation.CGSize preferredSizeOfLayer(QuartzCore.CALayer layer);
-        
-        void invalidateLayoutOfLayer(QuartzCore.CALayer layer);
-        
-        void layoutSublayersOfLayer(QuartzCore.CALayer layer);
+        public void runActionForKeyObjectArguments(Foundation.NSString @event, ObjCRuntime.ObjCObject anObject, Foundation.NSDictionary dict) => throw new NotImplementedException();
     }
     
-    public interface ICALayerDelegate : ObjCRuntime.INSObject
+    public interface ICAAction<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : ICAAction<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : QuartzCore.CAAnimation.ObjCInterface<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        void displayLayer(QuartzCore.CALayer layer);
-        
-        void drawLayerInContext(QuartzCore.CALayer layer, CoreGraphics.CGContextRef ctx);
-        
-        void layerWillDraw(QuartzCore.CALayer layer);
-        
-        void layoutSublayersOfLayer(QuartzCore.CALayer layer);
-        
-        QuartzCore.ICAAction.ObjCObject actionForLayerForKey(QuartzCore.CALayer layer, Foundation.NSString @event);
     }
     
-    public readonly partial record struct NSNull : QuartzCore.ICAAction;
+    public readonly partial record struct CAAnimation(nint Handle) : QuartzCore.CAAnimation.ObjCInterface<CAAnimation>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    public readonly partial record struct ObjCObject_CALayoutManager(nint Handle) : ObjCRuntime.IObjCObject, ICALayoutManager<ObjCObject_CALayoutManager>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : QuartzCore.ICALayoutManager<TInstanceType>
+    {
+        public CoreFoundation.CGSize preferredSizeOfLayer(QuartzCore.CALayer layer) => throw new NotImplementedException();
+        
+        public void invalidateLayoutOfLayer(QuartzCore.CALayer layer) => throw new NotImplementedException();
+        
+        public void layoutSublayersOfLayer(QuartzCore.CALayer layer) => throw new NotImplementedException();
+    }
+    
+    public interface ICALayoutManager<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : ICALayoutManager<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_CALayerDelegate(nint Handle) : ObjCRuntime.IObjCObject, ICALayerDelegate<ObjCObject_CALayerDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : QuartzCore.ICALayerDelegate<TInstanceType>
+    {
+        public void displayLayer(QuartzCore.CALayer layer) => throw new NotImplementedException();
+        
+        public void drawLayerInContext(QuartzCore.CALayer layer, CoreGraphics.CGContextRef ctx) => throw new NotImplementedException();
+        
+        public void layerWillDraw(QuartzCore.CALayer layer) => throw new NotImplementedException();
+        
+        public void layoutSublayersOfLayer(QuartzCore.CALayer layer) => throw new NotImplementedException();
+        
+        public QuartzCore.ObjCObject_CAAction actionForLayerForKey(QuartzCore.CALayer layer, Foundation.NSString @event) => throw new NotImplementedException();
+    }
+    
+    public interface ICALayerDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : ICALayerDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSNull.ObjCInterface<TInstanceType>
+    {
+    }
     
     public readonly partial record struct CALayerContentsGravity(nint Handle) : ObjCRuntime.IObjCObject
     {

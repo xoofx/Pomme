@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSPersonNameComponents(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSPersonNameComponents.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString namePrefix() => throw new NotImplementedException();
         
@@ -41,5 +41,12 @@ public static unsafe partial class Foundation
         public Foundation.NSPersonNameComponents phoneticRepresentation() => throw new NotImplementedException();
         
         public void setPhoneticRepresentation(Foundation.NSPersonNameComponents phoneticRepresentation) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPersonNameComponents(nint Handle) : Foundation.NSPersonNameComponents.ObjCInterface<NSPersonNameComponents>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

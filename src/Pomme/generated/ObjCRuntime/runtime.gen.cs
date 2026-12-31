@@ -249,7 +249,7 @@ public static unsafe partial class ObjCRuntime
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "objc_enumerateClasses")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial void objc_enumerateClasses(void* image, byte* namePrefix, Darwin.Protocol conformingTo, ObjCRuntime.ObjCClass subclassing, nint block);
+    public static partial void objc_enumerateClasses(void* image, byte* namePrefix, ObjCRuntime.ObjCProtocol conformingTo, ObjCRuntime.ObjCClass subclassing, nint block);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "class_getName")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
@@ -320,11 +320,11 @@ public static unsafe partial class ObjCRuntime
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "class_conformsToProtocol")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
     [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-    public static partial bool class_conformsToProtocol(ObjCRuntime.ObjCClass cls, Darwin.Protocol protocol);
+    public static partial bool class_conformsToProtocol(ObjCRuntime.ObjCClass cls, ObjCRuntime.ObjCProtocol protocol);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "class_copyProtocolList")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial Darwin.Protocol* class_copyProtocolList(ObjCRuntime.ObjCClass cls, uint* outCount);
+    public static partial ObjCRuntime.ObjCProtocol* class_copyProtocolList(ObjCRuntime.ObjCClass cls, uint* outCount);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "class_getProperty")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
@@ -359,7 +359,7 @@ public static unsafe partial class ObjCRuntime
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "class_addProtocol")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
     [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-    public static partial bool class_addProtocol(ObjCRuntime.ObjCClass cls, Darwin.Protocol protocol);
+    public static partial bool class_addProtocol(ObjCRuntime.ObjCClass cls, ObjCRuntime.ObjCProtocol protocol);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "class_addProperty")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
@@ -484,69 +484,69 @@ public static unsafe partial class ObjCRuntime
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "objc_getProtocol")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial Darwin.Protocol objc_getProtocol(byte* name);
+    public static partial ObjCRuntime.ObjCProtocol objc_getProtocol(byte* name);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "objc_copyProtocolList")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial Darwin.Protocol* objc_copyProtocolList(uint* outCount);
+    public static partial ObjCRuntime.ObjCProtocol* objc_copyProtocolList(uint* outCount);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "protocol_conformsToProtocol")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
     [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-    public static partial bool protocol_conformsToProtocol(Darwin.Protocol proto, Darwin.Protocol other);
+    public static partial bool protocol_conformsToProtocol(ObjCRuntime.ObjCProtocol proto, ObjCRuntime.ObjCProtocol other);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "protocol_isEqual")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
     [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-    public static partial bool protocol_isEqual(Darwin.Protocol proto, Darwin.Protocol other);
+    public static partial bool protocol_isEqual(ObjCRuntime.ObjCProtocol proto, ObjCRuntime.ObjCProtocol other);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "protocol_getName")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial byte* protocol_getName(Darwin.Protocol proto);
+    public static partial byte* protocol_getName(ObjCRuntime.ObjCProtocol proto);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "protocol_getMethodDescription")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial ObjCRuntime.ObjCMethodDescription protocol_getMethodDescription(Darwin.Protocol proto, ObjCRuntime.ObjCSelector aSel, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isRequiredMethod, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isInstanceMethod);
+    public static partial ObjCRuntime.ObjCMethodDescription protocol_getMethodDescription(ObjCRuntime.ObjCProtocol proto, ObjCRuntime.ObjCSelector aSel, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isRequiredMethod, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isInstanceMethod);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "protocol_copyMethodDescriptionList")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial ObjCRuntime.ObjCMethodDescription* protocol_copyMethodDescriptionList(Darwin.Protocol proto, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isRequiredMethod, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isInstanceMethod, uint* outCount);
+    public static partial ObjCRuntime.ObjCMethodDescription* protocol_copyMethodDescriptionList(ObjCRuntime.ObjCProtocol proto, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isRequiredMethod, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isInstanceMethod, uint* outCount);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "protocol_getProperty")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial ObjCRuntime.ObjCProperty protocol_getProperty(Darwin.Protocol proto, byte* name, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isRequiredProperty, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isInstanceProperty);
+    public static partial ObjCRuntime.ObjCProperty protocol_getProperty(ObjCRuntime.ObjCProtocol proto, byte* name, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isRequiredProperty, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isInstanceProperty);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "protocol_copyPropertyList")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial ObjCRuntime.ObjCProperty* protocol_copyPropertyList(Darwin.Protocol proto, uint* outCount);
+    public static partial ObjCRuntime.ObjCProperty* protocol_copyPropertyList(ObjCRuntime.ObjCProtocol proto, uint* outCount);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "protocol_copyPropertyList2")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial ObjCRuntime.ObjCProperty* protocol_copyPropertyList2(Darwin.Protocol proto, uint* outCount, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isRequiredProperty, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isInstanceProperty);
+    public static partial ObjCRuntime.ObjCProperty* protocol_copyPropertyList2(ObjCRuntime.ObjCProtocol proto, uint* outCount, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isRequiredProperty, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isInstanceProperty);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "protocol_copyProtocolList")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial Darwin.Protocol* protocol_copyProtocolList(Darwin.Protocol proto, uint* outCount);
+    public static partial ObjCRuntime.ObjCProtocol* protocol_copyProtocolList(ObjCRuntime.ObjCProtocol proto, uint* outCount);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "objc_allocateProtocol")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial Darwin.Protocol objc_allocateProtocol(byte* name);
+    public static partial ObjCRuntime.ObjCProtocol objc_allocateProtocol(byte* name);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "objc_registerProtocol")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial void objc_registerProtocol(Darwin.Protocol proto);
+    public static partial void objc_registerProtocol(ObjCRuntime.ObjCProtocol proto);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "protocol_addMethodDescription")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial void protocol_addMethodDescription(Darwin.Protocol proto, ObjCRuntime.ObjCSelector name, byte* types, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isRequiredMethod, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isInstanceMethod);
+    public static partial void protocol_addMethodDescription(ObjCRuntime.ObjCProtocol proto, ObjCRuntime.ObjCSelector name, byte* types, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isRequiredMethod, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isInstanceMethod);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "protocol_addProtocol")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial void protocol_addProtocol(Darwin.Protocol proto, Darwin.Protocol addition);
+    public static partial void protocol_addProtocol(ObjCRuntime.ObjCProtocol proto, ObjCRuntime.ObjCProtocol addition);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "protocol_addProperty")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial void protocol_addProperty(Darwin.Protocol proto, byte* name, ObjCRuntime.ObjCPropertyAttribute* attributes, uint attributeCount, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isRequiredProperty, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isInstanceProperty);
+    public static partial void protocol_addProperty(ObjCRuntime.ObjCProtocol proto, byte* name, ObjCRuntime.ObjCPropertyAttribute* attributes, uint attributeCount, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isRequiredProperty, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isInstanceProperty);
     
     [global::System.Runtime.InteropServices.LibraryImport(ObjCRuntimeLibraryName, EntryPoint = "objc_copyImageNames")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]

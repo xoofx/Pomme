@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSWindow
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWindow.ObjCInterface<TInstanceType>
     {
         public void setIsMiniaturized([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         

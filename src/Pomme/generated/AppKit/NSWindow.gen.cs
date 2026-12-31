@@ -330,7 +330,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSWindowBackingLocation NSWindowBackingLocationMainMemory = NSWindowBackingLocation.NSWindowBackingLocationMainMemory;
     
-    public readonly partial record struct NSWindow(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSAnimatablePropertyContainer, AppKit.INSMenuItemValidation, AppKit.INSUserInterfaceValidations, AppKit.INSUserInterfaceItemIdentification, AppKit.INSAppearanceCustomization, AppKit.INSAccessibilityElement, AppKit.INSAccessibility
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWindow.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSRect frameRectForContentRectStyleMask(Foundation.NSRect cRect, AppKit.NSWindowStyleMask style) => throw new NotImplementedException();
         
@@ -342,11 +342,11 @@ public static unsafe partial class AppKit
         
         public Foundation.NSRect contentRectForFrameRect(Foundation.NSRect frameRect) => throw new NotImplementedException();
         
-        public AppKit.NSWindow initWithContentRectStyleMaskBackingDefer(Foundation.NSRect contentRect, AppKit.NSWindowStyleMask style, AppKit.NSBackingStoreType backingStoreType, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentRectStyleMaskBackingDefer(Foundation.NSRect contentRect, AppKit.NSWindowStyleMask style, AppKit.NSBackingStoreType backingStoreType, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         
-        public AppKit.NSWindow initWithContentRectStyleMaskBackingDeferScreen(Foundation.NSRect contentRect, AppKit.NSWindowStyleMask style, AppKit.NSBackingStoreType backingStoreType, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag, AppKit.NSScreen screen) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentRectStyleMaskBackingDeferScreen(Foundation.NSRect contentRect, AppKit.NSWindowStyleMask style, AppKit.NSBackingStoreType backingStoreType, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag, AppKit.NSScreen screen) => throw new NotImplementedException();
         
-        public AppKit.NSWindow initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void addTitlebarAccessoryViewController(AppKit.NSTitlebarAccessoryViewController childViewController) => throw new NotImplementedException();
         
@@ -507,7 +507,7 @@ public static unsafe partial class AppKit
         
         public static long windowNumberAtPointBelowWindowWithWindowNumber(Foundation.NSPoint point, long windowNumber) => throw new NotImplementedException();
         
-        public static AppKit.NSWindow windowWithContentViewController(AppKit.NSViewController contentViewController) => throw new NotImplementedException();
+        public static Darwin.instancetype windowWithContentViewController(AppKit.NSViewController contentViewController) => throw new NotImplementedException();
         
         public void performWindowDragWithEvent(AppKit.NSEvent @event) => throw new NotImplementedException();
         
@@ -597,9 +597,9 @@ public static unsafe partial class AppKit
         
         public void setContentView(AppKit.NSView contentView) => throw new NotImplementedException();
         
-        public AppKit.INSWindowDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSWindowDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSWindowDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSWindowDelegate @delegate) => throw new NotImplementedException();
         
         public long windowNumber() => throw new NotImplementedException();
         
@@ -836,9 +836,9 @@ public static unsafe partial class AppKit
         
         public void setParentWindow(AppKit.NSWindow parentWindow) => throw new NotImplementedException();
         
-        public AppKit.INSAppearanceCustomization.ObjCObject appearanceSource() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSAppearanceCustomization appearanceSource() => throw new NotImplementedException();
         
-        public void setAppearanceSource(AppKit.INSAppearanceCustomization.ObjCObject appearanceSource) => throw new NotImplementedException();
+        public void setAppearanceSource(AppKit.ObjCObject_NSAppearanceCustomization appearanceSource) => throw new NotImplementedException();
         
         public AppKit.NSColorSpace colorSpace() => throw new NotImplementedException();
         
@@ -905,122 +905,131 @@ public static unsafe partial class AppKit
         public AppKit.NSUserInterfaceLayoutDirection windowTitlebarLayoutDirection() => throw new NotImplementedException();
     }
     
-    public interface INSWindowDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSWindow(nint Handle) : AppKit.NSWindow.ObjCInterface<NSWindow>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool windowShouldClose(AppKit.NSWindow sender);
-        
-        ObjCRuntime.ObjCObject windowWillReturnFieldEditorToObject(AppKit.NSWindow sender, ObjCRuntime.ObjCObject client);
-        
-        Foundation.NSSize windowWillResizeToSize(AppKit.NSWindow sender, Foundation.NSSize frameSize);
-        
-        Foundation.NSRect windowWillUseStandardFrameDefaultFrame(AppKit.NSWindow window, Foundation.NSRect newFrame);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool windowShouldZoomToFrame(AppKit.NSWindow window, Foundation.NSRect newFrame);
-        
-        Foundation.NSUndoManager windowWillReturnUndoManager(AppKit.NSWindow window);
-        
-        Foundation.NSRect windowWillPositionSheetUsingRect(AppKit.NSWindow window, AppKit.NSWindow sheet, Foundation.NSRect rect);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool windowShouldPopUpDocumentPathMenu(AppKit.NSWindow window, AppKit.NSMenu menu);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool windowShouldDragDocumentWithEventFromWithPasteboard(AppKit.NSWindow window, AppKit.NSEvent @event, Foundation.NSPoint dragImageLocation, AppKit.NSPasteboard pasteboard);
-        
-        Foundation.NSSize windowWillUseFullScreenContentSize(AppKit.NSWindow window, Foundation.NSSize proposedSize);
-        
-        AppKit.NSApplicationPresentationOptions windowWillUseFullScreenPresentationOptions(AppKit.NSWindow window, AppKit.NSApplicationPresentationOptions proposedOptions);
-        
-        Foundation.NSArray<AppKit.NSWindow> customWindowsToEnterFullScreenForWindow(AppKit.NSWindow window);
-        
-        void windowStartCustomAnimationToEnterFullScreenWithDuration(AppKit.NSWindow window, Foundation.NSTimeInterval duration);
-        
-        void windowDidFailToEnterFullScreen(AppKit.NSWindow window);
-        
-        Foundation.NSArray<AppKit.NSWindow> customWindowsToExitFullScreenForWindow(AppKit.NSWindow window);
-        
-        void windowStartCustomAnimationToExitFullScreenWithDuration(AppKit.NSWindow window, Foundation.NSTimeInterval duration);
-        
-        Foundation.NSArray<AppKit.NSWindow> customWindowsToEnterFullScreenForWindowOnScreen(AppKit.NSWindow window, AppKit.NSScreen screen);
-        
-        void windowStartCustomAnimationToEnterFullScreenOnScreenWithDuration(AppKit.NSWindow window, AppKit.NSScreen screen, Foundation.NSTimeInterval duration);
-        
-        void windowDidFailToExitFullScreen(AppKit.NSWindow window);
-        
-        Foundation.NSSize windowWillResizeForVersionBrowserWithMaxPreferredSizeMaxAllowedSize(AppKit.NSWindow window, Foundation.NSSize maxPreferredFrameSize, Foundation.NSSize maxAllowedFrameSize);
-        
-        void windowWillEncodeRestorableState(AppKit.NSWindow window, Foundation.NSCoder state);
-        
-        void windowDidDecodeRestorableState(AppKit.NSWindow window, Foundation.NSCoder state);
-        
-        Foundation.NSArray<AppKit.INSPreviewRepresentableActivityItem.ObjCObject> previewRepresentableActivityItemsForWindow(AppKit.NSWindow window);
-        
-        AppKit.NSWindow windowForSharingRequestFromWindow(AppKit.NSWindow window);
-        
-        void windowDidResize(Foundation.NSNotification notification);
-        
-        void windowDidExpose(Foundation.NSNotification notification);
-        
-        void windowWillMove(Foundation.NSNotification notification);
-        
-        void windowDidMove(Foundation.NSNotification notification);
-        
-        void windowDidBecomeKey(Foundation.NSNotification notification);
-        
-        void windowDidResignKey(Foundation.NSNotification notification);
-        
-        void windowDidBecomeMain(Foundation.NSNotification notification);
-        
-        void windowDidResignMain(Foundation.NSNotification notification);
-        
-        void windowWillClose(Foundation.NSNotification notification);
-        
-        void windowWillMiniaturize(Foundation.NSNotification notification);
-        
-        void windowDidMiniaturize(Foundation.NSNotification notification);
-        
-        void windowDidDeminiaturize(Foundation.NSNotification notification);
-        
-        void windowDidUpdate(Foundation.NSNotification notification);
-        
-        void windowDidChangeScreen(Foundation.NSNotification notification);
-        
-        void windowDidChangeScreenProfile(Foundation.NSNotification notification);
-        
-        void windowDidChangeBackingProperties(Foundation.NSNotification notification);
-        
-        void windowWillBeginSheet(Foundation.NSNotification notification);
-        
-        void windowDidEndSheet(Foundation.NSNotification notification);
-        
-        void windowWillStartLiveResize(Foundation.NSNotification notification);
-        
-        void windowDidEndLiveResize(Foundation.NSNotification notification);
-        
-        void windowWillEnterFullScreen(Foundation.NSNotification notification);
-        
-        void windowDidEnterFullScreen(Foundation.NSNotification notification);
-        
-        void windowWillExitFullScreen(Foundation.NSNotification notification);
-        
-        void windowDidExitFullScreen(Foundation.NSNotification notification);
-        
-        void windowWillEnterVersionBrowser(Foundation.NSNotification notification);
-        
-        void windowDidEnterVersionBrowser(Foundation.NSNotification notification);
-        
-        void windowWillExitVersionBrowser(Foundation.NSNotification notification);
-        
-        void windowDidExitVersionBrowser(Foundation.NSNotification notification);
-        
-        void windowDidChangeOcclusionState(Foundation.NSNotification notification);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSResponder.ObjCInterface<TInstanceType>, AppKit.INSAnimatablePropertyContainer<TInstanceType>, AppKit.INSMenuItemValidation<TInstanceType>, AppKit.INSUserInterfaceValidations<TInstanceType>, AppKit.INSUserInterfaceItemIdentification<TInstanceType>, AppKit.INSAppearanceCustomization<TInstanceType>, AppKit.INSAccessibilityElement<TInstanceType>, AppKit.INSAccessibility<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSWindow
+    public readonly partial record struct ObjCObject_NSWindowDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSWindowDelegate<ObjCObject_NSWindowDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSWindowDelegate<TInstanceType>
+    {
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool windowShouldClose(AppKit.NSWindow sender) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject windowWillReturnFieldEditorToObject(AppKit.NSWindow sender, ObjCRuntime.ObjCObject client) => throw new NotImplementedException();
+        
+        public Foundation.NSSize windowWillResizeToSize(AppKit.NSWindow sender, Foundation.NSSize frameSize) => throw new NotImplementedException();
+        
+        public Foundation.NSRect windowWillUseStandardFrameDefaultFrame(AppKit.NSWindow window, Foundation.NSRect newFrame) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool windowShouldZoomToFrame(AppKit.NSWindow window, Foundation.NSRect newFrame) => throw new NotImplementedException();
+        
+        public Foundation.NSUndoManager windowWillReturnUndoManager(AppKit.NSWindow window) => throw new NotImplementedException();
+        
+        public Foundation.NSRect windowWillPositionSheetUsingRect(AppKit.NSWindow window, AppKit.NSWindow sheet, Foundation.NSRect rect) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool windowShouldPopUpDocumentPathMenu(AppKit.NSWindow window, AppKit.NSMenu menu) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool windowShouldDragDocumentWithEventFromWithPasteboard(AppKit.NSWindow window, AppKit.NSEvent @event, Foundation.NSPoint dragImageLocation, AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
+        
+        public Foundation.NSSize windowWillUseFullScreenContentSize(AppKit.NSWindow window, Foundation.NSSize proposedSize) => throw new NotImplementedException();
+        
+        public AppKit.NSApplicationPresentationOptions windowWillUseFullScreenPresentationOptions(AppKit.NSWindow window, AppKit.NSApplicationPresentationOptions proposedOptions) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<AppKit.NSWindow> customWindowsToEnterFullScreenForWindow(AppKit.NSWindow window) => throw new NotImplementedException();
+        
+        public void windowStartCustomAnimationToEnterFullScreenWithDuration(AppKit.NSWindow window, Foundation.NSTimeInterval duration) => throw new NotImplementedException();
+        
+        public void windowDidFailToEnterFullScreen(AppKit.NSWindow window) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<AppKit.NSWindow> customWindowsToExitFullScreenForWindow(AppKit.NSWindow window) => throw new NotImplementedException();
+        
+        public void windowStartCustomAnimationToExitFullScreenWithDuration(AppKit.NSWindow window, Foundation.NSTimeInterval duration) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<AppKit.NSWindow> customWindowsToEnterFullScreenForWindowOnScreen(AppKit.NSWindow window, AppKit.NSScreen screen) => throw new NotImplementedException();
+        
+        public void windowStartCustomAnimationToEnterFullScreenOnScreenWithDuration(AppKit.NSWindow window, AppKit.NSScreen screen, Foundation.NSTimeInterval duration) => throw new NotImplementedException();
+        
+        public void windowDidFailToExitFullScreen(AppKit.NSWindow window) => throw new NotImplementedException();
+        
+        public Foundation.NSSize windowWillResizeForVersionBrowserWithMaxPreferredSizeMaxAllowedSize(AppKit.NSWindow window, Foundation.NSSize maxPreferredFrameSize, Foundation.NSSize maxAllowedFrameSize) => throw new NotImplementedException();
+        
+        public void windowWillEncodeRestorableState(AppKit.NSWindow window, Foundation.NSCoder state) => throw new NotImplementedException();
+        
+        public void windowDidDecodeRestorableState(AppKit.NSWindow window, Foundation.NSCoder state) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<AppKit.ObjCObject_NSPreviewRepresentableActivityItem> previewRepresentableActivityItemsForWindow(AppKit.NSWindow window) => throw new NotImplementedException();
+        
+        public AppKit.NSWindow windowForSharingRequestFromWindow(AppKit.NSWindow window) => throw new NotImplementedException();
+        
+        public void windowDidResize(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidExpose(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowWillMove(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidMove(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidBecomeKey(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidResignKey(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidBecomeMain(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidResignMain(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowWillClose(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowWillMiniaturize(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidMiniaturize(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidDeminiaturize(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidUpdate(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidChangeScreen(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidChangeScreenProfile(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidChangeBackingProperties(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowWillBeginSheet(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidEndSheet(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowWillStartLiveResize(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidEndLiveResize(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowWillEnterFullScreen(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidEnterFullScreen(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowWillExitFullScreen(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidExitFullScreen(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowWillEnterVersionBrowser(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidEnterVersionBrowser(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowWillExitVersionBrowser(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidExitVersionBrowser(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void windowDidChangeOcclusionState(Foundation.NSNotification notification) => throw new NotImplementedException();
+    }
+    
+    public interface INSWindowDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSWindowDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWindow.ObjCInterface<TInstanceType>
     {
         public void trackEventsMatchingMaskTimeoutModeHandler(AppKit.NSEventMask mask, Foundation.NSTimeInterval timeout, Foundation.NSRunLoopMode mode, nint trackingHandler) => throw new NotImplementedException();
         
@@ -1049,7 +1058,7 @@ public static unsafe partial class AppKit
         public Foundation.NSPoint mouseLocationOutsideOfEventStream() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSWindow
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWindow.ObjCInterface<TInstanceType>
     {
         public void disableCursorRects() => throw new NotImplementedException();
         
@@ -1065,9 +1074,9 @@ public static unsafe partial class AppKit
         public bool areCursorRectsEnabled() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSWindow
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWindow.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSDraggingSession beginDraggingSessionWithItemsEventSource(Foundation.NSArray<AppKit.NSDraggingItem> items, AppKit.NSEvent @event, AppKit.INSDraggingSource.ObjCObject source) => throw new NotImplementedException();
+        public AppKit.NSDraggingSession beginDraggingSessionWithItemsEventSource(Foundation.NSArray<AppKit.NSDraggingItem> items, AppKit.NSEvent @event, AppKit.ObjCObject_NSDraggingSource source) => throw new NotImplementedException();
         
         public void dragImageAtOffsetEventPasteboardSourceSlideBack(AppKit.NSImage image, Foundation.NSPoint baseLocation, Foundation.NSSize initialOffset, AppKit.NSEvent @event, AppKit.NSPasteboard pboard, ObjCRuntime.ObjCObject sourceObj, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool slideFlag) => throw new NotImplementedException();
         
@@ -1076,12 +1085,12 @@ public static unsafe partial class AppKit
         public void unregisterDraggedTypes() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSWindow
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWindow.ObjCInterface<TInstanceType>
     {
         public AppKit.CADisplayLink displayLinkWithTargetSelector(ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector selector) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSWindow
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWindow.ObjCInterface<TInstanceType>
     {
         public void cacheImageInRect(Foundation.NSRect rect) => throw new NotImplementedException();
         

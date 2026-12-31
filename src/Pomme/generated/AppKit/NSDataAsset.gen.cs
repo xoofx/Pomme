@@ -12,19 +12,26 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSDataAsset(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSDataAsset.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSDataAsset init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public AppKit.NSDataAsset initWithName(AppKit.NSDataAssetName name) => throw new NotImplementedException();
+        public Darwin.instancetype initWithName(AppKit.NSDataAssetName name) => throw new NotImplementedException();
         
-        public AppKit.NSDataAsset initWithNameBundle(AppKit.NSDataAssetName name, Foundation.NSBundle bundle) => throw new NotImplementedException();
+        public Darwin.instancetype initWithNameBundle(AppKit.NSDataAssetName name, Foundation.NSBundle bundle) => throw new NotImplementedException();
         
         public AppKit.NSDataAssetName name() => throw new NotImplementedException();
         
         public Foundation.NSData data() => throw new NotImplementedException();
         
         public Foundation.NSString typeIdentifier() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSDataAsset(nint Handle) : AppKit.NSDataAsset.ObjCInterface<NSDataAsset>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSDataAssetName(nint Handle) : ObjCRuntime.IObjCObject

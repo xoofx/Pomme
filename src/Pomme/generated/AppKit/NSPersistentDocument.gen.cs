@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSPersistentDocument(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPersistentDocument.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool configurePersistentStoreCoordinatorForURLOfTypeModelConfigurationStoreOptionsError(Foundation.NSURL url, Foundation.NSString fileType, Foundation.NSString configuration, Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> storeOptions, Foundation.NSError* error) => throw new NotImplementedException();
@@ -35,9 +35,25 @@ public static unsafe partial class AppKit
         public AppKit.NSManagedObjectModel managedObjectModel() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSManagedObjectModel(nint Handle) : ObjCRuntime.IObjCObject;
+    public readonly partial record struct NSPersistentDocument(nint Handle) : AppKit.NSPersistentDocument.ObjCInterface<NSPersistentDocument>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSDocument.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
     
-    public readonly partial record struct NSPersistentDocument
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSManagedObjectModel.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSManagedObjectModel(nint Handle) : AppKit.NSManagedObjectModel.ObjCInterface<NSManagedObjectModel>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPersistentDocument.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool configurePersistentStoreCoordinatorForURLOfTypeError(Foundation.NSURL url, Foundation.NSString fileType, Foundation.NSError* error) => throw new NotImplementedException();

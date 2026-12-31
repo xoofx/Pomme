@@ -12,20 +12,27 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSDistantObject(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDistantObject.ObjCInterface<TInstanceType>
     {
         public static ObjCRuntime.ObjCObject proxyWithTargetConnection(ObjCRuntime.ObjCObject target, Foundation.NSConnection connection) => throw new NotImplementedException();
         
-        public Foundation.NSDistantObject initWithTargetConnection(ObjCRuntime.ObjCObject target, Foundation.NSConnection connection) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTargetConnection(ObjCRuntime.ObjCObject target, Foundation.NSConnection connection) => throw new NotImplementedException();
         
         public static ObjCRuntime.ObjCObject proxyWithLocalConnection(ObjCRuntime.ObjCObject target, Foundation.NSConnection connection) => throw new NotImplementedException();
         
-        public Foundation.NSDistantObject initWithLocalConnection(ObjCRuntime.ObjCObject target, Foundation.NSConnection connection) => throw new NotImplementedException();
+        public Darwin.instancetype initWithLocalConnection(ObjCRuntime.ObjCObject target, Foundation.NSConnection connection) => throw new NotImplementedException();
         
-        public Foundation.NSDistantObject initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
         
-        public void setProtocolForProxy(Darwin.Protocol proto) => throw new NotImplementedException();
+        public void setProtocolForProxy(ObjCRuntime.ObjCProtocol proto) => throw new NotImplementedException();
         
         public Foundation.NSConnection connectionForProxy() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSDistantObject(nint Handle) : Foundation.NSDistantObject.ObjCInterface<NSDistantObject>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSProxy.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

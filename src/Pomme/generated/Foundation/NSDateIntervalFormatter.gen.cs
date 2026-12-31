@@ -35,7 +35,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSDateIntervalFormatterStyle NSDateIntervalFormatterFullStyle = NSDateIntervalFormatterStyle.NSDateIntervalFormatterFullStyle;
     
-    public readonly partial record struct NSDateIntervalFormatter(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDateIntervalFormatter.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString stringFromDateToDate(Foundation.NSDate fromDate, Foundation.NSDate toDate) => throw new NotImplementedException();
         
@@ -64,5 +64,12 @@ public static unsafe partial class Foundation
         public Foundation.NSDateIntervalFormatterStyle timeStyle() => throw new NotImplementedException();
         
         public void setTimeStyle(Foundation.NSDateIntervalFormatterStyle timeStyle) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSDateIntervalFormatter(nint Handle) : Foundation.NSDateIntervalFormatter.ObjCInterface<NSDateIntervalFormatter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSFormatter.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

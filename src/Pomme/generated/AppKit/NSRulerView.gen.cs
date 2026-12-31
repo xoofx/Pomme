@@ -23,13 +23,13 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSRulerOrientation NSVerticalRuler = NSRulerOrientation.NSVerticalRuler;
     
-    public readonly partial record struct NSRulerView(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSRulerView.ObjCInterface<TInstanceType>
     {
         public static void registerUnitWithNameAbbreviationUnitToPointsConversionFactorStepUpCycleStepDownCycle(Foundation.NSString unitName, Foundation.NSString abbreviation, double conversionFactor, Foundation.NSArray<Foundation.NSNumber> stepUpCycle, Foundation.NSArray<Foundation.NSNumber> stepDownCycle) => throw new NotImplementedException();
         
-        public AppKit.NSRulerView initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public AppKit.NSRulerView initWithScrollViewOrientation(AppKit.NSScrollView scrollView, AppKit.NSRulerOrientation orientation) => throw new NotImplementedException();
+        public Darwin.instancetype initWithScrollViewOrientation(AppKit.NSScrollView scrollView, AppKit.NSRulerOrientation orientation) => throw new NotImplementedException();
         
         public void addMarker(AppKit.NSRulerMarker marker) => throw new NotImplementedException();
         
@@ -94,7 +94,14 @@ public static unsafe partial class AppKit
         public bool isFlipped() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    public readonly partial record struct NSRulerView(nint Handle) : AppKit.NSRulerView.ObjCInterface<NSRulerView>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool rulerViewShouldMoveMarker(AppKit.NSRulerView ruler, AppKit.NSRulerMarker marker) => throw new NotImplementedException();

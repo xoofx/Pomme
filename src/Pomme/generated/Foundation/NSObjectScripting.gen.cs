@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject scriptingValueForSpecifier(Foundation.NSScriptObjectSpecifier objectSpecifier) => throw new NotImplementedException();
         

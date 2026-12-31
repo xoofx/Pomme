@@ -16,15 +16,18 @@ public static unsafe partial class Darwin
     
     public static Darwin.dispatch_block_t _dispatch_data_destructor_munmap => throw new NotImplementedException();
     
-    public interface IOS_dispatch_data : Darwin.IOS_dispatch_object
+    public readonly partial record struct ObjCObject_OS_dispatch_data(nint Handle) : ObjCRuntime.IObjCObject, IOS_dispatch_data<ObjCObject_OS_dispatch_data>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Darwin.IOS_dispatch_data<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
     }
+    
+    public interface IOS_dispatch_data<out TInstanceType> : Darwin.IOS_dispatch_object<TInstanceType> where TInstanceType : IOS_dispatch_data<TInstanceType>;
     
     public readonly partial record struct dispatch_data_t(nint Handle) : ObjCRuntime.IObjCObject
     {
-        public static implicit operator Darwin.IOS_dispatch_data.ObjCObject (dispatch_data_t from) => new(from.Handle);
+        public static implicit operator Darwin.ObjCObject_OS_dispatch_data (dispatch_data_t from) => new(from.Handle);
         
-        public static implicit operator dispatch_data_t (Darwin.IOS_dispatch_data.ObjCObject from) => new (from.Handle);
+        public static implicit operator dispatch_data_t (Darwin.ObjCObject_OS_dispatch_data from) => new (from.Handle);
     }
 }

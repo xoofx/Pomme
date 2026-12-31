@@ -90,9 +90,18 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSWorkspaceLaunchOptions NSWorkspaceLaunchPreferringClassic = NSWorkspaceLaunchOptions.NSWorkspaceLaunchPreferringClassic;
     
-    public readonly partial record struct UTType(nint Handle) : ObjCRuntime.IObjCObject;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.UTType.ObjCInterface<TInstanceType>
+    {
+    }
     
-    public readonly partial record struct NSWorkspace(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct UTType(nint Handle) : AppKit.UTType.ObjCInterface<UTType>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWorkspace.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool openURL(Foundation.NSURL url) => throw new NotImplementedException();
@@ -175,9 +184,16 @@ public static unsafe partial class AppKit
         public AppKit.NSRunningApplication menuBarOwningApplication() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSWorkspaceOpenConfiguration(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    public readonly partial record struct NSWorkspace(nint Handle) : AppKit.NSWorkspace.ObjCInterface<NSWorkspace>
     {
-        public static AppKit.NSWorkspaceOpenConfiguration configuration() => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWorkspaceOpenConfiguration.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype configuration() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool promptsUserIfNeeded() => throw new NotImplementedException();
@@ -241,7 +257,14 @@ public static unsafe partial class AppKit
         public void setRequiresUniversalLinks([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool requiresUniversalLinks) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSWorkspace
+    public readonly partial record struct NSWorkspaceOpenConfiguration(nint Handle) : AppKit.NSWorkspaceOpenConfiguration.ObjCInterface<NSWorkspaceOpenConfiguration>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWorkspace.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool setDesktopImageURLForScreenOptionsError(Foundation.NSURL url, AppKit.NSScreen screen, Foundation.NSDictionary<AppKit.NSWorkspaceDesktopImageOptionKey, ObjCRuntime.ObjCObject> options, Foundation.NSError* error) => throw new NotImplementedException();
@@ -258,19 +281,28 @@ public static unsafe partial class AppKit
         public static implicit operator NSWorkspaceDesktopImageOptionKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSWorkspaceAuthorization(nint Handle) : ObjCRuntime.IObjCObject;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWorkspaceAuthorization.ObjCInterface<TInstanceType>
+    {
+    }
     
-    public readonly partial record struct NSWorkspace
+    public readonly partial record struct NSWorkspaceAuthorization(nint Handle) : AppKit.NSWorkspaceAuthorization.ObjCInterface<NSWorkspaceAuthorization>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWorkspace.ObjCInterface<TInstanceType>
     {
         public void requestAuthorizationOfTypeCompletionHandler(AppKit.NSWorkspaceAuthorizationType type, nint completionHandler) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSFileManager
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSFileManager.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSFileManager fileManagerWithAuthorization(AppKit.NSWorkspaceAuthorization authorization) => throw new NotImplementedException();
+        public static Darwin.instancetype fileManagerWithAuthorization(AppKit.NSWorkspaceAuthorization authorization) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSWorkspace
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWorkspace.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool openFile(Foundation.NSString fullPath) => throw new NotImplementedException();

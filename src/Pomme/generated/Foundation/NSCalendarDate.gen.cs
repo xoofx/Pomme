@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSCalendarDate(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSCalendarDate.ObjCInterface<TInstanceType>
     {
         public static ObjCRuntime.ObjCObject calendarDate() => throw new NotImplementedException();
         
@@ -66,12 +66,19 @@ public static unsafe partial class Foundation
         
         public void yearsMonthsDaysHoursMinutesSecondsSinceDate(long* yp, long* mop, long* dp, long* hp, long* mip, long* sp, Foundation.NSCalendarDate date) => throw new NotImplementedException();
         
-        public static Foundation.NSCalendarDate distantFuture() => throw new NotImplementedException();
+        public static Darwin.instancetype distantFuture() => throw new NotImplementedException();
         
-        public static Foundation.NSCalendarDate distantPast() => throw new NotImplementedException();
+        public static Darwin.instancetype distantPast() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDate
+    public readonly partial record struct NSCalendarDate(nint Handle) : Foundation.NSCalendarDate.ObjCInterface<NSCalendarDate>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDate.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDate.ObjCInterface<TInstanceType>
     {
         public static ObjCRuntime.ObjCObject dateWithNaturalLanguageStringLocale(Foundation.NSString @string, ObjCRuntime.ObjCObject locale) => throw new NotImplementedException();
         

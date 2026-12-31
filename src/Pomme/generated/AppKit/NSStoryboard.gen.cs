@@ -12,9 +12,9 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSStoryboard(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSStoryboard.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSStoryboard storyboardWithNameBundle(AppKit.NSStoryboardName name, Foundation.NSBundle storyboardBundleOrNil) => throw new NotImplementedException();
+        public static Darwin.instancetype storyboardWithNameBundle(AppKit.NSStoryboardName name, Foundation.NSBundle storyboardBundleOrNil) => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject instantiateInitialController() => throw new NotImplementedException();
         
@@ -25,6 +25,13 @@ public static unsafe partial class AppKit
         public ObjCRuntime.ObjCObject instantiateControllerWithIdentifierCreator(AppKit.NSStoryboardSceneIdentifier identifier, AppKit.NSStoryboardControllerCreator block) => throw new NotImplementedException();
         
         public static AppKit.NSStoryboard mainStoryboard() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSStoryboard(nint Handle) : AppKit.NSStoryboard.ObjCInterface<NSStoryboard>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSStoryboardName(nint Handle) : ObjCRuntime.IObjCObject

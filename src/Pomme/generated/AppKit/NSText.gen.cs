@@ -89,11 +89,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTextMovement NSTextMovementOther = NSTextMovement.NSTextMovementOther;
     
-    public readonly partial record struct NSText(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSChangeSpelling, AppKit.INSIgnoreMisspelledWords
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSText.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSText initWithFrame(Foundation.NSRect frameRect) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFrame(Foundation.NSRect frameRect) => throw new NotImplementedException();
         
-        public AppKit.NSText initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void replaceCharactersInRangeWithString(Foundation.NSRange range, Foundation.NSString @string) => throw new NotImplementedException();
         
@@ -163,9 +163,9 @@ public static unsafe partial class AppKit
         
         public void setString(Foundation.NSString @string) => throw new NotImplementedException();
         
-        public AppKit.INSTextDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSTextDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSTextDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isEditable() => throw new NotImplementedException();
@@ -248,22 +248,31 @@ public static unsafe partial class AppKit
         public void setVerticallyResizable([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool verticallyResizable) => throw new NotImplementedException();
     }
     
-    public interface INSTextDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSText(nint Handle) : AppKit.NSText.ObjCInterface<NSText>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool textShouldBeginEditing(AppKit.NSText textObject);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool textShouldEndEditing(AppKit.NSText textObject);
-        
-        void textDidBeginEditing(Foundation.NSNotification notification);
-        
-        void textDidEndEditing(Foundation.NSNotification notification);
-        
-        void textDidChange(Foundation.NSNotification notification);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType>, AppKit.INSChangeSpelling<TInstanceType>, AppKit.INSIgnoreMisspelledWords<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSTextDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSTextDelegate<ObjCObject_NSTextDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextDelegate<TInstanceType>
+    {
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool textShouldBeginEditing(AppKit.NSText textObject) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool textShouldEndEditing(AppKit.NSText textObject) => throw new NotImplementedException();
+        
+        public void textDidBeginEditing(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void textDidEndEditing(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void textDidChange(Foundation.NSNotification notification) => throw new NotImplementedException();
+    }
+    
+    public interface INSTextDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTextDelegate<TInstanceType>;
     
     public static Foundation.NSString NSTextMovementUserInfoKey => throw new NotImplementedException();
 }

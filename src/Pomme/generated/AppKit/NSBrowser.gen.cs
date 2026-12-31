@@ -38,7 +38,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSBrowserDropOperation NSBrowserDropAbove = NSBrowserDropOperation.NSBrowserDropAbove;
     
-    public readonly partial record struct NSBrowser(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSBrowser.ObjCInterface<TInstanceType>
     {
         public void loadColumnZero() => throw new NotImplementedException();
         
@@ -156,9 +156,9 @@ public static unsafe partial class AppKit
         
         public void setCellPrototype(ObjCRuntime.ObjCObject cellPrototype) => throw new NotImplementedException();
         
-        public AppKit.INSBrowserDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSBrowserDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSBrowserDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSBrowserDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool reusesColumns() => throw new NotImplementedException();
@@ -279,6 +279,13 @@ public static unsafe partial class AppKit
         public void setBackgroundColor(AppKit.NSColor backgroundColor) => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSBrowser(nint Handle) : AppKit.NSBrowser.ObjCInterface<NSBrowser>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSControl.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public readonly partial record struct NSBrowserColumnsAutosaveName(nint Handle) : ObjCRuntime.IObjCObject
     {
         public static implicit operator Foundation.NSString (NSBrowserColumnsAutosaveName from) => new(from.Handle);
@@ -286,90 +293,92 @@ public static unsafe partial class AppKit
         public static implicit operator NSBrowserColumnsAutosaveName (Foundation.NSString from) => new (from.Handle);
     }
     
-    public interface INSBrowserDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSBrowserDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSBrowserDelegate<ObjCObject_NSBrowserDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSBrowserDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public long browserNumberOfRowsInColumn(AppKit.NSBrowser sender, long column) => throw new NotImplementedException();
         
-        long browserNumberOfRowsInColumn(AppKit.NSBrowser sender, long column);
+        public void browserCreateRowsForColumnInMatrix(AppKit.NSBrowser sender, long column, AppKit.NSMatrix matrix) => throw new NotImplementedException();
         
-        void browserCreateRowsForColumnInMatrix(AppKit.NSBrowser sender, long column, AppKit.NSMatrix matrix);
+        public long browserNumberOfChildrenOfItem(AppKit.NSBrowser browser, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
         
-        long browserNumberOfChildrenOfItem(AppKit.NSBrowser browser, ObjCRuntime.ObjCObject item);
-        
-        ObjCRuntime.ObjCObject browserChildOfItem(AppKit.NSBrowser browser, long index, ObjCRuntime.ObjCObject item);
+        public ObjCRuntime.ObjCObject browserChildOfItem(AppKit.NSBrowser browser, long index, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool browserIsLeafItem(AppKit.NSBrowser browser, ObjCRuntime.ObjCObject item);
+        public bool browserIsLeafItem(AppKit.NSBrowser browser, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject browserObjectValueForItem(AppKit.NSBrowser browser, ObjCRuntime.ObjCObject item);
+        public ObjCRuntime.ObjCObject browserObjectValueForItem(AppKit.NSBrowser browser, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
         
-        double browserHeightOfRowInColumn(AppKit.NSBrowser browser, long row, long columnIndex);
+        public double browserHeightOfRowInColumn(AppKit.NSBrowser browser, long row, long columnIndex) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject rootItemForBrowser(AppKit.NSBrowser browser);
+        public ObjCRuntime.ObjCObject rootItemForBrowser(AppKit.NSBrowser browser) => throw new NotImplementedException();
         
-        void browserSetObjectValueForItem(AppKit.NSBrowser browser, ObjCRuntime.ObjCObject @object, ObjCRuntime.ObjCObject item);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool browserShouldEditItem(AppKit.NSBrowser browser, ObjCRuntime.ObjCObject item);
-        
-        void browserWillDisplayCellAtRowColumn(AppKit.NSBrowser sender, ObjCRuntime.ObjCObject cell, long row, long column);
-        
-        Foundation.NSString browserTitleOfColumn(AppKit.NSBrowser sender, long column);
+        public void browserSetObjectValueForItem(AppKit.NSBrowser browser, ObjCRuntime.ObjCObject @object, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool browserSelectCellWithStringInColumn(AppKit.NSBrowser sender, Foundation.NSString title, long column);
+        public bool browserShouldEditItem(AppKit.NSBrowser browser, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        public void browserWillDisplayCellAtRowColumn(AppKit.NSBrowser sender, ObjCRuntime.ObjCObject cell, long row, long column) => throw new NotImplementedException();
+        
+        public Foundation.NSString browserTitleOfColumn(AppKit.NSBrowser sender, long column) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool browserSelectRowInColumn(AppKit.NSBrowser sender, long row, long column);
+        public bool browserSelectCellWithStringInColumn(AppKit.NSBrowser sender, Foundation.NSString title, long column) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool browserIsColumnValid(AppKit.NSBrowser sender, long column);
-        
-        void browserWillScroll(AppKit.NSBrowser sender);
-        
-        void browserDidScroll(AppKit.NSBrowser sender);
-        
-        double browserShouldSizeColumnForUserResizeToWidth(AppKit.NSBrowser browser, long columnIndex, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool forUserResize, double suggestedWidth);
-        
-        double browserSizeToFitWidthOfColumn(AppKit.NSBrowser browser, long columnIndex);
-        
-        void browserColumnConfigurationDidChange(Foundation.NSNotification notification);
+        public bool browserSelectRowInColumn(AppKit.NSBrowser sender, long row, long column) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool browserShouldShowCellExpansionForRowColumn(AppKit.NSBrowser browser, long row, long column);
+        public bool browserIsColumnValid(AppKit.NSBrowser sender, long column) => throw new NotImplementedException();
+        
+        public void browserWillScroll(AppKit.NSBrowser sender) => throw new NotImplementedException();
+        
+        public void browserDidScroll(AppKit.NSBrowser sender) => throw new NotImplementedException();
+        
+        public double browserShouldSizeColumnForUserResizeToWidth(AppKit.NSBrowser browser, long columnIndex, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool forUserResize, double suggestedWidth) => throw new NotImplementedException();
+        
+        public double browserSizeToFitWidthOfColumn(AppKit.NSBrowser browser, long columnIndex) => throw new NotImplementedException();
+        
+        public void browserColumnConfigurationDidChange(Foundation.NSNotification notification) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool browserWriteRowsWithIndexesInColumnToPasteboard(AppKit.NSBrowser browser, Foundation.NSIndexSet rowIndexes, long column, AppKit.NSPasteboard pasteboard);
-        
-        Foundation.NSArray<Foundation.NSString> browserNamesOfPromisedFilesDroppedAtDestinationForDraggedRowsWithIndexesInColumn(AppKit.NSBrowser browser, Foundation.NSURL dropDestination, Foundation.NSIndexSet rowIndexes, long column);
+        public bool browserShouldShowCellExpansionForRowColumn(AppKit.NSBrowser browser, long row, long column) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool browserCanDragRowsWithIndexesInColumnWithEvent(AppKit.NSBrowser browser, Foundation.NSIndexSet rowIndexes, long column, AppKit.NSEvent @event);
+        public bool browserWriteRowsWithIndexesInColumnToPasteboard(AppKit.NSBrowser browser, Foundation.NSIndexSet rowIndexes, long column, AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
         
-        AppKit.NSImage browserDraggingImageForRowsWithIndexesInColumnWithEventOffset(AppKit.NSBrowser browser, Foundation.NSIndexSet rowIndexes, long column, AppKit.NSEvent @event, Foundation.NSPointPointer dragImageOffset);
-        
-        AppKit.NSDragOperation browserValidateDropProposedRowColumnDropOperation(AppKit.NSBrowser browser, AppKit.INSDraggingInfo.ObjCObject info, long* row, long* column, AppKit.NSBrowserDropOperation* dropOperation);
+        public Foundation.NSArray<Foundation.NSString> browserNamesOfPromisedFilesDroppedAtDestinationForDraggedRowsWithIndexesInColumn(AppKit.NSBrowser browser, Foundation.NSURL dropDestination, Foundation.NSIndexSet rowIndexes, long column) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool browserAcceptDropAtRowColumnDropOperation(AppKit.NSBrowser browser, AppKit.INSDraggingInfo.ObjCObject info, long row, long column, AppKit.NSBrowserDropOperation dropOperation);
+        public bool browserCanDragRowsWithIndexesInColumnWithEvent(AppKit.NSBrowser browser, Foundation.NSIndexSet rowIndexes, long column, AppKit.NSEvent @event) => throw new NotImplementedException();
         
-        Foundation.NSString browserTypeSelectStringForRowInColumn(AppKit.NSBrowser browser, long row, long column);
+        public AppKit.NSImage browserDraggingImageForRowsWithIndexesInColumnWithEventOffset(AppKit.NSBrowser browser, Foundation.NSIndexSet rowIndexes, long column, AppKit.NSEvent @event, Foundation.NSPointPointer dragImageOffset) => throw new NotImplementedException();
+        
+        public AppKit.NSDragOperation browserValidateDropProposedRowColumnDropOperation(AppKit.NSBrowser browser, AppKit.ObjCObject_NSDraggingInfo info, long* row, long* column, AppKit.NSBrowserDropOperation* dropOperation) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool browserShouldTypeSelectForEventWithCurrentSearchString(AppKit.NSBrowser browser, AppKit.NSEvent @event, Foundation.NSString searchString);
+        public bool browserAcceptDropAtRowColumnDropOperation(AppKit.NSBrowser browser, AppKit.ObjCObject_NSDraggingInfo info, long row, long column, AppKit.NSBrowserDropOperation dropOperation) => throw new NotImplementedException();
         
-        long browserNextTypeSelectMatchFromRowToRowInColumnForString(AppKit.NSBrowser browser, long startRow, long endRow, long column, Foundation.NSString searchString);
+        public Foundation.NSString browserTypeSelectStringForRowInColumn(AppKit.NSBrowser browser, long row, long column) => throw new NotImplementedException();
         
-        AppKit.NSViewController browserPreviewViewControllerForLeafItem(AppKit.NSBrowser browser, ObjCRuntime.ObjCObject item);
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool browserShouldTypeSelectForEventWithCurrentSearchString(AppKit.NSBrowser browser, AppKit.NSEvent @event, Foundation.NSString searchString) => throw new NotImplementedException();
         
-        AppKit.NSViewController browserHeaderViewControllerForItem(AppKit.NSBrowser browser, ObjCRuntime.ObjCObject item);
+        public long browserNextTypeSelectMatchFromRowToRowInColumnForString(AppKit.NSBrowser browser, long startRow, long endRow, long column, Foundation.NSString searchString) => throw new NotImplementedException();
         
-        void browserDidChangeLastColumnToColumn(AppKit.NSBrowser browser, long oldLastColumn, long column);
+        public AppKit.NSViewController browserPreviewViewControllerForLeafItem(AppKit.NSBrowser browser, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
         
-        Foundation.NSIndexSet browserSelectionIndexesForProposedSelectionInColumn(AppKit.NSBrowser browser, Foundation.NSIndexSet proposedSelectionIndexes, long column);
+        public AppKit.NSViewController browserHeaderViewControllerForItem(AppKit.NSBrowser browser, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        public void browserDidChangeLastColumnToColumn(AppKit.NSBrowser browser, long oldLastColumn, long column) => throw new NotImplementedException();
+        
+        public Foundation.NSIndexSet browserSelectionIndexesForProposedSelectionInColumn(AppKit.NSBrowser browser, Foundation.NSIndexSet proposedSelectionIndexes, long column) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSBrowser
+    public interface INSBrowserDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSBrowserDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSBrowser.ObjCInterface<TInstanceType>
     {
         public void setAcceptsArrowKeys([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         

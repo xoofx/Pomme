@@ -12,20 +12,27 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSUUID(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUUID.ObjCInterface<TInstanceType>
     {
-        public static Foundation.NSUUID UUID() => throw new NotImplementedException();
+        public static Darwin.instancetype UUID() => throw new NotImplementedException();
         
-        public Foundation.NSUUID init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSUUID initWithUUIDString(Foundation.NSString @string) => throw new NotImplementedException();
+        public Darwin.instancetype initWithUUIDString(Foundation.NSString @string) => throw new NotImplementedException();
         
-        public Foundation.NSUUID initWithUUIDBytes(Darwin.uuid_t bytes) => throw new NotImplementedException();
+        public Darwin.instancetype initWithUUIDBytes(Darwin.uuid_t bytes) => throw new NotImplementedException();
         
         public void getUUIDBytes(Darwin.uuid_t uuid) => throw new NotImplementedException();
         
         public Foundation.NSComparisonResult compare(Foundation.NSUUID otherUUID) => throw new NotImplementedException();
         
         public Foundation.NSString UUIDString() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSUUID(nint Handle) : Foundation.NSUUID.ObjCInterface<NSUUID>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

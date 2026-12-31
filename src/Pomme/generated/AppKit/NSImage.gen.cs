@@ -80,37 +80,37 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSImageLoadStatus NSImageLoadStatusReadError = NSImageLoadStatus.NSImageLoadStatusReadError;
     
-    public readonly partial record struct NSImage(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSImage.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSImage imageNamed(Foundation.NSString name) => throw new NotImplementedException();
         
-        public static AppKit.NSImage imageWithSystemSymbolNameAccessibilityDescription(Foundation.NSString name, Foundation.NSString description) => throw new NotImplementedException();
+        public static Darwin.instancetype imageWithSystemSymbolNameAccessibilityDescription(Foundation.NSString name, Foundation.NSString description) => throw new NotImplementedException();
         
-        public static AppKit.NSImage imageWithSystemSymbolNameVariableValueAccessibilityDescription(Foundation.NSString name, double value, Foundation.NSString description) => throw new NotImplementedException();
+        public static Darwin.instancetype imageWithSystemSymbolNameVariableValueAccessibilityDescription(Foundation.NSString name, double value, Foundation.NSString description) => throw new NotImplementedException();
         
-        public static AppKit.NSImage imageWithSymbolNameVariableValue(Foundation.NSString name, double value) => throw new NotImplementedException();
+        public static Darwin.instancetype imageWithSymbolNameVariableValue(Foundation.NSString name, double value) => throw new NotImplementedException();
         
-        public static AppKit.NSImage imageWithSymbolNameBundleVariableValue(Foundation.NSString name, Foundation.NSBundle bundle, double value) => throw new NotImplementedException();
+        public static Darwin.instancetype imageWithSymbolNameBundleVariableValue(Foundation.NSString name, Foundation.NSBundle bundle, double value) => throw new NotImplementedException();
         
-        public AppKit.NSImage initWithSize(Foundation.NSSize size) => throw new NotImplementedException();
+        public Darwin.instancetype initWithSize(Foundation.NSSize size) => throw new NotImplementedException();
         
-        public AppKit.NSImage initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public AppKit.NSImage initWithData(Foundation.NSData data) => throw new NotImplementedException();
+        public Darwin.instancetype initWithData(Foundation.NSData data) => throw new NotImplementedException();
         
-        public AppKit.NSImage initWithContentsOfFile(Foundation.NSString fileName) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfFile(Foundation.NSString fileName) => throw new NotImplementedException();
         
-        public AppKit.NSImage initWithContentsOfURL(Foundation.NSURL url) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfURL(Foundation.NSURL url) => throw new NotImplementedException();
         
-        public AppKit.NSImage initByReferencingFile(Foundation.NSString fileName) => throw new NotImplementedException();
+        public Darwin.instancetype initByReferencingFile(Foundation.NSString fileName) => throw new NotImplementedException();
         
-        public AppKit.NSImage initByReferencingURL(Foundation.NSURL url) => throw new NotImplementedException();
+        public Darwin.instancetype initByReferencingURL(Foundation.NSURL url) => throw new NotImplementedException();
         
-        public AppKit.NSImage initWithPasteboard(AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
+        public Darwin.instancetype initWithPasteboard(AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
         
-        public AppKit.NSImage initWithDataIgnoringOrientation(Foundation.NSData data) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDataIgnoringOrientation(Foundation.NSData data) => throw new NotImplementedException();
         
-        public static AppKit.NSImage imageWithSizeFlippedDrawingHandler(Foundation.NSSize size, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool drawingHandlerShouldBeCalledWithFlippedContext, nint drawingHandler) => throw new NotImplementedException();
+        public static Darwin.instancetype imageWithSizeFlippedDrawingHandler(Foundation.NSSize size, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool drawingHandlerShouldBeCalledWithFlippedContext, nint drawingHandler) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool setName(Foundation.NSString @string) => throw new NotImplementedException();
@@ -141,7 +141,7 @@ public static unsafe partial class AppKit
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static bool canInitWithPasteboard(AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
         
-        public AppKit.NSImage initWithCGImageSize(CoreGraphics.CGImage cgImage, Foundation.NSSize size) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCGImageSize(CoreGraphics.CGImage cgImage, Foundation.NSSize size) => throw new NotImplementedException();
         
         public CoreGraphics.CGImage CGImageForProposedRectContextHints(Foundation.NSRect* proposedDestRect, AppKit.NSGraphicsContext referenceContext, Foundation.NSDictionary<AppKit.NSImageHintKey, ObjCRuntime.ObjCObject> hints) => throw new NotImplementedException();
         
@@ -193,9 +193,9 @@ public static unsafe partial class AppKit
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isValid() => throw new NotImplementedException();
         
-        public AppKit.INSImageDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSImageDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSImageDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSImageDelegate @delegate) => throw new NotImplementedException();
         
         public static Foundation.NSArray<Foundation.NSString> imageTypes() => throw new NotImplementedException();
         
@@ -231,51 +231,71 @@ public static unsafe partial class AppKit
         public Foundation.NSLocale locale() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSImageSymbolConfiguration(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    public readonly partial record struct NSImage(nint Handle) : AppKit.NSImage.ObjCInterface<NSImage>
     {
-        public static AppKit.NSImageSymbolConfiguration configurationWithPointSizeWeightScale(double pointSize, double weight, AppKit.NSImageSymbolScale scale) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static AppKit.NSImageSymbolConfiguration configurationWithPointSizeWeight(double pointSize, double weight) => throw new NotImplementedException();
-        
-        public static AppKit.NSImageSymbolConfiguration configurationWithTextStyleScale(Foundation.NSString style, AppKit.NSImageSymbolScale scale) => throw new NotImplementedException();
-        
-        public static AppKit.NSImageSymbolConfiguration configurationWithTextStyle(Foundation.NSString style) => throw new NotImplementedException();
-        
-        public static AppKit.NSImageSymbolConfiguration configurationWithScale(AppKit.NSImageSymbolScale scale) => throw new NotImplementedException();
-        
-        public static AppKit.NSImageSymbolConfiguration configurationPreferringMonochrome() => throw new NotImplementedException();
-        
-        public static AppKit.NSImageSymbolConfiguration configurationPreferringHierarchical() => throw new NotImplementedException();
-        
-        public static AppKit.NSImageSymbolConfiguration configurationWithHierarchicalColor(AppKit.NSColor hierarchicalColor) => throw new NotImplementedException();
-        
-        public static AppKit.NSImageSymbolConfiguration configurationWithPaletteColors(Foundation.NSArray<AppKit.NSColor> paletteColors) => throw new NotImplementedException();
-        
-        public static AppKit.NSImageSymbolConfiguration configurationPreferringMulticolor() => throw new NotImplementedException();
-        
-        public AppKit.NSImageSymbolConfiguration configurationByApplyingConfiguration(AppKit.NSImageSymbolConfiguration configuration) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, AppKit.INSPasteboardReading<TInstanceType>, AppKit.INSPasteboardWriting<TInstanceType>, Foundation.INSItemProviderReading<TInstanceType>, Foundation.INSItemProviderWriting<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public interface INSImageDelegate : ObjCRuntime.INSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSImageSymbolConfiguration.ObjCInterface<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static Darwin.instancetype configurationWithPointSizeWeightScale(double pointSize, double weight, AppKit.NSImageSymbolScale scale) => throw new NotImplementedException();
         
-        AppKit.NSImage imageDidNotDrawInRect(AppKit.NSImage sender, Foundation.NSRect rect);
+        public static Darwin.instancetype configurationWithPointSizeWeight(double pointSize, double weight) => throw new NotImplementedException();
         
-        void imageWillLoadRepresentation(AppKit.NSImage image, AppKit.NSImageRep rep);
+        public static Darwin.instancetype configurationWithTextStyleScale(Foundation.NSString style, AppKit.NSImageSymbolScale scale) => throw new NotImplementedException();
         
-        void imageDidLoadRepresentationHeader(AppKit.NSImage image, AppKit.NSImageRep rep);
+        public static Darwin.instancetype configurationWithTextStyle(Foundation.NSString style) => throw new NotImplementedException();
         
-        void imageDidLoadPartOfRepresentationWithValidRows(AppKit.NSImage image, AppKit.NSImageRep rep, long rows);
+        public static Darwin.instancetype configurationWithScale(AppKit.NSImageSymbolScale scale) => throw new NotImplementedException();
         
-        void imageDidLoadRepresentationWithStatus(AppKit.NSImage image, AppKit.NSImageRep rep, AppKit.NSImageLoadStatus status);
+        public static Darwin.instancetype configurationPreferringMonochrome() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype configurationPreferringHierarchical() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype configurationWithHierarchicalColor(AppKit.NSColor hierarchicalColor) => throw new NotImplementedException();
+        
+        public static Darwin.instancetype configurationWithPaletteColors(Foundation.NSArray<AppKit.NSColor> paletteColors) => throw new NotImplementedException();
+        
+        public static Darwin.instancetype configurationPreferringMulticolor() => throw new NotImplementedException();
+        
+        public Darwin.instancetype configurationByApplyingConfiguration(AppKit.NSImageSymbolConfiguration configuration) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSImage : Foundation.INSCopying, Foundation.INSSecureCoding, AppKit.INSPasteboardReading, AppKit.INSPasteboardWriting;
+    public readonly partial record struct NSImageSymbolConfiguration(nint Handle) : AppKit.NSImageSymbolConfiguration.ObjCInterface<NSImageSymbolConfiguration>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
     
-    public readonly partial record struct NSImage : Foundation.INSItemProviderReading, Foundation.INSItemProviderWriting;
+    public readonly partial record struct ObjCObject_NSImageDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSImageDelegate<ObjCObject_NSImageDelegate>;
     
-    public readonly partial record struct NSBundle
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSImageDelegate<TInstanceType>
+    {
+        public AppKit.NSImage imageDidNotDrawInRect(AppKit.NSImage sender, Foundation.NSRect rect) => throw new NotImplementedException();
+        
+        public void imageWillLoadRepresentation(AppKit.NSImage image, AppKit.NSImageRep rep) => throw new NotImplementedException();
+        
+        public void imageDidLoadRepresentationHeader(AppKit.NSImage image, AppKit.NSImageRep rep) => throw new NotImplementedException();
+        
+        public void imageDidLoadPartOfRepresentationWithValidRows(AppKit.NSImage image, AppKit.NSImageRep rep, long rows) => throw new NotImplementedException();
+        
+        public void imageDidLoadRepresentationWithStatus(AppKit.NSImage image, AppKit.NSImageRep rep, AppKit.NSImageLoadStatus status) => throw new NotImplementedException();
+    }
+    
+    public interface INSImageDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSImageDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSImage.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSImage.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSBundle.ObjCInterface<TInstanceType>
     {
         public AppKit.NSImage imageForResource(AppKit.NSImageName name) => throw new NotImplementedException();
         
@@ -291,7 +311,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSImageName (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSImage
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSImage.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSArray<Foundation.NSString> imageUnfilteredFileTypes() => throw new NotImplementedException();
         
@@ -301,7 +321,7 @@ public static unsafe partial class AppKit
         
         public static Foundation.NSArray<AppKit.NSPasteboardType> imagePasteboardTypes() => throw new NotImplementedException();
         
-        public AppKit.NSImage initWithIconRef(CoreServices.LaunchServices.IconRef iconRef) => throw new NotImplementedException();
+        public Darwin.instancetype initWithIconRef(CoreServices.LaunchServices.IconRef iconRef) => throw new NotImplementedException();
         
         public AppKit.NSImageRep bestRepresentationForDevice(Foundation.NSDictionary deviceDescription) => throw new NotImplementedException();
         

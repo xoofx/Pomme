@@ -27,7 +27,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSPageControllerTransitionStyle NSPageControllerTransitionStyleHorizontalStrip = NSPageControllerTransitionStyle.NSPageControllerTransitionStyleHorizontalStrip;
     
-    public readonly partial record struct NSPageController(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSAnimatablePropertyContainer, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPageController.ObjCInterface<TInstanceType>
     {
         public void navigateForwardToObject(ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();
         
@@ -39,9 +39,9 @@ public static unsafe partial class AppKit
         
         public void takeSelectedIndexFrom(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         
-        public AppKit.INSPageControllerDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSPageControllerDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSPageControllerDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSPageControllerDelegate @delegate) => throw new NotImplementedException();
         
         public AppKit.NSViewController selectedViewController() => throw new NotImplementedException();
         
@@ -58,24 +58,33 @@ public static unsafe partial class AppKit
         public void setSelectedIndex(long selectedIndex) => throw new NotImplementedException();
     }
     
-    public interface INSPageControllerDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSPageController(nint Handle) : AppKit.NSPageController.ObjCInterface<NSPageController>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        AppKit.NSPageControllerObjectIdentifier pageControllerIdentifierForObject(AppKit.NSPageController pageController, ObjCRuntime.ObjCObject @object);
-        
-        AppKit.NSViewController pageControllerViewControllerForIdentifier(AppKit.NSPageController pageController, AppKit.NSPageControllerObjectIdentifier identifier);
-        
-        Foundation.NSRect pageControllerFrameForObject(AppKit.NSPageController pageController, ObjCRuntime.ObjCObject @object);
-        
-        void pageControllerPrepareViewControllerWithObject(AppKit.NSPageController pageController, AppKit.NSViewController viewController, ObjCRuntime.ObjCObject @object);
-        
-        void pageControllerDidTransitionToObject(AppKit.NSPageController pageController, ObjCRuntime.ObjCObject @object);
-        
-        void pageControllerWillStartLiveTransition(AppKit.NSPageController pageController);
-        
-        void pageControllerDidEndLiveTransition(AppKit.NSPageController pageController);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSViewController.ObjCInterface<TInstanceType>, AppKit.INSAnimatablePropertyContainer<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSPageControllerDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSPageControllerDelegate<ObjCObject_NSPageControllerDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSPageControllerDelegate<TInstanceType>
+    {
+        public AppKit.NSPageControllerObjectIdentifier pageControllerIdentifierForObject(AppKit.NSPageController pageController, ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();
+        
+        public AppKit.NSViewController pageControllerViewControllerForIdentifier(AppKit.NSPageController pageController, AppKit.NSPageControllerObjectIdentifier identifier) => throw new NotImplementedException();
+        
+        public Foundation.NSRect pageControllerFrameForObject(AppKit.NSPageController pageController, ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();
+        
+        public void pageControllerPrepareViewControllerWithObject(AppKit.NSPageController pageController, AppKit.NSViewController viewController, ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();
+        
+        public void pageControllerDidTransitionToObject(AppKit.NSPageController pageController, ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();
+        
+        public void pageControllerWillStartLiveTransition(AppKit.NSPageController pageController) => throw new NotImplementedException();
+        
+        public void pageControllerDidEndLiveTransition(AppKit.NSPageController pageController) => throw new NotImplementedException();
+    }
+    
+    public interface INSPageControllerDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSPageControllerDelegate<TInstanceType>;
     
     public readonly partial record struct NSPageControllerObjectIdentifier(nint Handle) : ObjCRuntime.IObjCObject
     {

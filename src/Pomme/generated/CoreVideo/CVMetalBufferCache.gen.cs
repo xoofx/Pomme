@@ -36,7 +36,7 @@ public static unsafe partial class CoreVideo
     
     [global::System.Runtime.InteropServices.LibraryImport(CoreVideoLibraryName, EntryPoint = "CVMetalBufferCacheCreate")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial CoreVideo.CVReturn CVMetalBufferCacheCreate(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFDictionaryRef cacheAttributes, CoreGraphics.IMTLDevice.ObjCObject metalDevice, CoreVideo.CVMetalBufferCacheRef* cacheOut);
+    public static partial CoreVideo.CVReturn CVMetalBufferCacheCreate(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFDictionaryRef cacheAttributes, CoreGraphics.ObjCObject_MTLDevice metalDevice, CoreVideo.CVMetalBufferCacheRef* cacheOut);
     
     [global::System.Runtime.InteropServices.LibraryImport(CoreVideoLibraryName, EntryPoint = "CVMetalBufferCacheCreateBufferFromImage")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]

@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSForm(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSForm.ObjCInterface<TInstanceType>
     {
         public long indexOfSelectedItem() => throw new NotImplementedException();
         
@@ -55,5 +55,12 @@ public static unsafe partial class AppKit
         public void setPreferredTextFieldWidth(double preferredWidth) => throw new NotImplementedException();
         
         public double preferredTextFieldWidth() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSForm(nint Handle) : AppKit.NSForm.ObjCInterface<NSForm>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSMatrix.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

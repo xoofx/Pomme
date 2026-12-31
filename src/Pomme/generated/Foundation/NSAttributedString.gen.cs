@@ -164,11 +164,18 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSPresentationIntentTableColumnAlignment NSPresentationIntentTableColumnAlignmentRight = NSPresentationIntentTableColumnAlignment.NSPresentationIntentTableColumnAlignmentRight;
     
-    public readonly partial record struct NSAttributedString(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSMutableCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAttributedString.ObjCInterface<TInstanceType>
     {
         public Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attributesAtIndexEffectiveRange(ulong location, Foundation.NSRangePointer range) => throw new NotImplementedException();
         
         public Foundation.NSString @string() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSAttributedString(nint Handle) : Foundation.NSAttributedString.ObjCInterface<NSAttributedString>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSMutableCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, AppKit.INSPasteboardReading<TInstanceType>, AppKit.INSPasteboardWriting<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSAttributedStringKey(nint Handle) : ObjCRuntime.IObjCObject
@@ -178,7 +185,7 @@ public static unsafe partial class Foundation
         public static implicit operator NSAttributedStringKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSAttributedString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAttributedString.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject attributeAtIndexEffectiveRange(Foundation.NSAttributedStringKey attrName, ulong location, Foundation.NSRangePointer range) => throw new NotImplementedException();
         
@@ -191,11 +198,11 @@ public static unsafe partial class Foundation
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isEqualToAttributedString(Foundation.NSAttributedString other) => throw new NotImplementedException();
         
-        public Foundation.NSAttributedString initWithString(Foundation.NSString str) => throw new NotImplementedException();
+        public Darwin.instancetype initWithString(Foundation.NSString str) => throw new NotImplementedException();
         
-        public Foundation.NSAttributedString initWithStringAttributes(Foundation.NSString str, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attrs) => throw new NotImplementedException();
+        public Darwin.instancetype initWithStringAttributes(Foundation.NSString str, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attrs) => throw new NotImplementedException();
         
-        public Foundation.NSAttributedString initWithAttributedString(Foundation.NSAttributedString attrStr) => throw new NotImplementedException();
+        public Darwin.instancetype initWithAttributedString(Foundation.NSAttributedString attrStr) => throw new NotImplementedException();
         
         public void enumerateAttributesInRangeOptionsUsingBlock(Foundation.NSRange enumerationRange, Foundation.NSAttributedStringEnumerationOptions opts, nint block) => throw new NotImplementedException();
         
@@ -204,14 +211,21 @@ public static unsafe partial class Foundation
         public ulong length() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableAttributedString(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableAttributedString.ObjCInterface<TInstanceType>
     {
         public void replaceCharactersInRangeWithString(Foundation.NSRange range, Foundation.NSString str) => throw new NotImplementedException();
         
         public void setAttributesRange(Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attrs, Foundation.NSRange range) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableAttributedString
+    public readonly partial record struct NSMutableAttributedString(nint Handle) : Foundation.NSMutableAttributedString.ObjCInterface<NSMutableAttributedString>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSAttributedString.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableAttributedString.ObjCInterface<TInstanceType>
     {
         public void addAttributeValueRange(Foundation.NSAttributedStringKey name, ObjCRuntime.ObjCObject value, Foundation.NSRange range) => throw new NotImplementedException();
         
@@ -236,9 +250,9 @@ public static unsafe partial class Foundation
         public Foundation.NSMutableString mutableString() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSAttributedStringMarkdownSourcePosition(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAttributedStringMarkdownSourcePosition.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSAttributedStringMarkdownSourcePosition initWithStartLineStartColumnEndLineEndColumn(long startLine, long startColumn, long endLine, long endColumn) => throw new NotImplementedException();
+        public Darwin.instancetype initWithStartLineStartColumnEndLineEndColumn(long startLine, long startColumn, long endLine, long endColumn) => throw new NotImplementedException();
         
         public Foundation.NSRange rangeInString(Foundation.NSString @string) => throw new NotImplementedException();
         
@@ -251,9 +265,16 @@ public static unsafe partial class Foundation
         public long endColumn() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSAttributedStringMarkdownParsingOptions(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    public readonly partial record struct NSAttributedStringMarkdownSourcePosition(nint Handle) : Foundation.NSAttributedStringMarkdownSourcePosition.ObjCInterface<NSAttributedStringMarkdownSourcePosition>
     {
-        public Foundation.NSAttributedStringMarkdownParsingOptions init() => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAttributedStringMarkdownParsingOptions.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool allowsExtendedAttributes() => throw new NotImplementedException();
@@ -278,32 +299,39 @@ public static unsafe partial class Foundation
         public void setAppliesSourcePositionAttributes([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool appliesSourcePositionAttributes) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSAttributedString
+    public readonly partial record struct NSAttributedStringMarkdownParsingOptions(nint Handle) : Foundation.NSAttributedStringMarkdownParsingOptions.ObjCInterface<NSAttributedStringMarkdownParsingOptions>
     {
-        public Foundation.NSAttributedString initWithContentsOfMarkdownFileAtURLOptionsBaseURLError(Foundation.NSURL markdownFile, Foundation.NSAttributedStringMarkdownParsingOptions options, Foundation.NSURL baseURL, Foundation.NSError* error) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Foundation.NSAttributedString initWithMarkdownOptionsBaseURLError(Foundation.NSData markdown, Foundation.NSAttributedStringMarkdownParsingOptions options, Foundation.NSURL baseURL, Foundation.NSError* error) => throw new NotImplementedException();
-        
-        public Foundation.NSAttributedString initWithMarkdownStringOptionsBaseURLError(Foundation.NSString markdownString, Foundation.NSAttributedStringMarkdownParsingOptions options, Foundation.NSURL baseURL, Foundation.NSError* error) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSAttributedString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAttributedString.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSAttributedString initWithFormatOptionsLocale(Foundation.NSAttributedString format, Foundation.NSAttributedStringFormattingOptions options, Foundation.NSLocale locale) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfMarkdownFileAtURLOptionsBaseURLError(Foundation.NSURL markdownFile, Foundation.NSAttributedStringMarkdownParsingOptions options, Foundation.NSURL baseURL, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSAttributedString initWithFormatOptionsLocaleArguments(Foundation.NSAttributedString format, Foundation.NSAttributedStringFormattingOptions options, Foundation.NSLocale locale, CRuntime.va_list arguments) => throw new NotImplementedException();
+        public Darwin.instancetype initWithMarkdownOptionsBaseURLError(Foundation.NSData markdown, Foundation.NSAttributedStringMarkdownParsingOptions options, Foundation.NSURL baseURL, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public static Foundation.NSAttributedString localizedAttributedStringWithFormat(Foundation.NSAttributedString format) => throw new NotImplementedException();
+        public Darwin.instancetype initWithMarkdownStringOptionsBaseURLError(Foundation.NSString markdownString, Foundation.NSAttributedStringMarkdownParsingOptions options, Foundation.NSURL baseURL, Foundation.NSError* error) => throw new NotImplementedException();
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAttributedString.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithFormatOptionsLocale(Foundation.NSAttributedString format, Foundation.NSAttributedStringFormattingOptions options, Foundation.NSLocale locale) => throw new NotImplementedException();
         
-        public static Foundation.NSAttributedString localizedAttributedStringWithFormatOptions(Foundation.NSAttributedString format, Foundation.NSAttributedStringFormattingOptions options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFormatOptionsLocaleArguments(Foundation.NSAttributedString format, Foundation.NSAttributedStringFormattingOptions options, Foundation.NSLocale locale, CRuntime.va_list arguments) => throw new NotImplementedException();
         
-        public Foundation.NSAttributedString initWithFormatOptionsLocaleContext(Foundation.NSAttributedString format, Foundation.NSAttributedStringFormattingOptions options, Foundation.NSLocale locale, Foundation.NSDictionary<Foundation.NSAttributedStringFormattingContextKey, ObjCRuntime.ObjCObject> context) => throw new NotImplementedException();
+        public static Darwin.instancetype localizedAttributedStringWithFormat(Foundation.NSAttributedString format) => throw new NotImplementedException();
         
-        public Foundation.NSAttributedString initWithFormatOptionsLocaleContextArguments(Foundation.NSAttributedString format, Foundation.NSAttributedStringFormattingOptions options, Foundation.NSLocale locale, Foundation.NSDictionary<Foundation.NSAttributedStringFormattingContextKey, ObjCRuntime.ObjCObject> context, CRuntime.va_list arguments) => throw new NotImplementedException();
+        public static Darwin.instancetype localizedAttributedStringWithFormatOptions(Foundation.NSAttributedString format, Foundation.NSAttributedStringFormattingOptions options) => throw new NotImplementedException();
         
-        public static Foundation.NSAttributedString localizedAttributedStringWithFormatContext(Foundation.NSAttributedString format, Foundation.NSDictionary<Foundation.NSAttributedStringFormattingContextKey, ObjCRuntime.ObjCObject> context) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFormatOptionsLocaleContext(Foundation.NSAttributedString format, Foundation.NSAttributedStringFormattingOptions options, Foundation.NSLocale locale, Foundation.NSDictionary<Foundation.NSAttributedStringFormattingContextKey, ObjCRuntime.ObjCObject> context) => throw new NotImplementedException();
         
-        public static Foundation.NSAttributedString localizedAttributedStringWithFormatOptionsContext(Foundation.NSAttributedString format, Foundation.NSAttributedStringFormattingOptions options, Foundation.NSDictionary<Foundation.NSAttributedStringFormattingContextKey, ObjCRuntime.ObjCObject> context) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFormatOptionsLocaleContextArguments(Foundation.NSAttributedString format, Foundation.NSAttributedStringFormattingOptions options, Foundation.NSLocale locale, Foundation.NSDictionary<Foundation.NSAttributedStringFormattingContextKey, ObjCRuntime.ObjCObject> context, CRuntime.va_list arguments) => throw new NotImplementedException();
+        
+        public static Darwin.instancetype localizedAttributedStringWithFormatContext(Foundation.NSAttributedString format, Foundation.NSDictionary<Foundation.NSAttributedStringFormattingContextKey, ObjCRuntime.ObjCObject> context) => throw new NotImplementedException();
+        
+        public static Darwin.instancetype localizedAttributedStringWithFormatOptionsContext(Foundation.NSAttributedString format, Foundation.NSAttributedStringFormattingOptions options, Foundation.NSDictionary<Foundation.NSAttributedStringFormattingContextKey, ObjCRuntime.ObjCObject> context) => throw new NotImplementedException();
     }
     
     public readonly partial record struct NSAttributedStringFormattingContextKey(nint Handle) : ObjCRuntime.IObjCObject
@@ -313,19 +341,19 @@ public static unsafe partial class Foundation
         public static implicit operator NSAttributedStringFormattingContextKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSMutableAttributedString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableAttributedString.ObjCInterface<TInstanceType>
     {
         public void appendLocalizedFormat(Foundation.NSAttributedString format) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSAttributedString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAttributedString.ObjCInterface<TInstanceType>
     {
         public Foundation.NSAttributedString attributedStringByInflectingString() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSPresentationIntent(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSPresentationIntent.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSPresentationIntent init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public static Foundation.NSPresentationIntent paragraphIntentWithIdentityNestedInsideIntent(long identity, Foundation.NSPresentationIntent parent) => throw new NotImplementedException();
         
@@ -375,6 +403,13 @@ public static unsafe partial class Foundation
         public long row() => throw new NotImplementedException();
         
         public long indentationLevel() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPresentationIntent(nint Handle) : Foundation.NSPresentationIntent.ObjCInterface<NSPresentationIntent>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public static Foundation.NSAttributedStringFormattingContextKey NSInflectionConceptsKey => throw new NotImplementedException();

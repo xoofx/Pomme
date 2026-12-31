@@ -28,7 +28,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSPDFPanelOptions NSPDFPanelRequestsParentDirectory = NSPDFPanelOptions.NSPDFPanelRequestsParentDirectory;
     
-    public readonly partial record struct NSPDFPanel(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPDFPanel.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSPDFPanel panel() => throw new NotImplementedException();
         
@@ -45,5 +45,12 @@ public static unsafe partial class AppKit
         public Foundation.NSString defaultFileName() => throw new NotImplementedException();
         
         public void setDefaultFileName(Foundation.NSString defaultFileName) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPDFPanel(nint Handle) : AppKit.NSPDFPanel.ObjCInterface<NSPDFPanel>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

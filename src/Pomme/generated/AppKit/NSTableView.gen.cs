@@ -192,11 +192,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTableViewAnimationOptions NSTableViewAnimationSlideRight = NSTableViewAnimationOptions.NSTableViewAnimationSlideRight;
     
-    public readonly partial record struct NSTableView(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSUserInterfaceValidations, AppKit.INSTextViewDelegate, AppKit.INSDraggingSource, AppKit.INSAccessibilityTable
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTableView.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTableView initWithFrame(Foundation.NSRect frameRect) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFrame(Foundation.NSRect frameRect) => throw new NotImplementedException();
         
-        public AppKit.NSTableView initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void noteHeightOfRowsWithIndexesChanged(Foundation.NSIndexSet indexSet) => throw new NotImplementedException();
         
@@ -313,13 +313,13 @@ public static unsafe partial class AppKit
         
         public void didRemoveRowViewForRow(AppKit.NSTableRowView rowView, long row) => throw new NotImplementedException();
         
-        public AppKit.INSTableViewDataSource.ObjCObject dataSource() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTableViewDataSource dataSource() => throw new NotImplementedException();
         
-        public void setDataSource(AppKit.INSTableViewDataSource.ObjCObject dataSource) => throw new NotImplementedException();
+        public void setDataSource(AppKit.ObjCObject_NSTableViewDataSource dataSource) => throw new NotImplementedException();
         
-        public AppKit.INSTableViewDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTableViewDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSTableViewDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSTableViewDelegate @delegate) => throw new NotImplementedException();
         
         public AppKit.NSTableHeaderView headerView() => throw new NotImplementedException();
         
@@ -489,113 +489,124 @@ public static unsafe partial class AppKit
         public void setUsesAutomaticRowHeights([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool usesAutomaticRowHeights) => throw new NotImplementedException();
     }
     
-    public interface INSTableViewDataSource : ObjCRuntime.INSObject
+    public readonly partial record struct NSTableView(nint Handle) : AppKit.NSTableView.ObjCInterface<NSTableView>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        long numberOfRowsInTableView(AppKit.NSTableView tableView);
-        
-        ObjCRuntime.ObjCObject tableViewObjectValueForTableColumnRow(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn, long row);
-        
-        void tableViewSetObjectValueForTableColumnRow(AppKit.NSTableView tableView, ObjCRuntime.ObjCObject @object, AppKit.NSTableColumn tableColumn, long row);
-        
-        void tableViewSortDescriptorsDidChange(AppKit.NSTableView tableView, Foundation.NSArray<Foundation.NSSortDescriptor> oldDescriptors);
-        
-        AppKit.INSPasteboardWriting.ObjCObject tableViewPasteboardWriterForRow(AppKit.NSTableView tableView, long row);
-        
-        void tableViewDraggingSessionWillBeginAtPointForRowIndexes(AppKit.NSTableView tableView, AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint, Foundation.NSIndexSet rowIndexes);
-        
-        void tableViewDraggingSessionEndedAtPointOperation(AppKit.NSTableView tableView, AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint, AppKit.NSDragOperation operation);
-        
-        void tableViewUpdateDraggingItemsForDrag(AppKit.NSTableView tableView, AppKit.INSDraggingInfo.ObjCObject draggingInfo);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool tableViewWriteRowsWithIndexesToPasteboard(AppKit.NSTableView tableView, Foundation.NSIndexSet rowIndexes, AppKit.NSPasteboard pboard);
-        
-        AppKit.NSDragOperation tableViewValidateDropProposedRowProposedDropOperation(AppKit.NSTableView tableView, AppKit.INSDraggingInfo.ObjCObject info, long row, AppKit.NSTableViewDropOperation dropOperation);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool tableViewAcceptDropRowDropOperation(AppKit.NSTableView tableView, AppKit.INSDraggingInfo.ObjCObject info, long row, AppKit.NSTableViewDropOperation dropOperation);
-        
-        Foundation.NSArray<Foundation.NSString> tableViewNamesOfPromisedFilesDroppedAtDestinationForDraggedRowsWithIndexes(AppKit.NSTableView tableView, Foundation.NSURL dropDestination, Foundation.NSIndexSet indexSet);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSControl.ObjCInterface<TInstanceType>, AppKit.INSUserInterfaceValidations<TInstanceType>, AppKit.INSTextViewDelegate<TInstanceType>, AppKit.INSDraggingSource<TInstanceType>, AppKit.INSAccessibilityTable<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public interface INSTableViewDelegate : AppKit.INSControlTextEditingDelegate
+    public readonly partial record struct ObjCObject_NSTableViewDataSource(nint Handle) : ObjCRuntime.IObjCObject, INSTableViewDataSource<ObjCObject_NSTableViewDataSource>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTableViewDataSource<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public long numberOfRowsInTableView(AppKit.NSTableView tableView) => throw new NotImplementedException();
         
-        AppKit.NSView tableViewViewForTableColumnRow(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn, long row);
+        public ObjCRuntime.ObjCObject tableViewObjectValueForTableColumnRow(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn, long row) => throw new NotImplementedException();
         
-        AppKit.NSTableRowView tableViewRowViewForRow(AppKit.NSTableView tableView, long row);
+        public void tableViewSetObjectValueForTableColumnRow(AppKit.NSTableView tableView, ObjCRuntime.ObjCObject @object, AppKit.NSTableColumn tableColumn, long row) => throw new NotImplementedException();
         
-        void tableViewDidAddRowViewForRow(AppKit.NSTableView tableView, AppKit.NSTableRowView rowView, long row);
+        public void tableViewSortDescriptorsDidChange(AppKit.NSTableView tableView, Foundation.NSArray<Foundation.NSSortDescriptor> oldDescriptors) => throw new NotImplementedException();
         
-        void tableViewDidRemoveRowViewForRow(AppKit.NSTableView tableView, AppKit.NSTableRowView rowView, long row);
+        public AppKit.ObjCObject_NSPasteboardWriting tableViewPasteboardWriterForRow(AppKit.NSTableView tableView, long row) => throw new NotImplementedException();
         
-        void tableViewWillDisplayCellForTableColumnRow(AppKit.NSTableView tableView, ObjCRuntime.ObjCObject cell, AppKit.NSTableColumn tableColumn, long row);
+        public void tableViewDraggingSessionWillBeginAtPointForRowIndexes(AppKit.NSTableView tableView, AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint, Foundation.NSIndexSet rowIndexes) => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool tableViewShouldEditTableColumnRow(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn, long row);
+        public void tableViewDraggingSessionEndedAtPointOperation(AppKit.NSTableView tableView, AppKit.NSDraggingSession session, Foundation.NSPoint screenPoint, AppKit.NSDragOperation operation) => throw new NotImplementedException();
         
-        Foundation.NSString tableViewToolTipForCellRectTableColumnRowMouseLocation(AppKit.NSTableView tableView, AppKit.NSCell cell, Foundation.NSRectPointer rect, AppKit.NSTableColumn tableColumn, long row, Foundation.NSPoint mouseLocation);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool tableViewShouldShowCellExpansionForTableColumnRow(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn, long row);
+        public void tableViewUpdateDraggingItemsForDrag(AppKit.NSTableView tableView, AppKit.ObjCObject_NSDraggingInfo draggingInfo) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool tableViewShouldTrackCellForTableColumnRow(AppKit.NSTableView tableView, AppKit.NSCell cell, AppKit.NSTableColumn tableColumn, long row);
+        public bool tableViewWriteRowsWithIndexesToPasteboard(AppKit.NSTableView tableView, Foundation.NSIndexSet rowIndexes, AppKit.NSPasteboard pboard) => throw new NotImplementedException();
         
-        AppKit.NSCell tableViewDataCellForTableColumnRow(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn, long row);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool selectionShouldChangeInTableView(AppKit.NSTableView tableView);
+        public AppKit.NSDragOperation tableViewValidateDropProposedRowProposedDropOperation(AppKit.NSTableView tableView, AppKit.ObjCObject_NSDraggingInfo info, long row, AppKit.NSTableViewDropOperation dropOperation) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool tableViewShouldSelectRow(AppKit.NSTableView tableView, long row);
+        public bool tableViewAcceptDropRowDropOperation(AppKit.NSTableView tableView, AppKit.ObjCObject_NSDraggingInfo info, long row, AppKit.NSTableViewDropOperation dropOperation) => throw new NotImplementedException();
         
-        Foundation.NSIndexSet tableViewSelectionIndexesForProposedSelection(AppKit.NSTableView tableView, Foundation.NSIndexSet proposedSelectionIndexes);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool tableViewShouldSelectTableColumn(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn);
-        
-        void tableViewMouseDownInHeaderOfTableColumn(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn);
-        
-        void tableViewDidClickTableColumn(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn);
-        
-        void tableViewDidDragTableColumn(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn);
-        
-        double tableViewHeightOfRow(AppKit.NSTableView tableView, long row);
-        
-        Foundation.NSString tableViewTypeSelectStringForTableColumnRow(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn, long row);
-        
-        long tableViewNextTypeSelectMatchFromRowToRowForString(AppKit.NSTableView tableView, long startRow, long endRow, Foundation.NSString searchString);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool tableViewShouldTypeSelectForEventWithCurrentSearchString(AppKit.NSTableView tableView, AppKit.NSEvent @event, Foundation.NSString searchString);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool tableViewIsGroupRow(AppKit.NSTableView tableView, long row);
-        
-        double tableViewSizeToFitWidthOfColumn(AppKit.NSTableView tableView, long column);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool tableViewShouldReorderColumnToColumn(AppKit.NSTableView tableView, long columnIndex, long newColumnIndex);
-        
-        Foundation.NSArray<AppKit.NSTableViewRowAction> tableViewRowActionsForRowEdge(AppKit.NSTableView tableView, long row, AppKit.NSTableRowActionEdge edge);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool tableViewUserCanChangeVisibilityOfTableColumn(AppKit.NSTableView tableView, AppKit.NSTableColumn column);
-        
-        void tableViewUserDidChangeVisibilityOfTableColumns(AppKit.NSTableView tableView, Foundation.NSArray<AppKit.NSTableColumn> columns);
-        
-        void tableViewSelectionDidChange(Foundation.NSNotification notification);
-        
-        void tableViewColumnDidMove(Foundation.NSNotification notification);
-        
-        void tableViewColumnDidResize(Foundation.NSNotification notification);
-        
-        void tableViewSelectionIsChanging(Foundation.NSNotification notification);
+        public Foundation.NSArray<Foundation.NSString> tableViewNamesOfPromisedFilesDroppedAtDestinationForDraggedRowsWithIndexes(AppKit.NSTableView tableView, Foundation.NSURL dropDestination, Foundation.NSIndexSet indexSet) => throw new NotImplementedException();
     }
+    
+    public interface INSTableViewDataSource<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTableViewDataSource<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSTableViewDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSTableViewDelegate<ObjCObject_NSTableViewDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTableViewDelegate<TInstanceType>
+    {
+        public AppKit.NSView tableViewViewForTableColumnRow(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn, long row) => throw new NotImplementedException();
+        
+        public AppKit.NSTableRowView tableViewRowViewForRow(AppKit.NSTableView tableView, long row) => throw new NotImplementedException();
+        
+        public void tableViewDidAddRowViewForRow(AppKit.NSTableView tableView, AppKit.NSTableRowView rowView, long row) => throw new NotImplementedException();
+        
+        public void tableViewDidRemoveRowViewForRow(AppKit.NSTableView tableView, AppKit.NSTableRowView rowView, long row) => throw new NotImplementedException();
+        
+        public void tableViewWillDisplayCellForTableColumnRow(AppKit.NSTableView tableView, ObjCRuntime.ObjCObject cell, AppKit.NSTableColumn tableColumn, long row) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool tableViewShouldEditTableColumnRow(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn, long row) => throw new NotImplementedException();
+        
+        public Foundation.NSString tableViewToolTipForCellRectTableColumnRowMouseLocation(AppKit.NSTableView tableView, AppKit.NSCell cell, Foundation.NSRectPointer rect, AppKit.NSTableColumn tableColumn, long row, Foundation.NSPoint mouseLocation) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool tableViewShouldShowCellExpansionForTableColumnRow(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn, long row) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool tableViewShouldTrackCellForTableColumnRow(AppKit.NSTableView tableView, AppKit.NSCell cell, AppKit.NSTableColumn tableColumn, long row) => throw new NotImplementedException();
+        
+        public AppKit.NSCell tableViewDataCellForTableColumnRow(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn, long row) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool selectionShouldChangeInTableView(AppKit.NSTableView tableView) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool tableViewShouldSelectRow(AppKit.NSTableView tableView, long row) => throw new NotImplementedException();
+        
+        public Foundation.NSIndexSet tableViewSelectionIndexesForProposedSelection(AppKit.NSTableView tableView, Foundation.NSIndexSet proposedSelectionIndexes) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool tableViewShouldSelectTableColumn(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn) => throw new NotImplementedException();
+        
+        public void tableViewMouseDownInHeaderOfTableColumn(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn) => throw new NotImplementedException();
+        
+        public void tableViewDidClickTableColumn(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn) => throw new NotImplementedException();
+        
+        public void tableViewDidDragTableColumn(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn) => throw new NotImplementedException();
+        
+        public double tableViewHeightOfRow(AppKit.NSTableView tableView, long row) => throw new NotImplementedException();
+        
+        public Foundation.NSString tableViewTypeSelectStringForTableColumnRow(AppKit.NSTableView tableView, AppKit.NSTableColumn tableColumn, long row) => throw new NotImplementedException();
+        
+        public long tableViewNextTypeSelectMatchFromRowToRowForString(AppKit.NSTableView tableView, long startRow, long endRow, Foundation.NSString searchString) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool tableViewShouldTypeSelectForEventWithCurrentSearchString(AppKit.NSTableView tableView, AppKit.NSEvent @event, Foundation.NSString searchString) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool tableViewIsGroupRow(AppKit.NSTableView tableView, long row) => throw new NotImplementedException();
+        
+        public double tableViewSizeToFitWidthOfColumn(AppKit.NSTableView tableView, long column) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool tableViewShouldReorderColumnToColumn(AppKit.NSTableView tableView, long columnIndex, long newColumnIndex) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<AppKit.NSTableViewRowAction> tableViewRowActionsForRowEdge(AppKit.NSTableView tableView, long row, AppKit.NSTableRowActionEdge edge) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool tableViewUserCanChangeVisibilityOfTableColumn(AppKit.NSTableView tableView, AppKit.NSTableColumn column) => throw new NotImplementedException();
+        
+        public void tableViewUserDidChangeVisibilityOfTableColumns(AppKit.NSTableView tableView, Foundation.NSArray<AppKit.NSTableColumn> columns) => throw new NotImplementedException();
+        
+        public void tableViewSelectionDidChange(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void tableViewColumnDidMove(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void tableViewColumnDidResize(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void tableViewSelectionIsChanging(Foundation.NSNotification notification) => throw new NotImplementedException();
+    }
+    
+    public interface INSTableViewDelegate<out TInstanceType> : AppKit.INSControlTextEditingDelegate<TInstanceType> where TInstanceType : INSTableViewDelegate<TInstanceType>;
     
     public readonly partial record struct NSTableViewAutosaveName(nint Handle) : ObjCRuntime.IObjCObject
     {
@@ -604,13 +615,13 @@ public static unsafe partial class AppKit
         public static implicit operator NSTableViewAutosaveName (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool tableViewWriteRowsToPasteboard(AppKit.NSTableView tableView, Foundation.NSArray rows, AppKit.NSPasteboard pboard) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTableView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTableView.ObjCInterface<TInstanceType>
     {
         public void setDrawsGrid([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         

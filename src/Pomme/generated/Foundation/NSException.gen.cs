@@ -16,11 +16,11 @@ using System.Runtime.CompilerServices;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSException(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSException.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSException exceptionWithNameReasonUserInfo(Foundation.NSExceptionName name, Foundation.NSString reason, Foundation.NSDictionary userInfo) => throw new NotImplementedException();
         
-        public Foundation.NSException initWithNameReasonUserInfo(Foundation.NSExceptionName aName, Foundation.NSString aReason, Foundation.NSDictionary aUserInfo) => throw new NotImplementedException();
+        public Darwin.instancetype initWithNameReasonUserInfo(Foundation.NSExceptionName aName, Foundation.NSString aReason, Foundation.NSDictionary aUserInfo) => throw new NotImplementedException();
         
         public void raise() => throw new NotImplementedException();
         
@@ -35,20 +35,34 @@ public static unsafe partial class Foundation
         public Foundation.NSArray<Foundation.NSString> callStackSymbols() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSException
+    public readonly partial record struct NSException(nint Handle) : Foundation.NSException.ObjCInterface<NSException>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSException.ObjCInterface<TInstanceType>
     {
         public static void raiseFormat(Foundation.NSExceptionName name, Foundation.NSString format) => throw new NotImplementedException();
         
         public static void raiseFormatArguments(Foundation.NSExceptionName name, Foundation.NSString format, CRuntime.va_list argList) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSAssertionHandler(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAssertionHandler.ObjCInterface<TInstanceType>
     {
         public void handleFailureInMethodObjectFileLineNumberDescription(ObjCRuntime.ObjCSelector selector, ObjCRuntime.ObjCObject @object, Foundation.NSString fileName, long line, Foundation.NSString format) => throw new NotImplementedException();
         
         public void handleFailureInFunctionFileLineNumberDescription(Foundation.NSString functionName, Foundation.NSString fileName, long line, Foundation.NSString format) => throw new NotImplementedException();
         
         public static Foundation.NSAssertionHandler currentHandler() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSAssertionHandler(nint Handle) : Foundation.NSAssertionHandler.ObjCInterface<NSAssertionHandler>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial struct NSUncaughtExceptionHandler : IEquatable<NSUncaughtExceptionHandler>

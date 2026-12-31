@@ -12,9 +12,9 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSDictionaryControllerKeyValuePair(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSDictionaryControllerKeyValuePair.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSDictionaryControllerKeyValuePair init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public Foundation.NSString key() => throw new NotImplementedException();
         
@@ -32,7 +32,14 @@ public static unsafe partial class AppKit
         public bool isExplicitlyIncluded() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDictionaryController(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSDictionaryControllerKeyValuePair(nint Handle) : AppKit.NSDictionaryControllerKeyValuePair.ObjCInterface<NSDictionaryControllerKeyValuePair>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSDictionaryController.ObjCInterface<TInstanceType>
     {
         public AppKit.NSDictionaryControllerKeyValuePair newObject() => throw new NotImplementedException();
         
@@ -59,5 +66,12 @@ public static unsafe partial class AppKit
         public Foundation.NSString localizedKeyTable() => throw new NotImplementedException();
         
         public void setLocalizedKeyTable(Foundation.NSString localizedKeyTable) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSDictionaryController(nint Handle) : AppKit.NSDictionaryController.ObjCInterface<NSDictionaryController>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSArrayController.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

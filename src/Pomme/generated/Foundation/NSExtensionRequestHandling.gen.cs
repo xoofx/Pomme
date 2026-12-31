@@ -12,10 +12,12 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public interface INSExtensionRequestHandling : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSExtensionRequestHandling(nint Handle) : ObjCRuntime.IObjCObject, INSExtensionRequestHandling<ObjCObject_NSExtensionRequestHandling>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSExtensionRequestHandling<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        void beginRequestWithExtensionContext(Foundation.NSExtensionContext context);
+        public void beginRequestWithExtensionContext(Foundation.NSExtensionContext context) => throw new NotImplementedException();
     }
+    
+    public interface INSExtensionRequestHandling<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSExtensionRequestHandling<TInstanceType>;
 }

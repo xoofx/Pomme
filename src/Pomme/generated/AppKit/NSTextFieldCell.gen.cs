@@ -23,13 +23,13 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTextFieldBezelStyle NSTextFieldRoundedBezel = NSTextFieldBezelStyle.NSTextFieldRoundedBezel;
     
-    public readonly partial record struct NSTextFieldCell(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextFieldCell.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextFieldCell initTextCell(Foundation.NSString @string) => throw new NotImplementedException();
+        public Darwin.instancetype initTextCell(Foundation.NSString @string) => throw new NotImplementedException();
         
-        public AppKit.NSTextFieldCell initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public AppKit.NSTextFieldCell initImageCell(AppKit.NSImage image) => throw new NotImplementedException();
+        public Darwin.instancetype initImageCell(AppKit.NSImage image) => throw new NotImplementedException();
         
         public AppKit.NSText setUpFieldEditorAttributes(AppKit.NSText textObj) => throw new NotImplementedException();
         
@@ -63,5 +63,12 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<Foundation.NSString> allowedInputSourceLocales() => throw new NotImplementedException();
         
         public void setAllowedInputSourceLocales(Foundation.NSArray<Foundation.NSString> allowedInputSourceLocales) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTextFieldCell(nint Handle) : AppKit.NSTextFieldCell.ObjCInterface<NSTextFieldCell>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSActionCell.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

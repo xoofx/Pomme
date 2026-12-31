@@ -88,7 +88,7 @@ public static unsafe partial class Foundation
         public long patchVersion;
     }
     
-    public readonly partial record struct NSProcessInfo(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSProcessInfo.ObjCInterface<TInstanceType>
     {
         public ulong operatingSystem() => throw new NotImplementedException();
         
@@ -139,36 +139,43 @@ public static unsafe partial class Foundation
         public void setAutomaticTerminationSupportEnabled([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool automaticTerminationSupportEnabled) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSProcessInfo
+    public readonly partial record struct NSProcessInfo(nint Handle) : Foundation.NSProcessInfo.ObjCInterface<NSProcessInfo>
     {
-        public ObjCRuntime.INSObject.ObjCObject beginActivityWithOptionsReason(Foundation.NSActivityOptions options, Foundation.NSString reason) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public void endActivity(ObjCRuntime.INSObject.ObjCObject activity) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSProcessInfo.ObjCInterface<TInstanceType>
+    {
+        public ObjCRuntime.ObjCObject_NSObject beginActivityWithOptionsReason(Foundation.NSActivityOptions options, Foundation.NSString reason) => throw new NotImplementedException();
+        
+        public void endActivity(ObjCRuntime.ObjCObject_NSObject activity) => throw new NotImplementedException();
         
         public void performActivityWithOptionsReasonUsingBlock(Foundation.NSActivityOptions options, Foundation.NSString reason, nint block) => throw new NotImplementedException();
         
         public void performExpiringActivityWithReasonUsingBlock(Foundation.NSString reason, nint block) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSProcessInfo
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSProcessInfo.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString userName() => throw new NotImplementedException();
         
         public Foundation.NSString fullUserName() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSProcessInfo
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSProcessInfo.ObjCInterface<TInstanceType>
     {
         public Foundation.NSProcessInfoThermalState thermalState() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSProcessInfo
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSProcessInfo.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isLowPowerModeEnabled() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSProcessInfo
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSProcessInfo.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isMacCatalystApp() => throw new NotImplementedException();

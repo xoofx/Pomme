@@ -12,15 +12,15 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSColorPickerTouchBarItem(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSColorPickerTouchBarItem.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSColorPickerTouchBarItem colorPickerWithIdentifier(AppKit.NSTouchBarItemIdentifier identifier) => throw new NotImplementedException();
+        public static Darwin.instancetype colorPickerWithIdentifier(AppKit.NSTouchBarItemIdentifier identifier) => throw new NotImplementedException();
         
-        public static AppKit.NSColorPickerTouchBarItem textColorPickerWithIdentifier(AppKit.NSTouchBarItemIdentifier identifier) => throw new NotImplementedException();
+        public static Darwin.instancetype textColorPickerWithIdentifier(AppKit.NSTouchBarItemIdentifier identifier) => throw new NotImplementedException();
         
-        public static AppKit.NSColorPickerTouchBarItem strokeColorPickerWithIdentifier(AppKit.NSTouchBarItemIdentifier identifier) => throw new NotImplementedException();
+        public static Darwin.instancetype strokeColorPickerWithIdentifier(AppKit.NSTouchBarItemIdentifier identifier) => throw new NotImplementedException();
         
-        public static AppKit.NSColorPickerTouchBarItem colorPickerWithIdentifierButtonImage(AppKit.NSTouchBarItemIdentifier identifier, AppKit.NSImage image) => throw new NotImplementedException();
+        public static Darwin.instancetype colorPickerWithIdentifierButtonImage(AppKit.NSTouchBarItemIdentifier identifier, AppKit.NSImage image) => throw new NotImplementedException();
         
         public AppKit.NSColor color() => throw new NotImplementedException();
         
@@ -55,5 +55,12 @@ public static unsafe partial class AppKit
         public bool isEnabled() => throw new NotImplementedException();
         
         public void setEnabled([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool enabled) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSColorPickerTouchBarItem(nint Handle) : AppKit.NSColorPickerTouchBarItem.ObjCInterface<NSColorPickerTouchBarItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTouchBarItem.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

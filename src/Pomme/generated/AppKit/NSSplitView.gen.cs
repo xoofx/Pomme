@@ -27,7 +27,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSSplitViewDividerStyle NSSplitViewDividerStylePaneSplitter = NSSplitViewDividerStyle.NSSplitViewDividerStylePaneSplitter;
     
-    public readonly partial record struct NSSplitView(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSplitView.ObjCInterface<TInstanceType>
     {
         public void drawDividerInRect(Foundation.NSRect rect) => throw new NotImplementedException();
         
@@ -59,49 +59,58 @@ public static unsafe partial class AppKit
         
         public void setAutosaveName(Foundation.NSString autosaveName) => throw new NotImplementedException();
         
-        public AppKit.INSSplitViewDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSSplitViewDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSSplitViewDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSSplitViewDelegate @delegate) => throw new NotImplementedException();
         
         public AppKit.NSColor dividerColor() => throw new NotImplementedException();
         
         public double dividerThickness() => throw new NotImplementedException();
     }
     
-    public interface INSSplitViewDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSSplitView(nint Handle) : AppKit.NSSplitView.ObjCInterface<NSSplitView>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool splitViewCanCollapseSubview(AppKit.NSSplitView splitView, AppKit.NSView subview);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool splitViewShouldCollapseSubviewForDoubleClickOnDividerAtIndex(AppKit.NSSplitView splitView, AppKit.NSView subview, long dividerIndex);
-        
-        double splitViewConstrainMinCoordinateOfSubviewAt(AppKit.NSSplitView splitView, double proposedMinimumPosition, long dividerIndex);
-        
-        double splitViewConstrainMaxCoordinateOfSubviewAt(AppKit.NSSplitView splitView, double proposedMaximumPosition, long dividerIndex);
-        
-        double splitViewConstrainSplitPositionOfSubviewAt(AppKit.NSSplitView splitView, double proposedPosition, long dividerIndex);
-        
-        void splitViewResizeSubviewsWithOldSize(AppKit.NSSplitView splitView, Foundation.NSSize oldSize);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool splitViewShouldAdjustSizeOfSubview(AppKit.NSSplitView splitView, AppKit.NSView view);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool splitViewShouldHideDividerAtIndex(AppKit.NSSplitView splitView, long dividerIndex);
-        
-        Foundation.NSRect splitViewEffectiveRectForDrawnRectOfDividerAtIndex(AppKit.NSSplitView splitView, Foundation.NSRect proposedEffectiveRect, Foundation.NSRect drawnRect, long dividerIndex);
-        
-        Foundation.NSRect splitViewAdditionalEffectiveRectOfDividerAtIndex(AppKit.NSSplitView splitView, long dividerIndex);
-        
-        void splitViewWillResizeSubviews(Foundation.NSNotification notification);
-        
-        void splitViewDidResizeSubviews(Foundation.NSNotification notification);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSSplitView
+    public readonly partial record struct ObjCObject_NSSplitViewDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSSplitViewDelegate<ObjCObject_NSSplitViewDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSSplitViewDelegate<TInstanceType>
+    {
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool splitViewCanCollapseSubview(AppKit.NSSplitView splitView, AppKit.NSView subview) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool splitViewShouldCollapseSubviewForDoubleClickOnDividerAtIndex(AppKit.NSSplitView splitView, AppKit.NSView subview, long dividerIndex) => throw new NotImplementedException();
+        
+        public double splitViewConstrainMinCoordinateOfSubviewAt(AppKit.NSSplitView splitView, double proposedMinimumPosition, long dividerIndex) => throw new NotImplementedException();
+        
+        public double splitViewConstrainMaxCoordinateOfSubviewAt(AppKit.NSSplitView splitView, double proposedMaximumPosition, long dividerIndex) => throw new NotImplementedException();
+        
+        public double splitViewConstrainSplitPositionOfSubviewAt(AppKit.NSSplitView splitView, double proposedPosition, long dividerIndex) => throw new NotImplementedException();
+        
+        public void splitViewResizeSubviewsWithOldSize(AppKit.NSSplitView splitView, Foundation.NSSize oldSize) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool splitViewShouldAdjustSizeOfSubview(AppKit.NSSplitView splitView, AppKit.NSView view) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool splitViewShouldHideDividerAtIndex(AppKit.NSSplitView splitView, long dividerIndex) => throw new NotImplementedException();
+        
+        public Foundation.NSRect splitViewEffectiveRectForDrawnRectOfDividerAtIndex(AppKit.NSSplitView splitView, Foundation.NSRect proposedEffectiveRect, Foundation.NSRect drawnRect, long dividerIndex) => throw new NotImplementedException();
+        
+        public Foundation.NSRect splitViewAdditionalEffectiveRectOfDividerAtIndex(AppKit.NSSplitView splitView, long dividerIndex) => throw new NotImplementedException();
+        
+        public void splitViewWillResizeSubviews(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void splitViewDidResizeSubviews(Foundation.NSNotification notification) => throw new NotImplementedException();
+    }
+    
+    public interface INSSplitViewDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSSplitViewDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSplitView.ObjCInterface<TInstanceType>
     {
         public void addArrangedSubview(AppKit.NSView view) => throw new NotImplementedException();
         
@@ -117,7 +126,7 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<AppKit.NSView> arrangedSubviews() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSplitView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSplitView.ObjCInterface<TInstanceType>
     {
         public void setIsPaneSplitter([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         

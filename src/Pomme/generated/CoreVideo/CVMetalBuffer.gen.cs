@@ -16,10 +16,13 @@ using System.Runtime.CompilerServices;
 
 public static unsafe partial class CoreVideo
 {
-    public interface IMTLBuffer : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_MTLBuffer(nint Handle) : ObjCRuntime.IObjCObject, IMTLBuffer<ObjCObject_MTLBuffer>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreVideo.IMTLBuffer<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
     }
+    
+    public interface IMTLBuffer<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : IMTLBuffer<TInstanceType>;
     
     public partial record struct CVMetalBufferRef(CoreVideo.CVBufferRef Value)
     {
@@ -34,5 +37,5 @@ public static unsafe partial class CoreVideo
     
     [global::System.Runtime.InteropServices.LibraryImport(CoreVideoLibraryName, EntryPoint = "CVMetalBufferGetBuffer")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial CoreVideo.IMTLBuffer.ObjCObject CVMetalBufferGetBuffer(CoreVideo.CVMetalBufferRef buffer);
+    public static partial CoreVideo.ObjCObject_MTLBuffer CVMetalBufferGetBuffer(CoreVideo.CVMetalBufferRef buffer);
 }

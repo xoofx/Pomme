@@ -12,16 +12,18 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSSearchFieldDelegate : AppKit.INSTextFieldDelegate
+    public readonly partial record struct ObjCObject_NSSearchFieldDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSSearchFieldDelegate<ObjCObject_NSSearchFieldDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSSearchFieldDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void searchFieldDidStartSearching(AppKit.NSSearchField sender) => throw new NotImplementedException();
         
-        void searchFieldDidStartSearching(AppKit.NSSearchField sender);
-        
-        void searchFieldDidEndSearching(AppKit.NSSearchField sender);
+        public void searchFieldDidEndSearching(AppKit.NSSearchField sender) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSearchField(nint Handle) : ObjCRuntime.IObjCObject
+    public interface INSSearchFieldDelegate<out TInstanceType> : AppKit.INSTextFieldDelegate<TInstanceType> where TInstanceType : INSSearchFieldDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSearchField.ObjCInterface<TInstanceType>
     {
         public Foundation.NSRect searchTextBounds() => throw new NotImplementedException();
         
@@ -55,9 +57,16 @@ public static unsafe partial class AppKit
         
         public void setSendsSearchStringImmediately([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool sendsSearchStringImmediately) => throw new NotImplementedException();
         
-        public AppKit.INSSearchFieldDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSSearchFieldDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSSearchFieldDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSSearchFieldDelegate @delegate) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSearchField(nint Handle) : AppKit.NSSearchField.ObjCInterface<NSSearchField>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTextField.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSSearchFieldRecentsAutosaveName(nint Handle) : ObjCRuntime.IObjCObject
@@ -67,7 +76,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSSearchFieldRecentsAutosaveName (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSSearchField
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSearchField.ObjCInterface<TInstanceType>
     {
         public Foundation.NSRect rectForSearchTextWhenCentered([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isCentered) => throw new NotImplementedException();
         

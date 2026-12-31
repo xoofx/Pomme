@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSClipView(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSClipView.ObjCInterface<TInstanceType>
     {
         public void viewFrameChanged(Foundation.NSNotification notification) => throw new NotImplementedException();
         
@@ -56,14 +56,21 @@ public static unsafe partial class AppKit
         public void setAutomaticallyAdjustsContentInsets([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool automaticallyAdjustsContentInsets) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    public readonly partial record struct NSClipView(nint Handle) : AppKit.NSClipView.ObjCInterface<NSClipView>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public void reflectScrolledClipView(AppKit.NSClipView clipView) => throw new NotImplementedException();
         
         public void scrollClipViewToPoint(AppKit.NSClipView clipView, Foundation.NSPoint point) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSClipView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSClipView.ObjCInterface<TInstanceType>
     {
         public Foundation.NSPoint constrainScrollPoint(Foundation.NSPoint newOrigin) => throw new NotImplementedException();
         

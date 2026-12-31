@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSAppleScript(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAppleScript.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSAppleScript initWithContentsOfURLError(Foundation.NSURL url, Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject>* errorInfo) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfURLError(Foundation.NSURL url, Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject>* errorInfo) => throw new NotImplementedException();
         
-        public Foundation.NSAppleScript initWithSource(Foundation.NSString source) => throw new NotImplementedException();
+        public Darwin.instancetype initWithSource(Foundation.NSString source) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool compileAndReturnError(Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject>* errorInfo) => throw new NotImplementedException();
@@ -29,6 +29,13 @@ public static unsafe partial class Foundation
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isCompiled() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSAppleScript(nint Handle) : Foundation.NSAppleScript.ObjCInterface<NSAppleScript>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public static Foundation.NSString NSAppleScriptErrorMessage => throw new NotImplementedException();

@@ -12,13 +12,13 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSColorList(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSColorList.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSColorList colorListNamed(AppKit.NSColorListName name) => throw new NotImplementedException();
         
-        public AppKit.NSColorList initWithName(AppKit.NSColorListName name) => throw new NotImplementedException();
+        public Darwin.instancetype initWithName(AppKit.NSColorListName name) => throw new NotImplementedException();
         
-        public AppKit.NSColorList initWithNameFromFile(AppKit.NSColorListName name, Foundation.NSString path) => throw new NotImplementedException();
+        public Darwin.instancetype initWithNameFromFile(AppKit.NSColorListName name, Foundation.NSString path) => throw new NotImplementedException();
         
         public void setColorForKey(AppKit.NSColor color, AppKit.NSColorName key) => throw new NotImplementedException();
         
@@ -44,6 +44,13 @@ public static unsafe partial class AppKit
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isEditable() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSColorList(nint Handle) : AppKit.NSColorList.ObjCInterface<NSColorList>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSColorListName(nint Handle) : ObjCRuntime.IObjCObject

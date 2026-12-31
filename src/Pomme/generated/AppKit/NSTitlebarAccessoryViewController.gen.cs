@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTitlebarAccessoryViewController(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSAnimationDelegate, AppKit.INSAnimatablePropertyContainer
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTitlebarAccessoryViewController.ObjCInterface<TInstanceType>
     {
         public void viewWillAppear() => throw new NotImplementedException();
         
@@ -37,5 +37,12 @@ public static unsafe partial class AppKit
         public bool automaticallyAdjustsSize() => throw new NotImplementedException();
         
         public void setAutomaticallyAdjustsSize([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool automaticallyAdjustsSize) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTitlebarAccessoryViewController(nint Handle) : AppKit.NSTitlebarAccessoryViewController.ObjCInterface<NSTitlebarAccessoryViewController>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSViewController.ObjCInterface<TInstanceType>, AppKit.INSAnimationDelegate<TInstanceType>, AppKit.INSAnimatablePropertyContainer<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

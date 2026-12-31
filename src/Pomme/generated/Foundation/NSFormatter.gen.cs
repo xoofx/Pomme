@@ -54,7 +54,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSFormattingUnitStyle NSFormattingUnitStyleLong = NSFormattingUnitStyle.NSFormattingUnitStyleLong;
     
-    public readonly partial record struct NSFormatter(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSFormatter.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString stringForObjectValue(ObjCRuntime.ObjCObject obj) => throw new NotImplementedException();
         
@@ -70,5 +70,12 @@ public static unsafe partial class Foundation
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isPartialStringValidProposedSelectedRangeOriginalStringOriginalSelectedRangeErrorDescription(Foundation.NSString* partialStringPtr, Foundation.NSRangePointer proposedSelRangePtr, Foundation.NSString origString, Foundation.NSRange origSelRange, Foundation.NSString* error) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSFormatter(nint Handle) : Foundation.NSFormatter.ObjCInterface<NSFormatter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

@@ -12,23 +12,23 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTextAttachmentViewProvider(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextAttachmentViewProvider.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextAttachmentViewProvider initWithTextAttachmentParentViewTextLayoutManagerLocation(AppKit.NSTextAttachment textAttachment, AppKit.NSView parentView, AppKit.NSTextLayoutManager textLayoutManager, AppKit.INSTextLocation.ObjCObject location) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTextAttachmentParentViewTextLayoutManagerLocation(AppKit.NSTextAttachment textAttachment, AppKit.NSView parentView, AppKit.NSTextLayoutManager textLayoutManager, AppKit.ObjCObject_NSTextLocation location) => throw new NotImplementedException();
         
-        public AppKit.NSTextAttachmentViewProvider init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public static AppKit.NSTextAttachmentViewProvider @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public void loadView() => throw new NotImplementedException();
         
-        public CoreFoundation.CGRect attachmentBoundsForAttributesLocationTextContainerProposedLineFragmentPosition(Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attributes, AppKit.INSTextLocation.ObjCObject location, AppKit.NSTextContainer textContainer, CoreFoundation.CGRect proposedLineFragment, CoreFoundation.CGPoint position) => throw new NotImplementedException();
+        public CoreFoundation.CGRect attachmentBoundsForAttributesLocationTextContainerProposedLineFragmentPosition(Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attributes, AppKit.ObjCObject_NSTextLocation location, AppKit.NSTextContainer textContainer, CoreFoundation.CGRect proposedLineFragment, CoreFoundation.CGPoint position) => throw new NotImplementedException();
         
         public AppKit.NSTextAttachment textAttachment() => throw new NotImplementedException();
         
         public AppKit.NSTextLayoutManager textLayoutManager() => throw new NotImplementedException();
         
-        public AppKit.INSTextLocation.ObjCObject location() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextLocation location() => throw new NotImplementedException();
         
         public AppKit.NSView view() => throw new NotImplementedException();
         
@@ -40,22 +40,18 @@ public static unsafe partial class AppKit
         public void setTracksTextAttachmentViewBounds([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool tracksTextAttachmentViewBounds) => throw new NotImplementedException();
     }
     
-    public interface INSTextAttachmentLayout : ObjCRuntime.INSObject
+    public readonly partial record struct NSTextAttachmentViewProvider(nint Handle) : AppKit.NSTextAttachmentViewProvider.ObjCInterface<NSTextAttachmentViewProvider>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        AppKit.NSImage imageForBoundsAttributesLocationTextContainer(CoreFoundation.CGRect bounds, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attributes, AppKit.INSTextLocation.ObjCObject location, AppKit.NSTextContainer textContainer);
-        
-        CoreFoundation.CGRect attachmentBoundsForAttributesLocationTextContainerProposedLineFragmentPosition(Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attributes, AppKit.INSTextLocation.ObjCObject location, AppKit.NSTextContainer textContainer, CoreFoundation.CGRect proposedLineFragment, CoreFoundation.CGPoint position);
-        
-        AppKit.NSTextAttachmentViewProvider viewProviderForParentViewLocationTextContainer(AppKit.NSView parentView, AppKit.INSTextLocation.ObjCObject location, AppKit.NSTextContainer textContainer);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSTextAttachment(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSTextAttachmentLayout, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextAttachment.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextAttachment initWithDataOfType(Foundation.NSData contentData, Foundation.NSString uti) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDataOfType(Foundation.NSData contentData, Foundation.NSString uti) => throw new NotImplementedException();
         
-        public AppKit.NSTextAttachment initWithFileWrapper(Foundation.NSFileWrapper fileWrapper) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFileWrapper(Foundation.NSFileWrapper fileWrapper) => throw new NotImplementedException();
         
         public static ObjCRuntime.ObjCClass textAttachmentViewProviderClassForFileType(Foundation.NSString fileType) => throw new NotImplementedException();
         
@@ -81,9 +77,9 @@ public static unsafe partial class AppKit
         
         public void setFileWrapper(Foundation.NSFileWrapper fileWrapper) => throw new NotImplementedException();
         
-        public AppKit.INSTextAttachmentCell.ObjCObject attachmentCell() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextAttachmentCell attachmentCell() => throw new NotImplementedException();
         
-        public void setAttachmentCell(AppKit.INSTextAttachmentCell.ObjCObject attachmentCell) => throw new NotImplementedException();
+        public void setAttachmentCell(AppKit.ObjCObject_NSTextAttachmentCell attachmentCell) => throw new NotImplementedException();
         
         public double lineLayoutPadding() => throw new NotImplementedException();
         
@@ -98,26 +94,50 @@ public static unsafe partial class AppKit
         public bool usesTextAttachmentView() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSAttributedString
+    public readonly partial record struct NSTextAttachment(nint Handle) : AppKit.NSTextAttachment.ObjCInterface<NSTextAttachment>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, AppKit.INSTextAttachmentLayout<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, AppKit.INSTextAttachmentContainer<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    public readonly partial record struct ObjCObject_NSTextAttachmentLayout(nint Handle) : ObjCRuntime.IObjCObject, INSTextAttachmentLayout<ObjCObject_NSTextAttachmentLayout>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextAttachmentLayout<TInstanceType>
+    {
+        public AppKit.NSImage imageForBoundsAttributesLocationTextContainer(CoreFoundation.CGRect bounds, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attributes, AppKit.ObjCObject_NSTextLocation location, AppKit.NSTextContainer textContainer) => throw new NotImplementedException();
+        
+        public CoreFoundation.CGRect attachmentBoundsForAttributesLocationTextContainerProposedLineFragmentPosition(Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attributes, AppKit.ObjCObject_NSTextLocation location, AppKit.NSTextContainer textContainer, CoreFoundation.CGRect proposedLineFragment, CoreFoundation.CGPoint position) => throw new NotImplementedException();
+        
+        public AppKit.NSTextAttachmentViewProvider viewProviderForParentViewLocationTextContainer(AppKit.NSView parentView, AppKit.ObjCObject_NSTextLocation location, AppKit.NSTextContainer textContainer) => throw new NotImplementedException();
+    }
+    
+    public interface INSTextAttachmentLayout<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTextAttachmentLayout<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAttributedString.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSAttributedString attributedStringWithAttachment(AppKit.NSTextAttachment attachment) => throw new NotImplementedException();
         
-        public static AppKit.NSAttributedString attributedStringWithAttachmentAttributes(AppKit.NSTextAttachment attachment, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attributes) => throw new NotImplementedException();
+        public static Darwin.instancetype attributedStringWithAttachmentAttributes(AppKit.NSTextAttachment attachment, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attributes) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableAttributedString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableAttributedString.ObjCInterface<TInstanceType>
     {
         public void updateAttachmentsFromPath(Foundation.NSString path) => throw new NotImplementedException();
     }
     
-    public interface INSTextAttachmentContainer : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSTextAttachmentContainer(nint Handle) : ObjCRuntime.IObjCObject, INSTextAttachmentContainer<ObjCObject_NSTextAttachmentContainer>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextAttachmentContainer<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public AppKit.NSImage imageForBoundsTextContainerCharacterIndex(CoreFoundation.CGRect imageBounds, AppKit.NSTextContainer textContainer, ulong charIndex) => throw new NotImplementedException();
         
-        AppKit.NSImage imageForBoundsTextContainerCharacterIndex(CoreFoundation.CGRect imageBounds, AppKit.NSTextContainer textContainer, ulong charIndex);
-        
-        CoreFoundation.CGRect attachmentBoundsForTextContainerProposedLineFragmentGlyphPositionCharacterIndex(AppKit.NSTextContainer textContainer, CoreFoundation.CGRect lineFrag, CoreFoundation.CGPoint position, ulong charIndex);
+        public CoreFoundation.CGRect attachmentBoundsForTextContainerProposedLineFragmentGlyphPositionCharacterIndex(AppKit.NSTextContainer textContainer, CoreFoundation.CGRect lineFrag, CoreFoundation.CGPoint position, ulong charIndex) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextAttachment : AppKit.INSTextAttachmentContainer;
+    public interface INSTextAttachmentContainer<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTextAttachmentContainer<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextAttachment.ObjCInterface<TInstanceType>
+    {
+    }
 }

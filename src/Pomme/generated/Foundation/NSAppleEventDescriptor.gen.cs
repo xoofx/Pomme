@@ -59,7 +59,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSAppleEventSendOptions NSAppleEventSendDefaultOptions = NSAppleEventSendOptions.NSAppleEventSendDefaultOptions;
     
-    public readonly partial record struct NSAppleEventDescriptor(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAppleEventDescriptor.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSAppleEventDescriptor nullDescriptor() => throw new NotImplementedException();
         
@@ -97,17 +97,17 @@ public static unsafe partial class Foundation
         
         public static Foundation.NSAppleEventDescriptor descriptorWithApplicationURL(Foundation.NSURL applicationURL) => throw new NotImplementedException();
         
-        public Foundation.NSAppleEventDescriptor initWithAEDescNoCopy(CoreServices.AE.AEDesc* aeDesc) => throw new NotImplementedException();
+        public Darwin.instancetype initWithAEDescNoCopy(CoreServices.AE.AEDesc* aeDesc) => throw new NotImplementedException();
         
-        public Foundation.NSAppleEventDescriptor initWithDescriptorTypeBytesLength(CoreServices.AE.DescType descriptorType, void* bytes, ulong byteCount) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDescriptorTypeBytesLength(CoreServices.AE.DescType descriptorType, void* bytes, ulong byteCount) => throw new NotImplementedException();
         
-        public Foundation.NSAppleEventDescriptor initWithDescriptorTypeData(CoreServices.AE.DescType descriptorType, Foundation.NSData data) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDescriptorTypeData(CoreServices.AE.DescType descriptorType, Foundation.NSData data) => throw new NotImplementedException();
         
-        public Foundation.NSAppleEventDescriptor initWithEventClassEventIDTargetDescriptorReturnIDTransactionID(CoreServices.AE.AEEventClass eventClass, CoreServices.AE.AEEventID eventID, Foundation.NSAppleEventDescriptor targetDescriptor, CoreServices.AE.AEReturnID returnID, CoreServices.AE.AETransactionID transactionID) => throw new NotImplementedException();
+        public Darwin.instancetype initWithEventClassEventIDTargetDescriptorReturnIDTransactionID(CoreServices.AE.AEEventClass eventClass, CoreServices.AE.AEEventID eventID, Foundation.NSAppleEventDescriptor targetDescriptor, CoreServices.AE.AEReturnID returnID, CoreServices.AE.AETransactionID transactionID) => throw new NotImplementedException();
         
-        public Foundation.NSAppleEventDescriptor initListDescriptor() => throw new NotImplementedException();
+        public Darwin.instancetype initListDescriptor() => throw new NotImplementedException();
         
-        public Foundation.NSAppleEventDescriptor initRecordDescriptor() => throw new NotImplementedException();
+        public Darwin.instancetype initRecordDescriptor() => throw new NotImplementedException();
         
         public void setParamDescriptorForKeyword(Foundation.NSAppleEventDescriptor descriptor, CoreServices.AE.AEKeyword keyword) => throw new NotImplementedException();
         
@@ -172,5 +172,12 @@ public static unsafe partial class Foundation
         public bool isRecordDescriptor() => throw new NotImplementedException();
         
         public long numberOfItems() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSAppleEventDescriptor(nint Handle) : Foundation.NSAppleEventDescriptor.ObjCInterface<NSAppleEventDescriptor>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

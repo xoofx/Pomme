@@ -12,14 +12,21 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSNib(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSNib.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSNib initWithNibNamedBundle(AppKit.NSNibName nibName, Foundation.NSBundle bundle) => throw new NotImplementedException();
+        public Darwin.instancetype initWithNibNamedBundle(AppKit.NSNibName nibName, Foundation.NSBundle bundle) => throw new NotImplementedException();
         
-        public AppKit.NSNib initWithNibDataBundle(Foundation.NSData nibData, Foundation.NSBundle bundle) => throw new NotImplementedException();
+        public Darwin.instancetype initWithNibDataBundle(Foundation.NSData nibData, Foundation.NSBundle bundle) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool instantiateWithOwnerTopLevelObjects(ObjCRuntime.ObjCObject owner, Foundation.NSArray* topLevelObjects) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSNib(nint Handle) : AppKit.NSNib.ObjCInterface<NSNib>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSNibName(nint Handle) : ObjCRuntime.IObjCObject
@@ -29,7 +36,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSNibName (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSNib
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSNib.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject initWithContentsOfURL(Foundation.NSURL nibFileURL) => throw new NotImplementedException();
         

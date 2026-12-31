@@ -12,15 +12,8 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSCache(nint Handle) : ObjCRuntime.IObjCObject
+    extension<KeyType, ObjectType>(Foundation.NSCache<KeyType, ObjectType> @this) where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public Foundation.NSCache<KeyType, ObjectType> As<KeyType, ObjectType>() where KeyType : unmanaged where ObjectType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSCache<KeyType, ObjectType>(nint Handle) : ObjCRuntime.IObjCObject where KeyType : unmanaged where ObjectType : unmanaged
-    {
-        public static implicit operator Foundation.NSCache (Foundation.NSCache<KeyType, ObjectType> from) => new (from.Handle);
-        
         public ObjectType objectForKey(KeyType key) => throw new NotImplementedException();
         
         public void setObjectForKey(ObjectType obj, KeyType key) => throw new NotImplementedException();
@@ -35,9 +28,9 @@ public static unsafe partial class Foundation
         
         public void setName(Foundation.NSString name) => throw new NotImplementedException();
         
-        public Foundation.INSCacheDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSCacheDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(Foundation.INSCacheDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(Foundation.ObjCObject_NSCacheDelegate @delegate) => throw new NotImplementedException();
         
         public ulong totalCostLimit() => throw new NotImplementedException();
         
@@ -53,10 +46,19 @@ public static unsafe partial class Foundation
         public void setEvictsObjectsWithDiscardedContent([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool evictsObjectsWithDiscardedContent) => throw new NotImplementedException();
     }
     
-    public interface INSCacheDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSCache<KeyType, ObjectType>(nint Handle) : Foundation.NSCache.ObjCInterface<NSCache> where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void cacheWillEvictObject(Foundation.NSCache cache, ObjCRuntime.ObjCObject obj);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSCacheDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSCacheDelegate<ObjCObject_NSCacheDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSCacheDelegate<TInstanceType>
+    {
+        public void cacheWillEvictObject(Foundation.NSCache cache, ObjCRuntime.ObjCObject obj) => throw new NotImplementedException();
+    }
+    
+    public interface INSCacheDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSCacheDelegate<TInstanceType>;
 }

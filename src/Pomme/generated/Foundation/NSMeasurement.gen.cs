@@ -12,18 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSMeasurement(nint Handle) : ObjCRuntime.IObjCObject
+    extension<UnitType>(Foundation.NSMeasurement<UnitType> @this) where UnitType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public Foundation.NSMeasurement<UnitType> As<UnitType>() where UnitType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSMeasurement<UnitType>(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding where UnitType : unmanaged
-    {
-        public static implicit operator Foundation.NSMeasurement (Foundation.NSMeasurement<UnitType> from) => new (from.Handle);
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSMeasurement<UnitType> init() => throw new NotImplementedException();
-        
-        public Foundation.NSMeasurement<UnitType> initWithDoubleValueUnit(double doubleValue, UnitType unit) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDoubleValueUnit(double doubleValue, UnitType unit) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool canBeConvertedToUnit(Foundation.NSUnit unit) => throw new NotImplementedException();
@@ -37,5 +30,12 @@ public static unsafe partial class Foundation
         public UnitType unit() => throw new NotImplementedException();
         
         public double doubleValue() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSMeasurement<UnitType>(nint Handle) : Foundation.NSMeasurement.ObjCInterface<NSMeasurement> where UnitType : unmanaged, ObjCRuntime.IObjCObject
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

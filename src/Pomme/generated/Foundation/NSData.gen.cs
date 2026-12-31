@@ -139,14 +139,21 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSDataCompressionAlgorithm NSDataCompressionAlgorithmZlib = NSDataCompressionAlgorithm.NSDataCompressionAlgorithmZlib;
     
-    public readonly partial record struct NSData(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSMutableCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSData.ObjCInterface<TInstanceType>
     {
         public ulong length() => throw new NotImplementedException();
         
         public void* bytes() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSData
+    public readonly partial record struct NSData(nint Handle) : Foundation.NSData.ObjCInterface<NSData>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSMutableCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSData.ObjCInterface<TInstanceType>
     {
         public void getBytesLength(void* buffer, ulong length) => throw new NotImplementedException();
         
@@ -176,64 +183,64 @@ public static unsafe partial class Foundation
         public Foundation.NSString description() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSData
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSData.ObjCInterface<TInstanceType>
     {
-        public static Foundation.NSData data() => throw new NotImplementedException();
+        public static Darwin.instancetype data() => throw new NotImplementedException();
         
-        public static Foundation.NSData dataWithBytesLength(void* bytes, ulong length) => throw new NotImplementedException();
+        public static Darwin.instancetype dataWithBytesLength(void* bytes, ulong length) => throw new NotImplementedException();
         
-        public static Foundation.NSData dataWithBytesNoCopyLength(void* bytes, ulong length) => throw new NotImplementedException();
+        public static Darwin.instancetype dataWithBytesNoCopyLength(void* bytes, ulong length) => throw new NotImplementedException();
         
-        public static Foundation.NSData dataWithBytesNoCopyLengthFreeWhenDone(void* bytes, ulong length, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool b) => throw new NotImplementedException();
+        public static Darwin.instancetype dataWithBytesNoCopyLengthFreeWhenDone(void* bytes, ulong length, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool b) => throw new NotImplementedException();
         
-        public static Foundation.NSData dataWithContentsOfFileOptionsError(Foundation.NSString path, Foundation.NSDataReadingOptions readOptionsMask, Foundation.NSError* errorPtr) => throw new NotImplementedException();
+        public static Darwin.instancetype dataWithContentsOfFileOptionsError(Foundation.NSString path, Foundation.NSDataReadingOptions readOptionsMask, Foundation.NSError* errorPtr) => throw new NotImplementedException();
         
-        public static Foundation.NSData dataWithContentsOfURLOptionsError(Foundation.NSURL url, Foundation.NSDataReadingOptions readOptionsMask, Foundation.NSError* errorPtr) => throw new NotImplementedException();
+        public static Darwin.instancetype dataWithContentsOfURLOptionsError(Foundation.NSURL url, Foundation.NSDataReadingOptions readOptionsMask, Foundation.NSError* errorPtr) => throw new NotImplementedException();
         
-        public static Foundation.NSData dataWithContentsOfFile(Foundation.NSString path) => throw new NotImplementedException();
+        public static Darwin.instancetype dataWithContentsOfFile(Foundation.NSString path) => throw new NotImplementedException();
         
-        public static Foundation.NSData dataWithContentsOfURL(Foundation.NSURL url) => throw new NotImplementedException();
+        public static Darwin.instancetype dataWithContentsOfURL(Foundation.NSURL url) => throw new NotImplementedException();
         
-        public Foundation.NSData initWithBytesLength(void* bytes, ulong length) => throw new NotImplementedException();
+        public Darwin.instancetype initWithBytesLength(void* bytes, ulong length) => throw new NotImplementedException();
         
-        public Foundation.NSData initWithBytesNoCopyLength(void* bytes, ulong length) => throw new NotImplementedException();
+        public Darwin.instancetype initWithBytesNoCopyLength(void* bytes, ulong length) => throw new NotImplementedException();
         
-        public Foundation.NSData initWithBytesNoCopyLengthFreeWhenDone(void* bytes, ulong length, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool b) => throw new NotImplementedException();
+        public Darwin.instancetype initWithBytesNoCopyLengthFreeWhenDone(void* bytes, ulong length, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool b) => throw new NotImplementedException();
         
-        public Foundation.NSData initWithBytesNoCopyLengthDeallocator(void* bytes, ulong length, nint deallocator) => throw new NotImplementedException();
+        public Darwin.instancetype initWithBytesNoCopyLengthDeallocator(void* bytes, ulong length, nint deallocator) => throw new NotImplementedException();
         
-        public Foundation.NSData initWithContentsOfFileOptionsError(Foundation.NSString path, Foundation.NSDataReadingOptions readOptionsMask, Foundation.NSError* errorPtr) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfFileOptionsError(Foundation.NSString path, Foundation.NSDataReadingOptions readOptionsMask, Foundation.NSError* errorPtr) => throw new NotImplementedException();
         
-        public Foundation.NSData initWithContentsOfURLOptionsError(Foundation.NSURL url, Foundation.NSDataReadingOptions readOptionsMask, Foundation.NSError* errorPtr) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfURLOptionsError(Foundation.NSURL url, Foundation.NSDataReadingOptions readOptionsMask, Foundation.NSError* errorPtr) => throw new NotImplementedException();
         
-        public Foundation.NSData initWithContentsOfFile(Foundation.NSString path) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfFile(Foundation.NSString path) => throw new NotImplementedException();
         
-        public Foundation.NSData initWithContentsOfURL(Foundation.NSURL url) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfURL(Foundation.NSURL url) => throw new NotImplementedException();
         
-        public Foundation.NSData initWithData(Foundation.NSData data) => throw new NotImplementedException();
+        public Darwin.instancetype initWithData(Foundation.NSData data) => throw new NotImplementedException();
         
-        public static Foundation.NSData dataWithData(Foundation.NSData data) => throw new NotImplementedException();
+        public static Darwin.instancetype dataWithData(Foundation.NSData data) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSData
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSData.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSData initWithBase64EncodedStringOptions(Foundation.NSString base64String, Foundation.NSDataBase64DecodingOptions options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithBase64EncodedStringOptions(Foundation.NSString base64String, Foundation.NSDataBase64DecodingOptions options) => throw new NotImplementedException();
         
         public Foundation.NSString base64EncodedStringWithOptions(Foundation.NSDataBase64EncodingOptions options) => throw new NotImplementedException();
         
-        public Foundation.NSData initWithBase64EncodedDataOptions(Foundation.NSData base64Data, Foundation.NSDataBase64DecodingOptions options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithBase64EncodedDataOptions(Foundation.NSData base64Data, Foundation.NSDataBase64DecodingOptions options) => throw new NotImplementedException();
         
         public Foundation.NSData base64EncodedDataWithOptions(Foundation.NSDataBase64EncodingOptions options) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSData
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSData.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSData decompressedDataUsingAlgorithmError(Foundation.NSDataCompressionAlgorithm algorithm, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype decompressedDataUsingAlgorithmError(Foundation.NSDataCompressionAlgorithm algorithm, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSData compressedDataUsingAlgorithmError(Foundation.NSDataCompressionAlgorithm algorithm, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype compressedDataUsingAlgorithmError(Foundation.NSDataCompressionAlgorithm algorithm, Foundation.NSError* error) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSData
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSData.ObjCInterface<TInstanceType>
     {
         public void getBytes(void* buffer) => throw new NotImplementedException();
         
@@ -246,7 +253,7 @@ public static unsafe partial class Foundation
         public Foundation.NSString base64Encoding() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableData(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableData.ObjCInterface<TInstanceType>
     {
         public void* mutableBytes() => throw new NotImplementedException();
         
@@ -255,7 +262,14 @@ public static unsafe partial class Foundation
         public void setLength(ulong length) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableData
+    public readonly partial record struct NSMutableData(nint Handle) : Foundation.NSMutableData.ObjCInterface<NSMutableData>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSData.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableData.ObjCInterface<TInstanceType>
     {
         public void appendBytesLength(void* bytes, ulong length) => throw new NotImplementedException();
         
@@ -272,18 +286,18 @@ public static unsafe partial class Foundation
         public void replaceBytesInRangeWithBytesLength(Foundation.NSRange range, void* replacementBytes, ulong replacementLength) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableData
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableData.ObjCInterface<TInstanceType>
     {
-        public static Foundation.NSMutableData dataWithCapacity(ulong aNumItems) => throw new NotImplementedException();
+        public static Darwin.instancetype dataWithCapacity(ulong aNumItems) => throw new NotImplementedException();
         
-        public static Foundation.NSMutableData dataWithLength(ulong length) => throw new NotImplementedException();
+        public static Darwin.instancetype dataWithLength(ulong length) => throw new NotImplementedException();
         
-        public Foundation.NSMutableData initWithCapacity(ulong capacity) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCapacity(ulong capacity) => throw new NotImplementedException();
         
-        public Foundation.NSMutableData initWithLength(ulong length) => throw new NotImplementedException();
+        public Darwin.instancetype initWithLength(ulong length) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableData
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableData.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool decompressUsingAlgorithmError(Foundation.NSDataCompressionAlgorithm algorithm, Foundation.NSError* error) => throw new NotImplementedException();
@@ -292,5 +306,14 @@ public static unsafe partial class Foundation
         public bool compressUsingAlgorithmError(Foundation.NSDataCompressionAlgorithm algorithm, Foundation.NSError* error) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSPurgeableData(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSDiscardableContent;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSPurgeableData.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSPurgeableData(nint Handle) : Foundation.NSPurgeableData.ObjCInterface<NSPurgeableData>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSMutableData.ObjCInterface<TInstanceType>, Foundation.INSDiscardableContent<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
 }

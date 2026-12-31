@@ -12,13 +12,13 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSScriptCommandDescription(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSScriptCommandDescription.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject init() => throw new NotImplementedException();
         
-        public Foundation.NSScriptCommandDescription initWithSuiteNameCommandNameDictionary(Foundation.NSString suiteName, Foundation.NSString commandName, Foundation.NSDictionary commandDeclaration) => throw new NotImplementedException();
+        public Darwin.instancetype initWithSuiteNameCommandNameDictionary(Foundation.NSString suiteName, Foundation.NSString commandName, Foundation.NSDictionary commandDeclaration) => throw new NotImplementedException();
         
-        public Foundation.NSScriptCommandDescription initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
         
         public Foundation.NSString typeForArgumentWithName(Foundation.NSString argumentName) => throw new NotImplementedException();
         
@@ -46,5 +46,12 @@ public static unsafe partial class Foundation
         public Darwin.FourCharCode appleEventCodeForReturnType() => throw new NotImplementedException();
         
         public Foundation.NSArray<Foundation.NSString> argumentNames() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSScriptCommandDescription(nint Handle) : Foundation.NSScriptCommandDescription.ObjCInterface<NSScriptCommandDescription>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

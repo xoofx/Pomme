@@ -101,17 +101,17 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSPredicateOperatorType NSBetweenPredicateOperatorType = NSPredicateOperatorType.NSBetweenPredicateOperatorType;
     
-    public readonly partial record struct NSComparisonPredicate(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSComparisonPredicate.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSComparisonPredicate predicateWithLeftExpressionRightExpressionModifierTypeOptions(Foundation.NSExpression lhs, Foundation.NSExpression rhs, Foundation.NSComparisonPredicateModifier modifier, Foundation.NSPredicateOperatorType type, Foundation.NSComparisonPredicateOptions options) => throw new NotImplementedException();
         
         public static Foundation.NSComparisonPredicate predicateWithLeftExpressionRightExpressionCustomSelector(Foundation.NSExpression lhs, Foundation.NSExpression rhs, ObjCRuntime.ObjCSelector selector) => throw new NotImplementedException();
         
-        public Foundation.NSComparisonPredicate initWithLeftExpressionRightExpressionModifierTypeOptions(Foundation.NSExpression lhs, Foundation.NSExpression rhs, Foundation.NSComparisonPredicateModifier modifier, Foundation.NSPredicateOperatorType type, Foundation.NSComparisonPredicateOptions options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithLeftExpressionRightExpressionModifierTypeOptions(Foundation.NSExpression lhs, Foundation.NSExpression rhs, Foundation.NSComparisonPredicateModifier modifier, Foundation.NSPredicateOperatorType type, Foundation.NSComparisonPredicateOptions options) => throw new NotImplementedException();
         
-        public Foundation.NSComparisonPredicate initWithLeftExpressionRightExpressionCustomSelector(Foundation.NSExpression lhs, Foundation.NSExpression rhs, ObjCRuntime.ObjCSelector selector) => throw new NotImplementedException();
+        public Darwin.instancetype initWithLeftExpressionRightExpressionCustomSelector(Foundation.NSExpression lhs, Foundation.NSExpression rhs, ObjCRuntime.ObjCSelector selector) => throw new NotImplementedException();
         
-        public Foundation.NSComparisonPredicate initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public Foundation.NSPredicateOperatorType predicateOperatorType() => throw new NotImplementedException();
         
@@ -124,5 +124,12 @@ public static unsafe partial class Foundation
         public ObjCRuntime.ObjCSelector customSelector() => throw new NotImplementedException();
         
         public Foundation.NSComparisonPredicateOptions options() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSComparisonPredicate(nint Handle) : Foundation.NSComparisonPredicate.ObjCInterface<NSComparisonPredicate>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSPredicate.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

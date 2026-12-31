@@ -12,21 +12,35 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSInflectionRule(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSInflectionRule.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject init() => throw new NotImplementedException();
         
         public static Foundation.NSInflectionRule automaticRule() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSInflectionRuleExplicit(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSInflectionRule(nint Handle) : Foundation.NSInflectionRule.ObjCInterface<NSInflectionRule>
     {
-        public Foundation.NSInflectionRuleExplicit initWithMorphology(Foundation.NSMorphology morphology) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSInflectionRuleExplicit.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithMorphology(Foundation.NSMorphology morphology) => throw new NotImplementedException();
         
         public Foundation.NSMorphology morphology() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSInflectionRule
+    public readonly partial record struct NSInflectionRuleExplicit(nint Handle) : Foundation.NSInflectionRuleExplicit.ObjCInterface<NSInflectionRuleExplicit>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSInflectionRule.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSInflectionRule.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static bool canInflectLanguage(Foundation.NSString language) => throw new NotImplementedException();

@@ -70,85 +70,89 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTextInputTraitType NSTextInputTraitTypeYes = NSTextInputTraitType.NSTextInputTraitTypeYes;
     
-    public interface INSTextInputTraits : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_NSTextInputTraits(nint Handle) : ObjCRuntime.IObjCObject, INSTextInputTraits<ObjCObject_NSTextInputTraits>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextInputTraits<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public AppKit.NSTextInputTraitType autocorrectionType() => throw new NotImplementedException();
         
-        AppKit.NSTextInputTraitType autocorrectionType();
+        public void setAutocorrectionType(AppKit.NSTextInputTraitType autocorrectionType) => throw new NotImplementedException();
         
-        void setAutocorrectionType(AppKit.NSTextInputTraitType autocorrectionType);
+        public AppKit.NSTextInputTraitType spellCheckingType() => throw new NotImplementedException();
         
-        AppKit.NSTextInputTraitType spellCheckingType();
+        public void setSpellCheckingType(AppKit.NSTextInputTraitType spellCheckingType) => throw new NotImplementedException();
         
-        void setSpellCheckingType(AppKit.NSTextInputTraitType spellCheckingType);
+        public AppKit.NSTextInputTraitType grammarCheckingType() => throw new NotImplementedException();
         
-        AppKit.NSTextInputTraitType grammarCheckingType();
+        public void setGrammarCheckingType(AppKit.NSTextInputTraitType grammarCheckingType) => throw new NotImplementedException();
         
-        void setGrammarCheckingType(AppKit.NSTextInputTraitType grammarCheckingType);
+        public AppKit.NSTextInputTraitType smartQuotesType() => throw new NotImplementedException();
         
-        AppKit.NSTextInputTraitType smartQuotesType();
+        public void setSmartQuotesType(AppKit.NSTextInputTraitType smartQuotesType) => throw new NotImplementedException();
         
-        void setSmartQuotesType(AppKit.NSTextInputTraitType smartQuotesType);
+        public AppKit.NSTextInputTraitType smartDashesType() => throw new NotImplementedException();
         
-        AppKit.NSTextInputTraitType smartDashesType();
+        public void setSmartDashesType(AppKit.NSTextInputTraitType smartDashesType) => throw new NotImplementedException();
         
-        void setSmartDashesType(AppKit.NSTextInputTraitType smartDashesType);
+        public AppKit.NSTextInputTraitType smartInsertDeleteType() => throw new NotImplementedException();
         
-        AppKit.NSTextInputTraitType smartInsertDeleteType();
+        public void setSmartInsertDeleteType(AppKit.NSTextInputTraitType smartInsertDeleteType) => throw new NotImplementedException();
         
-        void setSmartInsertDeleteType(AppKit.NSTextInputTraitType smartInsertDeleteType);
+        public AppKit.NSTextInputTraitType textReplacementType() => throw new NotImplementedException();
         
-        AppKit.NSTextInputTraitType textReplacementType();
+        public void setTextReplacementType(AppKit.NSTextInputTraitType textReplacementType) => throw new NotImplementedException();
         
-        void setTextReplacementType(AppKit.NSTextInputTraitType textReplacementType);
+        public AppKit.NSTextInputTraitType dataDetectionType() => throw new NotImplementedException();
         
-        AppKit.NSTextInputTraitType dataDetectionType();
+        public void setDataDetectionType(AppKit.NSTextInputTraitType dataDetectionType) => throw new NotImplementedException();
         
-        void setDataDetectionType(AppKit.NSTextInputTraitType dataDetectionType);
+        public AppKit.NSTextInputTraitType linkDetectionType() => throw new NotImplementedException();
         
-        AppKit.NSTextInputTraitType linkDetectionType();
+        public void setLinkDetectionType(AppKit.NSTextInputTraitType linkDetectionType) => throw new NotImplementedException();
         
-        void setLinkDetectionType(AppKit.NSTextInputTraitType linkDetectionType);
+        public AppKit.NSTextInputTraitType textCompletionType() => throw new NotImplementedException();
         
-        AppKit.NSTextInputTraitType textCompletionType();
+        public void setTextCompletionType(AppKit.NSTextInputTraitType textCompletionType) => throw new NotImplementedException();
         
-        void setTextCompletionType(AppKit.NSTextInputTraitType textCompletionType);
+        public AppKit.NSTextInputTraitType inlinePredictionType() => throw new NotImplementedException();
         
-        AppKit.NSTextInputTraitType inlinePredictionType();
+        public void setInlinePredictionType(AppKit.NSTextInputTraitType inlinePredictionType) => throw new NotImplementedException();
         
-        void setInlinePredictionType(AppKit.NSTextInputTraitType inlinePredictionType);
+        public AppKit.NSTextInputTraitType mathExpressionCompletionType() => throw new NotImplementedException();
         
-        AppKit.NSTextInputTraitType mathExpressionCompletionType();
+        public void setMathExpressionCompletionType(AppKit.NSTextInputTraitType mathExpressionCompletionType) => throw new NotImplementedException();
         
-        void setMathExpressionCompletionType(AppKit.NSTextInputTraitType mathExpressionCompletionType);
+        public AppKit.NSWritingToolsBehavior writingToolsBehavior() => throw new NotImplementedException();
         
-        AppKit.NSWritingToolsBehavior writingToolsBehavior();
+        public void setWritingToolsBehavior(AppKit.NSWritingToolsBehavior writingToolsBehavior) => throw new NotImplementedException();
         
-        void setWritingToolsBehavior(AppKit.NSWritingToolsBehavior writingToolsBehavior);
+        public AppKit.NSWritingToolsResultOptions allowedWritingToolsResultOptions() => throw new NotImplementedException();
         
-        AppKit.NSWritingToolsResultOptions allowedWritingToolsResultOptions();
-        
-        void setAllowedWritingToolsResultOptions(AppKit.NSWritingToolsResultOptions allowedWritingToolsResultOptions);
+        public void setAllowedWritingToolsResultOptions(AppKit.NSWritingToolsResultOptions allowedWritingToolsResultOptions) => throw new NotImplementedException();
     }
     
-    public interface INSTextCheckingClient : AppKit.INSTextInputClient, AppKit.INSTextInputTraits
+    public interface INSTextInputTraits<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSTextInputTraits<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSTextCheckingClient(nint Handle) : ObjCRuntime.IObjCObject, INSTextCheckingClient<ObjCObject_NSTextCheckingClient>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextCheckingClient<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public Foundation.NSAttributedString annotatedSubstringForProposedRangeActualRange(Foundation.NSRange range, Foundation.NSRangePointer actualRange) => throw new NotImplementedException();
         
-        Foundation.NSAttributedString annotatedSubstringForProposedRangeActualRange(Foundation.NSRange range, Foundation.NSRangePointer actualRange);
+        public void setAnnotationsRange(Foundation.NSDictionary<Foundation.NSAttributedStringKey, Foundation.NSString> annotations, Foundation.NSRange range) => throw new NotImplementedException();
         
-        void setAnnotationsRange(Foundation.NSDictionary<Foundation.NSAttributedStringKey, Foundation.NSString> annotations, Foundation.NSRange range);
+        public void addAnnotationsRange(Foundation.NSDictionary<Foundation.NSAttributedStringKey, Foundation.NSString> annotations, Foundation.NSRange range) => throw new NotImplementedException();
         
-        void addAnnotationsRange(Foundation.NSDictionary<Foundation.NSAttributedStringKey, Foundation.NSString> annotations, Foundation.NSRange range);
+        public void removeAnnotationRange(Foundation.NSAttributedStringKey annotationName, Foundation.NSRange range) => throw new NotImplementedException();
         
-        void removeAnnotationRange(Foundation.NSAttributedStringKey annotationName, Foundation.NSRange range);
+        public void replaceCharactersInRangeWithAnnotatedString(Foundation.NSRange range, Foundation.NSAttributedString annotatedString) => throw new NotImplementedException();
         
-        void replaceCharactersInRangeWithAnnotatedString(Foundation.NSRange range, Foundation.NSAttributedString annotatedString);
+        public void selectAndShowRange(Foundation.NSRange range) => throw new NotImplementedException();
         
-        void selectAndShowRange(Foundation.NSRange range);
+        public AppKit.NSView viewForRangeFirstRectActualRange(Foundation.NSRange range, Foundation.NSRectPointer firstRect, Foundation.NSRangePointer actualRange) => throw new NotImplementedException();
         
-        AppKit.NSView viewForRangeFirstRectActualRange(Foundation.NSRange range, Foundation.NSRectPointer firstRect, Foundation.NSRangePointer actualRange);
-        
-        AppKit.NSCandidateListTouchBarItem candidateListTouchBarItem();
+        public AppKit.NSCandidateListTouchBarItem candidateListTouchBarItem() => throw new NotImplementedException();
     }
+    
+    public interface INSTextCheckingClient<out TInstanceType> : AppKit.INSTextInputClient<TInstanceType>, AppKit.INSTextInputTraits<TInstanceType> where TInstanceType : INSTextCheckingClient<TInstanceType>;
 }

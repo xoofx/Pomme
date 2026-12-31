@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTouchBar(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTouchBar.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTouchBar init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public AppKit.NSTouchBar initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public AppKit.NSTouchBarItem itemForIdentifier(AppKit.NSTouchBarItemIdentifier identifier) => throw new NotImplementedException();
         
@@ -50,9 +50,9 @@ public static unsafe partial class AppKit
         
         public void setTemplateItems(Foundation.NSSet<AppKit.NSTouchBarItem> templateItems) => throw new NotImplementedException();
         
-        public AppKit.INSTouchBarDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTouchBarDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSTouchBarDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSTouchBarDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isVisible() => throw new NotImplementedException();
@@ -63,6 +63,13 @@ public static unsafe partial class AppKit
         public static void setAutomaticCustomizeTouchBarMenuItemEnabled([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool automaticCustomizeTouchBarMenuItemEnabled) => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSTouchBar(nint Handle) : AppKit.NSTouchBar.ObjCInterface<NSTouchBar>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public readonly partial record struct NSTouchBarCustomizationIdentifier(nint Handle) : ObjCRuntime.IObjCObject
     {
         public static implicit operator Foundation.NSString (NSTouchBarCustomizationIdentifier from) => new(from.Handle);
@@ -70,21 +77,25 @@ public static unsafe partial class AppKit
         public static implicit operator NSTouchBarCustomizationIdentifier (Foundation.NSString from) => new (from.Handle);
     }
     
-    public interface INSTouchBarDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSTouchBarDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSTouchBarDelegate<ObjCObject_NSTouchBarDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTouchBarDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        AppKit.NSTouchBarItem touchBarMakeItemForIdentifier(AppKit.NSTouchBar touchBar, AppKit.NSTouchBarItemIdentifier identifier);
+        public AppKit.NSTouchBarItem touchBarMakeItemForIdentifier(AppKit.NSTouchBar touchBar, AppKit.NSTouchBarItemIdentifier identifier) => throw new NotImplementedException();
     }
     
-    public interface INSTouchBarProvider : ObjCRuntime.INSObject
+    public interface INSTouchBarDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTouchBarDelegate<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSTouchBarProvider(nint Handle) : ObjCRuntime.IObjCObject, INSTouchBarProvider<ObjCObject_NSTouchBarProvider>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTouchBarProvider<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        AppKit.NSTouchBar touchBar();
+        public AppKit.NSTouchBar touchBar() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSResponder : AppKit.INSTouchBarProvider
+    public interface INSTouchBarProvider<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTouchBarProvider<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSResponder.ObjCInterface<TInstanceType>
     {
         public AppKit.NSTouchBar makeTouchBar() => throw new NotImplementedException();
         
@@ -93,7 +104,7 @@ public static unsafe partial class AppKit
         public void setTouchBar(AppKit.NSTouchBar touchBar) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSApplication
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         public void toggleTouchBarCustomizationPalette(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         

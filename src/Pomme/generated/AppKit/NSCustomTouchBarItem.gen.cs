@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSCustomTouchBarItem(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCustomTouchBarItem.ObjCInterface<TInstanceType>
     {
         public AppKit.NSView view() => throw new NotImplementedException();
         
@@ -25,5 +25,12 @@ public static unsafe partial class AppKit
         public Foundation.NSString customizationLabel() => throw new NotImplementedException();
         
         public void setCustomizationLabel(Foundation.NSString customizationLabel) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSCustomTouchBarItem(nint Handle) : AppKit.NSCustomTouchBarItem.ObjCInterface<NSCustomTouchBarItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTouchBarItem.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

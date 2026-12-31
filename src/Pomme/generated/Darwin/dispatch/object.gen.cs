@@ -12,10 +12,13 @@ namespace Pomme;
 
 public static unsafe partial class Darwin
 {
-    public interface IOS_dispatch_object : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_OS_dispatch_object(nint Handle) : ObjCRuntime.IObjCObject, IOS_dispatch_object<ObjCObject_OS_dispatch_object>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Darwin.IOS_dispatch_object<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
     }
+    
+    public interface IOS_dispatch_object<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : IOS_dispatch_object<TInstanceType>;
     
     public readonly partial struct dispatch_block_t : IEquatable<dispatch_block_t>
     {

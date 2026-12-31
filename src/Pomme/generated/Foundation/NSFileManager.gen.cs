@@ -87,7 +87,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSFileManagerUnmountOptions NSFileManagerUnmountWithoutUI = NSFileManagerUnmountOptions.NSFileManagerUnmountWithoutUI;
     
-    public readonly partial record struct NSFileManager(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSFileManager.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray<Foundation.NSURL> mountedVolumeURLsIncludingResourceValuesForKeysOptions(Foundation.NSArray<Foundation.NSURLResourceKey> propertyKeys, Foundation.NSVolumeEnumerationOptions options) => throw new NotImplementedException();
         
@@ -254,13 +254,20 @@ public static unsafe partial class Foundation
         
         public static Foundation.NSFileManager defaultManager() => throw new NotImplementedException();
         
-        public Foundation.INSFileManagerDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSFileManagerDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(Foundation.INSFileManagerDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(Foundation.ObjCObject_NSFileManagerDelegate @delegate) => throw new NotImplementedException();
         
         public Foundation.NSString currentDirectoryPath() => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject ubiquityIdentityToken() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSFileManager(nint Handle) : Foundation.NSFileManager.ObjCInterface<NSFileManager>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSFileAttributeKey(nint Handle) : ObjCRuntime.IObjCObject
@@ -270,15 +277,8 @@ public static unsafe partial class Foundation
         public static implicit operator NSFileAttributeKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSDirectoryEnumerator(nint Handle) : ObjCRuntime.IObjCObject
+    extension<ObjectType>(Foundation.NSDirectoryEnumerator<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public Foundation.NSDirectoryEnumerator<ObjectType> As<ObjectType>() where ObjectType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSDirectoryEnumerator<ObjectType>(nint Handle) : ObjCRuntime.IObjCObject where ObjectType : unmanaged
-    {
-        public static implicit operator Foundation.NSDirectoryEnumerator (Foundation.NSDirectoryEnumerator<ObjectType> from) => new (from.Handle);
-        
         public void skipDescendents() => throw new NotImplementedException();
         
         public void skipDescendants() => throw new NotImplementedException();
@@ -293,64 +293,80 @@ public static unsafe partial class Foundation
         public ulong level() => throw new NotImplementedException();
     }
     
-    public interface INSFileManagerDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSDirectoryEnumerator<ObjectType>(nint Handle) : Foundation.NSDirectoryEnumerator.ObjCInterface<NSDirectoryEnumerator> where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool fileManagerShouldCopyItemAtPathToPath(Foundation.NSFileManager fileManager, Foundation.NSString srcPath, Foundation.NSString dstPath);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool fileManagerShouldCopyItemAtURLToURL(Foundation.NSFileManager fileManager, Foundation.NSURL srcURL, Foundation.NSURL dstURL);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool fileManagerShouldProceedAfterErrorCopyingItemAtPathToPath(Foundation.NSFileManager fileManager, Foundation.NSError error, Foundation.NSString srcPath, Foundation.NSString dstPath);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool fileManagerShouldProceedAfterErrorCopyingItemAtURLToURL(Foundation.NSFileManager fileManager, Foundation.NSError error, Foundation.NSURL srcURL, Foundation.NSURL dstURL);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool fileManagerShouldMoveItemAtPathToPath(Foundation.NSFileManager fileManager, Foundation.NSString srcPath, Foundation.NSString dstPath);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool fileManagerShouldMoveItemAtURLToURL(Foundation.NSFileManager fileManager, Foundation.NSURL srcURL, Foundation.NSURL dstURL);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool fileManagerShouldProceedAfterErrorMovingItemAtPathToPath(Foundation.NSFileManager fileManager, Foundation.NSError error, Foundation.NSString srcPath, Foundation.NSString dstPath);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool fileManagerShouldProceedAfterErrorMovingItemAtURLToURL(Foundation.NSFileManager fileManager, Foundation.NSError error, Foundation.NSURL srcURL, Foundation.NSURL dstURL);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool fileManagerShouldLinkItemAtPathToPath(Foundation.NSFileManager fileManager, Foundation.NSString srcPath, Foundation.NSString dstPath);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool fileManagerShouldLinkItemAtURLToURL(Foundation.NSFileManager fileManager, Foundation.NSURL srcURL, Foundation.NSURL dstURL);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool fileManagerShouldProceedAfterErrorLinkingItemAtPathToPath(Foundation.NSFileManager fileManager, Foundation.NSError error, Foundation.NSString srcPath, Foundation.NSString dstPath);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool fileManagerShouldProceedAfterErrorLinkingItemAtURLToURL(Foundation.NSFileManager fileManager, Foundation.NSError error, Foundation.NSURL srcURL, Foundation.NSURL dstURL);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool fileManagerShouldRemoveItemAtPath(Foundation.NSFileManager fileManager, Foundation.NSString path);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool fileManagerShouldRemoveItemAtURL(Foundation.NSFileManager fileManager, Foundation.NSURL URL);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool fileManagerShouldProceedAfterErrorRemovingItemAtPath(Foundation.NSFileManager fileManager, Foundation.NSError error, Foundation.NSString path);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool fileManagerShouldProceedAfterErrorRemovingItemAtURL(Foundation.NSFileManager fileManager, Foundation.NSError error, Foundation.NSURL URL);
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSEnumerator.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSFileProviderService(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct ObjCObject_NSFileManagerDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSFileManagerDelegate<ObjCObject_NSFileManagerDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSFileManagerDelegate<TInstanceType>
+    {
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool fileManagerShouldCopyItemAtPathToPath(Foundation.NSFileManager fileManager, Foundation.NSString srcPath, Foundation.NSString dstPath) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool fileManagerShouldCopyItemAtURLToURL(Foundation.NSFileManager fileManager, Foundation.NSURL srcURL, Foundation.NSURL dstURL) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool fileManagerShouldProceedAfterErrorCopyingItemAtPathToPath(Foundation.NSFileManager fileManager, Foundation.NSError error, Foundation.NSString srcPath, Foundation.NSString dstPath) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool fileManagerShouldProceedAfterErrorCopyingItemAtURLToURL(Foundation.NSFileManager fileManager, Foundation.NSError error, Foundation.NSURL srcURL, Foundation.NSURL dstURL) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool fileManagerShouldMoveItemAtPathToPath(Foundation.NSFileManager fileManager, Foundation.NSString srcPath, Foundation.NSString dstPath) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool fileManagerShouldMoveItemAtURLToURL(Foundation.NSFileManager fileManager, Foundation.NSURL srcURL, Foundation.NSURL dstURL) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool fileManagerShouldProceedAfterErrorMovingItemAtPathToPath(Foundation.NSFileManager fileManager, Foundation.NSError error, Foundation.NSString srcPath, Foundation.NSString dstPath) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool fileManagerShouldProceedAfterErrorMovingItemAtURLToURL(Foundation.NSFileManager fileManager, Foundation.NSError error, Foundation.NSURL srcURL, Foundation.NSURL dstURL) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool fileManagerShouldLinkItemAtPathToPath(Foundation.NSFileManager fileManager, Foundation.NSString srcPath, Foundation.NSString dstPath) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool fileManagerShouldLinkItemAtURLToURL(Foundation.NSFileManager fileManager, Foundation.NSURL srcURL, Foundation.NSURL dstURL) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool fileManagerShouldProceedAfterErrorLinkingItemAtPathToPath(Foundation.NSFileManager fileManager, Foundation.NSError error, Foundation.NSString srcPath, Foundation.NSString dstPath) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool fileManagerShouldProceedAfterErrorLinkingItemAtURLToURL(Foundation.NSFileManager fileManager, Foundation.NSError error, Foundation.NSURL srcURL, Foundation.NSURL dstURL) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool fileManagerShouldRemoveItemAtPath(Foundation.NSFileManager fileManager, Foundation.NSString path) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool fileManagerShouldRemoveItemAtURL(Foundation.NSFileManager fileManager, Foundation.NSURL URL) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool fileManagerShouldProceedAfterErrorRemovingItemAtPath(Foundation.NSFileManager fileManager, Foundation.NSError error, Foundation.NSString path) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool fileManagerShouldProceedAfterErrorRemovingItemAtURL(Foundation.NSFileManager fileManager, Foundation.NSError error, Foundation.NSURL URL) => throw new NotImplementedException();
+    }
+    
+    public interface INSFileManagerDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSFileManagerDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSFileProviderService.ObjCInterface<TInstanceType>
     {
         public void getFileProviderConnectionWithCompletionHandler(nint completionHandler) => throw new NotImplementedException();
         
         public Foundation.NSFileProviderServiceName name() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSFileProviderService(nint Handle) : Foundation.NSFileProviderService.ObjCInterface<NSFileProviderService>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSFileProviderServiceName(nint Handle) : ObjCRuntime.IObjCObject
@@ -360,7 +376,7 @@ public static unsafe partial class Foundation
         public static implicit operator NSFileProviderServiceName (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSFileManager
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSFileManager.ObjCInterface<TInstanceType>
     {
         public Foundation.NSURL homeDirectoryForUser(Foundation.NSString userName) => throw new NotImplementedException();
         
@@ -369,7 +385,7 @@ public static unsafe partial class Foundation
         public Foundation.NSURL temporaryDirectory() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool fileManagerShouldProceedAfterError(Foundation.NSFileManager fm, Foundation.NSDictionary errorInfo) => throw new NotImplementedException();
@@ -377,7 +393,7 @@ public static unsafe partial class Foundation
         public void fileManagerWillProcessPath(Foundation.NSFileManager fm, Foundation.NSString path) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDictionary<KeyType, ObjectType>
+    extension<KeyType, ObjectType>(Foundation.NSDictionary<KeyType, ObjectType> @this) where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public ulong fileSize() => throw new NotImplementedException();
         

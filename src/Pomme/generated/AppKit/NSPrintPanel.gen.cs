@@ -59,13 +59,13 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSPrintPanelResult NSPrintPanelResultPrinted = NSPrintPanelResult.NSPrintPanelResultPrinted;
     
-    public readonly partial record struct NSPrintPanel(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPrintPanel.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSPrintPanel printPanel() => throw new NotImplementedException();
         
-        public void addAccessoryController(AppKit.INSPrintPanelAccessorizing.ObjCObject accessoryController) => throw new NotImplementedException();
+        public void addAccessoryController(AppKit.ObjCObject_NSPrintPanelAccessorizing accessoryController) => throw new NotImplementedException();
         
-        public void removeAccessoryController(AppKit.INSPrintPanelAccessorizing.ObjCObject accessoryController) => throw new NotImplementedException();
+        public void removeAccessoryController(AppKit.ObjCObject_NSPrintPanelAccessorizing accessoryController) => throw new NotImplementedException();
         
         public void setDefaultButtonTitle(Foundation.NSString defaultButtonTitle) => throw new NotImplementedException();
         
@@ -96,16 +96,25 @@ public static unsafe partial class AppKit
         public AppKit.NSPrintInfo printInfo() => throw new NotImplementedException();
     }
     
-    public interface INSPrintPanelAccessorizing : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct NSPrintPanel(nint Handle) : AppKit.NSPrintPanel.ObjCInterface<NSPrintPanel>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        Foundation.NSArray<Foundation.NSDictionary<Foundation.NSString, Foundation.NSString>> localizedSummaryItems();
-        
-        Foundation.NSSet<Foundation.NSString> keyPathsForValuesAffectingPreview();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSPrintPanel
+    public readonly partial record struct ObjCObject_NSPrintPanelAccessorizing(nint Handle) : ObjCRuntime.IObjCObject, INSPrintPanelAccessorizing<ObjCObject_NSPrintPanelAccessorizing>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSPrintPanelAccessorizing<TInstanceType>
+    {
+        public Foundation.NSArray<Foundation.NSDictionary<Foundation.NSString, Foundation.NSString>> localizedSummaryItems() => throw new NotImplementedException();
+        
+        public Foundation.NSSet<Foundation.NSString> keyPathsForValuesAffectingPreview() => throw new NotImplementedException();
+    }
+    
+    public interface INSPrintPanelAccessorizing<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSPrintPanelAccessorizing<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPrintPanel.ObjCInterface<TInstanceType>
     {
         public void setAccessoryView(AppKit.NSView accessoryView) => throw new NotImplementedException();
         

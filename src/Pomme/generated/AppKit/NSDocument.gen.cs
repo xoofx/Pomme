@@ -74,18 +74,18 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSSaveOperationType NSAutosaveOperation = NSSaveOperationType.NSAutosaveOperation;
     
-    public readonly partial record struct NSDocument(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSEditorRegistration, Foundation.INSFilePresenter, AppKit.INSMenuItemValidation, AppKit.INSUserInterfaceValidations
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSDocument.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSDocument init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public AppKit.NSDocument initWithTypeError(Foundation.NSString typeName, Foundation.NSError* outError) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTypeError(Foundation.NSString typeName, Foundation.NSError* outError) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static bool canConcurrentlyReadDocumentsOfType(Foundation.NSString typeName) => throw new NotImplementedException();
         
-        public AppKit.NSDocument initWithContentsOfURLOfTypeError(Foundation.NSURL url, Foundation.NSString typeName, Foundation.NSError* outError) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfURLOfTypeError(Foundation.NSURL url, Foundation.NSString typeName, Foundation.NSError* outError) => throw new NotImplementedException();
         
-        public AppKit.NSDocument initForURLWithContentsOfURLOfTypeError(Foundation.NSURL urlOrNil, Foundation.NSURL contentsURL, Foundation.NSString typeName, Foundation.NSError* outError) => throw new NotImplementedException();
+        public Darwin.instancetype initForURLWithContentsOfURLOfTypeError(Foundation.NSURL urlOrNil, Foundation.NSURL contentsURL, Foundation.NSString typeName, Foundation.NSError* outError) => throw new NotImplementedException();
         
         public void performActivityWithSynchronousWaitingUsingBlock([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool waitSynchronously, nint block) => throw new NotImplementedException();
         
@@ -260,7 +260,7 @@ public static unsafe partial class AppKit
         public Foundation.NSString fileNameExtensionForTypeSaveOperation(Foundation.NSString typeName, AppKit.NSSaveOperationType saveOperation) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        public bool validateUserInterfaceItem(AppKit.INSValidatedUserInterfaceItem.ObjCObject item) => throw new NotImplementedException();
+        public bool validateUserInterfaceItem(AppKit.ObjCObject_NSValidatedUserInterfaceItem item) => throw new NotImplementedException();
         
         public void relinquishPresentedItemToReader(nint reader) => throw new NotImplementedException();
         
@@ -351,9 +351,9 @@ public static unsafe partial class AppKit
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool allowsDocumentSharing() => throw new NotImplementedException();
         
-        public Foundation.NSArray<AppKit.INSPreviewRepresentableActivityItem.ObjCObject> previewRepresentableActivityItems() => throw new NotImplementedException();
+        public Foundation.NSArray<AppKit.ObjCObject_NSPreviewRepresentableActivityItem> previewRepresentableActivityItems() => throw new NotImplementedException();
         
-        public void setPreviewRepresentableActivityItems(Foundation.NSArray<AppKit.INSPreviewRepresentableActivityItem.ObjCObject> previewRepresentableActivityItems) => throw new NotImplementedException();
+        public void setPreviewRepresentableActivityItems(Foundation.NSArray<AppKit.ObjCObject_NSPreviewRepresentableActivityItem> previewRepresentableActivityItems) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isDocumentEdited() => throw new NotImplementedException();
@@ -390,7 +390,14 @@ public static unsafe partial class AppKit
         public Foundation.NSSet<Foundation.NSString> observedPresentedItemUbiquityAttributes() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDocument
+    public readonly partial record struct NSDocument(nint Handle) : AppKit.NSDocument.ObjCInterface<NSDocument>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, AppKit.INSEditorRegistration<TInstanceType>, Foundation.INSFilePresenter<TInstanceType>, AppKit.INSMenuItemValidation<TInstanceType>, AppKit.INSUserInterfaceValidations<TInstanceType>, AppKit.INSUserActivityRestoring<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSDocument.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool saveToURLOfTypeForSaveOperationError(Foundation.NSURL url, Foundation.NSString typeName, AppKit.NSSaveOperationType saveOperation, Foundation.NSError* outError) => throw new NotImplementedException();

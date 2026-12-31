@@ -12,24 +12,26 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSUserInterfaceItemSearching : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSUserInterfaceItemSearching(nint Handle) : ObjCRuntime.IObjCObject, INSUserInterfaceItemSearching<ObjCObject_NSUserInterfaceItemSearching>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSUserInterfaceItemSearching<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void searchForItemsWithSearchStringResultLimitMatchedItemHandler(Foundation.NSString searchString, long resultLimit, nint handleMatchedItems) => throw new NotImplementedException();
         
-        void searchForItemsWithSearchStringResultLimitMatchedItemHandler(Foundation.NSString searchString, long resultLimit, nint handleMatchedItems);
+        public Foundation.NSArray<Foundation.NSString> localizedTitlesForItem(ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
         
-        Foundation.NSArray<Foundation.NSString> localizedTitlesForItem(ObjCRuntime.ObjCObject item);
+        public void performActionForItem(ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
         
-        void performActionForItem(ObjCRuntime.ObjCObject item);
-        
-        void showAllHelpTopicsForSearchString(Foundation.NSString searchString);
+        public void showAllHelpTopicsForSearchString(Foundation.NSString searchString) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSApplication
+    public interface INSUserInterfaceItemSearching<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSUserInterfaceItemSearching<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
-        public void registerUserInterfaceItemSearchHandler(AppKit.INSUserInterfaceItemSearching.ObjCObject handler) => throw new NotImplementedException();
+        public void registerUserInterfaceItemSearchHandler(AppKit.ObjCObject_NSUserInterfaceItemSearching handler) => throw new NotImplementedException();
         
-        public void unregisterUserInterfaceItemSearchHandler(AppKit.INSUserInterfaceItemSearching.ObjCObject handler) => throw new NotImplementedException();
+        public void unregisterUserInterfaceItemSearchHandler(AppKit.ObjCObject_NSUserInterfaceItemSearching handler) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool searchStringInUserInterfaceItemStringSearchRangeFoundRange(Foundation.NSString searchString, Foundation.NSString stringToSearch, Foundation.NSRange searchRange, Foundation.NSRange* foundRange) => throw new NotImplementedException();

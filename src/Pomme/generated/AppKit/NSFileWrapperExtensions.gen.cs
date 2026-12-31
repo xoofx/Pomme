@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSFileWrapper
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSFileWrapper.ObjCInterface<TInstanceType>
     {
         public AppKit.NSImage icon() => throw new NotImplementedException();
         

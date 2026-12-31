@@ -12,18 +12,25 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSCIImageRep(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCIImageRep.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSCIImageRep imageRepWithCIImage(CoreImage.CIImage image) => throw new NotImplementedException();
+        public static Darwin.instancetype imageRepWithCIImage(CoreImage.CIImage image) => throw new NotImplementedException();
         
-        public AppKit.NSCIImageRep initWithCIImage(CoreImage.CIImage image) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCIImage(CoreImage.CIImage image) => throw new NotImplementedException();
         
         public CoreImage.CIImage CIImage() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct CIImage
+    public readonly partial record struct NSCIImageRep(nint Handle) : AppKit.NSCIImageRep.ObjCInterface<NSCIImageRep>
     {
-        public AppKit.CIImage initWithBitmapImageRep(AppKit.NSBitmapImageRep bitmapImageRep) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSImageRep.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreImage.CIImage.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithBitmapImageRep(AppKit.NSBitmapImageRep bitmapImageRep) => throw new NotImplementedException();
         
         public void drawInRectFromRectOperationFraction(Foundation.NSRect rect, Foundation.NSRect fromRect, AppKit.NSCompositingOperation op, double delta) => throw new NotImplementedException();
         

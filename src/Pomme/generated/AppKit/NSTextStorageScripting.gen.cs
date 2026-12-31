@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTextStorage
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextStorage.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray<AppKit.NSTextStorage> attributeRuns() => throw new NotImplementedException();
         

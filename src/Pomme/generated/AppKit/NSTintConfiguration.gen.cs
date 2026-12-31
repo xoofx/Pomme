@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTintConfiguration(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTintConfiguration.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSTintConfiguration tintConfigurationWithPreferredColor(AppKit.NSColor color) => throw new NotImplementedException();
+        public static Darwin.instancetype tintConfigurationWithPreferredColor(AppKit.NSColor color) => throw new NotImplementedException();
         
-        public static AppKit.NSTintConfiguration tintConfigurationWithFixedColor(AppKit.NSColor color) => throw new NotImplementedException();
+        public static Darwin.instancetype tintConfigurationWithFixedColor(AppKit.NSColor color) => throw new NotImplementedException();
         
         public static AppKit.NSTintConfiguration defaultTintConfiguration() => throw new NotImplementedException();
         
@@ -28,5 +28,12 @@ public static unsafe partial class AppKit
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool adaptsToUserAccentColor() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTintConfiguration(nint Handle) : AppKit.NSTintConfiguration.ObjCInterface<NSTintConfiguration>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

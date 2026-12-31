@@ -40,7 +40,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSStringDrawingOptions NSStringDrawingOneShot = NSStringDrawingOptions.NSStringDrawingOneShot;
     
-    public readonly partial record struct NSStringDrawingContext(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSStringDrawingContext.ObjCInterface<TInstanceType>
     {
         public double minimumScaleFactor() => throw new NotImplementedException();
         
@@ -51,7 +51,14 @@ public static unsafe partial class AppKit
         public CoreFoundation.CGRect totalBounds() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSString
+    public readonly partial record struct NSStringDrawingContext(nint Handle) : AppKit.NSStringDrawingContext.ObjCInterface<NSStringDrawingContext>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSString.ObjCInterface<TInstanceType>
     {
         public CoreFoundation.CGSize sizeWithAttributes(Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attrs) => throw new NotImplementedException();
         
@@ -60,7 +67,7 @@ public static unsafe partial class AppKit
         public void drawInRectWithAttributes(CoreFoundation.CGRect rect, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attrs) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSAttributedString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAttributedString.ObjCInterface<TInstanceType>
     {
         public CoreFoundation.CGSize size() => throw new NotImplementedException();
         
@@ -69,28 +76,28 @@ public static unsafe partial class AppKit
         public void drawInRect(CoreFoundation.CGRect rect) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSString.ObjCInterface<TInstanceType>
     {
         public void drawWithRectOptionsAttributesContext(CoreFoundation.CGRect rect, AppKit.NSStringDrawingOptions options, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attributes, AppKit.NSStringDrawingContext context) => throw new NotImplementedException();
         
         public CoreFoundation.CGRect boundingRectWithSizeOptionsAttributesContext(CoreFoundation.CGSize size, AppKit.NSStringDrawingOptions options, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attributes, AppKit.NSStringDrawingContext context) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSAttributedString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAttributedString.ObjCInterface<TInstanceType>
     {
         public void drawWithRectOptionsContext(CoreFoundation.CGRect rect, AppKit.NSStringDrawingOptions options, AppKit.NSStringDrawingContext context) => throw new NotImplementedException();
         
         public CoreFoundation.CGRect boundingRectWithSizeOptionsContext(CoreFoundation.CGSize size, AppKit.NSStringDrawingOptions options, AppKit.NSStringDrawingContext context) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSString.ObjCInterface<TInstanceType>
     {
         public void drawWithRectOptionsAttributes(Foundation.NSRect rect, AppKit.NSStringDrawingOptions options, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attributes) => throw new NotImplementedException();
         
         public Foundation.NSRect boundingRectWithSizeOptionsAttributes(Foundation.NSSize size, AppKit.NSStringDrawingOptions options, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attributes) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSAttributedString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAttributedString.ObjCInterface<TInstanceType>
     {
         public void drawWithRectOptions(Foundation.NSRect rect, AppKit.NSStringDrawingOptions options) => throw new NotImplementedException();
         

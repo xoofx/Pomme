@@ -12,11 +12,35 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSScrubberLayout(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScrubberLayoutAttributes.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSScrubberLayout init() => throw new NotImplementedException();
+        public static Darwin.instancetype layoutAttributesForItemAtIndex(long index) => throw new NotImplementedException();
         
-        public AppKit.NSScrubberLayout initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public long itemIndex() => throw new NotImplementedException();
+        
+        public void setItemIndex(long itemIndex) => throw new NotImplementedException();
+        
+        public Foundation.NSRect frame() => throw new NotImplementedException();
+        
+        public void setFrame(Foundation.NSRect frame) => throw new NotImplementedException();
+        
+        public double alpha() => throw new NotImplementedException();
+        
+        public void setAlpha(double alpha) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSScrubberLayoutAttributes(nint Handle) : AppKit.NSScrubberLayoutAttributes.ObjCInterface<NSScrubberLayoutAttributes>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScrubberLayout.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void invalidateLayout() => throw new NotImplementedException();
         
@@ -47,31 +71,23 @@ public static unsafe partial class AppKit
         public bool automaticallyMirrorsInRightToLeftLayout() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSScrubberLayoutAttributes(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    public readonly partial record struct NSScrubberLayout(nint Handle) : AppKit.NSScrubberLayout.ObjCInterface<NSScrubberLayout>
     {
-        public static AppKit.NSScrubberLayoutAttributes layoutAttributesForItemAtIndex(long index) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public long itemIndex() => throw new NotImplementedException();
-        
-        public void setItemIndex(long itemIndex) => throw new NotImplementedException();
-        
-        public Foundation.NSRect frame() => throw new NotImplementedException();
-        
-        public void setFrame(Foundation.NSRect frame) => throw new NotImplementedException();
-        
-        public double alpha() => throw new NotImplementedException();
-        
-        public void setAlpha(double alpha) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public interface INSScrubberFlowLayoutDelegate : AppKit.INSScrubberDelegate
+    public readonly partial record struct ObjCObject_NSScrubberFlowLayoutDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSScrubberFlowLayoutDelegate<ObjCObject_NSScrubberFlowLayoutDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSScrubberFlowLayoutDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        Foundation.NSSize scrubberLayoutSizeForItemAtIndex(AppKit.NSScrubber scrubber, AppKit.NSScrubberFlowLayout layout, long itemIndex);
+        public Foundation.NSSize scrubberLayoutSizeForItemAtIndex(AppKit.NSScrubber scrubber, AppKit.NSScrubberFlowLayout layout, long itemIndex) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSScrubberFlowLayout(nint Handle) : ObjCRuntime.IObjCObject
+    public interface INSScrubberFlowLayoutDelegate<out TInstanceType> : AppKit.INSScrubberDelegate<TInstanceType> where TInstanceType : INSScrubberFlowLayoutDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScrubberFlowLayout.ObjCInterface<TInstanceType>
     {
         public void invalidateLayoutForItemsAtIndexes(Foundation.NSIndexSet invalidItemIndexes) => throw new NotImplementedException();
         
@@ -84,14 +100,28 @@ public static unsafe partial class AppKit
         public void setItemSize(Foundation.NSSize itemSize) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSScrubberProportionalLayout(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSScrubberFlowLayout(nint Handle) : AppKit.NSScrubberFlowLayout.ObjCInterface<NSScrubberFlowLayout>
     {
-        public AppKit.NSScrubberProportionalLayout initWithNumberOfVisibleItems(long numberOfVisibleItems) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public AppKit.NSScrubberProportionalLayout initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSScrubberLayout.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScrubberProportionalLayout.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithNumberOfVisibleItems(long numberOfVisibleItems) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public long numberOfVisibleItems() => throw new NotImplementedException();
         
         public void setNumberOfVisibleItems(long numberOfVisibleItems) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSScrubberProportionalLayout(nint Handle) : AppKit.NSScrubberProportionalLayout.ObjCInterface<NSScrubberProportionalLayout>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSScrubberLayout.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

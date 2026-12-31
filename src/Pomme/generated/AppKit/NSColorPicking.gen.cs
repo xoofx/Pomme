@@ -12,42 +12,46 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSColorPickingDefault : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_NSColorPickingDefault(nint Handle) : ObjCRuntime.IObjCObject, INSColorPickingDefault<ObjCObject_NSColorPickingDefault>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSColorPickingDefault<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public Darwin.instancetype initWithPickerMaskColorPanel(ulong mask, AppKit.NSColorPanel owningColorPanel) => throw new NotImplementedException();
         
-        Darwin.instancetype initWithPickerMaskColorPanel(ulong mask, AppKit.NSColorPanel owningColorPanel);
+        public AppKit.NSImage provideNewButtonImage() => throw new NotImplementedException();
         
-        AppKit.NSImage provideNewButtonImage();
+        public void insertNewButtonImageIn(AppKit.NSImage newButtonImage, AppKit.NSButtonCell buttonCell) => throw new NotImplementedException();
         
-        void insertNewButtonImageIn(AppKit.NSImage newButtonImage, AppKit.NSButtonCell buttonCell);
+        public void viewSizeChanged(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         
-        void viewSizeChanged(ObjCRuntime.ObjCObject sender);
+        public void alphaControlAddedOrRemoved(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         
-        void alphaControlAddedOrRemoved(ObjCRuntime.ObjCObject sender);
+        public void attachColorList(AppKit.NSColorList colorList) => throw new NotImplementedException();
         
-        void attachColorList(AppKit.NSColorList colorList);
+        public void detachColorList(AppKit.NSColorList colorList) => throw new NotImplementedException();
         
-        void detachColorList(AppKit.NSColorList colorList);
+        public void setMode(AppKit.NSColorPanelMode mode) => throw new NotImplementedException();
         
-        void setMode(AppKit.NSColorPanelMode mode);
+        public Foundation.NSString buttonToolTip() => throw new NotImplementedException();
         
-        Foundation.NSString buttonToolTip();
-        
-        Foundation.NSSize minContentSize();
+        public Foundation.NSSize minContentSize() => throw new NotImplementedException();
     }
     
-    public interface INSColorPickingCustom : AppKit.INSColorPickingDefault
+    public interface INSColorPickingDefault<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSColorPickingDefault<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSColorPickingCustom(nint Handle) : ObjCRuntime.IObjCObject, INSColorPickingCustom<ObjCObject_NSColorPickingCustom>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSColorPickingCustom<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool supportsMode(AppKit.NSColorPanelMode mode);
+        public bool supportsMode(AppKit.NSColorPanelMode mode) => throw new NotImplementedException();
         
-        AppKit.NSColorPanelMode currentMode();
+        public AppKit.NSColorPanelMode currentMode() => throw new NotImplementedException();
         
-        AppKit.NSView provideNewView([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool initialRequest);
+        public AppKit.NSView provideNewView([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool initialRequest) => throw new NotImplementedException();
         
-        void setColor(AppKit.NSColor newColor);
+        public void setColor(AppKit.NSColor newColor) => throw new NotImplementedException();
     }
+    
+    public interface INSColorPickingCustom<out TInstanceType> : AppKit.INSColorPickingDefault<TInstanceType> where TInstanceType : INSColorPickingCustom<TInstanceType>;
 }

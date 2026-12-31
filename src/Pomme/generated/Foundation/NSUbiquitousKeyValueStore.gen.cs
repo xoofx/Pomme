@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSUbiquitousKeyValueStore(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUbiquitousKeyValueStore.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject objectForKey(Foundation.NSString aKey) => throw new NotImplementedException();
         
@@ -55,6 +55,13 @@ public static unsafe partial class Foundation
         public static Foundation.NSUbiquitousKeyValueStore defaultStore() => throw new NotImplementedException();
         
         public Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> dictionaryRepresentation() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSUbiquitousKeyValueStore(nint Handle) : Foundation.NSUbiquitousKeyValueStore.ObjCInterface<NSUbiquitousKeyValueStore>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public static Foundation.NSNotificationName NSUbiquitousKeyValueStoreDidChangeExternallyNotification => throw new NotImplementedException();

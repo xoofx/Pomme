@@ -46,20 +46,22 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSAnimationBlockingMode NSAnimationNonblockingThreaded = NSAnimationBlockingMode.NSAnimationNonblockingThreaded;
     
-    public interface INSAnimatablePropertyContainer : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_NSAnimatablePropertyContainer(nint Handle) : ObjCRuntime.IObjCObject, INSAnimatablePropertyContainer<ObjCObject_NSAnimatablePropertyContainer>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAnimatablePropertyContainer<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public Darwin.instancetype animator() => throw new NotImplementedException();
         
-        Darwin.instancetype animator();
+        public ObjCRuntime.ObjCObject animationForKey(AppKit.NSAnimatablePropertyKey key) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject animationForKey(AppKit.NSAnimatablePropertyKey key);
+        public static ObjCRuntime.ObjCObject defaultAnimationForKey(AppKit.NSAnimatablePropertyKey key) => throw new NotImplementedException();
         
-        static ObjCRuntime.ObjCObject defaultAnimationForKey(AppKit.NSAnimatablePropertyKey key);
+        public Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> animations() => throw new NotImplementedException();
         
-        Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> animations();
-        
-        void setAnimations(Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> animations);
+        public void setAnimations(Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> animations) => throw new NotImplementedException();
     }
+    
+    public interface INSAnimatablePropertyContainer<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSAnimatablePropertyContainer<TInstanceType>;
     
     public readonly partial record struct NSAnimatablePropertyKey(nint Handle) : ObjCRuntime.IObjCObject
     {
@@ -68,27 +70,29 @@ public static unsafe partial class AppKit
         public static implicit operator NSAnimatablePropertyKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public interface INSAnimationDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSAnimationDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSAnimationDelegate<ObjCObject_NSAnimationDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAnimationDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool animationShouldStart(AppKit.NSAnimation animation);
+        public bool animationShouldStart(AppKit.NSAnimation animation) => throw new NotImplementedException();
         
-        void animationDidStop(AppKit.NSAnimation animation);
+        public void animationDidStop(AppKit.NSAnimation animation) => throw new NotImplementedException();
         
-        void animationDidEnd(AppKit.NSAnimation animation);
+        public void animationDidEnd(AppKit.NSAnimation animation) => throw new NotImplementedException();
         
-        float animationValueForProgress(AppKit.NSAnimation animation, AppKit.NSAnimationProgress progress);
+        public float animationValueForProgress(AppKit.NSAnimation animation, AppKit.NSAnimationProgress progress) => throw new NotImplementedException();
         
-        void animationDidReachProgressMark(AppKit.NSAnimation animation, AppKit.NSAnimationProgress progress);
+        public void animationDidReachProgressMark(AppKit.NSAnimation animation, AppKit.NSAnimationProgress progress) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSAnimation(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSCoding
+    public interface INSAnimationDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSAnimationDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSAnimation.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSAnimation initWithDurationAnimationCurve(Foundation.NSTimeInterval duration, AppKit.NSAnimationCurve animationCurve) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDurationAnimationCurve(Foundation.NSTimeInterval duration, AppKit.NSAnimationCurve animationCurve) => throw new NotImplementedException();
         
-        public AppKit.NSAnimation initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void startAnimation() => throw new NotImplementedException();
         
@@ -131,15 +135,22 @@ public static unsafe partial class AppKit
         
         public float currentValue() => throw new NotImplementedException();
         
-        public AppKit.INSAnimationDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSAnimationDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSAnimationDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSAnimationDelegate @delegate) => throw new NotImplementedException();
         
         public Foundation.NSArray<Foundation.NSNumber> progressMarks() => throw new NotImplementedException();
         
         public void setProgressMarks(Foundation.NSArray<Foundation.NSNumber> progressMarks) => throw new NotImplementedException();
         
         public Foundation.NSArray<Foundation.NSRunLoopMode> runLoopModesForAnimating() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSAnimation(nint Handle) : AppKit.NSAnimation.ObjCInterface<NSAnimation>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public partial record struct NSAnimationProgress(float Value)
@@ -149,13 +160,20 @@ public static unsafe partial class AppKit
         public static implicit operator NSAnimationProgress (float from) => new (from);
     }
     
-    public readonly partial record struct NSViewAnimation(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSViewAnimation.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSViewAnimation initWithViewAnimations(Foundation.NSArray<Foundation.NSDictionary<AppKit.NSViewAnimationKey, ObjCRuntime.ObjCObject>> viewAnimations) => throw new NotImplementedException();
+        public Darwin.instancetype initWithViewAnimations(Foundation.NSArray<Foundation.NSDictionary<AppKit.NSViewAnimationKey, ObjCRuntime.ObjCObject>> viewAnimations) => throw new NotImplementedException();
         
         public Foundation.NSArray<Foundation.NSDictionary<AppKit.NSViewAnimationKey, ObjCRuntime.ObjCObject>> viewAnimations() => throw new NotImplementedException();
         
         public void setViewAnimations(Foundation.NSArray<Foundation.NSDictionary<AppKit.NSViewAnimationKey, ObjCRuntime.ObjCObject>> viewAnimations) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSViewAnimation(nint Handle) : AppKit.NSViewAnimation.ObjCInterface<NSViewAnimation>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSAnimation.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSViewAnimationKey(nint Handle) : ObjCRuntime.IObjCObject

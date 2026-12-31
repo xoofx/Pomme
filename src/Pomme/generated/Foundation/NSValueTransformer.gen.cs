@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSValueTransformer(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSValueTransformer.ObjCInterface<TInstanceType>
     {
         public static void setValueTransformerForName(Foundation.NSValueTransformer transformer, Foundation.NSValueTransformerName name) => throw new NotImplementedException();
         
@@ -30,6 +30,13 @@ public static unsafe partial class Foundation
         public ObjCRuntime.ObjCObject reverseTransformedValue(ObjCRuntime.ObjCObject value) => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSValueTransformer(nint Handle) : Foundation.NSValueTransformer.ObjCInterface<NSValueTransformer>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public readonly partial record struct NSValueTransformerName(nint Handle) : ObjCRuntime.IObjCObject
     {
         public static implicit operator Foundation.NSString (NSValueTransformerName from) => new(from.Handle);
@@ -37,9 +44,16 @@ public static unsafe partial class Foundation
         public static implicit operator NSValueTransformerName (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSSecureUnarchiveFromDataTransformer(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSSecureUnarchiveFromDataTransformer.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSArray<ObjCRuntime.ObjCClass> allowedTopLevelClasses() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSecureUnarchiveFromDataTransformer(nint Handle) : Foundation.NSSecureUnarchiveFromDataTransformer.ObjCInterface<NSSecureUnarchiveFromDataTransformer>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSValueTransformer.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public static Foundation.NSValueTransformerName NSNegateBooleanTransformerName => throw new NotImplementedException();

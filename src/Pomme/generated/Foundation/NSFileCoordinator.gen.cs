@@ -56,22 +56,29 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSFileCoordinatorWritingOptions NSFileCoordinatorWritingContentIndependentMetadataOnly = NSFileCoordinatorWritingOptions.NSFileCoordinatorWritingContentIndependentMetadataOnly;
     
-    public readonly partial record struct NSFileAccessIntent(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSFileAccessIntent.ObjCInterface<TInstanceType>
     {
-        public static Foundation.NSFileAccessIntent readingIntentWithURLOptions(Foundation.NSURL url, Foundation.NSFileCoordinatorReadingOptions options) => throw new NotImplementedException();
+        public static Darwin.instancetype readingIntentWithURLOptions(Foundation.NSURL url, Foundation.NSFileCoordinatorReadingOptions options) => throw new NotImplementedException();
         
-        public static Foundation.NSFileAccessIntent writingIntentWithURLOptions(Foundation.NSURL url, Foundation.NSFileCoordinatorWritingOptions options) => throw new NotImplementedException();
+        public static Darwin.instancetype writingIntentWithURLOptions(Foundation.NSURL url, Foundation.NSFileCoordinatorWritingOptions options) => throw new NotImplementedException();
         
         public Foundation.NSURL URL() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSFileCoordinator(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSFileAccessIntent(nint Handle) : Foundation.NSFileAccessIntent.ObjCInterface<NSFileAccessIntent>
     {
-        public static void addFilePresenter(Foundation.INSFilePresenter.ObjCObject filePresenter) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static void removeFilePresenter(Foundation.INSFilePresenter.ObjCObject filePresenter) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSFileCoordinator.ObjCInterface<TInstanceType>
+    {
+        public static void addFilePresenter(Foundation.ObjCObject_NSFilePresenter filePresenter) => throw new NotImplementedException();
         
-        public Foundation.NSFileCoordinator initWithFilePresenter(Foundation.INSFilePresenter.ObjCObject filePresenterOrNil) => throw new NotImplementedException();
+        public static void removeFilePresenter(Foundation.ObjCObject_NSFilePresenter filePresenter) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithFilePresenter(Foundation.ObjCObject_NSFilePresenter filePresenterOrNil) => throw new NotImplementedException();
         
         public void coordinateAccessWithIntentsQueueByAccessor(Foundation.NSArray<Foundation.NSFileAccessIntent> intents, Foundation.NSOperationQueue queue, nint accessor) => throw new NotImplementedException();
         
@@ -93,10 +100,17 @@ public static unsafe partial class Foundation
         
         public void cancel() => throw new NotImplementedException();
         
-        public static Foundation.NSArray<Foundation.INSFilePresenter.ObjCObject> filePresenters() => throw new NotImplementedException();
+        public static Foundation.NSArray<Foundation.ObjCObject_NSFilePresenter> filePresenters() => throw new NotImplementedException();
         
         public Foundation.NSString purposeIdentifier() => throw new NotImplementedException();
         
         public void setPurposeIdentifier(Foundation.NSString purposeIdentifier) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSFileCoordinator(nint Handle) : Foundation.NSFileCoordinator.ObjCInterface<NSFileCoordinator>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

@@ -12,16 +12,18 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public interface INSLocking : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_NSLocking(nint Handle) : ObjCRuntime.IObjCObject, INSLocking<ObjCObject_NSLocking>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSLocking<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void @lock() => throw new NotImplementedException();
         
-        void @lock();
-        
-        void unlock();
+        public void unlock() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSLock(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSLocking
+    public interface INSLocking<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSLocking<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSLock.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool tryLock() => throw new NotImplementedException();
@@ -34,9 +36,16 @@ public static unsafe partial class Foundation
         public void setName(Foundation.NSString name) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSConditionLock(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSLocking
+    public readonly partial record struct NSLock(nint Handle) : Foundation.NSLock.ObjCInterface<NSLock>
     {
-        public Foundation.NSConditionLock initWithCondition(long condition) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSLocking<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSConditionLock.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithCondition(long condition) => throw new NotImplementedException();
         
         public void lockWhenCondition(long condition) => throw new NotImplementedException();
         
@@ -61,7 +70,14 @@ public static unsafe partial class Foundation
         public void setName(Foundation.NSString name) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSRecursiveLock(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSLocking
+    public readonly partial record struct NSConditionLock(nint Handle) : Foundation.NSConditionLock.ObjCInterface<NSConditionLock>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSLocking<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSRecursiveLock.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool tryLock() => throw new NotImplementedException();
@@ -74,7 +90,14 @@ public static unsafe partial class Foundation
         public void setName(Foundation.NSString name) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCondition(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSLocking
+    public readonly partial record struct NSRecursiveLock(nint Handle) : Foundation.NSRecursiveLock.ObjCInterface<NSRecursiveLock>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSLocking<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSCondition.ObjCInterface<TInstanceType>
     {
         public void wait() => throw new NotImplementedException();
         
@@ -88,5 +111,12 @@ public static unsafe partial class Foundation
         public Foundation.NSString name() => throw new NotImplementedException();
         
         public void setName(Foundation.NSString name) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSCondition(nint Handle) : Foundation.NSCondition.ObjCInterface<NSCondition>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSLocking<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

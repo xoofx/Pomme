@@ -12,218 +12,332 @@ namespace Pomme;
 
 public static unsafe partial class Symbols
 {
-    public readonly partial record struct NSSymbolEffectOptionsRepeatBehavior(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Symbols.NSSymbolEffectOptionsRepeatBehavior.ObjCInterface<TInstanceType>
     {
-        public static Symbols.NSSymbolEffectOptionsRepeatBehavior @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
-        public Symbols.NSSymbolEffectOptionsRepeatBehavior init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public static Symbols.NSSymbolEffectOptionsRepeatBehavior behaviorPeriodic() => throw new NotImplementedException();
+        public static Darwin.instancetype behaviorPeriodic() => throw new NotImplementedException();
         
-        public static Symbols.NSSymbolEffectOptionsRepeatBehavior behaviorPeriodicWithCount(long count) => throw new NotImplementedException();
+        public static Darwin.instancetype behaviorPeriodicWithCount(long count) => throw new NotImplementedException();
         
-        public static Symbols.NSSymbolEffectOptionsRepeatBehavior behaviorPeriodicWithDelay(double delay) => throw new NotImplementedException();
+        public static Darwin.instancetype behaviorPeriodicWithDelay(double delay) => throw new NotImplementedException();
         
-        public static Symbols.NSSymbolEffectOptionsRepeatBehavior behaviorPeriodicWithCountDelay(long count, double delay) => throw new NotImplementedException();
+        public static Darwin.instancetype behaviorPeriodicWithCountDelay(long count, double delay) => throw new NotImplementedException();
         
-        public static Symbols.NSSymbolEffectOptionsRepeatBehavior behaviorContinuous() => throw new NotImplementedException();
+        public static Darwin.instancetype behaviorContinuous() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSymbolEffectOptions(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    public readonly partial record struct NSSymbolEffectOptionsRepeatBehavior(nint Handle) : Symbols.NSSymbolEffectOptionsRepeatBehavior.ObjCInterface<NSSymbolEffectOptionsRepeatBehavior>
     {
-        public static Symbols.NSSymbolEffectOptions @new() => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Symbols.NSSymbolEffectOptions init() => throw new NotImplementedException();
-        
-        public static Symbols.NSSymbolEffectOptions options() => throw new NotImplementedException();
-        
-        public static Symbols.NSSymbolEffectOptions optionsWithRepeatingStatic() => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolEffectOptions optionsWithRepeating() => throw new NotImplementedException();
-        
-        public static Symbols.NSSymbolEffectOptions optionsWithNonRepeatingStatic() => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolEffectOptions optionsWithNonRepeating() => throw new NotImplementedException();
-        
-        public static Symbols.NSSymbolEffectOptions optionsWithRepeatCountStatic(long count) => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolEffectOptions optionsWithRepeatCount(long count) => throw new NotImplementedException();
-        
-        public static Symbols.NSSymbolEffectOptions optionsWithSpeedStatic(double speed) => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolEffectOptions optionsWithSpeed(double speed) => throw new NotImplementedException();
-        
-        public static Symbols.NSSymbolEffectOptions optionsWithRepeatBehaviorStatic(Symbols.NSSymbolEffectOptionsRepeatBehavior behavior) => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolEffectOptions optionsWithRepeatBehavior(Symbols.NSSymbolEffectOptionsRepeatBehavior behavior) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSSymbolEffect(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Symbols.NSSymbolEffectOptions.ObjCInterface<TInstanceType>
     {
-        public static Symbols.NSSymbolEffect @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
-        public Symbols.NSSymbolEffect init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype options() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype optionsWithRepeatingStatic() => throw new NotImplementedException();
+        
+        public Darwin.instancetype optionsWithRepeating() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype optionsWithNonRepeatingStatic() => throw new NotImplementedException();
+        
+        public Darwin.instancetype optionsWithNonRepeating() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype optionsWithRepeatCountStatic(long count) => throw new NotImplementedException();
+        
+        public Darwin.instancetype optionsWithRepeatCount(long count) => throw new NotImplementedException();
+        
+        public static Darwin.instancetype optionsWithSpeedStatic(double speed) => throw new NotImplementedException();
+        
+        public Darwin.instancetype optionsWithSpeed(double speed) => throw new NotImplementedException();
+        
+        public static Darwin.instancetype optionsWithRepeatBehaviorStatic(Symbols.NSSymbolEffectOptionsRepeatBehavior behavior) => throw new NotImplementedException();
+        
+        public Darwin.instancetype optionsWithRepeatBehavior(Symbols.NSSymbolEffectOptionsRepeatBehavior behavior) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSymbolPulseEffect(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSSymbolEffectOptions(nint Handle) : Symbols.NSSymbolEffectOptions.ObjCInterface<NSSymbolEffectOptions>
     {
-        public static Symbols.NSSymbolPulseEffect effect() => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Symbols.NSSymbolPulseEffect effectWithByLayer() => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolPulseEffect effectWithWholeSymbol() => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSSymbolBounceEffect(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Symbols.NSSymbolEffect.ObjCInterface<TInstanceType>
     {
-        public static Symbols.NSSymbolBounceEffect effect() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
-        public static Symbols.NSSymbolBounceEffect bounceUpEffect() => throw new NotImplementedException();
-        
-        public static Symbols.NSSymbolBounceEffect bounceDownEffect() => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolBounceEffect effectWithByLayer() => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolBounceEffect effectWithWholeSymbol() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSymbolVariableColorEffect(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSSymbolEffect(nint Handle) : Symbols.NSSymbolEffect.ObjCInterface<NSSymbolEffect>
     {
-        public static Symbols.NSSymbolVariableColorEffect effect() => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Symbols.NSSymbolVariableColorEffect effectWithIterative() => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolVariableColorEffect effectWithCumulative() => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolVariableColorEffect effectWithReversing() => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolVariableColorEffect effectWithNonReversing() => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolVariableColorEffect effectWithHideInactiveLayers() => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolVariableColorEffect effectWithDimInactiveLayers() => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSSymbolScaleEffect(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Symbols.NSSymbolPulseEffect.ObjCInterface<TInstanceType>
     {
-        public static Symbols.NSSymbolScaleEffect effect() => throw new NotImplementedException();
+        public static Darwin.instancetype effect() => throw new NotImplementedException();
         
-        public static Symbols.NSSymbolScaleEffect scaleUpEffect() => throw new NotImplementedException();
+        public Darwin.instancetype effectWithByLayer() => throw new NotImplementedException();
         
-        public static Symbols.NSSymbolScaleEffect scaleDownEffect() => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolScaleEffect effectWithByLayer() => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolScaleEffect effectWithWholeSymbol() => throw new NotImplementedException();
+        public Darwin.instancetype effectWithWholeSymbol() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSymbolAppearEffect(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSSymbolPulseEffect(nint Handle) : Symbols.NSSymbolPulseEffect.ObjCInterface<NSSymbolPulseEffect>
     {
-        public static Symbols.NSSymbolAppearEffect effect() => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static Symbols.NSSymbolAppearEffect appearUpEffect() => throw new NotImplementedException();
-        
-        public static Symbols.NSSymbolAppearEffect appearDownEffect() => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolAppearEffect effectWithByLayer() => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolAppearEffect effectWithWholeSymbol() => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : Symbols.NSSymbolEffect.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSSymbolDisappearEffect(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Symbols.NSSymbolBounceEffect.ObjCInterface<TInstanceType>
     {
-        public static Symbols.NSSymbolDisappearEffect effect() => throw new NotImplementedException();
+        public static Darwin.instancetype effect() => throw new NotImplementedException();
         
-        public static Symbols.NSSymbolDisappearEffect disappearUpEffect() => throw new NotImplementedException();
+        public static Darwin.instancetype bounceUpEffect() => throw new NotImplementedException();
         
-        public static Symbols.NSSymbolDisappearEffect disappearDownEffect() => throw new NotImplementedException();
+        public static Darwin.instancetype bounceDownEffect() => throw new NotImplementedException();
         
-        public Symbols.NSSymbolDisappearEffect effectWithByLayer() => throw new NotImplementedException();
+        public Darwin.instancetype effectWithByLayer() => throw new NotImplementedException();
         
-        public Symbols.NSSymbolDisappearEffect effectWithWholeSymbol() => throw new NotImplementedException();
+        public Darwin.instancetype effectWithWholeSymbol() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSymbolWiggleEffect(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSSymbolBounceEffect(nint Handle) : Symbols.NSSymbolBounceEffect.ObjCInterface<NSSymbolBounceEffect>
     {
-        public static Symbols.NSSymbolWiggleEffect effect() => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static Symbols.NSSymbolWiggleEffect wiggleClockwiseEffect() => throw new NotImplementedException();
-        
-        public static Symbols.NSSymbolWiggleEffect wiggleCounterClockwiseEffect() => throw new NotImplementedException();
-        
-        public static Symbols.NSSymbolWiggleEffect wiggleLeftEffect() => throw new NotImplementedException();
-        
-        public static Symbols.NSSymbolWiggleEffect wiggleRightEffect() => throw new NotImplementedException();
-        
-        public static Symbols.NSSymbolWiggleEffect wiggleUpEffect() => throw new NotImplementedException();
-        
-        public static Symbols.NSSymbolWiggleEffect wiggleDownEffect() => throw new NotImplementedException();
-        
-        public static Symbols.NSSymbolWiggleEffect wiggleForwardEffect() => throw new NotImplementedException();
-        
-        public static Symbols.NSSymbolWiggleEffect wiggleBackwardEffect() => throw new NotImplementedException();
-        
-        public static Symbols.NSSymbolWiggleEffect wiggleCustomAngleEffect(double angle) => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolWiggleEffect effectWithByLayer() => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolWiggleEffect effectWithWholeSymbol() => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : Symbols.NSSymbolEffect.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSSymbolRotateEffect(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Symbols.NSSymbolVariableColorEffect.ObjCInterface<TInstanceType>
     {
-        public static Symbols.NSSymbolRotateEffect effect() => throw new NotImplementedException();
+        public static Darwin.instancetype effect() => throw new NotImplementedException();
         
-        public static Symbols.NSSymbolRotateEffect rotateClockwiseEffect() => throw new NotImplementedException();
+        public Darwin.instancetype effectWithIterative() => throw new NotImplementedException();
         
-        public static Symbols.NSSymbolRotateEffect rotateCounterClockwiseEffect() => throw new NotImplementedException();
+        public Darwin.instancetype effectWithCumulative() => throw new NotImplementedException();
         
-        public Symbols.NSSymbolRotateEffect effectWithByLayer() => throw new NotImplementedException();
+        public Darwin.instancetype effectWithReversing() => throw new NotImplementedException();
         
-        public Symbols.NSSymbolRotateEffect effectWithWholeSymbol() => throw new NotImplementedException();
+        public Darwin.instancetype effectWithNonReversing() => throw new NotImplementedException();
+        
+        public Darwin.instancetype effectWithHideInactiveLayers() => throw new NotImplementedException();
+        
+        public Darwin.instancetype effectWithDimInactiveLayers() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSymbolBreatheEffect(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSSymbolVariableColorEffect(nint Handle) : Symbols.NSSymbolVariableColorEffect.ObjCInterface<NSSymbolVariableColorEffect>
     {
-        public static Symbols.NSSymbolBreatheEffect effect() => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static Symbols.NSSymbolBreatheEffect breathePulseEffect() => throw new NotImplementedException();
-        
-        public static Symbols.NSSymbolBreatheEffect breathePlainEffect() => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolBreatheEffect effectWithByLayer() => throw new NotImplementedException();
-        
-        public Symbols.NSSymbolBreatheEffect effectWithWholeSymbol() => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : Symbols.NSSymbolEffect.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSSymbolContentTransition(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Symbols.NSSymbolScaleEffect.ObjCInterface<TInstanceType>
     {
-        public static Symbols.NSSymbolContentTransition @new() => throw new NotImplementedException();
+        public static Darwin.instancetype effect() => throw new NotImplementedException();
         
-        public Symbols.NSSymbolContentTransition init() => throw new NotImplementedException();
+        public static Darwin.instancetype scaleUpEffect() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype scaleDownEffect() => throw new NotImplementedException();
+        
+        public Darwin.instancetype effectWithByLayer() => throw new NotImplementedException();
+        
+        public Darwin.instancetype effectWithWholeSymbol() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSymbolMagicReplaceContentTransition(nint Handle) : ObjCRuntime.IObjCObject;
-    
-    public readonly partial record struct NSSymbolReplaceContentTransition(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSSymbolScaleEffect(nint Handle) : Symbols.NSSymbolScaleEffect.ObjCInterface<NSSymbolScaleEffect>
     {
-        public static Symbols.NSSymbolReplaceContentTransition transition() => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static Symbols.NSSymbolReplaceContentTransition replaceDownUpTransition() => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : Symbols.NSSymbolEffect.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Symbols.NSSymbolAppearEffect.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype effect() => throw new NotImplementedException();
         
-        public static Symbols.NSSymbolReplaceContentTransition replaceUpUpTransition() => throw new NotImplementedException();
+        public static Darwin.instancetype appearUpEffect() => throw new NotImplementedException();
         
-        public static Symbols.NSSymbolReplaceContentTransition replaceOffUpTransition() => throw new NotImplementedException();
+        public static Darwin.instancetype appearDownEffect() => throw new NotImplementedException();
         
-        public Symbols.NSSymbolReplaceContentTransition transitionWithByLayer() => throw new NotImplementedException();
+        public Darwin.instancetype effectWithByLayer() => throw new NotImplementedException();
         
-        public Symbols.NSSymbolReplaceContentTransition transitionWithWholeSymbol() => throw new NotImplementedException();
+        public Darwin.instancetype effectWithWholeSymbol() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSymbolAppearEffect(nint Handle) : Symbols.NSSymbolAppearEffect.ObjCInterface<NSSymbolAppearEffect>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Symbols.NSSymbolEffect.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Symbols.NSSymbolDisappearEffect.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype effect() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype disappearUpEffect() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype disappearDownEffect() => throw new NotImplementedException();
+        
+        public Darwin.instancetype effectWithByLayer() => throw new NotImplementedException();
+        
+        public Darwin.instancetype effectWithWholeSymbol() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSymbolDisappearEffect(nint Handle) : Symbols.NSSymbolDisappearEffect.ObjCInterface<NSSymbolDisappearEffect>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Symbols.NSSymbolEffect.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Symbols.NSSymbolWiggleEffect.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype effect() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype wiggleClockwiseEffect() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype wiggleCounterClockwiseEffect() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype wiggleLeftEffect() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype wiggleRightEffect() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype wiggleUpEffect() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype wiggleDownEffect() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype wiggleForwardEffect() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype wiggleBackwardEffect() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype wiggleCustomAngleEffect(double angle) => throw new NotImplementedException();
+        
+        public Darwin.instancetype effectWithByLayer() => throw new NotImplementedException();
+        
+        public Darwin.instancetype effectWithWholeSymbol() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSymbolWiggleEffect(nint Handle) : Symbols.NSSymbolWiggleEffect.ObjCInterface<NSSymbolWiggleEffect>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Symbols.NSSymbolEffect.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Symbols.NSSymbolRotateEffect.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype effect() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype rotateClockwiseEffect() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype rotateCounterClockwiseEffect() => throw new NotImplementedException();
+        
+        public Darwin.instancetype effectWithByLayer() => throw new NotImplementedException();
+        
+        public Darwin.instancetype effectWithWholeSymbol() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSymbolRotateEffect(nint Handle) : Symbols.NSSymbolRotateEffect.ObjCInterface<NSSymbolRotateEffect>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Symbols.NSSymbolEffect.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Symbols.NSSymbolBreatheEffect.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype effect() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype breathePulseEffect() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype breathePlainEffect() => throw new NotImplementedException();
+        
+        public Darwin.instancetype effectWithByLayer() => throw new NotImplementedException();
+        
+        public Darwin.instancetype effectWithWholeSymbol() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSymbolBreatheEffect(nint Handle) : Symbols.NSSymbolBreatheEffect.ObjCInterface<NSSymbolBreatheEffect>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Symbols.NSSymbolEffect.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Symbols.NSSymbolContentTransition.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
+        
+        public Darwin.instancetype init() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSymbolContentTransition(nint Handle) : Symbols.NSSymbolContentTransition.ObjCInterface<NSSymbolContentTransition>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Symbols.NSSymbolMagicReplaceContentTransition.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSSymbolMagicReplaceContentTransition(nint Handle) : Symbols.NSSymbolMagicReplaceContentTransition.ObjCInterface<NSSymbolMagicReplaceContentTransition>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Symbols.NSSymbolContentTransition.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Symbols.NSSymbolReplaceContentTransition.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype transition() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype replaceDownUpTransition() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype replaceUpUpTransition() => throw new NotImplementedException();
+        
+        public static Darwin.instancetype replaceOffUpTransition() => throw new NotImplementedException();
+        
+        public Darwin.instancetype transitionWithByLayer() => throw new NotImplementedException();
+        
+        public Darwin.instancetype transitionWithWholeSymbol() => throw new NotImplementedException();
         
         public static Symbols.NSSymbolMagicReplaceContentTransition magicTransitionWithFallback(Symbols.NSSymbolReplaceContentTransition fallback) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSymbolAutomaticContentTransition(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSSymbolReplaceContentTransition(nint Handle) : Symbols.NSSymbolReplaceContentTransition.ObjCInterface<NSSymbolReplaceContentTransition>
     {
-        public static Symbols.NSSymbolAutomaticContentTransition transition() => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Symbols.NSSymbolContentTransition.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Symbols.NSSymbolAutomaticContentTransition.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype transition() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSymbolAutomaticContentTransition(nint Handle) : Symbols.NSSymbolAutomaticContentTransition.ObjCInterface<NSSymbolAutomaticContentTransition>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Symbols.NSSymbolContentTransition.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

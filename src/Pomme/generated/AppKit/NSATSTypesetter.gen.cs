@@ -12,17 +12,24 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSATSTypesetter(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSATSTypesetter.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSATSTypesetter sharedTypesetter() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSATSTypesetter
+    public readonly partial record struct NSATSTypesetter(nint Handle) : AppKit.NSATSTypesetter.ObjCInterface<NSATSTypesetter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTypesetter.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSATSTypesetter.ObjCInterface<TInstanceType>
     {
         public Foundation.NSRect lineFragmentRectForProposedRectRemainingRect(Foundation.NSRect proposedRect, Foundation.NSRectPointer remainingRect) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSATSTypesetter
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSATSTypesetter.ObjCInterface<TInstanceType>
     {
         public AppKit.NSFont substituteFontForFont(AppKit.NSFont originalFont) => throw new NotImplementedException();
         
@@ -77,7 +84,7 @@ public static unsafe partial class AppKit
         public AppKit.NSTextContainer currentTextContainer() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSATSTypesetter
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSATSTypesetter.ObjCInterface<TInstanceType>
     {
         public void willSetLineFragmentRectForGlyphRangeUsedRectBaselineOffset(Foundation.NSRect* lineRect, Foundation.NSRange glyphRange, Foundation.NSRect* usedRect, double* baselineOffset) => throw new NotImplementedException();
         
@@ -94,7 +101,7 @@ public static unsafe partial class AppKit
         public Foundation.NSRect boundingBoxForControlGlyphAtIndexForTextContainerProposedLineFragmentGlyphPositionCharacterIndex(ulong glyphIndex, AppKit.NSTextContainer textContainer, Foundation.NSRect proposedRect, Foundation.NSPoint glyphPosition, ulong charIndex) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSATSTypesetter
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSATSTypesetter.ObjCInterface<TInstanceType>
     {
         public ulong getGlyphsInRangeGlyphsCharacterIndexesGlyphInscriptionsElasticBits(Foundation.NSRange glyphsRange, AppKit.NSGlyph* glyphBuffer, ulong* charIndexBuffer, AppKit.NSGlyphInscription* inscribeBuffer, bool* elasticBuffer) => throw new NotImplementedException();
     }

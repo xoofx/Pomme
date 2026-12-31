@@ -31,17 +31,17 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSXMLDocumentContentKind NSXMLDocumentTextKind = NSXMLDocumentContentKind.NSXMLDocumentTextKind;
     
-    public readonly partial record struct NSXMLDocument(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSXMLDocument.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSXMLDocument init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSXMLDocument initWithXMLStringOptionsError(Foundation.NSString @string, Foundation.NSXMLNodeOptions mask, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithXMLStringOptionsError(Foundation.NSString @string, Foundation.NSXMLNodeOptions mask, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSXMLDocument initWithContentsOfURLOptionsError(Foundation.NSURL url, Foundation.NSXMLNodeOptions mask, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfURLOptionsError(Foundation.NSURL url, Foundation.NSXMLNodeOptions mask, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSXMLDocument initWithDataOptionsError(Foundation.NSData data, Foundation.NSXMLNodeOptions mask, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDataOptionsError(Foundation.NSData data, Foundation.NSXMLNodeOptions mask, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSXMLDocument initWithRootElement(Foundation.NSXMLElement element) => throw new NotImplementedException();
+        public Darwin.instancetype initWithRootElement(Foundation.NSXMLElement element) => throw new NotImplementedException();
         
         public static ObjCRuntime.ObjCClass replacementClassForClass(ObjCRuntime.ObjCClass cls) => throw new NotImplementedException();
         
@@ -98,5 +98,12 @@ public static unsafe partial class Foundation
         public void setDTD(Foundation.NSXMLDTD DTD) => throw new NotImplementedException();
         
         public Foundation.NSData XMLData() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSXMLDocument(nint Handle) : Foundation.NSXMLDocument.ObjCInterface<NSXMLDocument>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSXMLNode.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

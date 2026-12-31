@@ -36,7 +36,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSMassFormatterUnit NSMassFormatterUnitStone = NSMassFormatterUnit.NSMassFormatterUnitStone;
     
-    public readonly partial record struct NSMassFormatter(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMassFormatter.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString stringFromValueUnit(double value, Foundation.NSMassFormatterUnit unit) => throw new NotImplementedException();
         
@@ -61,5 +61,12 @@ public static unsafe partial class Foundation
         public bool isForPersonMassUse() => throw new NotImplementedException();
         
         public void setForPersonMassUse([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool forPersonMassUse) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSMassFormatter(nint Handle) : Foundation.NSMassFormatter.ObjCInterface<NSMassFormatter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSFormatter.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

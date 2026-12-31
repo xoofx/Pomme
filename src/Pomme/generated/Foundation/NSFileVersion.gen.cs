@@ -28,7 +28,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSFileVersionReplacingOptions NSFileVersionReplacingByMoving = NSFileVersionReplacingOptions.NSFileVersionReplacingByMoving;
     
-    public readonly partial record struct NSFileVersion(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSFileVersion.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSFileVersion currentVersionOfItemAtURL(Foundation.NSURL url) => throw new NotImplementedException();
         
@@ -62,7 +62,7 @@ public static unsafe partial class Foundation
         
         public Foundation.NSDate modificationDate() => throw new NotImplementedException();
         
-        public Foundation.INSCoding.ObjCObject persistentIdentifier() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSCoding persistentIdentifier() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isConflict() => throw new NotImplementedException();
@@ -82,5 +82,12 @@ public static unsafe partial class Foundation
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool hasThumbnail() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSFileVersion(nint Handle) : Foundation.NSFileVersion.ObjCInterface<NSFileVersion>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

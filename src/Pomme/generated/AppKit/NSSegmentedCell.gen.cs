@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSSegmentedCell(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSegmentedCell.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool selectSegmentWithTag(long tag) => throw new NotImplementedException();
@@ -78,7 +78,14 @@ public static unsafe partial class AppKit
         public void setSegmentStyle(AppKit.NSSegmentStyle segmentStyle) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSegmentedCell
+    public readonly partial record struct NSSegmentedCell(nint Handle) : AppKit.NSSegmentedCell.ObjCInterface<NSSegmentedCell>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSActionCell.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSegmentedCell.ObjCInterface<TInstanceType>
     {
         public AppKit.NSBackgroundStyle interiorBackgroundStyleForSegment(long segment) => throw new NotImplementedException();
     }

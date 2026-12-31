@@ -35,7 +35,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTokenStyle NSTokenStylePlainSquared = NSTokenStyle.NSTokenStylePlainSquared;
     
-    public readonly partial record struct NSTokenFieldCell(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTokenFieldCell.ObjCInterface<TInstanceType>
     {
         public AppKit.NSTokenStyle tokenStyle() => throw new NotImplementedException();
         
@@ -53,35 +53,44 @@ public static unsafe partial class AppKit
         
         public static Foundation.NSCharacterSet defaultTokenizingCharacterSet() => throw new NotImplementedException();
         
-        public AppKit.INSTokenFieldCellDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTokenFieldCellDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSTokenFieldCellDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSTokenFieldCellDelegate @delegate) => throw new NotImplementedException();
     }
     
-    public interface INSTokenFieldCellDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSTokenFieldCell(nint Handle) : AppKit.NSTokenFieldCell.ObjCInterface<NSTokenFieldCell>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        Foundation.NSArray tokenFieldCellCompletionsForSubstringIndexOfTokenIndexOfSelectedItem(AppKit.NSTokenFieldCell tokenFieldCell, Foundation.NSString substring, long tokenIndex, long* selectedIndex);
-        
-        Foundation.NSArray tokenFieldCellShouldAddObjectsAtIndex(AppKit.NSTokenFieldCell tokenFieldCell, Foundation.NSArray tokens, ulong index);
-        
-        Foundation.NSString tokenFieldCellDisplayStringForRepresentedObject(AppKit.NSTokenFieldCell tokenFieldCell, ObjCRuntime.ObjCObject representedObject);
-        
-        Foundation.NSString tokenFieldCellEditingStringForRepresentedObject(AppKit.NSTokenFieldCell tokenFieldCell, ObjCRuntime.ObjCObject representedObject);
-        
-        ObjCRuntime.ObjCObject tokenFieldCellRepresentedObjectForEditingString(AppKit.NSTokenFieldCell tokenFieldCell, Foundation.NSString editingString);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool tokenFieldCellWriteRepresentedObjectsToPasteboard(AppKit.NSTokenFieldCell tokenFieldCell, Foundation.NSArray objects, AppKit.NSPasteboard pboard);
-        
-        Foundation.NSArray tokenFieldCellReadFromPasteboard(AppKit.NSTokenFieldCell tokenFieldCell, AppKit.NSPasteboard pboard);
-        
-        AppKit.NSMenu tokenFieldCellMenuForRepresentedObject(AppKit.NSTokenFieldCell tokenFieldCell, ObjCRuntime.ObjCObject representedObject);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool tokenFieldCellHasMenuForRepresentedObject(AppKit.NSTokenFieldCell tokenFieldCell, ObjCRuntime.ObjCObject representedObject);
-        
-        AppKit.NSTokenStyle tokenFieldCellStyleForRepresentedObject(AppKit.NSTokenFieldCell tokenFieldCell, ObjCRuntime.ObjCObject representedObject);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTextFieldCell.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSTokenFieldCellDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSTokenFieldCellDelegate<ObjCObject_NSTokenFieldCellDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTokenFieldCellDelegate<TInstanceType>
+    {
+        public Foundation.NSArray tokenFieldCellCompletionsForSubstringIndexOfTokenIndexOfSelectedItem(AppKit.NSTokenFieldCell tokenFieldCell, Foundation.NSString substring, long tokenIndex, long* selectedIndex) => throw new NotImplementedException();
+        
+        public Foundation.NSArray tokenFieldCellShouldAddObjectsAtIndex(AppKit.NSTokenFieldCell tokenFieldCell, Foundation.NSArray tokens, ulong index) => throw new NotImplementedException();
+        
+        public Foundation.NSString tokenFieldCellDisplayStringForRepresentedObject(AppKit.NSTokenFieldCell tokenFieldCell, ObjCRuntime.ObjCObject representedObject) => throw new NotImplementedException();
+        
+        public Foundation.NSString tokenFieldCellEditingStringForRepresentedObject(AppKit.NSTokenFieldCell tokenFieldCell, ObjCRuntime.ObjCObject representedObject) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject tokenFieldCellRepresentedObjectForEditingString(AppKit.NSTokenFieldCell tokenFieldCell, Foundation.NSString editingString) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool tokenFieldCellWriteRepresentedObjectsToPasteboard(AppKit.NSTokenFieldCell tokenFieldCell, Foundation.NSArray objects, AppKit.NSPasteboard pboard) => throw new NotImplementedException();
+        
+        public Foundation.NSArray tokenFieldCellReadFromPasteboard(AppKit.NSTokenFieldCell tokenFieldCell, AppKit.NSPasteboard pboard) => throw new NotImplementedException();
+        
+        public AppKit.NSMenu tokenFieldCellMenuForRepresentedObject(AppKit.NSTokenFieldCell tokenFieldCell, ObjCRuntime.ObjCObject representedObject) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool tokenFieldCellHasMenuForRepresentedObject(AppKit.NSTokenFieldCell tokenFieldCell, ObjCRuntime.ObjCObject representedObject) => throw new NotImplementedException();
+        
+        public AppKit.NSTokenStyle tokenFieldCellStyleForRepresentedObject(AppKit.NSTokenFieldCell tokenFieldCell, ObjCRuntime.ObjCObject representedObject) => throw new NotImplementedException();
+    }
+    
+    public interface INSTokenFieldCellDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTokenFieldCellDelegate<TInstanceType>;
 }

@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSURLProtectionSpace(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLProtectionSpace.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSURLProtectionSpace initWithHostPortProtocolRealmAuthenticationMethod(Foundation.NSString host, long port, Foundation.NSString protocol, Foundation.NSString realm, Foundation.NSString authenticationMethod) => throw new NotImplementedException();
+        public Darwin.instancetype initWithHostPortProtocolRealmAuthenticationMethod(Foundation.NSString host, long port, Foundation.NSString protocol, Foundation.NSString realm, Foundation.NSString authenticationMethod) => throw new NotImplementedException();
         
-        public Foundation.NSURLProtectionSpace initWithProxyHostPortTypeRealmAuthenticationMethod(Foundation.NSString host, long port, Foundation.NSString type, Foundation.NSString realm, Foundation.NSString authenticationMethod) => throw new NotImplementedException();
+        public Darwin.instancetype initWithProxyHostPortTypeRealmAuthenticationMethod(Foundation.NSString host, long port, Foundation.NSString type, Foundation.NSString realm, Foundation.NSString authenticationMethod) => throw new NotImplementedException();
         
         public Foundation.NSString realm() => throw new NotImplementedException();
         
@@ -37,12 +37,19 @@ public static unsafe partial class Foundation
         public Foundation.NSString authenticationMethod() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLProtectionSpace
+    public readonly partial record struct NSURLProtectionSpace(nint Handle) : Foundation.NSURLProtectionSpace.ObjCInterface<NSURLProtectionSpace>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLProtectionSpace.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray<Foundation.NSData> distinguishedNames() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLProtectionSpace
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLProtectionSpace.ObjCInterface<TInstanceType>
     {
         public Security.SecTrustRef serverTrust() => throw new NotImplementedException();
     }

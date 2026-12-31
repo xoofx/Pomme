@@ -12,14 +12,16 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSUserActivityRestoring : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSUserActivityRestoring(nint Handle) : ObjCRuntime.IObjCObject, INSUserActivityRestoring<ObjCObject_NSUserActivityRestoring>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSUserActivityRestoring<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        void restoreUserActivityState(Foundation.NSUserActivity userActivity);
+        public void restoreUserActivityState(Foundation.NSUserActivity userActivity) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSResponder : AppKit.INSUserActivityRestoring
+    public interface INSUserActivityRestoring<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSUserActivityRestoring<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSResponder.ObjCInterface<TInstanceType>
     {
         public void updateUserActivityState(Foundation.NSUserActivity userActivity) => throw new NotImplementedException();
         
@@ -28,7 +30,7 @@ public static unsafe partial class AppKit
         public void setUserActivity(Foundation.NSUserActivity userActivity) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDocument : AppKit.INSUserActivityRestoring
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSDocument.ObjCInterface<TInstanceType>
     {
         public void updateUserActivityState(Foundation.NSUserActivity activity) => throw new NotImplementedException();
         

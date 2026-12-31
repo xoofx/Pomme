@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSClassDescription(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSClassDescription.ObjCInterface<TInstanceType>
     {
         public static void registerClassDescriptionForClass(Foundation.NSClassDescription description, ObjCRuntime.ObjCClass aClass) => throw new NotImplementedException();
         
@@ -29,7 +29,14 @@ public static unsafe partial class Foundation
         public Foundation.NSArray<Foundation.NSString> toManyRelationshipKeys() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    public readonly partial record struct NSClassDescription(nint Handle) : Foundation.NSClassDescription.ObjCInterface<NSClassDescription>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString inverseForRelationshipKey(Foundation.NSString relationshipKey) => throw new NotImplementedException();
         

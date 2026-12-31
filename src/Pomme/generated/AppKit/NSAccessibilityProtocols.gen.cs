@@ -12,801 +12,846 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSAccessibilityElement : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSAccessibilityElement(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityElement<ObjCObject_NSAccessibilityElement>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityElement<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public Foundation.NSRect accessibilityFrame() => throw new NotImplementedException();
         
-        Foundation.NSRect accessibilityFrame();
-        
-        ObjCRuntime.ObjCObject accessibilityParent();
+        public ObjCRuntime.ObjCObject accessibilityParent() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilityFocused();
+        public bool isAccessibilityFocused() => throw new NotImplementedException();
         
-        Foundation.NSString accessibilityIdentifier();
+        public Foundation.NSString accessibilityIdentifier() => throw new NotImplementedException();
     }
     
-    public interface INSAccessibility : ObjCRuntime.INSObject
+    public interface INSAccessibilityElement<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSAccessibilityElement<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSAccessibility(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibility<ObjCObject_NSAccessibility>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibility<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public Foundation.NSPoint accessibilityLayoutPointForScreenPoint(Foundation.NSPoint point) => throw new NotImplementedException();
         
-        Foundation.NSPoint accessibilityLayoutPointForScreenPoint(Foundation.NSPoint point);
+        public Foundation.NSSize accessibilityLayoutSizeForScreenSize(Foundation.NSSize size) => throw new NotImplementedException();
         
-        Foundation.NSSize accessibilityLayoutSizeForScreenSize(Foundation.NSSize size);
+        public Foundation.NSPoint accessibilityScreenPointForLayoutPoint(Foundation.NSPoint point) => throw new NotImplementedException();
         
-        Foundation.NSPoint accessibilityScreenPointForLayoutPoint(Foundation.NSPoint point);
+        public Foundation.NSSize accessibilityScreenSizeForLayoutSize(Foundation.NSSize size) => throw new NotImplementedException();
         
-        Foundation.NSSize accessibilityScreenSizeForLayoutSize(Foundation.NSSize size);
+        public ObjCRuntime.ObjCObject accessibilityCellForColumnRow(long column, long row) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject accessibilityCellForColumnRow(long column, long row);
+        public Foundation.NSAttributedString accessibilityAttributedStringForRange(Foundation.NSRange range) => throw new NotImplementedException();
         
-        Foundation.NSAttributedString accessibilityAttributedStringForRange(Foundation.NSRange range);
+        public Foundation.NSRange accessibilityRangeForLine(long line) => throw new NotImplementedException();
         
-        Foundation.NSRange accessibilityRangeForLine(long line);
+        public Foundation.NSString accessibilityStringForRange(Foundation.NSRange range) => throw new NotImplementedException();
         
-        Foundation.NSString accessibilityStringForRange(Foundation.NSRange range);
+        public Foundation.NSRange accessibilityRangeForPosition(Foundation.NSPoint point) => throw new NotImplementedException();
         
-        Foundation.NSRange accessibilityRangeForPosition(Foundation.NSPoint point);
+        public Foundation.NSRange accessibilityRangeForIndex(long index) => throw new NotImplementedException();
         
-        Foundation.NSRange accessibilityRangeForIndex(long index);
+        public Foundation.NSRect accessibilityFrameForRange(Foundation.NSRange range) => throw new NotImplementedException();
         
-        Foundation.NSRect accessibilityFrameForRange(Foundation.NSRange range);
+        public Foundation.NSData accessibilityRTFForRange(Foundation.NSRange range) => throw new NotImplementedException();
         
-        Foundation.NSData accessibilityRTFForRange(Foundation.NSRange range);
+        public Foundation.NSRange accessibilityStyleRangeForIndex(long index) => throw new NotImplementedException();
         
-        Foundation.NSRange accessibilityStyleRangeForIndex(long index);
-        
-        long accessibilityLineForIndex(long index);
+        public long accessibilityLineForIndex(long index) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformCancel();
+        public bool accessibilityPerformCancel() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformConfirm();
+        public bool accessibilityPerformConfirm() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformDecrement();
+        public bool accessibilityPerformDecrement() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformDelete();
+        public bool accessibilityPerformDelete() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformIncrement();
+        public bool accessibilityPerformIncrement() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformPick();
+        public bool accessibilityPerformPick() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformPress();
+        public bool accessibilityPerformPress() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformRaise();
+        public bool accessibilityPerformRaise() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformShowAlternateUI();
+        public bool accessibilityPerformShowAlternateUI() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformShowDefaultUI();
+        public bool accessibilityPerformShowDefaultUI() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformShowMenu();
+        public bool accessibilityPerformShowMenu() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilitySelectorAllowed(ObjCRuntime.ObjCSelector selector);
+        public bool isAccessibilitySelectorAllowed(ObjCRuntime.ObjCSelector selector) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilityElement();
+        public bool isAccessibilityElement() => throw new NotImplementedException();
         
-        void setAccessibilityElement([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityElement);
+        public void setAccessibilityElement([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityElement) => throw new NotImplementedException();
         
-        Foundation.NSRect accessibilityFrame();
+        public Foundation.NSRect accessibilityFrame() => throw new NotImplementedException();
         
-        void setAccessibilityFrame(Foundation.NSRect accessibilityFrame);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilityFocused();
-        
-        void setAccessibilityFocused([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityFocused);
-        
-        Foundation.NSPoint accessibilityActivationPoint();
-        
-        void setAccessibilityActivationPoint(Foundation.NSPoint accessibilityActivationPoint);
-        
-        ObjCRuntime.ObjCObject accessibilityTopLevelUIElement();
-        
-        void setAccessibilityTopLevelUIElement(ObjCRuntime.ObjCObject accessibilityTopLevelUIElement);
-        
-        Foundation.NSURL accessibilityURL();
-        
-        void setAccessibilityURL(Foundation.NSURL accessibilityURL);
-        
-        ObjCRuntime.ObjCObject accessibilityValue();
-        
-        void setAccessibilityValue(ObjCRuntime.ObjCObject accessibilityValue);
-        
-        Foundation.NSString accessibilityValueDescription();
-        
-        void setAccessibilityValueDescription(Foundation.NSString accessibilityValueDescription);
-        
-        Foundation.NSArray accessibilityVisibleChildren();
-        
-        void setAccessibilityVisibleChildren(Foundation.NSArray accessibilityVisibleChildren);
-        
-        Foundation.NSString accessibilitySubrole();
-        
-        void setAccessibilitySubrole(Foundation.NSString accessibilitySubrole);
-        
-        Foundation.NSString accessibilityTitle();
-        
-        void setAccessibilityTitle(Foundation.NSString accessibilityTitle);
-        
-        ObjCRuntime.ObjCObject accessibilityTitleUIElement();
-        
-        void setAccessibilityTitleUIElement(ObjCRuntime.ObjCObject accessibilityTitleUIElement);
-        
-        Foundation.NSArray accessibilityNextContents();
-        
-        void setAccessibilityNextContents(Foundation.NSArray accessibilityNextContents);
-        
-        AppKit.NSAccessibilityOrientation accessibilityOrientation();
-        
-        void setAccessibilityOrientation(AppKit.NSAccessibilityOrientation accessibilityOrientation);
-        
-        ObjCRuntime.ObjCObject accessibilityOverflowButton();
-        
-        void setAccessibilityOverflowButton(ObjCRuntime.ObjCObject accessibilityOverflowButton);
-        
-        ObjCRuntime.ObjCObject accessibilityParent();
-        
-        void setAccessibilityParent(ObjCRuntime.ObjCObject accessibilityParent);
-        
-        Foundation.NSString accessibilityPlaceholderValue();
-        
-        void setAccessibilityPlaceholderValue(Foundation.NSString accessibilityPlaceholderValue);
-        
-        Foundation.NSArray accessibilityPreviousContents();
-        
-        void setAccessibilityPreviousContents(Foundation.NSArray accessibilityPreviousContents);
-        
-        Foundation.NSString accessibilityRole();
-        
-        void setAccessibilityRole(Foundation.NSString accessibilityRole);
-        
-        Foundation.NSString accessibilityRoleDescription();
-        
-        void setAccessibilityRoleDescription(Foundation.NSString accessibilityRoleDescription);
-        
-        ObjCRuntime.ObjCObject accessibilitySearchButton();
-        
-        void setAccessibilitySearchButton(ObjCRuntime.ObjCObject accessibilitySearchButton);
-        
-        ObjCRuntime.ObjCObject accessibilitySearchMenu();
-        
-        void setAccessibilitySearchMenu(ObjCRuntime.ObjCObject accessibilitySearchMenu);
+        public void setAccessibilityFrame(Foundation.NSRect accessibilityFrame) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilitySelected();
+        public bool isAccessibilityFocused() => throw new NotImplementedException();
         
-        void setAccessibilitySelected([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilitySelected);
+        public void setAccessibilityFocused([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityFocused) => throw new NotImplementedException();
         
-        Foundation.NSArray accessibilitySelectedChildren();
+        public Foundation.NSPoint accessibilityActivationPoint() => throw new NotImplementedException();
         
-        void setAccessibilitySelectedChildren(Foundation.NSArray accessibilitySelectedChildren);
+        public void setAccessibilityActivationPoint(Foundation.NSPoint accessibilityActivationPoint) => throw new NotImplementedException();
         
-        Foundation.NSArray accessibilityServesAsTitleForUIElements();
+        public ObjCRuntime.ObjCObject accessibilityTopLevelUIElement() => throw new NotImplementedException();
         
-        void setAccessibilityServesAsTitleForUIElements(Foundation.NSArray accessibilityServesAsTitleForUIElements);
+        public void setAccessibilityTopLevelUIElement(ObjCRuntime.ObjCObject accessibilityTopLevelUIElement) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject accessibilityShownMenu();
+        public Foundation.NSURL accessibilityURL() => throw new NotImplementedException();
         
-        void setAccessibilityShownMenu(ObjCRuntime.ObjCObject accessibilityShownMenu);
+        public void setAccessibilityURL(Foundation.NSURL accessibilityURL) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject accessibilityMinValue();
+        public ObjCRuntime.ObjCObject accessibilityValue() => throw new NotImplementedException();
         
-        void setAccessibilityMinValue(ObjCRuntime.ObjCObject accessibilityMinValue);
+        public void setAccessibilityValue(ObjCRuntime.ObjCObject accessibilityValue) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject accessibilityMaxValue();
+        public Foundation.NSString accessibilityValueDescription() => throw new NotImplementedException();
         
-        void setAccessibilityMaxValue(ObjCRuntime.ObjCObject accessibilityMaxValue);
+        public void setAccessibilityValueDescription(Foundation.NSString accessibilityValueDescription) => throw new NotImplementedException();
         
-        Foundation.NSArray accessibilityLinkedUIElements();
+        public Foundation.NSArray accessibilityVisibleChildren() => throw new NotImplementedException();
         
-        void setAccessibilityLinkedUIElements(Foundation.NSArray accessibilityLinkedUIElements);
+        public void setAccessibilityVisibleChildren(Foundation.NSArray accessibilityVisibleChildren) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject accessibilityWindow();
+        public Foundation.NSString accessibilitySubrole() => throw new NotImplementedException();
         
-        void setAccessibilityWindow(ObjCRuntime.ObjCObject accessibilityWindow);
+        public void setAccessibilitySubrole(Foundation.NSString accessibilitySubrole) => throw new NotImplementedException();
         
-        Foundation.NSString accessibilityIdentifier();
+        public Foundation.NSString accessibilityTitle() => throw new NotImplementedException();
         
-        void setAccessibilityIdentifier(Foundation.NSString accessibilityIdentifier);
+        public void setAccessibilityTitle(Foundation.NSString accessibilityTitle) => throw new NotImplementedException();
         
-        Foundation.NSString accessibilityHelp();
+        public ObjCRuntime.ObjCObject accessibilityTitleUIElement() => throw new NotImplementedException();
         
-        void setAccessibilityHelp(Foundation.NSString accessibilityHelp);
+        public void setAccessibilityTitleUIElement(ObjCRuntime.ObjCObject accessibilityTitleUIElement) => throw new NotImplementedException();
         
-        Foundation.NSString accessibilityFilename();
+        public Foundation.NSArray accessibilityNextContents() => throw new NotImplementedException();
         
-        void setAccessibilityFilename(Foundation.NSString accessibilityFilename);
+        public void setAccessibilityNextContents(Foundation.NSArray accessibilityNextContents) => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilityExpanded();
+        public AppKit.NSAccessibilityOrientation accessibilityOrientation() => throw new NotImplementedException();
         
-        void setAccessibilityExpanded([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityExpanded);
+        public void setAccessibilityOrientation(AppKit.NSAccessibilityOrientation accessibilityOrientation) => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilityEdited();
+        public ObjCRuntime.ObjCObject accessibilityOverflowButton() => throw new NotImplementedException();
         
-        void setAccessibilityEdited([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityEdited);
+        public void setAccessibilityOverflowButton(ObjCRuntime.ObjCObject accessibilityOverflowButton) => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilityEnabled();
+        public ObjCRuntime.ObjCObject accessibilityParent() => throw new NotImplementedException();
         
-        void setAccessibilityEnabled([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityEnabled);
+        public void setAccessibilityParent(ObjCRuntime.ObjCObject accessibilityParent) => throw new NotImplementedException();
         
-        Foundation.NSArray accessibilityChildren();
+        public Foundation.NSString accessibilityPlaceholderValue() => throw new NotImplementedException();
         
-        void setAccessibilityChildren(Foundation.NSArray accessibilityChildren);
+        public void setAccessibilityPlaceholderValue(Foundation.NSString accessibilityPlaceholderValue) => throw new NotImplementedException();
         
-        Foundation.NSArray<AppKit.INSAccessibilityElement.ObjCObject> accessibilityChildrenInNavigationOrder();
+        public Foundation.NSArray accessibilityPreviousContents() => throw new NotImplementedException();
         
-        void setAccessibilityChildrenInNavigationOrder(Foundation.NSArray<AppKit.INSAccessibilityElement.ObjCObject> accessibilityChildrenInNavigationOrder);
+        public void setAccessibilityPreviousContents(Foundation.NSArray accessibilityPreviousContents) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject accessibilityClearButton();
+        public Foundation.NSString accessibilityRole() => throw new NotImplementedException();
         
-        void setAccessibilityClearButton(ObjCRuntime.ObjCObject accessibilityClearButton);
+        public void setAccessibilityRole(Foundation.NSString accessibilityRole) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject accessibilityCancelButton();
+        public Foundation.NSString accessibilityRoleDescription() => throw new NotImplementedException();
         
-        void setAccessibilityCancelButton(ObjCRuntime.ObjCObject accessibilityCancelButton);
+        public void setAccessibilityRoleDescription(Foundation.NSString accessibilityRoleDescription) => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilityProtectedContent();
+        public ObjCRuntime.ObjCObject accessibilitySearchButton() => throw new NotImplementedException();
         
-        void setAccessibilityProtectedContent([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityProtectedContent);
+        public void setAccessibilitySearchButton(ObjCRuntime.ObjCObject accessibilitySearchButton) => throw new NotImplementedException();
         
-        Foundation.NSArray accessibilityContents();
+        public ObjCRuntime.ObjCObject accessibilitySearchMenu() => throw new NotImplementedException();
         
-        void setAccessibilityContents(Foundation.NSArray accessibilityContents);
-        
-        Foundation.NSString accessibilityLabel();
-        
-        void setAccessibilityLabel(Foundation.NSString accessibilityLabel);
+        public void setAccessibilitySearchMenu(ObjCRuntime.ObjCObject accessibilitySearchMenu) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilityAlternateUIVisible();
+        public bool isAccessibilitySelected() => throw new NotImplementedException();
         
-        void setAccessibilityAlternateUIVisible([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityAlternateUIVisible);
+        public void setAccessibilitySelected([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilitySelected) => throw new NotImplementedException();
         
-        Foundation.NSArray accessibilitySharedFocusElements();
+        public Foundation.NSArray accessibilitySelectedChildren() => throw new NotImplementedException();
         
-        void setAccessibilitySharedFocusElements(Foundation.NSArray accessibilitySharedFocusElements);
+        public void setAccessibilitySelectedChildren(Foundation.NSArray accessibilitySelectedChildren) => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilityRequired();
+        public Foundation.NSArray accessibilityServesAsTitleForUIElements() => throw new NotImplementedException();
         
-        void setAccessibilityRequired([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityRequired);
+        public void setAccessibilityServesAsTitleForUIElements(Foundation.NSArray accessibilityServesAsTitleForUIElements) => throw new NotImplementedException();
         
-        Foundation.NSArray<AppKit.NSAccessibilityCustomRotor> accessibilityCustomRotors();
+        public ObjCRuntime.ObjCObject accessibilityShownMenu() => throw new NotImplementedException();
         
-        void setAccessibilityCustomRotors(Foundation.NSArray<AppKit.NSAccessibilityCustomRotor> accessibilityCustomRotors);
+        public void setAccessibilityShownMenu(ObjCRuntime.ObjCObject accessibilityShownMenu) => throw new NotImplementedException();
         
-        Foundation.NSArray<Foundation.NSString> accessibilityUserInputLabels();
+        public ObjCRuntime.ObjCObject accessibilityMinValue() => throw new NotImplementedException();
         
-        void setAccessibilityUserInputLabels(Foundation.NSArray<Foundation.NSString> accessibilityUserInputLabels);
+        public void setAccessibilityMinValue(ObjCRuntime.ObjCObject accessibilityMinValue) => throw new NotImplementedException();
         
-        Foundation.NSArray<Foundation.NSAttributedString> accessibilityAttributedUserInputLabels();
+        public ObjCRuntime.ObjCObject accessibilityMaxValue() => throw new NotImplementedException();
         
-        void setAccessibilityAttributedUserInputLabels(Foundation.NSArray<Foundation.NSAttributedString> accessibilityAttributedUserInputLabels);
+        public void setAccessibilityMaxValue(ObjCRuntime.ObjCObject accessibilityMaxValue) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject accessibilityApplicationFocusedUIElement();
+        public Foundation.NSArray accessibilityLinkedUIElements() => throw new NotImplementedException();
         
-        void setAccessibilityApplicationFocusedUIElement(ObjCRuntime.ObjCObject accessibilityApplicationFocusedUIElement);
+        public void setAccessibilityLinkedUIElements(Foundation.NSArray accessibilityLinkedUIElements) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject accessibilityMainWindow();
+        public ObjCRuntime.ObjCObject accessibilityWindow() => throw new NotImplementedException();
         
-        void setAccessibilityMainWindow(ObjCRuntime.ObjCObject accessibilityMainWindow);
+        public void setAccessibilityWindow(ObjCRuntime.ObjCObject accessibilityWindow) => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilityHidden();
+        public Foundation.NSString accessibilityIdentifier() => throw new NotImplementedException();
         
-        void setAccessibilityHidden([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityHidden);
+        public void setAccessibilityIdentifier(Foundation.NSString accessibilityIdentifier) => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilityFrontmost();
+        public Foundation.NSString accessibilityHelp() => throw new NotImplementedException();
         
-        void setAccessibilityFrontmost([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityFrontmost);
+        public void setAccessibilityHelp(Foundation.NSString accessibilityHelp) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject accessibilityFocusedWindow();
+        public Foundation.NSString accessibilityFilename() => throw new NotImplementedException();
         
-        void setAccessibilityFocusedWindow(ObjCRuntime.ObjCObject accessibilityFocusedWindow);
-        
-        Foundation.NSArray accessibilityWindows();
-        
-        void setAccessibilityWindows(Foundation.NSArray accessibilityWindows);
-        
-        ObjCRuntime.ObjCObject accessibilityExtrasMenuBar();
-        
-        void setAccessibilityExtrasMenuBar(ObjCRuntime.ObjCObject accessibilityExtrasMenuBar);
-        
-        ObjCRuntime.ObjCObject accessibilityMenuBar();
-        
-        void setAccessibilityMenuBar(ObjCRuntime.ObjCObject accessibilityMenuBar);
-        
-        Foundation.NSArray accessibilityColumnTitles();
-        
-        void setAccessibilityColumnTitles(Foundation.NSArray accessibilityColumnTitles);
+        public void setAccessibilityFilename(Foundation.NSString accessibilityFilename) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilityOrderedByRow();
+        public bool isAccessibilityExpanded() => throw new NotImplementedException();
         
-        void setAccessibilityOrderedByRow([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityOrderedByRow);
-        
-        AppKit.NSAccessibilityUnits accessibilityHorizontalUnits();
-        
-        void setAccessibilityHorizontalUnits(AppKit.NSAccessibilityUnits accessibilityHorizontalUnits);
-        
-        AppKit.NSAccessibilityUnits accessibilityVerticalUnits();
-        
-        void setAccessibilityVerticalUnits(AppKit.NSAccessibilityUnits accessibilityVerticalUnits);
-        
-        Foundation.NSString accessibilityHorizontalUnitDescription();
-        
-        void setAccessibilityHorizontalUnitDescription(Foundation.NSString accessibilityHorizontalUnitDescription);
-        
-        Foundation.NSString accessibilityVerticalUnitDescription();
-        
-        void setAccessibilityVerticalUnitDescription(Foundation.NSString accessibilityVerticalUnitDescription);
-        
-        Foundation.NSArray accessibilityHandles();
-        
-        void setAccessibilityHandles(Foundation.NSArray accessibilityHandles);
-        
-        ObjCRuntime.ObjCObject accessibilityWarningValue();
-        
-        void setAccessibilityWarningValue(ObjCRuntime.ObjCObject accessibilityWarningValue);
-        
-        ObjCRuntime.ObjCObject accessibilityCriticalValue();
-        
-        void setAccessibilityCriticalValue(ObjCRuntime.ObjCObject accessibilityCriticalValue);
+        public void setAccessibilityExpanded([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityExpanded) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilityDisclosed();
+        public bool isAccessibilityEdited() => throw new NotImplementedException();
         
-        void setAccessibilityDisclosed([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityDisclosed);
-        
-        ObjCRuntime.ObjCObject accessibilityDisclosedByRow();
-        
-        void setAccessibilityDisclosedByRow(ObjCRuntime.ObjCObject accessibilityDisclosedByRow);
-        
-        ObjCRuntime.ObjCObject accessibilityDisclosedRows();
-        
-        void setAccessibilityDisclosedRows(ObjCRuntime.ObjCObject accessibilityDisclosedRows);
-        
-        long accessibilityDisclosureLevel();
-        
-        void setAccessibilityDisclosureLevel(long accessibilityDisclosureLevel);
-        
-        Foundation.NSArray accessibilityMarkerUIElements();
-        
-        void setAccessibilityMarkerUIElements(Foundation.NSArray accessibilityMarkerUIElements);
-        
-        ObjCRuntime.ObjCObject accessibilityMarkerValues();
-        
-        void setAccessibilityMarkerValues(ObjCRuntime.ObjCObject accessibilityMarkerValues);
-        
-        ObjCRuntime.ObjCObject accessibilityMarkerGroupUIElement();
-        
-        void setAccessibilityMarkerGroupUIElement(ObjCRuntime.ObjCObject accessibilityMarkerGroupUIElement);
-        
-        AppKit.NSAccessibilityUnits accessibilityUnits();
-        
-        void setAccessibilityUnits(AppKit.NSAccessibilityUnits accessibilityUnits);
-        
-        Foundation.NSString accessibilityUnitDescription();
-        
-        void setAccessibilityUnitDescription(Foundation.NSString accessibilityUnitDescription);
-        
-        AppKit.NSAccessibilityRulerMarkerType accessibilityRulerMarkerType();
-        
-        void setAccessibilityRulerMarkerType(AppKit.NSAccessibilityRulerMarkerType accessibilityRulerMarkerType);
-        
-        Foundation.NSString accessibilityMarkerTypeDescription();
-        
-        void setAccessibilityMarkerTypeDescription(Foundation.NSString accessibilityMarkerTypeDescription);
-        
-        ObjCRuntime.ObjCObject accessibilityHorizontalScrollBar();
-        
-        void setAccessibilityHorizontalScrollBar(ObjCRuntime.ObjCObject accessibilityHorizontalScrollBar);
-        
-        ObjCRuntime.ObjCObject accessibilityVerticalScrollBar();
-        
-        void setAccessibilityVerticalScrollBar(ObjCRuntime.ObjCObject accessibilityVerticalScrollBar);
-        
-        Foundation.NSArray<Foundation.NSNumber> accessibilityAllowedValues();
-        
-        void setAccessibilityAllowedValues(Foundation.NSArray<Foundation.NSNumber> accessibilityAllowedValues);
-        
-        Foundation.NSArray accessibilityLabelUIElements();
-        
-        void setAccessibilityLabelUIElements(Foundation.NSArray accessibilityLabelUIElements);
-        
-        float accessibilityLabelValue();
-        
-        void setAccessibilityLabelValue(float accessibilityLabelValue);
-        
-        Foundation.NSArray accessibilitySplitters();
-        
-        void setAccessibilitySplitters(Foundation.NSArray accessibilitySplitters);
-        
-        ObjCRuntime.ObjCObject accessibilityDecrementButton();
-        
-        void setAccessibilityDecrementButton(ObjCRuntime.ObjCObject accessibilityDecrementButton);
-        
-        ObjCRuntime.ObjCObject accessibilityIncrementButton();
-        
-        void setAccessibilityIncrementButton(ObjCRuntime.ObjCObject accessibilityIncrementButton);
-        
-        Foundation.NSArray accessibilityTabs();
-        
-        void setAccessibilityTabs(Foundation.NSArray accessibilityTabs);
-        
-        ObjCRuntime.ObjCObject accessibilityHeader();
-        
-        void setAccessibilityHeader(ObjCRuntime.ObjCObject accessibilityHeader);
-        
-        long accessibilityColumnCount();
-        
-        void setAccessibilityColumnCount(long accessibilityColumnCount);
-        
-        long accessibilityRowCount();
-        
-        void setAccessibilityRowCount(long accessibilityRowCount);
-        
-        long accessibilityIndex();
-        
-        void setAccessibilityIndex(long accessibilityIndex);
-        
-        Foundation.NSArray accessibilityColumns();
-        
-        void setAccessibilityColumns(Foundation.NSArray accessibilityColumns);
-        
-        Foundation.NSArray accessibilityRows();
-        
-        void setAccessibilityRows(Foundation.NSArray accessibilityRows);
-        
-        Foundation.NSArray accessibilityVisibleRows();
-        
-        void setAccessibilityVisibleRows(Foundation.NSArray accessibilityVisibleRows);
-        
-        Foundation.NSArray accessibilitySelectedRows();
-        
-        void setAccessibilitySelectedRows(Foundation.NSArray accessibilitySelectedRows);
-        
-        Foundation.NSArray accessibilityVisibleColumns();
-        
-        void setAccessibilityVisibleColumns(Foundation.NSArray accessibilityVisibleColumns);
-        
-        Foundation.NSArray accessibilitySelectedColumns();
-        
-        void setAccessibilitySelectedColumns(Foundation.NSArray accessibilitySelectedColumns);
-        
-        AppKit.NSAccessibilitySortDirection accessibilitySortDirection();
-        
-        void setAccessibilitySortDirection(AppKit.NSAccessibilitySortDirection accessibilitySortDirection);
-        
-        Foundation.NSArray accessibilityRowHeaderUIElements();
-        
-        void setAccessibilityRowHeaderUIElements(Foundation.NSArray accessibilityRowHeaderUIElements);
-        
-        Foundation.NSArray accessibilitySelectedCells();
-        
-        void setAccessibilitySelectedCells(Foundation.NSArray accessibilitySelectedCells);
-        
-        Foundation.NSArray accessibilityVisibleCells();
-        
-        void setAccessibilityVisibleCells(Foundation.NSArray accessibilityVisibleCells);
-        
-        Foundation.NSArray accessibilityColumnHeaderUIElements();
-        
-        void setAccessibilityColumnHeaderUIElements(Foundation.NSArray accessibilityColumnHeaderUIElements);
-        
-        Foundation.NSRange accessibilityRowIndexRange();
-        
-        void setAccessibilityRowIndexRange(Foundation.NSRange accessibilityRowIndexRange);
-        
-        Foundation.NSRange accessibilityColumnIndexRange();
-        
-        void setAccessibilityColumnIndexRange(Foundation.NSRange accessibilityColumnIndexRange);
-        
-        long accessibilityInsertionPointLineNumber();
-        
-        void setAccessibilityInsertionPointLineNumber(long accessibilityInsertionPointLineNumber);
-        
-        Foundation.NSRange accessibilitySharedCharacterRange();
-        
-        void setAccessibilitySharedCharacterRange(Foundation.NSRange accessibilitySharedCharacterRange);
-        
-        Foundation.NSArray accessibilitySharedTextUIElements();
-        
-        void setAccessibilitySharedTextUIElements(Foundation.NSArray accessibilitySharedTextUIElements);
-        
-        Foundation.NSRange accessibilityVisibleCharacterRange();
-        
-        void setAccessibilityVisibleCharacterRange(Foundation.NSRange accessibilityVisibleCharacterRange);
-        
-        long accessibilityNumberOfCharacters();
-        
-        void setAccessibilityNumberOfCharacters(long accessibilityNumberOfCharacters);
-        
-        Foundation.NSString accessibilitySelectedText();
-        
-        void setAccessibilitySelectedText(Foundation.NSString accessibilitySelectedText);
-        
-        Foundation.NSRange accessibilitySelectedTextRange();
-        
-        void setAccessibilitySelectedTextRange(Foundation.NSRange accessibilitySelectedTextRange);
-        
-        Foundation.NSArray<Foundation.NSValue> accessibilitySelectedTextRanges();
-        
-        void setAccessibilitySelectedTextRanges(Foundation.NSArray<Foundation.NSValue> accessibilitySelectedTextRanges);
-        
-        ObjCRuntime.ObjCObject accessibilityToolbarButton();
-        
-        void setAccessibilityToolbarButton(ObjCRuntime.ObjCObject accessibilityToolbarButton);
+        public void setAccessibilityEdited([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityEdited) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilityModal();
+        public bool isAccessibilityEnabled() => throw new NotImplementedException();
         
-        void setAccessibilityModal([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityModal);
+        public void setAccessibilityEnabled([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityEnabled) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject accessibilityProxy();
+        public Foundation.NSArray accessibilityChildren() => throw new NotImplementedException();
         
-        void setAccessibilityProxy(ObjCRuntime.ObjCObject accessibilityProxy);
+        public void setAccessibilityChildren(Foundation.NSArray accessibilityChildren) => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilityMain();
+        public Foundation.NSArray<AppKit.ObjCObject_NSAccessibilityElement> accessibilityChildrenInNavigationOrder() => throw new NotImplementedException();
         
-        void setAccessibilityMain([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityMain);
+        public void setAccessibilityChildrenInNavigationOrder(Foundation.NSArray<AppKit.ObjCObject_NSAccessibilityElement> accessibilityChildrenInNavigationOrder) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject accessibilityFullScreenButton();
+        public ObjCRuntime.ObjCObject accessibilityClearButton() => throw new NotImplementedException();
         
-        void setAccessibilityFullScreenButton(ObjCRuntime.ObjCObject accessibilityFullScreenButton);
+        public void setAccessibilityClearButton(ObjCRuntime.ObjCObject accessibilityClearButton) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject accessibilityGrowArea();
+        public ObjCRuntime.ObjCObject accessibilityCancelButton() => throw new NotImplementedException();
         
-        void setAccessibilityGrowArea(ObjCRuntime.ObjCObject accessibilityGrowArea);
-        
-        Foundation.NSString accessibilityDocument();
-        
-        void setAccessibilityDocument(Foundation.NSString accessibilityDocument);
-        
-        ObjCRuntime.ObjCObject accessibilityDefaultButton();
-        
-        void setAccessibilityDefaultButton(ObjCRuntime.ObjCObject accessibilityDefaultButton);
-        
-        ObjCRuntime.ObjCObject accessibilityCloseButton();
-        
-        void setAccessibilityCloseButton(ObjCRuntime.ObjCObject accessibilityCloseButton);
-        
-        ObjCRuntime.ObjCObject accessibilityZoomButton();
-        
-        void setAccessibilityZoomButton(ObjCRuntime.ObjCObject accessibilityZoomButton);
-        
-        ObjCRuntime.ObjCObject accessibilityMinimizeButton();
-        
-        void setAccessibilityMinimizeButton(ObjCRuntime.ObjCObject accessibilityMinimizeButton);
+        public void setAccessibilityCancelButton(ObjCRuntime.ObjCObject accessibilityCancelButton) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilityMinimized();
+        public bool isAccessibilityProtectedContent() => throw new NotImplementedException();
         
-        void setAccessibilityMinimized([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityMinimized);
+        public void setAccessibilityProtectedContent([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityProtectedContent) => throw new NotImplementedException();
         
-        Foundation.NSArray<AppKit.NSAccessibilityCustomAction> accessibilityCustomActions();
+        public Foundation.NSArray accessibilityContents() => throw new NotImplementedException();
         
-        void setAccessibilityCustomActions(Foundation.NSArray<AppKit.NSAccessibilityCustomAction> accessibilityCustomActions);
+        public void setAccessibilityContents(Foundation.NSArray accessibilityContents) => throw new NotImplementedException();
+        
+        public Foundation.NSString accessibilityLabel() => throw new NotImplementedException();
+        
+        public void setAccessibilityLabel(Foundation.NSString accessibilityLabel) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool isAccessibilityAlternateUIVisible() => throw new NotImplementedException();
+        
+        public void setAccessibilityAlternateUIVisible([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityAlternateUIVisible) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilitySharedFocusElements() => throw new NotImplementedException();
+        
+        public void setAccessibilitySharedFocusElements(Foundation.NSArray accessibilitySharedFocusElements) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool isAccessibilityRequired() => throw new NotImplementedException();
+        
+        public void setAccessibilityRequired([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityRequired) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<AppKit.NSAccessibilityCustomRotor> accessibilityCustomRotors() => throw new NotImplementedException();
+        
+        public void setAccessibilityCustomRotors(Foundation.NSArray<AppKit.NSAccessibilityCustomRotor> accessibilityCustomRotors) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<Foundation.NSString> accessibilityUserInputLabels() => throw new NotImplementedException();
+        
+        public void setAccessibilityUserInputLabels(Foundation.NSArray<Foundation.NSString> accessibilityUserInputLabels) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<Foundation.NSAttributedString> accessibilityAttributedUserInputLabels() => throw new NotImplementedException();
+        
+        public void setAccessibilityAttributedUserInputLabels(Foundation.NSArray<Foundation.NSAttributedString> accessibilityAttributedUserInputLabels) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityApplicationFocusedUIElement() => throw new NotImplementedException();
+        
+        public void setAccessibilityApplicationFocusedUIElement(ObjCRuntime.ObjCObject accessibilityApplicationFocusedUIElement) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityMainWindow() => throw new NotImplementedException();
+        
+        public void setAccessibilityMainWindow(ObjCRuntime.ObjCObject accessibilityMainWindow) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool isAccessibilityHidden() => throw new NotImplementedException();
+        
+        public void setAccessibilityHidden([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityHidden) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool isAccessibilityFrontmost() => throw new NotImplementedException();
+        
+        public void setAccessibilityFrontmost([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityFrontmost) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityFocusedWindow() => throw new NotImplementedException();
+        
+        public void setAccessibilityFocusedWindow(ObjCRuntime.ObjCObject accessibilityFocusedWindow) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilityWindows() => throw new NotImplementedException();
+        
+        public void setAccessibilityWindows(Foundation.NSArray accessibilityWindows) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityExtrasMenuBar() => throw new NotImplementedException();
+        
+        public void setAccessibilityExtrasMenuBar(ObjCRuntime.ObjCObject accessibilityExtrasMenuBar) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityMenuBar() => throw new NotImplementedException();
+        
+        public void setAccessibilityMenuBar(ObjCRuntime.ObjCObject accessibilityMenuBar) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilityColumnTitles() => throw new NotImplementedException();
+        
+        public void setAccessibilityColumnTitles(Foundation.NSArray accessibilityColumnTitles) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool isAccessibilityOrderedByRow() => throw new NotImplementedException();
+        
+        public void setAccessibilityOrderedByRow([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityOrderedByRow) => throw new NotImplementedException();
+        
+        public AppKit.NSAccessibilityUnits accessibilityHorizontalUnits() => throw new NotImplementedException();
+        
+        public void setAccessibilityHorizontalUnits(AppKit.NSAccessibilityUnits accessibilityHorizontalUnits) => throw new NotImplementedException();
+        
+        public AppKit.NSAccessibilityUnits accessibilityVerticalUnits() => throw new NotImplementedException();
+        
+        public void setAccessibilityVerticalUnits(AppKit.NSAccessibilityUnits accessibilityVerticalUnits) => throw new NotImplementedException();
+        
+        public Foundation.NSString accessibilityHorizontalUnitDescription() => throw new NotImplementedException();
+        
+        public void setAccessibilityHorizontalUnitDescription(Foundation.NSString accessibilityHorizontalUnitDescription) => throw new NotImplementedException();
+        
+        public Foundation.NSString accessibilityVerticalUnitDescription() => throw new NotImplementedException();
+        
+        public void setAccessibilityVerticalUnitDescription(Foundation.NSString accessibilityVerticalUnitDescription) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilityHandles() => throw new NotImplementedException();
+        
+        public void setAccessibilityHandles(Foundation.NSArray accessibilityHandles) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityWarningValue() => throw new NotImplementedException();
+        
+        public void setAccessibilityWarningValue(ObjCRuntime.ObjCObject accessibilityWarningValue) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityCriticalValue() => throw new NotImplementedException();
+        
+        public void setAccessibilityCriticalValue(ObjCRuntime.ObjCObject accessibilityCriticalValue) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool isAccessibilityDisclosed() => throw new NotImplementedException();
+        
+        public void setAccessibilityDisclosed([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityDisclosed) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityDisclosedByRow() => throw new NotImplementedException();
+        
+        public void setAccessibilityDisclosedByRow(ObjCRuntime.ObjCObject accessibilityDisclosedByRow) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityDisclosedRows() => throw new NotImplementedException();
+        
+        public void setAccessibilityDisclosedRows(ObjCRuntime.ObjCObject accessibilityDisclosedRows) => throw new NotImplementedException();
+        
+        public long accessibilityDisclosureLevel() => throw new NotImplementedException();
+        
+        public void setAccessibilityDisclosureLevel(long accessibilityDisclosureLevel) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilityMarkerUIElements() => throw new NotImplementedException();
+        
+        public void setAccessibilityMarkerUIElements(Foundation.NSArray accessibilityMarkerUIElements) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityMarkerValues() => throw new NotImplementedException();
+        
+        public void setAccessibilityMarkerValues(ObjCRuntime.ObjCObject accessibilityMarkerValues) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityMarkerGroupUIElement() => throw new NotImplementedException();
+        
+        public void setAccessibilityMarkerGroupUIElement(ObjCRuntime.ObjCObject accessibilityMarkerGroupUIElement) => throw new NotImplementedException();
+        
+        public AppKit.NSAccessibilityUnits accessibilityUnits() => throw new NotImplementedException();
+        
+        public void setAccessibilityUnits(AppKit.NSAccessibilityUnits accessibilityUnits) => throw new NotImplementedException();
+        
+        public Foundation.NSString accessibilityUnitDescription() => throw new NotImplementedException();
+        
+        public void setAccessibilityUnitDescription(Foundation.NSString accessibilityUnitDescription) => throw new NotImplementedException();
+        
+        public AppKit.NSAccessibilityRulerMarkerType accessibilityRulerMarkerType() => throw new NotImplementedException();
+        
+        public void setAccessibilityRulerMarkerType(AppKit.NSAccessibilityRulerMarkerType accessibilityRulerMarkerType) => throw new NotImplementedException();
+        
+        public Foundation.NSString accessibilityMarkerTypeDescription() => throw new NotImplementedException();
+        
+        public void setAccessibilityMarkerTypeDescription(Foundation.NSString accessibilityMarkerTypeDescription) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityHorizontalScrollBar() => throw new NotImplementedException();
+        
+        public void setAccessibilityHorizontalScrollBar(ObjCRuntime.ObjCObject accessibilityHorizontalScrollBar) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityVerticalScrollBar() => throw new NotImplementedException();
+        
+        public void setAccessibilityVerticalScrollBar(ObjCRuntime.ObjCObject accessibilityVerticalScrollBar) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<Foundation.NSNumber> accessibilityAllowedValues() => throw new NotImplementedException();
+        
+        public void setAccessibilityAllowedValues(Foundation.NSArray<Foundation.NSNumber> accessibilityAllowedValues) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilityLabelUIElements() => throw new NotImplementedException();
+        
+        public void setAccessibilityLabelUIElements(Foundation.NSArray accessibilityLabelUIElements) => throw new NotImplementedException();
+        
+        public float accessibilityLabelValue() => throw new NotImplementedException();
+        
+        public void setAccessibilityLabelValue(float accessibilityLabelValue) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilitySplitters() => throw new NotImplementedException();
+        
+        public void setAccessibilitySplitters(Foundation.NSArray accessibilitySplitters) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityDecrementButton() => throw new NotImplementedException();
+        
+        public void setAccessibilityDecrementButton(ObjCRuntime.ObjCObject accessibilityDecrementButton) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityIncrementButton() => throw new NotImplementedException();
+        
+        public void setAccessibilityIncrementButton(ObjCRuntime.ObjCObject accessibilityIncrementButton) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilityTabs() => throw new NotImplementedException();
+        
+        public void setAccessibilityTabs(Foundation.NSArray accessibilityTabs) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityHeader() => throw new NotImplementedException();
+        
+        public void setAccessibilityHeader(ObjCRuntime.ObjCObject accessibilityHeader) => throw new NotImplementedException();
+        
+        public long accessibilityColumnCount() => throw new NotImplementedException();
+        
+        public void setAccessibilityColumnCount(long accessibilityColumnCount) => throw new NotImplementedException();
+        
+        public long accessibilityRowCount() => throw new NotImplementedException();
+        
+        public void setAccessibilityRowCount(long accessibilityRowCount) => throw new NotImplementedException();
+        
+        public long accessibilityIndex() => throw new NotImplementedException();
+        
+        public void setAccessibilityIndex(long accessibilityIndex) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilityColumns() => throw new NotImplementedException();
+        
+        public void setAccessibilityColumns(Foundation.NSArray accessibilityColumns) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilityRows() => throw new NotImplementedException();
+        
+        public void setAccessibilityRows(Foundation.NSArray accessibilityRows) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilityVisibleRows() => throw new NotImplementedException();
+        
+        public void setAccessibilityVisibleRows(Foundation.NSArray accessibilityVisibleRows) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilitySelectedRows() => throw new NotImplementedException();
+        
+        public void setAccessibilitySelectedRows(Foundation.NSArray accessibilitySelectedRows) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilityVisibleColumns() => throw new NotImplementedException();
+        
+        public void setAccessibilityVisibleColumns(Foundation.NSArray accessibilityVisibleColumns) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilitySelectedColumns() => throw new NotImplementedException();
+        
+        public void setAccessibilitySelectedColumns(Foundation.NSArray accessibilitySelectedColumns) => throw new NotImplementedException();
+        
+        public AppKit.NSAccessibilitySortDirection accessibilitySortDirection() => throw new NotImplementedException();
+        
+        public void setAccessibilitySortDirection(AppKit.NSAccessibilitySortDirection accessibilitySortDirection) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilityRowHeaderUIElements() => throw new NotImplementedException();
+        
+        public void setAccessibilityRowHeaderUIElements(Foundation.NSArray accessibilityRowHeaderUIElements) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilitySelectedCells() => throw new NotImplementedException();
+        
+        public void setAccessibilitySelectedCells(Foundation.NSArray accessibilitySelectedCells) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilityVisibleCells() => throw new NotImplementedException();
+        
+        public void setAccessibilityVisibleCells(Foundation.NSArray accessibilityVisibleCells) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilityColumnHeaderUIElements() => throw new NotImplementedException();
+        
+        public void setAccessibilityColumnHeaderUIElements(Foundation.NSArray accessibilityColumnHeaderUIElements) => throw new NotImplementedException();
+        
+        public Foundation.NSRange accessibilityRowIndexRange() => throw new NotImplementedException();
+        
+        public void setAccessibilityRowIndexRange(Foundation.NSRange accessibilityRowIndexRange) => throw new NotImplementedException();
+        
+        public Foundation.NSRange accessibilityColumnIndexRange() => throw new NotImplementedException();
+        
+        public void setAccessibilityColumnIndexRange(Foundation.NSRange accessibilityColumnIndexRange) => throw new NotImplementedException();
+        
+        public long accessibilityInsertionPointLineNumber() => throw new NotImplementedException();
+        
+        public void setAccessibilityInsertionPointLineNumber(long accessibilityInsertionPointLineNumber) => throw new NotImplementedException();
+        
+        public Foundation.NSRange accessibilitySharedCharacterRange() => throw new NotImplementedException();
+        
+        public void setAccessibilitySharedCharacterRange(Foundation.NSRange accessibilitySharedCharacterRange) => throw new NotImplementedException();
+        
+        public Foundation.NSArray accessibilitySharedTextUIElements() => throw new NotImplementedException();
+        
+        public void setAccessibilitySharedTextUIElements(Foundation.NSArray accessibilitySharedTextUIElements) => throw new NotImplementedException();
+        
+        public Foundation.NSRange accessibilityVisibleCharacterRange() => throw new NotImplementedException();
+        
+        public void setAccessibilityVisibleCharacterRange(Foundation.NSRange accessibilityVisibleCharacterRange) => throw new NotImplementedException();
+        
+        public long accessibilityNumberOfCharacters() => throw new NotImplementedException();
+        
+        public void setAccessibilityNumberOfCharacters(long accessibilityNumberOfCharacters) => throw new NotImplementedException();
+        
+        public Foundation.NSString accessibilitySelectedText() => throw new NotImplementedException();
+        
+        public void setAccessibilitySelectedText(Foundation.NSString accessibilitySelectedText) => throw new NotImplementedException();
+        
+        public Foundation.NSRange accessibilitySelectedTextRange() => throw new NotImplementedException();
+        
+        public void setAccessibilitySelectedTextRange(Foundation.NSRange accessibilitySelectedTextRange) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<Foundation.NSValue> accessibilitySelectedTextRanges() => throw new NotImplementedException();
+        
+        public void setAccessibilitySelectedTextRanges(Foundation.NSArray<Foundation.NSValue> accessibilitySelectedTextRanges) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityToolbarButton() => throw new NotImplementedException();
+        
+        public void setAccessibilityToolbarButton(ObjCRuntime.ObjCObject accessibilityToolbarButton) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool isAccessibilityModal() => throw new NotImplementedException();
+        
+        public void setAccessibilityModal([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityModal) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityProxy() => throw new NotImplementedException();
+        
+        public void setAccessibilityProxy(ObjCRuntime.ObjCObject accessibilityProxy) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool isAccessibilityMain() => throw new NotImplementedException();
+        
+        public void setAccessibilityMain([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityMain) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityFullScreenButton() => throw new NotImplementedException();
+        
+        public void setAccessibilityFullScreenButton(ObjCRuntime.ObjCObject accessibilityFullScreenButton) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityGrowArea() => throw new NotImplementedException();
+        
+        public void setAccessibilityGrowArea(ObjCRuntime.ObjCObject accessibilityGrowArea) => throw new NotImplementedException();
+        
+        public Foundation.NSString accessibilityDocument() => throw new NotImplementedException();
+        
+        public void setAccessibilityDocument(Foundation.NSString accessibilityDocument) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityDefaultButton() => throw new NotImplementedException();
+        
+        public void setAccessibilityDefaultButton(ObjCRuntime.ObjCObject accessibilityDefaultButton) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityCloseButton() => throw new NotImplementedException();
+        
+        public void setAccessibilityCloseButton(ObjCRuntime.ObjCObject accessibilityCloseButton) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityZoomButton() => throw new NotImplementedException();
+        
+        public void setAccessibilityZoomButton(ObjCRuntime.ObjCObject accessibilityZoomButton) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject accessibilityMinimizeButton() => throw new NotImplementedException();
+        
+        public void setAccessibilityMinimizeButton(ObjCRuntime.ObjCObject accessibilityMinimizeButton) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool isAccessibilityMinimized() => throw new NotImplementedException();
+        
+        public void setAccessibilityMinimized([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessibilityMinimized) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<AppKit.NSAccessibilityCustomAction> accessibilityCustomActions() => throw new NotImplementedException();
+        
+        public void setAccessibilityCustomActions(Foundation.NSArray<AppKit.NSAccessibilityCustomAction> accessibilityCustomActions) => throw new NotImplementedException();
     }
     
-    public interface INSAccessibilityElementLoading : ObjCRuntime.INSObject
+    public interface INSAccessibility<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSAccessibility<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSAccessibilityElementLoading(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityElementLoading<ObjCObject_NSAccessibilityElementLoading>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityElementLoading<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public AppKit.ObjCObject_NSAccessibilityElement accessibilityElementWithToken(AppKit.NSAccessibilityLoadingToken token) => throw new NotImplementedException();
         
-        AppKit.INSAccessibilityElement.ObjCObject accessibilityElementWithToken(AppKit.NSAccessibilityLoadingToken token);
-        
-        Foundation.NSRange accessibilityRangeInTargetElementWithToken(AppKit.NSAccessibilityLoadingToken token);
+        public Foundation.NSRange accessibilityRangeInTargetElementWithToken(AppKit.NSAccessibilityLoadingToken token) => throw new NotImplementedException();
     }
     
-    public interface INSAccessibilityButton : AppKit.INSAccessibilityElement
+    public interface INSAccessibilityElementLoading<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSAccessibilityElementLoading<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSAccessibilityButton(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityButton<ObjCObject_NSAccessibilityButton>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityButton<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        Foundation.NSString accessibilityLabel();
+        public Foundation.NSString accessibilityLabel() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformPress();
+        public bool accessibilityPerformPress() => throw new NotImplementedException();
     }
     
-    public interface INSAccessibilityGroup : AppKit.INSAccessibilityElement
-    {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-    }
+    public interface INSAccessibilityButton<out TInstanceType> : AppKit.INSAccessibilityElement<TInstanceType> where TInstanceType : INSAccessibilityButton<TInstanceType>;
     
-    public interface INSAccessibilitySwitch : AppKit.INSAccessibilityButton
+    public readonly partial record struct ObjCObject_NSAccessibilityNavigableStaticText(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityNavigableStaticText<ObjCObject_NSAccessibilityNavigableStaticText>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityNavigableStaticText<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public Foundation.NSString accessibilityStringForRange(Foundation.NSRange range) => throw new NotImplementedException();
         
-        Foundation.NSString accessibilityValue();
+        public long accessibilityLineForIndex(long index) => throw new NotImplementedException();
+        
+        public Foundation.NSRange accessibilityRangeForLine(long lineNumber) => throw new NotImplementedException();
+        
+        public Foundation.NSRect accessibilityFrameForRange(Foundation.NSRange range) => throw new NotImplementedException();
+    }
+    
+    public interface INSAccessibilityNavigableStaticText<out TInstanceType> : AppKit.INSAccessibilityStaticText<TInstanceType> where TInstanceType : INSAccessibilityNavigableStaticText<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSAccessibilityStaticText(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityStaticText<ObjCObject_NSAccessibilityStaticText>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityStaticText<TInstanceType>
+    {
+        public Foundation.NSString accessibilityValue() => throw new NotImplementedException();
+        
+        public Foundation.NSAttributedString accessibilityAttributedStringForRange(Foundation.NSRange range) => throw new NotImplementedException();
+        
+        public Foundation.NSRange accessibilityVisibleCharacterRange() => throw new NotImplementedException();
+    }
+    
+    public interface INSAccessibilityStaticText<out TInstanceType> : AppKit.INSAccessibilityElement<TInstanceType> where TInstanceType : INSAccessibilityStaticText<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSAccessibilityGroup(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityGroup<ObjCObject_NSAccessibilityGroup>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityGroup<TInstanceType>
+    {
+    }
+    
+    public interface INSAccessibilityGroup<out TInstanceType> : AppKit.INSAccessibilityElement<TInstanceType> where TInstanceType : INSAccessibilityGroup<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSAccessibilitySwitch(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilitySwitch<ObjCObject_NSAccessibilitySwitch>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilitySwitch<TInstanceType>
+    {
+        public Foundation.NSString accessibilityValue() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformIncrement();
+        public bool accessibilityPerformIncrement() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformDecrement();
+        public bool accessibilityPerformDecrement() => throw new NotImplementedException();
     }
     
-    public interface INSAccessibilityRadioButton : AppKit.INSAccessibilityButton
+    public interface INSAccessibilitySwitch<out TInstanceType> : AppKit.INSAccessibilityButton<TInstanceType> where TInstanceType : INSAccessibilitySwitch<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSAccessibilityRadioButton(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityRadioButton<ObjCObject_NSAccessibilityRadioButton>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityRadioButton<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        Foundation.NSNumber accessibilityValue();
+        public Foundation.NSNumber accessibilityValue() => throw new NotImplementedException();
     }
     
-    public interface INSAccessibilityCheckBox : AppKit.INSAccessibilityButton
+    public interface INSAccessibilityRadioButton<out TInstanceType> : AppKit.INSAccessibilityButton<TInstanceType> where TInstanceType : INSAccessibilityRadioButton<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSAccessibilityCheckBox(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityCheckBox<ObjCObject_NSAccessibilityCheckBox>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityCheckBox<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        Foundation.NSNumber accessibilityValue();
+        public Foundation.NSNumber accessibilityValue() => throw new NotImplementedException();
     }
     
-    public interface INSAccessibilityStaticText : AppKit.INSAccessibilityElement
+    public interface INSAccessibilityCheckBox<out TInstanceType> : AppKit.INSAccessibilityButton<TInstanceType> where TInstanceType : INSAccessibilityCheckBox<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSAccessibilityProgressIndicator(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityProgressIndicator<ObjCObject_NSAccessibilityProgressIndicator>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityProgressIndicator<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        Foundation.NSString accessibilityValue();
-        
-        Foundation.NSAttributedString accessibilityAttributedStringForRange(Foundation.NSRange range);
-        
-        Foundation.NSRange accessibilityVisibleCharacterRange();
+        public Foundation.NSNumber accessibilityValue() => throw new NotImplementedException();
     }
     
-    public interface INSAccessibilityNavigableStaticText : AppKit.INSAccessibilityStaticText
-    {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        Foundation.NSString accessibilityStringForRange(Foundation.NSRange range);
-        
-        long accessibilityLineForIndex(long index);
-        
-        Foundation.NSRange accessibilityRangeForLine(long lineNumber);
-        
-        Foundation.NSRect accessibilityFrameForRange(Foundation.NSRange range);
-    }
+    public interface INSAccessibilityProgressIndicator<out TInstanceType> : AppKit.INSAccessibilityGroup<TInstanceType> where TInstanceType : INSAccessibilityProgressIndicator<TInstanceType>;
     
-    public interface INSAccessibilityProgressIndicator : AppKit.INSAccessibilityGroup
-    {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        Foundation.NSNumber accessibilityValue();
-    }
+    public readonly partial record struct ObjCObject_NSAccessibilityStepper(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityStepper<ObjCObject_NSAccessibilityStepper>;
     
-    public interface INSAccessibilityStepper : AppKit.INSAccessibilityElement
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityStepper<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        Foundation.NSString accessibilityLabel();
+        public Foundation.NSString accessibilityLabel() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformIncrement();
+        public bool accessibilityPerformIncrement() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformDecrement();
+        public bool accessibilityPerformDecrement() => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject accessibilityValue();
+        public ObjCRuntime.ObjCObject accessibilityValue() => throw new NotImplementedException();
     }
     
-    public interface INSAccessibilitySlider : AppKit.INSAccessibilityElement
+    public interface INSAccessibilityStepper<out TInstanceType> : AppKit.INSAccessibilityElement<TInstanceType> where TInstanceType : INSAccessibilityStepper<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSAccessibilitySlider(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilitySlider<ObjCObject_NSAccessibilitySlider>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilitySlider<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public Foundation.NSString accessibilityLabel() => throw new NotImplementedException();
         
-        Foundation.NSString accessibilityLabel();
-        
-        ObjCRuntime.ObjCObject accessibilityValue();
+        public ObjCRuntime.ObjCObject accessibilityValue() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformIncrement();
+        public bool accessibilityPerformIncrement() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformDecrement();
+        public bool accessibilityPerformDecrement() => throw new NotImplementedException();
     }
     
-    public interface INSAccessibilityImage : AppKit.INSAccessibilityElement
+    public interface INSAccessibilitySlider<out TInstanceType> : AppKit.INSAccessibilityElement<TInstanceType> where TInstanceType : INSAccessibilitySlider<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSAccessibilityImage(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityImage<ObjCObject_NSAccessibilityImage>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityImage<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        Foundation.NSString accessibilityLabel();
+        public Foundation.NSString accessibilityLabel() => throw new NotImplementedException();
     }
     
-    public interface INSAccessibilityContainsTransientUI : AppKit.INSAccessibilityElement
+    public interface INSAccessibilityImage<out TInstanceType> : AppKit.INSAccessibilityElement<TInstanceType> where TInstanceType : INSAccessibilityImage<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSAccessibilityContainsTransientUI(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityContainsTransientUI<ObjCObject_NSAccessibilityContainsTransientUI>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityContainsTransientUI<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool accessibilityPerformShowAlternateUI() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformShowAlternateUI();
+        public bool accessibilityPerformShowDefaultUI() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool accessibilityPerformShowDefaultUI();
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isAccessibilityAlternateUIVisible();
+        public bool isAccessibilityAlternateUIVisible() => throw new NotImplementedException();
     }
     
-    public interface INSAccessibilityTable : AppKit.INSAccessibilityGroup
+    public interface INSAccessibilityContainsTransientUI<out TInstanceType> : AppKit.INSAccessibilityElement<TInstanceType> where TInstanceType : INSAccessibilityContainsTransientUI<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSAccessibilityTable(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityTable<ObjCObject_NSAccessibilityTable>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityTable<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public Foundation.NSString accessibilityLabel() => throw new NotImplementedException();
         
-        Foundation.NSString accessibilityLabel();
+        public Foundation.NSArray<AppKit.ObjCObject_NSAccessibilityRow> accessibilityRows() => throw new NotImplementedException();
         
-        Foundation.NSArray<AppKit.INSAccessibilityRow.ObjCObject> accessibilityRows();
+        public Foundation.NSArray<AppKit.ObjCObject_NSAccessibilityRow> accessibilitySelectedRows() => throw new NotImplementedException();
         
-        Foundation.NSArray<AppKit.INSAccessibilityRow.ObjCObject> accessibilitySelectedRows();
+        public void setAccessibilitySelectedRows(Foundation.NSArray<AppKit.ObjCObject_NSAccessibilityRow> selectedRows) => throw new NotImplementedException();
         
-        void setAccessibilitySelectedRows(Foundation.NSArray<AppKit.INSAccessibilityRow.ObjCObject> selectedRows);
+        public Foundation.NSArray<AppKit.ObjCObject_NSAccessibilityRow> accessibilityVisibleRows() => throw new NotImplementedException();
         
-        Foundation.NSArray<AppKit.INSAccessibilityRow.ObjCObject> accessibilityVisibleRows();
+        public Foundation.NSArray accessibilityColumns() => throw new NotImplementedException();
         
-        Foundation.NSArray accessibilityColumns();
+        public Foundation.NSArray accessibilityVisibleColumns() => throw new NotImplementedException();
         
-        Foundation.NSArray accessibilityVisibleColumns();
+        public Foundation.NSArray accessibilitySelectedColumns() => throw new NotImplementedException();
         
-        Foundation.NSArray accessibilitySelectedColumns();
+        public Foundation.NSString accessibilityHeaderGroup() => throw new NotImplementedException();
         
-        Foundation.NSString accessibilityHeaderGroup();
+        public Foundation.NSArray accessibilitySelectedCells() => throw new NotImplementedException();
         
-        Foundation.NSArray accessibilitySelectedCells();
+        public Foundation.NSArray accessibilityVisibleCells() => throw new NotImplementedException();
         
-        Foundation.NSArray accessibilityVisibleCells();
+        public Foundation.NSArray accessibilityRowHeaderUIElements() => throw new NotImplementedException();
         
-        Foundation.NSArray accessibilityRowHeaderUIElements();
-        
-        Foundation.NSArray accessibilityColumnHeaderUIElements();
+        public Foundation.NSArray accessibilityColumnHeaderUIElements() => throw new NotImplementedException();
     }
     
-    public interface INSAccessibilityRow : AppKit.INSAccessibilityGroup
+    public interface INSAccessibilityTable<out TInstanceType> : AppKit.INSAccessibilityGroup<TInstanceType> where TInstanceType : INSAccessibilityTable<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSAccessibilityRow(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityRow<ObjCObject_NSAccessibilityRow>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityRow<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public long accessibilityIndex() => throw new NotImplementedException();
         
-        long accessibilityIndex();
-        
-        long accessibilityDisclosureLevel();
+        public long accessibilityDisclosureLevel() => throw new NotImplementedException();
     }
     
-    public interface INSAccessibilityOutline : AppKit.INSAccessibilityTable
+    public interface INSAccessibilityRow<out TInstanceType> : AppKit.INSAccessibilityGroup<TInstanceType> where TInstanceType : INSAccessibilityRow<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSAccessibilityOutline(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityOutline<ObjCObject_NSAccessibilityOutline>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityOutline<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
     }
     
-    public interface INSAccessibilityList : AppKit.INSAccessibilityTable
+    public interface INSAccessibilityOutline<out TInstanceType> : AppKit.INSAccessibilityTable<TInstanceType> where TInstanceType : INSAccessibilityOutline<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSAccessibilityList(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityList<ObjCObject_NSAccessibilityList>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityList<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
     }
     
-    public interface INSAccessibilityLayoutArea : AppKit.INSAccessibilityGroup
+    public interface INSAccessibilityList<out TInstanceType> : AppKit.INSAccessibilityTable<TInstanceType> where TInstanceType : INSAccessibilityList<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSAccessibilityLayoutArea(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityLayoutArea<ObjCObject_NSAccessibilityLayoutArea>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityLayoutArea<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public Foundation.NSString accessibilityLabel() => throw new NotImplementedException();
         
-        Foundation.NSString accessibilityLabel();
+        public Foundation.NSArray accessibilityChildren() => throw new NotImplementedException();
         
-        Foundation.NSArray accessibilityChildren();
+        public Foundation.NSArray accessibilitySelectedChildren() => throw new NotImplementedException();
         
-        Foundation.NSArray accessibilitySelectedChildren();
-        
-        ObjCRuntime.ObjCObject accessibilityFocusedUIElement();
+        public ObjCRuntime.ObjCObject accessibilityFocusedUIElement() => throw new NotImplementedException();
     }
     
-    public interface INSAccessibilityLayoutItem : AppKit.INSAccessibilityGroup
+    public interface INSAccessibilityLayoutArea<out TInstanceType> : AppKit.INSAccessibilityGroup<TInstanceType> where TInstanceType : INSAccessibilityLayoutArea<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSAccessibilityLayoutItem(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityLayoutItem<ObjCObject_NSAccessibilityLayoutItem>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityLayoutItem<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        void setAccessibilityFrame(Foundation.NSRect frame);
+        public void setAccessibilityFrame(Foundation.NSRect frame) => throw new NotImplementedException();
     }
+    
+    public interface INSAccessibilityLayoutItem<out TInstanceType> : AppKit.INSAccessibilityGroup<TInstanceType> where TInstanceType : INSAccessibilityLayoutItem<TInstanceType>;
 }

@@ -256,7 +256,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSGrammaticalDefiniteness NSGrammaticalDefinitenessDefinite = NSGrammaticalDefiniteness.NSGrammaticalDefinitenessDefinite;
     
-    public readonly partial record struct NSMorphology(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMorphology.ObjCInterface<TInstanceType>
     {
         public Foundation.NSGrammaticalGender grammaticalGender() => throw new NotImplementedException();
         
@@ -291,13 +291,20 @@ public static unsafe partial class Foundation
         public void setDefiniteness(Foundation.NSGrammaticalDefiniteness definiteness) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMorphologyPronoun(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    public readonly partial record struct NSMorphology(nint Handle) : Foundation.NSMorphology.ObjCInterface<NSMorphology>
     {
-        public static Foundation.NSMorphologyPronoun @new() => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Foundation.NSMorphologyPronoun init() => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMorphologyPronoun.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
-        public Foundation.NSMorphologyPronoun initWithPronounMorphologyDependentMorphology(Foundation.NSString pronoun, Foundation.NSMorphology morphology, Foundation.NSMorphology dependentMorphology) => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithPronounMorphologyDependentMorphology(Foundation.NSString pronoun, Foundation.NSMorphology morphology, Foundation.NSMorphology dependentMorphology) => throw new NotImplementedException();
         
         public Foundation.NSString pronoun() => throw new NotImplementedException();
         
@@ -306,7 +313,14 @@ public static unsafe partial class Foundation
         public Foundation.NSMorphology dependentMorphology() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMorphology
+    public readonly partial record struct NSMorphologyPronoun(nint Handle) : Foundation.NSMorphologyPronoun.ObjCInterface<NSMorphologyPronoun>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMorphology.ObjCInterface<TInstanceType>
     {
         public Foundation.NSMorphologyCustomPronoun customPronounForLanguage(Foundation.NSString language) => throw new NotImplementedException();
         
@@ -314,7 +328,7 @@ public static unsafe partial class Foundation
         public bool setCustomPronounForLanguageError(Foundation.NSMorphologyCustomPronoun features, Foundation.NSString language, Foundation.NSError* error) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMorphologyCustomPronoun(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMorphologyCustomPronoun.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static bool isSupportedForLanguage(Foundation.NSString language) => throw new NotImplementedException();
@@ -342,7 +356,14 @@ public static unsafe partial class Foundation
         public void setReflexiveForm(Foundation.NSString reflexiveForm) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMorphology
+    public readonly partial record struct NSMorphologyCustomPronoun(nint Handle) : Foundation.NSMorphologyCustomPronoun.ObjCInterface<NSMorphologyCustomPronoun>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMorphology.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isUnspecified() => throw new NotImplementedException();

@@ -20,24 +20,13 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSXPCConnectionOptions NSXPCConnectionPrivileged = NSXPCConnectionOptions.NSXPCConnectionPrivileged;
     
-    public interface INSXPCProxyCreating : ObjCRuntime.IObjCProtocol
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSXPCConnection.ObjCInterface<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public Darwin.instancetype initWithServiceName(Foundation.NSString serviceName) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject remoteObjectProxy();
+        public Darwin.instancetype initWithMachServiceNameOptions(Foundation.NSString name, Foundation.NSXPCConnectionOptions options) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject remoteObjectProxyWithErrorHandler(nint handler);
-        
-        ObjCRuntime.ObjCObject synchronousRemoteObjectProxyWithErrorHandler(nint handler);
-    }
-    
-    public readonly partial record struct NSXPCConnection(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSXPCProxyCreating
-    {
-        public Foundation.NSXPCConnection initWithServiceName(Foundation.NSString serviceName) => throw new NotImplementedException();
-        
-        public Foundation.NSXPCConnection initWithMachServiceNameOptions(Foundation.NSString name, Foundation.NSXPCConnectionOptions options) => throw new NotImplementedException();
-        
-        public Foundation.NSXPCConnection initWithListenerEndpoint(Foundation.NSXPCListenerEndpoint endpoint) => throw new NotImplementedException();
+        public Darwin.instancetype initWithListenerEndpoint(Foundation.NSXPCListenerEndpoint endpoint) => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject remoteObjectProxyWithErrorHandler(nint handler) => throw new NotImplementedException();
         
@@ -92,11 +81,40 @@ public static unsafe partial class Foundation
         public Darwin.gid_t effectiveGroupIdentifier() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSXPCListenerEndpoint(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding;
-    
-    public readonly partial record struct NSXPCInterface(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSXPCConnection(nint Handle) : Foundation.NSXPCConnection.ObjCInterface<NSXPCConnection>
     {
-        public static Foundation.NSXPCInterface interfaceWithProtocol(Darwin.Protocol protocol) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSXPCProxyCreating<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    public readonly partial record struct ObjCObject_NSXPCProxyCreating(nint Handle) : ObjCRuntime.IObjCObject, INSXPCProxyCreating<ObjCObject_NSXPCProxyCreating>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSXPCProxyCreating<TInstanceType>
+    {
+        public ObjCRuntime.ObjCObject remoteObjectProxy() => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject remoteObjectProxyWithErrorHandler(nint handler) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject synchronousRemoteObjectProxyWithErrorHandler(nint handler) => throw new NotImplementedException();
+    }
+    
+    public interface INSXPCProxyCreating<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSXPCProxyCreating<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSXPCListenerEndpoint.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSXPCListenerEndpoint(nint Handle) : Foundation.NSXPCListenerEndpoint.ObjCInterface<NSXPCListenerEndpoint>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSXPCInterface.ObjCInterface<TInstanceType>
+    {
+        public static Foundation.NSXPCInterface interfaceWithProtocol(ObjCRuntime.ObjCProtocol protocol) => throw new NotImplementedException();
         
         public void setClassesForSelectorArgumentIndexOfReply(Foundation.NSSet<ObjCRuntime.ObjCClass> classes, ObjCRuntime.ObjCSelector sel, ulong arg, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool ofReply) => throw new NotImplementedException();
         
@@ -110,18 +128,25 @@ public static unsafe partial class Foundation
         
         public Darwin._xpc_type_s XPCTypeForSelectorArgumentIndexOfReply(ObjCRuntime.ObjCSelector sel, ulong arg, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool ofReply) => throw new NotImplementedException();
         
-        public Darwin.Protocol protocol() => throw new NotImplementedException();
+        public ObjCRuntime.ObjCProtocol protocol() => throw new NotImplementedException();
         
-        public void setProtocol(Darwin.Protocol protocol) => throw new NotImplementedException();
+        public void setProtocol(ObjCRuntime.ObjCProtocol protocol) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSXPCListener(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSXPCInterface(nint Handle) : Foundation.NSXPCInterface.ObjCInterface<NSXPCInterface>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSXPCListener.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSXPCListener serviceListener() => throw new NotImplementedException();
         
         public static Foundation.NSXPCListener anonymousListener() => throw new NotImplementedException();
         
-        public Foundation.NSXPCListener initWithMachServiceName(Foundation.NSString name) => throw new NotImplementedException();
+        public Darwin.instancetype initWithMachServiceName(Foundation.NSString name) => throw new NotImplementedException();
         
         public void resume() => throw new NotImplementedException();
         
@@ -133,31 +158,47 @@ public static unsafe partial class Foundation
         
         public void setConnectionCodeSigningRequirement(Foundation.NSString requirement) => throw new NotImplementedException();
         
-        public Foundation.INSXPCListenerDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSXPCListenerDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(Foundation.INSXPCListenerDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(Foundation.ObjCObject_NSXPCListenerDelegate @delegate) => throw new NotImplementedException();
         
         public Foundation.NSXPCListenerEndpoint endpoint() => throw new NotImplementedException();
     }
     
-    public interface INSXPCListenerDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSXPCListener(nint Handle) : Foundation.NSXPCListener.ObjCInterface<NSXPCListener>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool listenerShouldAcceptNewConnection(Foundation.NSXPCListener listener, Foundation.NSXPCConnection newConnection);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSXPCCoder(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct ObjCObject_NSXPCListenerDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSXPCListenerDelegate<ObjCObject_NSXPCListenerDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSXPCListenerDelegate<TInstanceType>
+    {
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool listenerShouldAcceptNewConnection(Foundation.NSXPCListener listener, Foundation.NSXPCConnection newConnection) => throw new NotImplementedException();
+    }
+    
+    public interface INSXPCListenerDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSXPCListenerDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSXPCCoder.ObjCInterface<TInstanceType>
     {
         public void encodeXPCObjectForKey(Darwin.xpc_object_t xpcObject, Foundation.NSString key) => throw new NotImplementedException();
         
         public Darwin.xpc_object_t decodeXPCObjectOfTypeForKey(Darwin.xpc_type_t type, Foundation.NSString key) => throw new NotImplementedException();
         
-        public ObjCRuntime.INSObject.ObjCObject userInfo() => throw new NotImplementedException();
+        public ObjCRuntime.ObjCObject_NSObject userInfo() => throw new NotImplementedException();
         
-        public void setUserInfo(ObjCRuntime.INSObject.ObjCObject userInfo) => throw new NotImplementedException();
+        public void setUserInfo(ObjCRuntime.ObjCObject_NSObject userInfo) => throw new NotImplementedException();
         
         public Foundation.NSXPCConnection connection() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSXPCCoder(nint Handle) : Foundation.NSXPCCoder.ObjCInterface<NSXPCCoder>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSCoder.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

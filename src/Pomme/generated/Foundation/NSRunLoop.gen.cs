@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSRunLoop(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSRunLoop.ObjCInterface<TInstanceType>
     {
         public CoreFoundation.CFRunLoopRef getCFRunLoop() => throw new NotImplementedException();
         
@@ -33,7 +33,14 @@ public static unsafe partial class Foundation
         public Foundation.NSRunLoopMode currentMode() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSRunLoop
+    public readonly partial record struct NSRunLoop(nint Handle) : Foundation.NSRunLoop.ObjCInterface<NSRunLoop>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSRunLoop.ObjCInterface<TInstanceType>
     {
         public void run() => throw new NotImplementedException();
         
@@ -49,7 +56,7 @@ public static unsafe partial class Foundation
         public void performBlock(nint block) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public void performSelectorWithObjectAfterDelayInModes(ObjCRuntime.ObjCSelector aSelector, ObjCRuntime.ObjCObject anArgument, Foundation.NSTimeInterval delay, Foundation.NSArray<Foundation.NSRunLoopMode> modes) => throw new NotImplementedException();
         
@@ -60,7 +67,7 @@ public static unsafe partial class Foundation
         public static void cancelPreviousPerformRequestsWithTarget(ObjCRuntime.ObjCObject aTarget) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSRunLoop
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSRunLoop.ObjCInterface<TInstanceType>
     {
         public void performSelectorTargetArgumentOrderModes(ObjCRuntime.ObjCSelector aSelector, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCObject arg, ulong order, Foundation.NSArray<Foundation.NSRunLoopMode> modes) => throw new NotImplementedException();
         

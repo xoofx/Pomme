@@ -39,7 +39,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSTimeZoneNameStyle NSTimeZoneNameStyleShortGeneric = NSTimeZoneNameStyle.NSTimeZoneNameStyleShortGeneric;
     
-    public readonly partial record struct NSTimeZone(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSTimeZone.ObjCInterface<TInstanceType>
     {
         public long secondsFromGMTForDate(Foundation.NSDate aDate) => throw new NotImplementedException();
         
@@ -57,7 +57,14 @@ public static unsafe partial class Foundation
         public Foundation.NSData data() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTimeZone
+    public readonly partial record struct NSTimeZone(nint Handle) : Foundation.NSTimeZone.ObjCInterface<NSTimeZone>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSTimeZone.ObjCInterface<TInstanceType>
     {
         public static void resetSystemTimeZone() => throw new NotImplementedException();
         
@@ -96,19 +103,19 @@ public static unsafe partial class Foundation
         public Foundation.NSString description() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTimeZone
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSTimeZone.ObjCInterface<TInstanceType>
     {
-        public static Foundation.NSTimeZone timeZoneWithName(Foundation.NSString tzName) => throw new NotImplementedException();
+        public static Darwin.instancetype timeZoneWithName(Foundation.NSString tzName) => throw new NotImplementedException();
         
-        public static Foundation.NSTimeZone timeZoneWithNameData(Foundation.NSString tzName, Foundation.NSData aData) => throw new NotImplementedException();
+        public static Darwin.instancetype timeZoneWithNameData(Foundation.NSString tzName, Foundation.NSData aData) => throw new NotImplementedException();
         
-        public Foundation.NSTimeZone initWithName(Foundation.NSString tzName) => throw new NotImplementedException();
+        public Darwin.instancetype initWithName(Foundation.NSString tzName) => throw new NotImplementedException();
         
-        public Foundation.NSTimeZone initWithNameData(Foundation.NSString tzName, Foundation.NSData aData) => throw new NotImplementedException();
+        public Darwin.instancetype initWithNameData(Foundation.NSString tzName, Foundation.NSData aData) => throw new NotImplementedException();
         
-        public static Foundation.NSTimeZone timeZoneForSecondsFromGMT(long seconds) => throw new NotImplementedException();
+        public static Darwin.instancetype timeZoneForSecondsFromGMT(long seconds) => throw new NotImplementedException();
         
-        public static Foundation.NSTimeZone timeZoneWithAbbreviation(Foundation.NSString abbreviation) => throw new NotImplementedException();
+        public static Darwin.instancetype timeZoneWithAbbreviation(Foundation.NSString abbreviation) => throw new NotImplementedException();
     }
     
     public static Foundation.NSNotificationName NSSystemTimeZoneDidChangeNotification => throw new NotImplementedException();

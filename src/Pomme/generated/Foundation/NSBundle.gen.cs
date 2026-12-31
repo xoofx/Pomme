@@ -12,15 +12,15 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSBundle(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSBundle.ObjCInterface<TInstanceType>
     {
-        public static Foundation.NSBundle bundleWithPath(Foundation.NSString path) => throw new NotImplementedException();
+        public static Darwin.instancetype bundleWithPath(Foundation.NSString path) => throw new NotImplementedException();
         
-        public Foundation.NSBundle initWithPath(Foundation.NSString path) => throw new NotImplementedException();
+        public Darwin.instancetype initWithPath(Foundation.NSString path) => throw new NotImplementedException();
         
-        public static Foundation.NSBundle bundleWithURL(Foundation.NSURL url) => throw new NotImplementedException();
+        public static Darwin.instancetype bundleWithURL(Foundation.NSURL url) => throw new NotImplementedException();
         
-        public Foundation.NSBundle initWithURL(Foundation.NSURL url) => throw new NotImplementedException();
+        public Darwin.instancetype initWithURL(Foundation.NSURL url) => throw new NotImplementedException();
         
         public static Foundation.NSBundle bundleForClass(ObjCRuntime.ObjCClass aClass) => throw new NotImplementedException();
         
@@ -140,18 +140,25 @@ public static unsafe partial class Foundation
         public Foundation.NSArray<Foundation.NSNumber> executableArchitectures() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSString
+    public readonly partial record struct NSBundle(nint Handle) : Foundation.NSBundle.ObjCInterface<NSBundle>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSString.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString variantFittingPresentationWidth(long width) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSBundleResourceRequest(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSProgressReporting
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSBundleResourceRequest.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSBundleResourceRequest init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSBundleResourceRequest initWithTags(Foundation.NSSet<Foundation.NSString> tags) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTags(Foundation.NSSet<Foundation.NSString> tags) => throw new NotImplementedException();
         
-        public Foundation.NSBundleResourceRequest initWithTagsBundle(Foundation.NSSet<Foundation.NSString> tags, Foundation.NSBundle bundle) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTagsBundle(Foundation.NSSet<Foundation.NSString> tags, Foundation.NSBundle bundle) => throw new NotImplementedException();
         
         public void beginAccessingResourcesWithCompletionHandler(nint completionHandler) => throw new NotImplementedException();
         
@@ -170,7 +177,14 @@ public static unsafe partial class Foundation
         public Foundation.NSProgress progress() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSBundle
+    public readonly partial record struct NSBundleResourceRequest(nint Handle) : Foundation.NSBundleResourceRequest.ObjCInterface<NSBundleResourceRequest>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSProgressReporting<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSBundle.ObjCInterface<TInstanceType>
     {
         public void setPreservationPriorityForTags(double priority, Foundation.NSSet<Foundation.NSString> tags) => throw new NotImplementedException();
         

@@ -43,7 +43,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSPersonNameComponentsFormatterOptions NSPersonNameComponentsFormatterPhonetic = NSPersonNameComponentsFormatterOptions.NSPersonNameComponentsFormatterPhonetic;
     
-    public readonly partial record struct NSPersonNameComponentsFormatter(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSPersonNameComponentsFormatter.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSString localizedStringFromPersonNameComponentsStyleOptions(Foundation.NSPersonNameComponents components, Foundation.NSPersonNameComponentsFormatterStyle nameFormatStyle, Foundation.NSPersonNameComponentsFormatterOptions nameOptions) => throw new NotImplementedException();
         
@@ -68,6 +68,13 @@ public static unsafe partial class Foundation
         public Foundation.NSLocale locale() => throw new NotImplementedException();
         
         public void setLocale(Foundation.NSLocale locale) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPersonNameComponentsFormatter(nint Handle) : Foundation.NSPersonNameComponentsFormatter.ObjCInterface<NSPersonNameComponentsFormatter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSFormatter.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public static Foundation.NSString NSPersonNameComponentKey => throw new NotImplementedException();

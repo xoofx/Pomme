@@ -16,7 +16,7 @@ using System.Runtime.CompilerServices;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSResponder
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSResponder.ObjCInterface<TInstanceType>
     {
         public AppKit.NSInterfaceStyle interfaceStyle() => throw new NotImplementedException();
         

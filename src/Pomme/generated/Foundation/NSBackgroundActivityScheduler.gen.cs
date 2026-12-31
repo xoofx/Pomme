@@ -23,9 +23,9 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSBackgroundActivityResult NSBackgroundActivityResultDeferred = NSBackgroundActivityResult.NSBackgroundActivityResultDeferred;
     
-    public readonly partial record struct NSBackgroundActivityScheduler(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSBackgroundActivityScheduler.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSBackgroundActivityScheduler initWithIdentifier(Foundation.NSString identifier) => throw new NotImplementedException();
+        public Darwin.instancetype initWithIdentifier(Foundation.NSString identifier) => throw new NotImplementedException();
         
         public void scheduleWithBlock(nint block) => throw new NotImplementedException();
         
@@ -52,6 +52,13 @@ public static unsafe partial class Foundation
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool shouldDefer() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSBackgroundActivityScheduler(nint Handle) : Foundation.NSBackgroundActivityScheduler.ObjCInterface<NSBackgroundActivityScheduler>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial struct NSBackgroundActivityCompletionHandler : IEquatable<NSBackgroundActivityCompletionHandler>

@@ -114,11 +114,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSAccessibilityCustomRotorSearchDirection NSAccessibilityCustomRotorSearchDirectionNext = NSAccessibilityCustomRotorSearchDirection.NSAccessibilityCustomRotorSearchDirectionNext;
     
-    public readonly partial record struct NSAccessibilityCustomRotor(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSAccessibilityCustomRotor.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSAccessibilityCustomRotor initWithLabelItemSearchDelegate(Foundation.NSString label, AppKit.INSAccessibilityCustomRotorItemSearchDelegate.ObjCObject itemSearchDelegate) => throw new NotImplementedException();
+        public Darwin.instancetype initWithLabelItemSearchDelegate(Foundation.NSString label, AppKit.ObjCObject_NSAccessibilityCustomRotorItemSearchDelegate itemSearchDelegate) => throw new NotImplementedException();
         
-        public AppKit.NSAccessibilityCustomRotor initWithRotorTypeItemSearchDelegate(AppKit.NSAccessibilityCustomRotorType rotorType, AppKit.INSAccessibilityCustomRotorItemSearchDelegate.ObjCObject itemSearchDelegate) => throw new NotImplementedException();
+        public Darwin.instancetype initWithRotorTypeItemSearchDelegate(AppKit.NSAccessibilityCustomRotorType rotorType, AppKit.ObjCObject_NSAccessibilityCustomRotorItemSearchDelegate itemSearchDelegate) => throw new NotImplementedException();
         
         public AppKit.NSAccessibilityCustomRotorType type() => throw new NotImplementedException();
         
@@ -128,33 +128,42 @@ public static unsafe partial class AppKit
         
         public void setLabel(Foundation.NSString label) => throw new NotImplementedException();
         
-        public AppKit.INSAccessibilityCustomRotorItemSearchDelegate.ObjCObject itemSearchDelegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSAccessibilityCustomRotorItemSearchDelegate itemSearchDelegate() => throw new NotImplementedException();
         
-        public void setItemSearchDelegate(AppKit.INSAccessibilityCustomRotorItemSearchDelegate.ObjCObject itemSearchDelegate) => throw new NotImplementedException();
+        public void setItemSearchDelegate(AppKit.ObjCObject_NSAccessibilityCustomRotorItemSearchDelegate itemSearchDelegate) => throw new NotImplementedException();
         
-        public AppKit.INSAccessibilityElementLoading.ObjCObject itemLoadingDelegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSAccessibilityElementLoading itemLoadingDelegate() => throw new NotImplementedException();
         
-        public void setItemLoadingDelegate(AppKit.INSAccessibilityElementLoading.ObjCObject itemLoadingDelegate) => throw new NotImplementedException();
+        public void setItemLoadingDelegate(AppKit.ObjCObject_NSAccessibilityElementLoading itemLoadingDelegate) => throw new NotImplementedException();
     }
     
-    public interface INSAccessibilityCustomRotorItemSearchDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSAccessibilityCustomRotor(nint Handle) : AppKit.NSAccessibilityCustomRotor.ObjCInterface<NSAccessibilityCustomRotor>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        AppKit.NSAccessibilityCustomRotorItemResult rotorResultForSearchParameters(AppKit.NSAccessibilityCustomRotor rotor, AppKit.NSAccessibilityCustomRotorSearchParameters searchParameters);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSAccessibilityCustomRotorItemResult(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct ObjCObject_NSAccessibilityCustomRotorItemSearchDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityCustomRotorItemSearchDelegate<ObjCObject_NSAccessibilityCustomRotorItemSearchDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityCustomRotorItemSearchDelegate<TInstanceType>
     {
-        public static AppKit.NSAccessibilityCustomRotorItemResult @new() => throw new NotImplementedException();
+        public AppKit.NSAccessibilityCustomRotorItemResult rotorResultForSearchParameters(AppKit.NSAccessibilityCustomRotor rotor, AppKit.NSAccessibilityCustomRotorSearchParameters searchParameters) => throw new NotImplementedException();
+    }
+    
+    public interface INSAccessibilityCustomRotorItemSearchDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSAccessibilityCustomRotorItemSearchDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSAccessibilityCustomRotorItemResult.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
-        public AppKit.NSAccessibilityCustomRotorItemResult init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public AppKit.NSAccessibilityCustomRotorItemResult initWithTargetElement(AppKit.INSAccessibilityElement.ObjCObject targetElement) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTargetElement(AppKit.ObjCObject_NSAccessibilityElement targetElement) => throw new NotImplementedException();
         
-        public AppKit.NSAccessibilityCustomRotorItemResult initWithItemLoadingTokenCustomLabel(AppKit.NSAccessibilityLoadingToken itemLoadingToken, Foundation.NSString customLabel) => throw new NotImplementedException();
+        public Darwin.instancetype initWithItemLoadingTokenCustomLabel(AppKit.NSAccessibilityLoadingToken itemLoadingToken, Foundation.NSString customLabel) => throw new NotImplementedException();
         
-        public AppKit.INSAccessibilityElement.ObjCObject targetElement() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSAccessibilityElement targetElement() => throw new NotImplementedException();
         
         public AppKit.NSAccessibilityLoadingToken itemLoadingToken() => throw new NotImplementedException();
         
@@ -167,7 +176,14 @@ public static unsafe partial class AppKit
         public void setCustomLabel(Foundation.NSString customLabel) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSAccessibilityCustomRotorSearchParameters(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSAccessibilityCustomRotorItemResult(nint Handle) : AppKit.NSAccessibilityCustomRotorItemResult.ObjCInterface<NSAccessibilityCustomRotorItemResult>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSAccessibilityCustomRotorSearchParameters.ObjCInterface<TInstanceType>
     {
         public AppKit.NSAccessibilityCustomRotorItemResult currentItem() => throw new NotImplementedException();
         
@@ -180,5 +196,12 @@ public static unsafe partial class AppKit
         public Foundation.NSString filterString() => throw new NotImplementedException();
         
         public void setFilterString(Foundation.NSString filterString) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSAccessibilityCustomRotorSearchParameters(nint Handle) : AppKit.NSAccessibilityCustomRotorSearchParameters.ObjCInterface<NSAccessibilityCustomRotorSearchParameters>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

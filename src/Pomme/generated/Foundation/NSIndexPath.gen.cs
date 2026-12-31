@@ -12,15 +12,15 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSIndexPath(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSIndexPath.ObjCInterface<TInstanceType>
     {
-        public static Foundation.NSIndexPath indexPathWithIndex(ulong index) => throw new NotImplementedException();
+        public static Darwin.instancetype indexPathWithIndex(ulong index) => throw new NotImplementedException();
         
-        public static Foundation.NSIndexPath indexPathWithIndexesLength(ulong* indexes, ulong length) => throw new NotImplementedException();
+        public static Darwin.instancetype indexPathWithIndexesLength(ulong* indexes, ulong length) => throw new NotImplementedException();
         
-        public Foundation.NSIndexPath initWithIndexesLength(ulong* indexes, ulong length) => throw new NotImplementedException();
+        public Darwin.instancetype initWithIndexesLength(ulong* indexes, ulong length) => throw new NotImplementedException();
         
-        public Foundation.NSIndexPath initWithIndex(ulong index) => throw new NotImplementedException();
+        public Darwin.instancetype initWithIndex(ulong index) => throw new NotImplementedException();
         
         public Foundation.NSIndexPath indexPathByAddingIndex(ulong index) => throw new NotImplementedException();
         
@@ -35,7 +35,14 @@ public static unsafe partial class Foundation
         public ulong length() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSIndexPath
+    public readonly partial record struct NSIndexPath(nint Handle) : Foundation.NSIndexPath.ObjCInterface<NSIndexPath>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSIndexPath.ObjCInterface<TInstanceType>
     {
         public void getIndexes(ulong* indexes) => throw new NotImplementedException();
     }

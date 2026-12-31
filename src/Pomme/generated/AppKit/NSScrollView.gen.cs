@@ -42,11 +42,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSScrollViewFindBarPosition NSScrollViewFindBarPositionBelowContent = NSScrollViewFindBarPosition.NSScrollViewFindBarPositionBelowContent;
     
-    public readonly partial record struct NSScrollView(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSTextFinderBarContainer
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScrollView.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSScrollView initWithFrame(Foundation.NSRect frameRect) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFrame(Foundation.NSRect frameRect) => throw new NotImplementedException();
         
-        public AppKit.NSScrollView initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public static Foundation.NSSize frameSizeForContentSizeHorizontalScrollerClassVerticalScrollerClassBorderTypeControlSizeScrollerStyle(Foundation.NSSize cSize, ObjCRuntime.ObjCClass horizontalScrollerClass, ObjCRuntime.ObjCClass verticalScrollerClass, AppKit.NSBorderType type, AppKit.NSControlSize controlSize, AppKit.NSScrollerStyle scrollerStyle) => throw new NotImplementedException();
         
@@ -203,7 +203,14 @@ public static unsafe partial class AppKit
         public void setScrollerInsets(Foundation.NSEdgeInsets scrollerInsets) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSScrollView
+    public readonly partial record struct NSScrollView(nint Handle) : AppKit.NSScrollView.ObjCInterface<NSScrollView>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType>, AppKit.INSTextFinderBarContainer<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScrollView.ObjCInterface<TInstanceType>
     {
         public static ObjCRuntime.ObjCClass rulerViewClass() => throw new NotImplementedException();
         
@@ -233,7 +240,7 @@ public static unsafe partial class AppKit
         public void setVerticalRulerView(AppKit.NSRulerView verticalRulerView) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSScrollView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScrollView.ObjCInterface<TInstanceType>
     {
         public AppKit.NSScrollViewFindBarPosition findBarPosition() => throw new NotImplementedException();
         

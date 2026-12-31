@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSStepperTouchBarItem(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSStepperTouchBarItem.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSStepperTouchBarItem stepperTouchBarItemWithIdentifierFormatter(AppKit.NSTouchBarItemIdentifier identifier, Foundation.NSFormatter formatter) => throw new NotImplementedException();
+        public static Darwin.instancetype stepperTouchBarItemWithIdentifierFormatter(AppKit.NSTouchBarItemIdentifier identifier, Foundation.NSFormatter formatter) => throw new NotImplementedException();
         
-        public static AppKit.NSStepperTouchBarItem stepperTouchBarItemWithIdentifierDrawingHandler(AppKit.NSTouchBarItemIdentifier identifier, nint drawingHandler) => throw new NotImplementedException();
+        public static Darwin.instancetype stepperTouchBarItemWithIdentifierDrawingHandler(AppKit.NSTouchBarItemIdentifier identifier, nint drawingHandler) => throw new NotImplementedException();
         
         public double maxValue() => throw new NotImplementedException();
         
@@ -45,5 +45,12 @@ public static unsafe partial class AppKit
         public Foundation.NSString customizationLabel() => throw new NotImplementedException();
         
         public void setCustomizationLabel(Foundation.NSString customizationLabel) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSStepperTouchBarItem(nint Handle) : AppKit.NSStepperTouchBarItem.ObjCInterface<NSStepperTouchBarItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTouchBarItem.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

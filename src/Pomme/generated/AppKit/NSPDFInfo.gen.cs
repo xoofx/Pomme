@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSPDFInfo(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPDFInfo.ObjCInterface<TInstanceType>
     {
         public Foundation.NSURL URL() => throw new NotImplementedException();
         
@@ -36,5 +36,12 @@ public static unsafe partial class AppKit
         public void setPaperSize(Foundation.NSSize paperSize) => throw new NotImplementedException();
         
         public Foundation.NSMutableDictionary<AppKit.NSPrintInfoAttributeKey, ObjCRuntime.ObjCObject> attributes() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPDFInfo(nint Handle) : AppKit.NSPDFInfo.ObjCInterface<NSPDFInfo>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

@@ -12,23 +12,23 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSConnection(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSConnection.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSArray<Foundation.NSConnection> allConnections() => throw new NotImplementedException();
         
         public static Foundation.NSConnection defaultConnection() => throw new NotImplementedException();
         
-        public static Foundation.NSConnection connectionWithRegisteredNameHost(Foundation.NSString name, Foundation.NSString hostName) => throw new NotImplementedException();
+        public static Darwin.instancetype connectionWithRegisteredNameHost(Foundation.NSString name, Foundation.NSString hostName) => throw new NotImplementedException();
         
-        public static Foundation.NSConnection connectionWithRegisteredNameHostUsingNameServer(Foundation.NSString name, Foundation.NSString hostName, Foundation.NSPortNameServer server) => throw new NotImplementedException();
+        public static Darwin.instancetype connectionWithRegisteredNameHostUsingNameServer(Foundation.NSString name, Foundation.NSString hostName, Foundation.NSPortNameServer server) => throw new NotImplementedException();
         
         public static Foundation.NSDistantObject rootProxyForConnectionWithRegisteredNameHost(Foundation.NSString name, Foundation.NSString hostName) => throw new NotImplementedException();
         
         public static Foundation.NSDistantObject rootProxyForConnectionWithRegisteredNameHostUsingNameServer(Foundation.NSString name, Foundation.NSString hostName, Foundation.NSPortNameServer server) => throw new NotImplementedException();
         
-        public static Foundation.NSConnection serviceConnectionWithNameRootObjectUsingNameServer(Foundation.NSString name, ObjCRuntime.ObjCObject root, Foundation.NSPortNameServer server) => throw new NotImplementedException();
+        public static Darwin.instancetype serviceConnectionWithNameRootObjectUsingNameServer(Foundation.NSString name, ObjCRuntime.ObjCObject root, Foundation.NSPortNameServer server) => throw new NotImplementedException();
         
-        public static Foundation.NSConnection serviceConnectionWithNameRootObject(Foundation.NSString name, ObjCRuntime.ObjCObject root) => throw new NotImplementedException();
+        public static Darwin.instancetype serviceConnectionWithNameRootObject(Foundation.NSString name, ObjCRuntime.ObjCObject root) => throw new NotImplementedException();
         
         public void invalidate() => throw new NotImplementedException();
         
@@ -42,11 +42,11 @@ public static unsafe partial class Foundation
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool registerNameWithNameServer(Foundation.NSString name, Foundation.NSPortNameServer server) => throw new NotImplementedException();
         
-        public static Foundation.NSConnection connectionWithReceivePortSendPort(Foundation.NSPort receivePort, Foundation.NSPort sendPort) => throw new NotImplementedException();
+        public static Darwin.instancetype connectionWithReceivePortSendPort(Foundation.NSPort receivePort, Foundation.NSPort sendPort) => throw new NotImplementedException();
         
         public static ObjCRuntime.ObjCObject currentConversation() => throw new NotImplementedException();
         
-        public Foundation.NSConnection initWithReceivePortSendPort(Foundation.NSPort receivePort, Foundation.NSPort sendPort) => throw new NotImplementedException();
+        public Darwin.instancetype initWithReceivePortSendPort(Foundation.NSPort receivePort, Foundation.NSPort sendPort) => throw new NotImplementedException();
         
         public void enableMultipleThreads() => throw new NotImplementedException();
         
@@ -72,9 +72,9 @@ public static unsafe partial class Foundation
         
         public void setRootObject(ObjCRuntime.ObjCObject rootObject) => throw new NotImplementedException();
         
-        public Foundation.INSConnectionDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSConnectionDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(Foundation.INSConnectionDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(Foundation.ObjCObject_NSConnectionDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool independentConversationQueueing() => throw new NotImplementedException();
@@ -100,28 +100,37 @@ public static unsafe partial class Foundation
         public Foundation.NSArray localObjects() => throw new NotImplementedException();
     }
     
-    public interface INSConnectionDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSConnection(nint Handle) : Foundation.NSConnection.ObjCInterface<NSConnection>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool makeNewConnectionSender(Foundation.NSConnection conn, Foundation.NSConnection ancestor);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool connectionShouldMakeNewConnection(Foundation.NSConnection ancestor, Foundation.NSConnection conn);
-        
-        Foundation.NSData authenticationDataForComponents(Foundation.NSArray components);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool authenticateComponentsWithData(Foundation.NSArray components, Foundation.NSData signature);
-        
-        ObjCRuntime.ObjCObject createConversationForConnection(Foundation.NSConnection conn);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool connectionHandleRequest(Foundation.NSConnection connection, Foundation.NSDistantObjectRequest doreq);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSDistantObjectRequest(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct ObjCObject_NSConnectionDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSConnectionDelegate<ObjCObject_NSConnectionDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSConnectionDelegate<TInstanceType>
+    {
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool makeNewConnectionSender(Foundation.NSConnection conn, Foundation.NSConnection ancestor) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool connectionShouldMakeNewConnection(Foundation.NSConnection ancestor, Foundation.NSConnection conn) => throw new NotImplementedException();
+        
+        public Foundation.NSData authenticationDataForComponents(Foundation.NSArray components) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool authenticateComponentsWithData(Foundation.NSArray components, Foundation.NSData signature) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject createConversationForConnection(Foundation.NSConnection conn) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool connectionHandleRequest(Foundation.NSConnection connection, Foundation.NSDistantObjectRequest doreq) => throw new NotImplementedException();
+    }
+    
+    public interface INSConnectionDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSConnectionDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDistantObjectRequest.ObjCInterface<TInstanceType>
     {
         public void replyWithException(Foundation.NSException exception) => throw new NotImplementedException();
         
@@ -130,6 +139,13 @@ public static unsafe partial class Foundation
         public Foundation.NSConnection connection() => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject conversation() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSDistantObjectRequest(nint Handle) : Foundation.NSDistantObjectRequest.ObjCInterface<NSDistantObjectRequest>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public static Foundation.NSString NSConnectionReplyMode => throw new NotImplementedException();

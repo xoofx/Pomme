@@ -12,10 +12,17 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSPredicateEditor(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPredicateEditor.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray<AppKit.NSPredicateEditorRowTemplate> rowTemplates() => throw new NotImplementedException();
         
         public void setRowTemplates(Foundation.NSArray<AppKit.NSPredicateEditorRowTemplate> rowTemplates) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPredicateEditor(nint Handle) : AppKit.NSPredicateEditor.ObjCInterface<NSPredicateEditor>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSRuleEditor.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

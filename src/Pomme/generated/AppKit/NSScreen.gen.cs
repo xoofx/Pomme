@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSScreen(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScreen.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool canRepresentDisplayGamut(AppKit.NSDisplayGamut displayGamut) => throw new NotImplementedException();
@@ -55,7 +55,14 @@ public static unsafe partial class AppKit
         public Foundation.NSRect auxiliaryTopRightArea() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSScreen
+    public readonly partial record struct NSScreen(nint Handle) : AppKit.NSScreen.ObjCInterface<NSScreen>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScreen.ObjCInterface<TInstanceType>
     {
         public double maximumExtendedDynamicRangeColorComponentValue() => throw new NotImplementedException();
         
@@ -64,7 +71,7 @@ public static unsafe partial class AppKit
         public double maximumReferenceExtendedDynamicRangeColorComponentValue() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSScreen
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScreen.ObjCInterface<TInstanceType>
     {
         public long maximumFramesPerSecond() => throw new NotImplementedException();
         
@@ -77,12 +84,12 @@ public static unsafe partial class AppKit
         public Foundation.NSTimeInterval lastDisplayUpdateTimestamp() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSScreen
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScreen.ObjCInterface<TInstanceType>
     {
         public AppKit.CADisplayLink displayLinkWithTargetSelector(ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector selector) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSScreen
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScreen.ObjCInterface<TInstanceType>
     {
         public double userSpaceScaleFactor() => throw new NotImplementedException();
     }

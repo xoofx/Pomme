@@ -47,13 +47,13 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSColorSpaceModel NSColorSpaceModelPatterned = NSColorSpaceModel.NSColorSpaceModelPatterned;
     
-    public readonly partial record struct NSColorSpace(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSColorSpace.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSColorSpace initWithICCProfileData(Foundation.NSData iccData) => throw new NotImplementedException();
+        public Darwin.instancetype initWithICCProfileData(Foundation.NSData iccData) => throw new NotImplementedException();
         
-        public AppKit.NSColorSpace initWithColorSyncProfile(void* prof) => throw new NotImplementedException();
+        public Darwin.instancetype initWithColorSyncProfile(void* prof) => throw new NotImplementedException();
         
-        public AppKit.NSColorSpace initWithCGColorSpace(CoreGraphics.CGColorSpace cgColorSpace) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCGColorSpace(CoreGraphics.CGColorSpace cgColorSpace) => throw new NotImplementedException();
         
         public static Foundation.NSArray<AppKit.NSColorSpace> availableColorSpacesWithModel(AppKit.NSColorSpaceModel model) => throw new NotImplementedException();
         
@@ -92,5 +92,12 @@ public static unsafe partial class AppKit
         public static AppKit.NSColorSpace deviceGrayColorSpace() => throw new NotImplementedException();
         
         public static AppKit.NSColorSpace deviceCMYKColorSpace() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSColorSpace(nint Handle) : AppKit.NSColorSpace.ObjCInterface<NSColorSpace>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

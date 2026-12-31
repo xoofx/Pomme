@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSAffineTransform
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAffineTransform.ObjCInterface<TInstanceType>
     {
         public AppKit.NSBezierPath transformBezierPath(AppKit.NSBezierPath path) => throw new NotImplementedException();
         

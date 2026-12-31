@@ -28,15 +28,15 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSMachPortOptions NSMachPortDeallocateReceiveRight = NSMachPortOptions.NSMachPortDeallocateReceiveRight;
     
-    public readonly partial record struct NSPort(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSPort.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSPort port() => throw new NotImplementedException();
         
         public void invalidate() => throw new NotImplementedException();
         
-        public void setDelegate(Foundation.INSPortDelegate.ObjCObject anObject) => throw new NotImplementedException();
+        public void setDelegate(Foundation.ObjCObject_NSPortDelegate anObject) => throw new NotImplementedException();
         
-        public Foundation.INSPortDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSPortDelegate @delegate() => throw new NotImplementedException();
         
         public void scheduleInRunLoopForMode(Foundation.NSRunLoop runLoop, Foundation.NSRunLoopMode mode) => throw new NotImplementedException();
         
@@ -58,26 +58,35 @@ public static unsafe partial class Foundation
         public ulong reservedSpaceLength() => throw new NotImplementedException();
     }
     
-    public interface INSPortDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSPort(nint Handle) : Foundation.NSPort.ObjCInterface<NSPort>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void handlePortMessage(Foundation.NSPortMessage message);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSMachPort(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct ObjCObject_NSPortDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSPortDelegate<ObjCObject_NSPortDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSPortDelegate<TInstanceType>
+    {
+        public void handlePortMessage(Foundation.NSPortMessage message) => throw new NotImplementedException();
+    }
+    
+    public interface INSPortDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSPortDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMachPort.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSPort portWithMachPort(uint machPort) => throw new NotImplementedException();
         
-        public Foundation.NSMachPort initWithMachPort(uint machPort) => throw new NotImplementedException();
+        public Darwin.instancetype initWithMachPort(uint machPort) => throw new NotImplementedException();
         
-        public void setDelegate(Foundation.INSMachPortDelegate.ObjCObject anObject) => throw new NotImplementedException();
+        public void setDelegate(Foundation.ObjCObject_NSMachPortDelegate anObject) => throw new NotImplementedException();
         
-        public Foundation.INSMachPortDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSMachPortDelegate @delegate() => throw new NotImplementedException();
         
         public static Foundation.NSPort portWithMachPortOptions(uint machPort, Foundation.NSMachPortOptions f) => throw new NotImplementedException();
         
-        public Foundation.NSMachPort initWithMachPortOptions(uint machPort, Foundation.NSMachPortOptions f) => throw new NotImplementedException();
+        public Darwin.instancetype initWithMachPortOptions(uint machPort, Foundation.NSMachPortOptions f) => throw new NotImplementedException();
         
         public void scheduleInRunLoopForMode(Foundation.NSRunLoop runLoop, Foundation.NSRunLoopMode mode) => throw new NotImplementedException();
         
@@ -86,28 +95,46 @@ public static unsafe partial class Foundation
         public uint machPort() => throw new NotImplementedException();
     }
     
-    public interface INSMachPortDelegate : Foundation.INSPortDelegate
+    public readonly partial record struct NSMachPort(nint Handle) : Foundation.NSMachPort.ObjCInterface<NSMachPort>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void handleMachMessage(void* msg);
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSPort.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSMessagePort(nint Handle) : ObjCRuntime.IObjCObject;
+    public readonly partial record struct ObjCObject_NSMachPortDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSMachPortDelegate<ObjCObject_NSMachPortDelegate>;
     
-    public readonly partial record struct NSSocketPort(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSMachPortDelegate<TInstanceType>
     {
-        public Foundation.NSSocketPort init() => throw new NotImplementedException();
+        public void handleMachMessage(void* msg) => throw new NotImplementedException();
+    }
+    
+    public interface INSMachPortDelegate<out TInstanceType> : Foundation.INSPortDelegate<TInstanceType> where TInstanceType : INSMachPortDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMessagePort.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSMessagePort(nint Handle) : Foundation.NSMessagePort.ObjCInterface<NSMessagePort>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Foundation.NSSocketPort initWithTCPPort(ushort port) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSPort.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSSocketPort.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSSocketPort initWithProtocolFamilySocketTypeProtocolAddress(int family, int type, int protocol, Foundation.NSData address) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTCPPort(ushort port) => throw new NotImplementedException();
         
-        public Foundation.NSSocketPort initWithProtocolFamilySocketTypeProtocolSocket(int family, int type, int protocol, Foundation.NSSocketNativeHandle sock) => throw new NotImplementedException();
+        public Darwin.instancetype initWithProtocolFamilySocketTypeProtocolAddress(int family, int type, int protocol, Foundation.NSData address) => throw new NotImplementedException();
         
-        public Foundation.NSSocketPort initRemoteWithTCPPortHost(ushort port, Foundation.NSString hostName) => throw new NotImplementedException();
+        public Darwin.instancetype initWithProtocolFamilySocketTypeProtocolSocket(int family, int type, int protocol, Foundation.NSSocketNativeHandle sock) => throw new NotImplementedException();
         
-        public Foundation.NSSocketPort initRemoteWithProtocolFamilySocketTypeProtocolAddress(int family, int type, int protocol, Foundation.NSData address) => throw new NotImplementedException();
+        public Darwin.instancetype initRemoteWithTCPPortHost(ushort port, Foundation.NSString hostName) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initRemoteWithProtocolFamilySocketTypeProtocolAddress(int family, int type, int protocol, Foundation.NSData address) => throw new NotImplementedException();
         
         public int protocolFamily() => throw new NotImplementedException();
         
@@ -118,6 +145,13 @@ public static unsafe partial class Foundation
         public Foundation.NSData address() => throw new NotImplementedException();
         
         public Foundation.NSSocketNativeHandle socket() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSocketPort(nint Handle) : Foundation.NSSocketPort.ObjCInterface<NSSocketPort>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSPort.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public partial record struct NSSocketNativeHandle(int Value)

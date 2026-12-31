@@ -12,20 +12,22 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSComboBoxDataSource : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSComboBoxDataSource(nint Handle) : ObjCRuntime.IObjCObject, INSComboBoxDataSource<ObjCObject_NSComboBoxDataSource>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSComboBoxDataSource<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public long numberOfItemsInComboBox(AppKit.NSComboBox comboBox) => throw new NotImplementedException();
         
-        long numberOfItemsInComboBox(AppKit.NSComboBox comboBox);
+        public ObjCRuntime.ObjCObject comboBoxObjectValueForItemAtIndex(AppKit.NSComboBox comboBox, long index) => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject comboBoxObjectValueForItemAtIndex(AppKit.NSComboBox comboBox, long index);
+        public ulong comboBoxIndexOfItemWithStringValue(AppKit.NSComboBox comboBox, Foundation.NSString @string) => throw new NotImplementedException();
         
-        ulong comboBoxIndexOfItemWithStringValue(AppKit.NSComboBox comboBox, Foundation.NSString @string);
-        
-        Foundation.NSString comboBoxCompletedString(AppKit.NSComboBox comboBox, Foundation.NSString @string);
+        public Foundation.NSString comboBoxCompletedString(AppKit.NSComboBox comboBox, Foundation.NSString @string) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSComboBox(nint Handle) : ObjCRuntime.IObjCObject
+    public interface INSComboBoxDataSource<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSComboBoxDataSource<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSComboBox.ObjCInterface<TInstanceType>
     {
         public void reloadData() => throw new NotImplementedException();
         
@@ -93,29 +95,38 @@ public static unsafe partial class AppKit
         
         public void setCompletes([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool completes) => throw new NotImplementedException();
         
-        public AppKit.INSComboBoxDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSComboBoxDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSComboBoxDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSComboBoxDelegate @delegate) => throw new NotImplementedException();
         
-        public AppKit.INSComboBoxDataSource.ObjCObject dataSource() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSComboBoxDataSource dataSource() => throw new NotImplementedException();
         
-        public void setDataSource(AppKit.INSComboBoxDataSource.ObjCObject dataSource) => throw new NotImplementedException();
+        public void setDataSource(AppKit.ObjCObject_NSComboBoxDataSource dataSource) => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject objectValueOfSelectedItem() => throw new NotImplementedException();
         
         public Foundation.NSArray objectValues() => throw new NotImplementedException();
     }
     
-    public interface INSComboBoxDelegate : AppKit.INSTextFieldDelegate
+    public readonly partial record struct NSComboBox(nint Handle) : AppKit.NSComboBox.ObjCInterface<NSComboBox>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void comboBoxWillPopUp(Foundation.NSNotification notification);
-        
-        void comboBoxWillDismiss(Foundation.NSNotification notification);
-        
-        void comboBoxSelectionDidChange(Foundation.NSNotification notification);
-        
-        void comboBoxSelectionIsChanging(Foundation.NSNotification notification);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTextField.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSComboBoxDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSComboBoxDelegate<ObjCObject_NSComboBoxDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSComboBoxDelegate<TInstanceType>
+    {
+        public void comboBoxWillPopUp(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void comboBoxWillDismiss(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void comboBoxSelectionDidChange(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void comboBoxSelectionIsChanging(Foundation.NSNotification notification) => throw new NotImplementedException();
+    }
+    
+    public interface INSComboBoxDelegate<out TInstanceType> : AppKit.INSTextFieldDelegate<TInstanceType> where TInstanceType : INSComboBoxDelegate<TInstanceType>;
 }

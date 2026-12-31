@@ -40,7 +40,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTypesetterControlCharacterAction NSTypesetterContainerBreakAction = NSTypesetterControlCharacterAction.NSTypesetterContainerBreakAction;
     
-    public readonly partial record struct NSTypesetter(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTypesetter.ObjCInterface<TInstanceType>
     {
         public AppKit.NSFont substituteFontForFont(AppKit.NSFont originalFont) => throw new NotImplementedException();
         
@@ -127,7 +127,14 @@ public static unsafe partial class AppKit
         public static AppKit.NSTypesetterBehavior defaultTypesetterBehavior() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTypesetter
+    public readonly partial record struct NSTypesetter(nint Handle) : AppKit.NSTypesetter.ObjCInterface<NSTypesetter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTypesetter.ObjCInterface<TInstanceType>
     {
         public void willSetLineFragmentRectForGlyphRangeUsedRectBaselineOffset(Foundation.NSRectPointer lineRect, Foundation.NSRange glyphRange, Foundation.NSRectPointer usedRect, double* baselineOffset) => throw new NotImplementedException();
         
@@ -144,7 +151,7 @@ public static unsafe partial class AppKit
         public Foundation.NSRect boundingBoxForControlGlyphAtIndexForTextContainerProposedLineFragmentGlyphPositionCharacterIndex(ulong glyphIndex, AppKit.NSTextContainer textContainer, Foundation.NSRect proposedRect, Foundation.NSPoint glyphPosition, ulong charIndex) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTypesetter
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTypesetter.ObjCInterface<TInstanceType>
     {
         public Foundation.NSRange characterRangeForGlyphRangeActualGlyphRange(Foundation.NSRange glyphRange, Foundation.NSRangePointer actualGlyphRange) => throw new NotImplementedException();
         
@@ -165,7 +172,7 @@ public static unsafe partial class AppKit
         public void setBidiLevelsForGlyphRange(byte* levels, Foundation.NSRange glyphRange) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTypesetter
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTypesetter.ObjCInterface<TInstanceType>
     {
         public AppKit.NSTypesetterControlCharacterAction actionForControlCharacterAtIndex(ulong charIndex) => throw new NotImplementedException();
         

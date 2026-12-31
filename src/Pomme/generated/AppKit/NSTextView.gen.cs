@@ -100,17 +100,17 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSFindPanelSubstringMatchType NSFindPanelSubstringMatchTypeEndsWith = NSFindPanelSubstringMatchType.NSFindPanelSubstringMatchTypeEndsWith;
     
-    public readonly partial record struct NSTextView(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSColorChanging, AppKit.INSMenuItemValidation, AppKit.INSUserInterfaceValidations, AppKit.INSTextInputClient, AppKit.INSTextLayoutOrientationProvider, AppKit.INSDraggingSource, AppKit.INSStandardKeyBindingResponding, AppKit.INSTextInput, AppKit.INSAccessibilityNavigableStaticText, AppKit.INSTextContent
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextView.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextView initWithFrameTextContainer(Foundation.NSRect frameRect, AppKit.NSTextContainer container) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFrameTextContainer(Foundation.NSRect frameRect, AppKit.NSTextContainer container) => throw new NotImplementedException();
         
-        public AppKit.NSTextView initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public AppKit.NSTextView initWithFrame(Foundation.NSRect frameRect) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFrame(Foundation.NSRect frameRect) => throw new NotImplementedException();
         
-        public AppKit.NSTextView initUsingTextLayoutManager([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool usingTextLayoutManager) => throw new NotImplementedException();
+        public Darwin.instancetype initUsingTextLayoutManager([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool usingTextLayoutManager) => throw new NotImplementedException();
         
-        public static AppKit.NSTextView textViewUsingTextLayoutManager([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool usingTextLayoutManager) => throw new NotImplementedException();
+        public static Darwin.instancetype textViewUsingTextLayoutManager([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool usingTextLayoutManager) => throw new NotImplementedException();
         
         public void replaceTextContainer(AppKit.NSTextContainer newContainer) => throw new NotImplementedException();
         
@@ -244,7 +244,14 @@ public static unsafe partial class AppKit
         public void setUsesAdaptiveColorMappingForDarkAppearance([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool usesAdaptiveColorMappingForDarkAppearance) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextView
+    public readonly partial record struct NSTextView(nint Handle) : AppKit.NSTextView.ObjCInterface<NSTextView>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSText.ObjCInterface<TInstanceType>, AppKit.INSColorChanging<TInstanceType>, AppKit.INSMenuItemValidation<TInstanceType>, AppKit.INSUserInterfaceValidations<TInstanceType>, AppKit.INSTextInputClient<TInstanceType>, AppKit.INSTextLayoutOrientationProvider<TInstanceType>, AppKit.INSDraggingSource<TInstanceType>, AppKit.INSStandardKeyBindingResponding<TInstanceType>, AppKit.INSTextInput<TInstanceType>, AppKit.INSAccessibilityNavigableStaticText<TInstanceType>, AppKit.INSTextContent<TInstanceType>, AppKit.INSCandidateListTouchBarItemDelegate<TInstanceType>, AppKit.INSTouchBarDelegate<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextView.ObjCInterface<TInstanceType>
     {
         public void complete(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         
@@ -255,7 +262,7 @@ public static unsafe partial class AppKit
         public Foundation.NSRange rangeForUserCompletion() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextView.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool writeSelectionToPasteboardType(AppKit.NSPasteboard pboard, AppKit.NSPasteboardType type) => throw new NotImplementedException();
@@ -284,21 +291,21 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<AppKit.NSPasteboardType> readablePasteboardTypes() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextView.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool dragSelectionWithEventOffsetSlideBack(AppKit.NSEvent @event, Foundation.NSSize mouseOffset, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool slideBack) => throw new NotImplementedException();
         
         public AppKit.NSImage dragImageForSelectionWithEventOrigin(AppKit.NSEvent @event, Foundation.NSPointPointer origin) => throw new NotImplementedException();
         
-        public AppKit.NSDragOperation dragOperationForDraggingInfoType(AppKit.INSDraggingInfo.ObjCObject dragInfo, AppKit.NSPasteboardType type) => throw new NotImplementedException();
+        public AppKit.NSDragOperation dragOperationForDraggingInfoType(AppKit.ObjCObject_NSDraggingInfo dragInfo, AppKit.NSPasteboardType type) => throw new NotImplementedException();
         
         public void cleanUpAfterDragOperation() => throw new NotImplementedException();
         
         public Foundation.NSArray<AppKit.NSPasteboardType> acceptableDragTypes() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextView.ObjCInterface<TInstanceType>
     {
         public void setSelectedRangesAffinityStillSelecting(Foundation.NSArray<Foundation.NSValue> ranges, AppKit.NSSelectionAffinity affinity, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool stillSelectingFlag) => throw new NotImplementedException();
         
@@ -427,9 +434,9 @@ public static unsafe partial class AppKit
         
         public void setUsesRolloverButtonForSelection([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool usesRolloverButtonForSelection) => throw new NotImplementedException();
         
-        public AppKit.INSTextViewDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextViewDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSTextViewDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSTextViewDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isEditable() => throw new NotImplementedException();
@@ -491,87 +498,89 @@ public static unsafe partial class AppKit
         public void setAllowedWritingToolsResultOptions(AppKit.NSWritingToolsResultOptions allowedWritingToolsResultOptions) => throw new NotImplementedException();
     }
     
-    public interface INSTextViewDelegate : AppKit.INSTextDelegate
+    public readonly partial record struct ObjCObject_NSTextViewDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSTextViewDelegate<ObjCObject_NSTextViewDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextViewDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool textViewClickedOnLinkAtIndex(AppKit.NSTextView textView, ObjCRuntime.ObjCObject link, ulong charIndex) => throw new NotImplementedException();
+        
+        public void textViewClickedOnCellInRectAtIndex(AppKit.NSTextView textView, AppKit.ObjCObject_NSTextAttachmentCell cell, Foundation.NSRect cellFrame, ulong charIndex) => throw new NotImplementedException();
+        
+        public void textViewDoubleClickedOnCellInRectAtIndex(AppKit.NSTextView textView, AppKit.ObjCObject_NSTextAttachmentCell cell, Foundation.NSRect cellFrame, ulong charIndex) => throw new NotImplementedException();
+        
+        public void textViewDraggedCellInRectEventAtIndex(AppKit.NSTextView view, AppKit.ObjCObject_NSTextAttachmentCell cell, Foundation.NSRect rect, AppKit.NSEvent @event, ulong charIndex) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<AppKit.NSPasteboardType> textViewWritablePasteboardTypesForCellAtIndex(AppKit.NSTextView view, AppKit.ObjCObject_NSTextAttachmentCell cell, ulong charIndex) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool textViewClickedOnLinkAtIndex(AppKit.NSTextView textView, ObjCRuntime.ObjCObject link, ulong charIndex);
+        public bool textViewWriteCellAtIndexToPasteboardType(AppKit.NSTextView view, AppKit.ObjCObject_NSTextAttachmentCell cell, ulong charIndex, AppKit.NSPasteboard pboard, AppKit.NSPasteboardType type) => throw new NotImplementedException();
         
-        void textViewClickedOnCellInRectAtIndex(AppKit.NSTextView textView, AppKit.INSTextAttachmentCell.ObjCObject cell, Foundation.NSRect cellFrame, ulong charIndex);
+        public Foundation.NSRange textViewWillChangeSelectionFromCharacterRangeToCharacterRange(AppKit.NSTextView textView, Foundation.NSRange oldSelectedCharRange, Foundation.NSRange newSelectedCharRange) => throw new NotImplementedException();
         
-        void textViewDoubleClickedOnCellInRectAtIndex(AppKit.NSTextView textView, AppKit.INSTextAttachmentCell.ObjCObject cell, Foundation.NSRect cellFrame, ulong charIndex);
-        
-        void textViewDraggedCellInRectEventAtIndex(AppKit.NSTextView view, AppKit.INSTextAttachmentCell.ObjCObject cell, Foundation.NSRect rect, AppKit.NSEvent @event, ulong charIndex);
-        
-        Foundation.NSArray<AppKit.NSPasteboardType> textViewWritablePasteboardTypesForCellAtIndex(AppKit.NSTextView view, AppKit.INSTextAttachmentCell.ObjCObject cell, ulong charIndex);
+        public Foundation.NSArray<Foundation.NSValue> textViewWillChangeSelectionFromCharacterRangesToCharacterRanges(AppKit.NSTextView textView, Foundation.NSArray<Foundation.NSValue> oldSelectedCharRanges, Foundation.NSArray<Foundation.NSValue> newSelectedCharRanges) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool textViewWriteCellAtIndexToPasteboardType(AppKit.NSTextView view, AppKit.INSTextAttachmentCell.ObjCObject cell, ulong charIndex, AppKit.NSPasteboard pboard, AppKit.NSPasteboardType type);
+        public bool textViewShouldChangeTextInRangesReplacementStrings(AppKit.NSTextView textView, Foundation.NSArray<Foundation.NSValue> affectedRanges, Foundation.NSArray<Foundation.NSString> replacementStrings) => throw new NotImplementedException();
         
-        Foundation.NSRange textViewWillChangeSelectionFromCharacterRangeToCharacterRange(AppKit.NSTextView textView, Foundation.NSRange oldSelectedCharRange, Foundation.NSRange newSelectedCharRange);
+        public Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> textViewShouldChangeTypingAttributesToAttributes(AppKit.NSTextView textView, Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> oldTypingAttributes, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> newTypingAttributes) => throw new NotImplementedException();
         
-        Foundation.NSArray<Foundation.NSValue> textViewWillChangeSelectionFromCharacterRangesToCharacterRanges(AppKit.NSTextView textView, Foundation.NSArray<Foundation.NSValue> oldSelectedCharRanges, Foundation.NSArray<Foundation.NSValue> newSelectedCharRanges);
+        public void textViewDidChangeSelection(Foundation.NSNotification notification) => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool textViewShouldChangeTextInRangesReplacementStrings(AppKit.NSTextView textView, Foundation.NSArray<Foundation.NSValue> affectedRanges, Foundation.NSArray<Foundation.NSString> replacementStrings);
+        public void textViewDidChangeTypingAttributes(Foundation.NSNotification notification) => throw new NotImplementedException();
         
-        Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> textViewShouldChangeTypingAttributesToAttributes(AppKit.NSTextView textView, Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> oldTypingAttributes, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> newTypingAttributes);
+        public Foundation.NSString textViewWillDisplayToolTipForCharacterAtIndex(AppKit.NSTextView textView, Foundation.NSString tooltip, ulong characterIndex) => throw new NotImplementedException();
         
-        void textViewDidChangeSelection(Foundation.NSNotification notification);
-        
-        void textViewDidChangeTypingAttributes(Foundation.NSNotification notification);
-        
-        Foundation.NSString textViewWillDisplayToolTipForCharacterAtIndex(AppKit.NSTextView textView, Foundation.NSString tooltip, ulong characterIndex);
-        
-        Foundation.NSArray<Foundation.NSString> textViewCompletionsForPartialWordRangeIndexOfSelectedItem(AppKit.NSTextView textView, Foundation.NSArray<Foundation.NSString> words, Foundation.NSRange charRange, long* index);
+        public Foundation.NSArray<Foundation.NSString> textViewCompletionsForPartialWordRangeIndexOfSelectedItem(AppKit.NSTextView textView, Foundation.NSArray<Foundation.NSString> words, Foundation.NSRange charRange, long* index) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool textViewShouldChangeTextInRangeReplacementString(AppKit.NSTextView textView, Foundation.NSRange affectedCharRange, Foundation.NSString replacementString);
+        public bool textViewShouldChangeTextInRangeReplacementString(AppKit.NSTextView textView, Foundation.NSRange affectedCharRange, Foundation.NSString replacementString) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool textViewDoCommandBySelector(AppKit.NSTextView textView, ObjCRuntime.ObjCSelector commandSelector);
+        public bool textViewDoCommandBySelector(AppKit.NSTextView textView, ObjCRuntime.ObjCSelector commandSelector) => throw new NotImplementedException();
         
-        long textViewShouldSetSpellingStateRange(AppKit.NSTextView textView, long value, Foundation.NSRange affectedCharRange);
+        public long textViewShouldSetSpellingStateRange(AppKit.NSTextView textView, long value, Foundation.NSRange affectedCharRange) => throw new NotImplementedException();
         
-        AppKit.NSMenu textViewMenuForEventAtIndex(AppKit.NSTextView view, AppKit.NSMenu menu, AppKit.NSEvent @event, ulong charIndex);
+        public AppKit.NSMenu textViewMenuForEventAtIndex(AppKit.NSTextView view, AppKit.NSMenu menu, AppKit.NSEvent @event, ulong charIndex) => throw new NotImplementedException();
         
-        Foundation.NSDictionary<AppKit.NSTextCheckingOptionKey, ObjCRuntime.ObjCObject> textViewWillCheckTextInRangeOptionsTypes(AppKit.NSTextView view, Foundation.NSRange range, Foundation.NSDictionary<AppKit.NSTextCheckingOptionKey, ObjCRuntime.ObjCObject> options, Foundation.NSTextCheckingTypes* checkingTypes);
+        public Foundation.NSDictionary<AppKit.NSTextCheckingOptionKey, ObjCRuntime.ObjCObject> textViewWillCheckTextInRangeOptionsTypes(AppKit.NSTextView view, Foundation.NSRange range, Foundation.NSDictionary<AppKit.NSTextCheckingOptionKey, ObjCRuntime.ObjCObject> options, Foundation.NSTextCheckingTypes* checkingTypes) => throw new NotImplementedException();
         
-        Foundation.NSArray<Foundation.NSTextCheckingResult> textViewDidCheckTextInRangeTypesOptionsResultsOrthographyWordCount(AppKit.NSTextView view, Foundation.NSRange range, Foundation.NSTextCheckingTypes checkingTypes, Foundation.NSDictionary<AppKit.NSTextCheckingOptionKey, ObjCRuntime.ObjCObject> options, Foundation.NSArray<Foundation.NSTextCheckingResult> results, Foundation.NSOrthography orthography, long wordCount);
+        public Foundation.NSArray<Foundation.NSTextCheckingResult> textViewDidCheckTextInRangeTypesOptionsResultsOrthographyWordCount(AppKit.NSTextView view, Foundation.NSRange range, Foundation.NSTextCheckingTypes checkingTypes, Foundation.NSDictionary<AppKit.NSTextCheckingOptionKey, ObjCRuntime.ObjCObject> options, Foundation.NSArray<Foundation.NSTextCheckingResult> results, Foundation.NSOrthography orthography, long wordCount) => throw new NotImplementedException();
         
-        Foundation.NSURL textViewURLForContentsOfTextAttachmentAtIndex(AppKit.NSTextView textView, AppKit.NSTextAttachment textAttachment, ulong charIndex);
+        public Foundation.NSURL textViewURLForContentsOfTextAttachmentAtIndex(AppKit.NSTextView textView, AppKit.NSTextAttachment textAttachment, ulong charIndex) => throw new NotImplementedException();
         
-        AppKit.NSSharingServicePicker textViewWillShowSharingServicePickerForItems(AppKit.NSTextView textView, AppKit.NSSharingServicePicker servicePicker, Foundation.NSArray items);
+        public AppKit.NSSharingServicePicker textViewWillShowSharingServicePickerForItems(AppKit.NSTextView textView, AppKit.NSSharingServicePicker servicePicker, Foundation.NSArray items) => throw new NotImplementedException();
         
-        Foundation.NSUndoManager undoManagerForTextView(AppKit.NSTextView view);
+        public Foundation.NSUndoManager undoManagerForTextView(AppKit.NSTextView view) => throw new NotImplementedException();
         
-        Foundation.NSArray<AppKit.NSTouchBarItemIdentifier> textViewShouldUpdateTouchBarItemIdentifiers(AppKit.NSTextView textView, Foundation.NSArray<AppKit.NSTouchBarItemIdentifier> identifiers);
+        public Foundation.NSArray<AppKit.NSTouchBarItemIdentifier> textViewShouldUpdateTouchBarItemIdentifiers(AppKit.NSTextView textView, Foundation.NSArray<AppKit.NSTouchBarItemIdentifier> identifiers) => throw new NotImplementedException();
         
-        Foundation.NSArray textViewCandidatesForSelectedRange(AppKit.NSTextView textView, Foundation.NSRange selectedRange);
+        public Foundation.NSArray textViewCandidatesForSelectedRange(AppKit.NSTextView textView, Foundation.NSRange selectedRange) => throw new NotImplementedException();
         
-        Foundation.NSArray<Foundation.NSTextCheckingResult> textViewCandidatesForSelectedRange(AppKit.NSTextView textView, Foundation.NSArray<Foundation.NSTextCheckingResult> candidates, Foundation.NSRange selectedRange);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool textViewShouldSelectCandidateAtIndex(AppKit.NSTextView textView, ulong index);
-        
-        void textViewWritingToolsWillBegin(AppKit.NSTextView textView);
-        
-        void textViewWritingToolsDidEnd(AppKit.NSTextView textView);
-        
-        Foundation.NSArray<Foundation.NSValue> textViewWritingToolsIgnoredRangesInEnclosingRange(AppKit.NSTextView textView, Foundation.NSRange enclosingRange);
+        public Foundation.NSArray<Foundation.NSTextCheckingResult> textViewCandidatesForSelectedRange(AppKit.NSTextView textView, Foundation.NSArray<Foundation.NSTextCheckingResult> candidates, Foundation.NSRange selectedRange) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool textViewClickedOnLink(AppKit.NSTextView textView, ObjCRuntime.ObjCObject link);
+        public bool textViewShouldSelectCandidateAtIndex(AppKit.NSTextView textView, ulong index) => throw new NotImplementedException();
         
-        void textViewClickedOnCellInRect(AppKit.NSTextView textView, AppKit.INSTextAttachmentCell.ObjCObject cell, Foundation.NSRect cellFrame);
+        public void textViewWritingToolsWillBegin(AppKit.NSTextView textView) => throw new NotImplementedException();
         
-        void textViewDoubleClickedOnCellInRect(AppKit.NSTextView textView, AppKit.INSTextAttachmentCell.ObjCObject cell, Foundation.NSRect cellFrame);
+        public void textViewWritingToolsDidEnd(AppKit.NSTextView textView) => throw new NotImplementedException();
         
-        void textViewDraggedCellInRectEvent(AppKit.NSTextView view, AppKit.INSTextAttachmentCell.ObjCObject cell, Foundation.NSRect rect, AppKit.NSEvent @event);
+        public Foundation.NSArray<Foundation.NSValue> textViewWritingToolsIgnoredRangesInEnclosingRange(AppKit.NSTextView textView, Foundation.NSRange enclosingRange) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool textViewClickedOnLink(AppKit.NSTextView textView, ObjCRuntime.ObjCObject link) => throw new NotImplementedException();
+        
+        public void textViewClickedOnCellInRect(AppKit.NSTextView textView, AppKit.ObjCObject_NSTextAttachmentCell cell, Foundation.NSRect cellFrame) => throw new NotImplementedException();
+        
+        public void textViewDoubleClickedOnCellInRect(AppKit.NSTextView textView, AppKit.ObjCObject_NSTextAttachmentCell cell, Foundation.NSRect cellFrame) => throw new NotImplementedException();
+        
+        public void textViewDraggedCellInRectEvent(AppKit.NSTextView view, AppKit.ObjCObject_NSTextAttachmentCell cell, Foundation.NSRect rect, AppKit.NSEvent @event) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextView
+    public interface INSTextViewDelegate<out TInstanceType> : AppKit.INSTextDelegate<TInstanceType> where TInstanceType : INSTextViewDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextView.ObjCInterface<TInstanceType>
     {
         public Foundation.NSRange smartDeleteRangeForProposedRange(Foundation.NSRange proposedCharRange) => throw new NotImplementedException();
         
@@ -668,26 +677,29 @@ public static unsafe partial class AppKit
         public void setMathExpressionCompletionType(AppKit.NSTextInputTraitType mathExpressionCompletionType) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextView.ObjCInterface<TInstanceType>
     {
         public void toggleQuickLookPreviewPanel(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         
-        public Foundation.NSArray<AppKit.IQLPreviewItem.ObjCObject> quickLookPreviewableItemsInRanges(Foundation.NSArray<Foundation.NSValue> ranges) => throw new NotImplementedException();
+        public Foundation.NSArray<AppKit.ObjCObject_QLPreviewItem> quickLookPreviewableItemsInRanges(Foundation.NSArray<Foundation.NSValue> ranges) => throw new NotImplementedException();
         
         public void updateQuickLookPreviewPanel() => throw new NotImplementedException();
     }
     
-    public interface IQLPreviewItem : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_QLPreviewItem(nint Handle) : ObjCRuntime.IObjCObject, IQLPreviewItem<ObjCObject_QLPreviewItem>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.IQLPreviewItem<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
     }
     
-    public readonly partial record struct NSTextView
+    public interface IQLPreviewItem<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : IQLPreviewItem<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextView.ObjCInterface<TInstanceType>
     {
         public void orderFrontSharingServicePicker(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextView : AppKit.INSCandidateListTouchBarItemDelegate, AppKit.INSTouchBarDelegate
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextView.ObjCInterface<TInstanceType>
     {
         public void toggleAutomaticTextCompletion(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         
@@ -710,18 +722,18 @@ public static unsafe partial class AppKit
         public AppKit.NSCandidateListTouchBarItem candidateListTouchBarItem() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextView.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSScrollView scrollableTextView() => throw new NotImplementedException();
         
-        public static AppKit.NSTextView fieldEditor() => throw new NotImplementedException();
+        public static Darwin.instancetype fieldEditor() => throw new NotImplementedException();
         
         public static AppKit.NSScrollView scrollableDocumentContentTextView() => throw new NotImplementedException();
         
         public static AppKit.NSScrollView scrollablePlainDocumentContentTextView() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextView.ObjCInterface<TInstanceType>
     {
         public void drawTextHighlightBackgroundForTextRangeOrigin(AppKit.NSTextRange textRange, Foundation.NSPoint origin) => throw new NotImplementedException();
         
@@ -732,7 +744,7 @@ public static unsafe partial class AppKit
         public void setTextHighlightAttributes(Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> textHighlightAttributes) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextView.ObjCInterface<TInstanceType>
     {
         public void toggleBaseWritingDirection(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
     }

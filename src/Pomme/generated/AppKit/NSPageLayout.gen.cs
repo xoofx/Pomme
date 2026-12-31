@@ -23,7 +23,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSPageLayoutResult NSPageLayoutResultChanged = NSPageLayoutResult.NSPageLayoutResultChanged;
     
-    public readonly partial record struct NSPageLayout(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPageLayout.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSPageLayout pageLayout() => throw new NotImplementedException();
         
@@ -44,7 +44,14 @@ public static unsafe partial class AppKit
         public AppKit.NSPrintInfo printInfo() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSPageLayout
+    public readonly partial record struct NSPageLayout(nint Handle) : AppKit.NSPageLayout.ObjCInterface<NSPageLayout>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPageLayout.ObjCInterface<TInstanceType>
     {
         public void setAccessoryView(AppKit.NSView accessoryView) => throw new NotImplementedException();
         
@@ -55,7 +62,7 @@ public static unsafe partial class AppKit
         public void writePrintInfo() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSApplication
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSApplication.ObjCInterface<TInstanceType>
     {
         public void runPageLayout(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
     }

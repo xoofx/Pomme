@@ -12,12 +12,19 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSAutoreleasePool(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAutoreleasePool.ObjCInterface<TInstanceType>
     {
         public static void addObjectStatic(ObjCRuntime.ObjCObject anObject) => throw new NotImplementedException();
         
         public void addObject(ObjCRuntime.ObjCObject anObject) => throw new NotImplementedException();
         
         public void drain() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSAutoreleasePool(nint Handle) : Foundation.NSAutoreleasePool.ObjCInterface<NSAutoreleasePool>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

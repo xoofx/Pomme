@@ -67,7 +67,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSExpressionType NSConditionalExpressionType = NSExpressionType.NSConditionalExpressionType;
     
-    public readonly partial record struct NSExpression(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSExpression.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSExpression expressionWithFormatArgumentArray(Foundation.NSString expressionFormat, Foundation.NSArray arguments) => throw new NotImplementedException();
         
@@ -103,9 +103,9 @@ public static unsafe partial class Foundation
         
         public static Foundation.NSExpression expressionForConditionalTrueExpressionFalseExpression(Foundation.NSPredicate predicate, Foundation.NSExpression trueExpression, Foundation.NSExpression falseExpression) => throw new NotImplementedException();
         
-        public Foundation.NSExpression initWithExpressionType(Foundation.NSExpressionType type) => throw new NotImplementedException();
+        public Darwin.instancetype initWithExpressionType(Foundation.NSExpressionType type) => throw new NotImplementedException();
         
-        public Foundation.NSExpression initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject expressionValueWithObjectContext(ObjCRuntime.ObjCObject @object, Foundation.NSMutableDictionary context) => throw new NotImplementedException();
         
@@ -138,6 +138,13 @@ public static unsafe partial class Foundation
         public Foundation.NSExpression falseExpression() => throw new NotImplementedException();
         
         public nint expressionBlock() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSExpression(nint Handle) : Foundation.NSExpression.ObjCInterface<NSExpression>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public partial struct _expressionFlags

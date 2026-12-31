@@ -16,16 +16,19 @@ using System.Runtime.CompilerServices;
 
 public static unsafe partial class Security
 {
-    public interface IOS_sec_protocol_options : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_OS_sec_protocol_options(nint Handle) : ObjCRuntime.IObjCObject, IOS_sec_protocol_options<ObjCObject_OS_sec_protocol_options>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Security.IOS_sec_protocol_options<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
     }
+    
+    public interface IOS_sec_protocol_options<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : IOS_sec_protocol_options<TInstanceType>;
     
     public readonly partial record struct sec_protocol_options_t(nint Handle) : ObjCRuntime.IObjCObject
     {
-        public static implicit operator Security.IOS_sec_protocol_options.ObjCObject (sec_protocol_options_t from) => new(from.Handle);
+        public static implicit operator Security.ObjCObject_OS_sec_protocol_options (sec_protocol_options_t from) => new(from.Handle);
         
-        public static implicit operator sec_protocol_options_t (Security.IOS_sec_protocol_options.ObjCObject from) => new (from.Handle);
+        public static implicit operator sec_protocol_options_t (Security.ObjCObject_OS_sec_protocol_options from) => new (from.Handle);
     }
     
     public readonly partial struct sec_protocol_pre_shared_key_selection_complete_t : IEquatable<sec_protocol_pre_shared_key_selection_complete_t>

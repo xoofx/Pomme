@@ -27,54 +27,130 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSSaveOptions NSSaveOptionsAsk = NSSaveOptions.NSSaveOptionsAsk;
     
-    public readonly partial record struct NSCloneCommand(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSCloneCommand.ObjCInterface<TInstanceType>
     {
         public void setReceiversSpecifier(Foundation.NSScriptObjectSpecifier receiversRef) => throw new NotImplementedException();
         
         public Foundation.NSScriptObjectSpecifier keySpecifier() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCloseCommand(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSCloneCommand(nint Handle) : Foundation.NSCloneCommand.ObjCInterface<NSCloneCommand>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptCommand.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSCloseCommand.ObjCInterface<TInstanceType>
     {
         public Foundation.NSSaveOptions saveOptions() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCountCommand(nint Handle) : ObjCRuntime.IObjCObject;
+    public readonly partial record struct NSCloseCommand(nint Handle) : Foundation.NSCloseCommand.ObjCInterface<NSCloseCommand>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptCommand.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
     
-    public readonly partial record struct NSCreateCommand(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSCountCommand.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSCountCommand(nint Handle) : Foundation.NSCountCommand.ObjCInterface<NSCountCommand>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptCommand.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSCreateCommand.ObjCInterface<TInstanceType>
     {
         public Foundation.NSScriptClassDescription createClassDescription() => throw new NotImplementedException();
         
         public Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> resolvedKeyDictionary() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDeleteCommand(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSCreateCommand(nint Handle) : Foundation.NSCreateCommand.ObjCInterface<NSCreateCommand>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptCommand.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDeleteCommand.ObjCInterface<TInstanceType>
     {
         public void setReceiversSpecifier(Foundation.NSScriptObjectSpecifier receiversRef) => throw new NotImplementedException();
         
         public Foundation.NSScriptObjectSpecifier keySpecifier() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSExistsCommand(nint Handle) : ObjCRuntime.IObjCObject;
+    public readonly partial record struct NSDeleteCommand(nint Handle) : Foundation.NSDeleteCommand.ObjCInterface<NSDeleteCommand>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptCommand.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
     
-    public readonly partial record struct NSGetCommand(nint Handle) : ObjCRuntime.IObjCObject;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSExistsCommand.ObjCInterface<TInstanceType>
+    {
+    }
     
-    public readonly partial record struct NSMoveCommand(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSExistsCommand(nint Handle) : Foundation.NSExistsCommand.ObjCInterface<NSExistsCommand>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptCommand.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSGetCommand.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSGetCommand(nint Handle) : Foundation.NSGetCommand.ObjCInterface<NSGetCommand>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptCommand.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMoveCommand.ObjCInterface<TInstanceType>
     {
         public void setReceiversSpecifier(Foundation.NSScriptObjectSpecifier receiversRef) => throw new NotImplementedException();
         
         public Foundation.NSScriptObjectSpecifier keySpecifier() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSQuitCommand(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSMoveCommand(nint Handle) : Foundation.NSMoveCommand.ObjCInterface<NSMoveCommand>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptCommand.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSQuitCommand.ObjCInterface<TInstanceType>
     {
         public Foundation.NSSaveOptions saveOptions() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSetCommand(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSQuitCommand(nint Handle) : Foundation.NSQuitCommand.ObjCInterface<NSQuitCommand>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptCommand.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSSetCommand.ObjCInterface<TInstanceType>
     {
         public void setReceiversSpecifier(Foundation.NSScriptObjectSpecifier receiversRef) => throw new NotImplementedException();
         
         public Foundation.NSScriptObjectSpecifier keySpecifier() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSetCommand(nint Handle) : Foundation.NSSetCommand.ObjCInterface<NSSetCommand>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptCommand.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

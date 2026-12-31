@@ -28,24 +28,17 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSOrderedCollectionDifferenceCalculationOptions NSOrderedCollectionDifferenceCalculationInferMoves = NSOrderedCollectionDifferenceCalculationOptions.NSOrderedCollectionDifferenceCalculationInferMoves;
     
-    public readonly partial record struct NSOrderedCollectionDifference(nint Handle) : ObjCRuntime.IObjCObject
+    extension<ObjectType>(Foundation.NSOrderedCollectionDifference<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public Foundation.NSOrderedCollectionDifference<ObjectType> As<ObjectType>() where ObjectType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSOrderedCollectionDifference<ObjectType>(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSFastEnumeration where ObjectType : unmanaged
-    {
-        public static implicit operator Foundation.NSOrderedCollectionDifference (Foundation.NSOrderedCollectionDifference<ObjectType> from) => new (from.Handle);
+        public Darwin.instancetype initWithChanges(Foundation.NSArray<Foundation.NSOrderedCollectionChange<ObjectType>> changes) => throw new NotImplementedException();
         
-        public Foundation.NSOrderedCollectionDifference<ObjectType> initWithChanges(Foundation.NSArray<Foundation.NSOrderedCollectionChange<ObjectType>> changes) => throw new NotImplementedException();
+        public Darwin.instancetype initWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjectsAdditionalChanges(Foundation.NSIndexSet inserts, Foundation.NSArray<ObjectType> insertedObjects, Foundation.NSIndexSet removes, Foundation.NSArray<ObjectType> removedObjects, Foundation.NSArray<Foundation.NSOrderedCollectionChange<ObjectType>> changes) => throw new NotImplementedException();
         
-        public Foundation.NSOrderedCollectionDifference<ObjectType> initWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjectsAdditionalChanges(Foundation.NSIndexSet inserts, Foundation.NSArray<ObjectType> insertedObjects, Foundation.NSIndexSet removes, Foundation.NSArray<ObjectType> removedObjects, Foundation.NSArray<Foundation.NSOrderedCollectionChange<ObjectType>> changes) => throw new NotImplementedException();
-        
-        public Foundation.NSOrderedCollectionDifference<ObjectType> initWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjects(Foundation.NSIndexSet inserts, Foundation.NSArray<ObjectType> insertedObjects, Foundation.NSIndexSet removes, Foundation.NSArray<ObjectType> removedObjects) => throw new NotImplementedException();
+        public Darwin.instancetype initWithInsertIndexesInsertedObjectsRemoveIndexesRemovedObjects(Foundation.NSIndexSet inserts, Foundation.NSArray<ObjectType> insertedObjects, Foundation.NSIndexSet removes, Foundation.NSArray<ObjectType> removedObjects) => throw new NotImplementedException();
         
         public Foundation.NSOrderedCollectionDifference<ObjCRuntime.ObjCObject> differenceByTransformingChangesWithBlock(nint block) => throw new NotImplementedException();
         
-        public Foundation.NSOrderedCollectionDifference<ObjectType> inverseDifference() => throw new NotImplementedException();
+        public Darwin.instancetype inverseDifference() => throw new NotImplementedException();
         
         public Foundation.NSArray<Foundation.NSOrderedCollectionChange<ObjectType>> insertions() => throw new NotImplementedException();
         
@@ -53,5 +46,12 @@ public static unsafe partial class Foundation
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool hasChanges() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSOrderedCollectionDifference<ObjectType>(nint Handle) : Foundation.NSOrderedCollectionDifference.ObjCInterface<NSOrderedCollectionDifference> where ObjectType : unmanaged, ObjCRuntime.IObjCObject
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSFastEnumeration<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

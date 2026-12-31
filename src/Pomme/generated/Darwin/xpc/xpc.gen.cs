@@ -17,16 +17,19 @@ public static unsafe partial class Darwin
         public override string ToString() => "0x" + (nint.Size == 8 ? Handle.ToString("X16") : Handle.ToString("X8"));
     }
     
-    public interface IOS_xpc_object : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_OS_xpc_object(nint Handle) : ObjCRuntime.IObjCObject, IOS_xpc_object<ObjCObject_OS_xpc_object>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Darwin.IOS_xpc_object<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
     }
+    
+    public interface IOS_xpc_object<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : IOS_xpc_object<TInstanceType>;
     
     public readonly partial record struct xpc_object_t(nint Handle) : ObjCRuntime.IObjCObject
     {
-        public static implicit operator Darwin.IOS_xpc_object.ObjCObject (xpc_object_t from) => new(from.Handle);
+        public static implicit operator Darwin.ObjCObject_OS_xpc_object (xpc_object_t from) => new(from.Handle);
         
-        public static implicit operator xpc_object_t (Darwin.IOS_xpc_object.ObjCObject from) => new (from.Handle);
+        public static implicit operator xpc_object_t (Darwin.ObjCObject_OS_xpc_object from) => new (from.Handle);
     }
     
     public partial record struct xpc_type_t(nint Value)

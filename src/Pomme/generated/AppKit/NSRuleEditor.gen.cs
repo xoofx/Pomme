@@ -42,7 +42,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSRuleEditorRowType NSRuleEditorRowTypeCompound = NSRuleEditorRowType.NSRuleEditorRowTypeCompound;
     
-    public readonly partial record struct NSRuleEditor(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSRuleEditor.ObjCInterface<TInstanceType>
     {
         public void reloadCriteria() => throw new NotImplementedException();
         
@@ -74,9 +74,9 @@ public static unsafe partial class AppKit
         
         public void selectRowIndexesByExtendingSelection(Foundation.NSIndexSet indexes, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool extend) => throw new NotImplementedException();
         
-        public AppKit.INSRuleEditorDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSRuleEditorDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSRuleEditorDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSRuleEditorDelegate @delegate) => throw new NotImplementedException();
         
         public Foundation.NSString formattingStringsFilename() => throw new NotImplementedException();
         
@@ -131,20 +131,29 @@ public static unsafe partial class AppKit
         public void setDisplayValuesKeyPath(Foundation.NSString displayValuesKeyPath) => throw new NotImplementedException();
     }
     
-    public interface INSRuleEditorDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSRuleEditor(nint Handle) : AppKit.NSRuleEditor.ObjCInterface<NSRuleEditor>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        long ruleEditorNumberOfChildrenForCriterionWithRowType(AppKit.NSRuleEditor editor, ObjCRuntime.ObjCObject criterion, AppKit.NSRuleEditorRowType rowType);
-        
-        ObjCRuntime.ObjCObject ruleEditorChildForCriterionWithRowType(AppKit.NSRuleEditor editor, long index, ObjCRuntime.ObjCObject criterion, AppKit.NSRuleEditorRowType rowType);
-        
-        ObjCRuntime.ObjCObject ruleEditorDisplayValueForCriterionInRow(AppKit.NSRuleEditor editor, ObjCRuntime.ObjCObject criterion, long row);
-        
-        Foundation.NSDictionary<AppKit.NSRuleEditorPredicatePartKey, ObjCRuntime.ObjCObject> ruleEditorPredicatePartsForCriterionWithDisplayValueInRow(AppKit.NSRuleEditor editor, ObjCRuntime.ObjCObject criterion, ObjCRuntime.ObjCObject value, long row);
-        
-        void ruleEditorRowsDidChange(Foundation.NSNotification notification);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSControl.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSRuleEditorDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSRuleEditorDelegate<ObjCObject_NSRuleEditorDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSRuleEditorDelegate<TInstanceType>
+    {
+        public long ruleEditorNumberOfChildrenForCriterionWithRowType(AppKit.NSRuleEditor editor, ObjCRuntime.ObjCObject criterion, AppKit.NSRuleEditorRowType rowType) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject ruleEditorChildForCriterionWithRowType(AppKit.NSRuleEditor editor, long index, ObjCRuntime.ObjCObject criterion, AppKit.NSRuleEditorRowType rowType) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject ruleEditorDisplayValueForCriterionInRow(AppKit.NSRuleEditor editor, ObjCRuntime.ObjCObject criterion, long row) => throw new NotImplementedException();
+        
+        public Foundation.NSDictionary<AppKit.NSRuleEditorPredicatePartKey, ObjCRuntime.ObjCObject> ruleEditorPredicatePartsForCriterionWithDisplayValueInRow(AppKit.NSRuleEditor editor, ObjCRuntime.ObjCObject criterion, ObjCRuntime.ObjCObject value, long row) => throw new NotImplementedException();
+        
+        public void ruleEditorRowsDidChange(Foundation.NSNotification notification) => throw new NotImplementedException();
+    }
+    
+    public interface INSRuleEditorDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSRuleEditorDelegate<TInstanceType>;
     
     public readonly partial record struct NSRuleEditorPredicatePartKey(nint Handle) : ObjCRuntime.IObjCObject
     {

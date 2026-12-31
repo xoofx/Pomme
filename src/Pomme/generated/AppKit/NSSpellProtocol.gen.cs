@@ -12,17 +12,21 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSChangeSpelling : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_NSChangeSpelling(nint Handle) : ObjCRuntime.IObjCObject, INSChangeSpelling<ObjCObject_NSChangeSpelling>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSChangeSpelling<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        void changeSpelling(ObjCRuntime.ObjCObject sender);
+        public void changeSpelling(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
     }
     
-    public interface INSIgnoreMisspelledWords : ObjCRuntime.IObjCProtocol
+    public interface INSChangeSpelling<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSChangeSpelling<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSIgnoreMisspelledWords(nint Handle) : ObjCRuntime.IObjCObject, INSIgnoreMisspelledWords<ObjCObject_NSIgnoreMisspelledWords>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSIgnoreMisspelledWords<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        void ignoreSpelling(ObjCRuntime.ObjCObject sender);
+        public void ignoreSpelling(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
     }
+    
+    public interface INSIgnoreMisspelledWords<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSIgnoreMisspelledWords<TInstanceType>;
 }

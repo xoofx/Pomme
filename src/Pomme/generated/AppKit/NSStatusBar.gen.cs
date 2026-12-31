@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSStatusBar(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSStatusBar.ObjCInterface<TInstanceType>
     {
         public AppKit.NSStatusItem statusItemWithLength(double length) => throw new NotImplementedException();
         
@@ -24,5 +24,12 @@ public static unsafe partial class AppKit
         public bool isVertical() => throw new NotImplementedException();
         
         public double thickness() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSStatusBar(nint Handle) : AppKit.NSStatusBar.ObjCInterface<NSStatusBar>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

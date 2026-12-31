@@ -33,13 +33,13 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSMatrixMode NSTrackModeMatrix = NSMatrixMode.NSTrackModeMatrix;
     
-    public readonly partial record struct NSMatrix(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSUserInterfaceValidations, AppKit.INSViewToolTipOwner
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSMatrix.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSMatrix initWithFrame(Foundation.NSRect frameRect) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFrame(Foundation.NSRect frameRect) => throw new NotImplementedException();
         
-        public AppKit.NSMatrix initWithFrameModePrototypeNumberOfRowsNumberOfColumns(Foundation.NSRect frameRect, AppKit.NSMatrixMode mode, AppKit.NSCell cell, long rowsHigh, long colsWide) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFrameModePrototypeNumberOfRowsNumberOfColumns(Foundation.NSRect frameRect, AppKit.NSMatrixMode mode, AppKit.NSCell cell, long rowsHigh, long colsWide) => throw new NotImplementedException();
         
-        public AppKit.NSMatrix initWithFrameModeCellClassNumberOfRowsNumberOfColumns(Foundation.NSRect frameRect, AppKit.NSMatrixMode mode, ObjCRuntime.ObjCClass factoryId, long rowsHigh, long colsWide) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFrameModeCellClassNumberOfRowsNumberOfColumns(Foundation.NSRect frameRect, AppKit.NSMatrixMode mode, ObjCRuntime.ObjCClass factoryId, long rowsHigh, long colsWide) => throw new NotImplementedException();
         
         public AppKit.NSCell makeCellAtRowColumn(long row, long col) => throw new NotImplementedException();
         
@@ -227,9 +227,9 @@ public static unsafe partial class AppKit
         
         public long mouseDownFlags() => throw new NotImplementedException();
         
-        public AppKit.INSMatrixDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSMatrixDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSMatrixDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSMatrixDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool autorecalculatesCellSize() => throw new NotImplementedException();
@@ -237,12 +237,22 @@ public static unsafe partial class AppKit
         public void setAutorecalculatesCellSize([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool autorecalculatesCellSize) => throw new NotImplementedException();
     }
     
-    public interface INSMatrixDelegate : AppKit.INSControlTextEditingDelegate
+    public readonly partial record struct NSMatrix(nint Handle) : AppKit.NSMatrix.ObjCInterface<NSMatrix>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSControl.ObjCInterface<TInstanceType>, AppKit.INSUserInterfaceValidations<TInstanceType>, AppKit.INSViewToolTipOwner<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSMatrix
+    public readonly partial record struct ObjCObject_NSMatrixDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSMatrixDelegate<ObjCObject_NSMatrixDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSMatrixDelegate<TInstanceType>
+    {
+    }
+    
+    public interface INSMatrixDelegate<out TInstanceType> : AppKit.INSControlTextEditingDelegate<TInstanceType> where TInstanceType : INSMatrixDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSMatrix.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool tabKeyTraversesCells() => throw new NotImplementedException();

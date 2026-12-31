@@ -169,11 +169,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSLayoutConstraintOrientation NSLayoutConstraintOrientationVertical = NSLayoutConstraintOrientation.NSLayoutConstraintOrientationVertical;
     
-    public readonly partial record struct NSLayoutConstraint(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSLayoutConstraint.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSArray<AppKit.NSLayoutConstraint> constraintsWithVisualFormatOptionsMetricsViews(Foundation.NSString format, AppKit.NSLayoutFormatOptions opts, Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> metrics, Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> views) => throw new NotImplementedException();
         
-        public static AppKit.NSLayoutConstraint constraintWithItemAttributeRelatedByToItemAttributeMultiplierConstant(ObjCRuntime.ObjCObject view1, AppKit.NSLayoutAttribute attr1, AppKit.NSLayoutRelation relation, ObjCRuntime.ObjCObject view2, AppKit.NSLayoutAttribute attr2, double multiplier, double c) => throw new NotImplementedException();
+        public static Darwin.instancetype constraintWithItemAttributeRelatedByToItemAttributeMultiplierConstant(ObjCRuntime.ObjCObject view1, AppKit.NSLayoutAttribute attr1, AppKit.NSLayoutRelation relation, ObjCRuntime.ObjCObject view2, AppKit.NSLayoutAttribute attr2, double multiplier, double c) => throw new NotImplementedException();
         
         public static void activateConstraints(Foundation.NSArray<AppKit.NSLayoutConstraint> constraints) => throw new NotImplementedException();
         
@@ -214,16 +214,25 @@ public static unsafe partial class AppKit
         public void setActive([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool active) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSLayoutConstraint
+    public readonly partial record struct NSLayoutConstraint(nint Handle) : AppKit.NSLayoutConstraint.ObjCInterface<NSLayoutConstraint>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, AppKit.INSAnimatablePropertyContainer<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSLayoutConstraint.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString identifier() => throw new NotImplementedException();
         
         public void setIdentifier(Foundation.NSString identifier) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSLayoutConstraint : AppKit.INSAnimatablePropertyContainer;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSLayoutConstraint.ObjCInterface<TInstanceType>
+    {
+    }
     
-    public readonly partial record struct NSView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public void addConstraint(AppKit.NSLayoutConstraint constraint) => throw new NotImplementedException();
         
@@ -260,14 +269,14 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<AppKit.NSLayoutConstraint> constraints() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSWindow
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWindow.ObjCInterface<TInstanceType>
     {
         public void updateConstraintsIfNeeded() => throw new NotImplementedException();
         
         public void layoutIfNeeded() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public void updateConstraintsForSubtreeIfNeeded() => throw new NotImplementedException();
         
@@ -279,7 +288,7 @@ public static unsafe partial class AppKit
         public void setNeedsUpdateConstraints([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool needsUpdateConstraints) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool translatesAutoresizingMaskIntoConstraints() => throw new NotImplementedException();
@@ -290,7 +299,7 @@ public static unsafe partial class AppKit
         public static bool requiresConstraintBasedLayout() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public Foundation.NSRect alignmentRectForFrame(Foundation.NSRect frame) => throw new NotImplementedException();
         
@@ -334,24 +343,24 @@ public static unsafe partial class AppKit
         public static implicit operator NSLayoutPriority (float from) => new (from);
     }
     
-    public readonly partial record struct NSControl
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSControl.ObjCInterface<TInstanceType>
     {
         public void invalidateIntrinsicContentSizeForCell(AppKit.NSCell cell) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSWindow
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWindow.ObjCInterface<TInstanceType>
     {
         public AppKit.NSLayoutAttribute anchorAttributeForOrientation(AppKit.NSLayoutConstraintOrientation orientation) => throw new NotImplementedException();
         
         public void setAnchorAttributeForOrientation(AppKit.NSLayoutAttribute attr, AppKit.NSLayoutConstraintOrientation orientation) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public Foundation.NSSize fittingSize() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray<AppKit.NSLayoutConstraint> constraintsAffectingLayoutForOrientation(AppKit.NSLayoutConstraintOrientation orientation) => throw new NotImplementedException();
         
@@ -361,7 +370,7 @@ public static unsafe partial class AppKit
         public bool hasAmbiguousLayout() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSWindow
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWindow.ObjCInterface<TInstanceType>
     {
         public void visualizeConstraints(Foundation.NSArray<AppKit.NSLayoutConstraint> constraints) => throw new NotImplementedException();
     }

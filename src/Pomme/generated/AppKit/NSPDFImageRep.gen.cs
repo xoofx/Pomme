@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSPDFImageRep(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPDFImageRep.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSPDFImageRep imageRepWithData(Foundation.NSData pdfData) => throw new NotImplementedException();
+        public static Darwin.instancetype imageRepWithData(Foundation.NSData pdfData) => throw new NotImplementedException();
         
-        public AppKit.NSPDFImageRep initWithData(Foundation.NSData pdfData) => throw new NotImplementedException();
+        public Darwin.instancetype initWithData(Foundation.NSData pdfData) => throw new NotImplementedException();
         
         public Foundation.NSData PDFRepresentation() => throw new NotImplementedException();
         
@@ -27,5 +27,12 @@ public static unsafe partial class AppKit
         public void setCurrentPage(long currentPage) => throw new NotImplementedException();
         
         public long pageCount() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPDFImageRep(nint Handle) : AppKit.NSPDFImageRep.ObjCInterface<NSPDFImageRep>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSImageRep.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

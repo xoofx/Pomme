@@ -60,7 +60,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSJSONWritingOptions NSJSONWritingWithoutEscapingSlashes = NSJSONWritingOptions.NSJSONWritingWithoutEscapingSlashes;
     
-    public readonly partial record struct NSJSONSerialization(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSJSONSerialization.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static bool isValidJSONObject(ObjCRuntime.ObjCObject obj) => throw new NotImplementedException();
@@ -72,5 +72,12 @@ public static unsafe partial class Foundation
         public static long writeJSONObjectToStreamOptionsError(ObjCRuntime.ObjCObject obj, Foundation.NSOutputStream stream, Foundation.NSJSONWritingOptions opt, Foundation.NSError* error) => throw new NotImplementedException();
         
         public static ObjCRuntime.ObjCObject JSONObjectWithStreamOptionsError(Foundation.NSInputStream stream, Foundation.NSJSONReadingOptions opt, Foundation.NSError* error) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSJSONSerialization(nint Handle) : Foundation.NSJSONSerialization.ObjCInterface<NSJSONSerialization>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

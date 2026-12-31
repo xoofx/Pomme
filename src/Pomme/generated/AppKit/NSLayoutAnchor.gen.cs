@@ -12,15 +12,8 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSLayoutAnchor(nint Handle) : ObjCRuntime.IObjCObject
+    extension<AnchorType>(AppKit.NSLayoutAnchor<AnchorType> @this) where AnchorType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public AppKit.NSLayoutAnchor<AnchorType> As<AnchorType>() where AnchorType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSLayoutAnchor<AnchorType>(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSCoding where AnchorType : unmanaged
-    {
-        public static implicit operator AppKit.NSLayoutAnchor (AppKit.NSLayoutAnchor<AnchorType> from) => new (from.Handle);
-        
         public AppKit.NSLayoutConstraint constraintEqualToAnchor(AppKit.NSLayoutAnchor<AnchorType> anchor) => throw new NotImplementedException();
         
         public AppKit.NSLayoutConstraint constraintGreaterThanOrEqualToAnchor(AppKit.NSLayoutAnchor<AnchorType> anchor) => throw new NotImplementedException();
@@ -43,7 +36,14 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<AppKit.NSLayoutConstraint> constraintsAffectingLayout() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSLayoutXAxisAnchor(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSLayoutAnchor<AnchorType>(nint Handle) : AppKit.NSLayoutAnchor.ObjCInterface<NSLayoutAnchor> where AnchorType : unmanaged, ObjCRuntime.IObjCObject
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSLayoutXAxisAnchor.ObjCInterface<TInstanceType>
     {
         public AppKit.NSLayoutDimension anchorWithOffsetToAnchor(AppKit.NSLayoutXAxisAnchor otherAnchor) => throw new NotImplementedException();
         
@@ -54,7 +54,14 @@ public static unsafe partial class AppKit
         public AppKit.NSLayoutConstraint constraintLessThanOrEqualToSystemSpacingAfterAnchorMultiplier(AppKit.NSLayoutXAxisAnchor anchor, double multiplier) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSLayoutDimension(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSLayoutXAxisAnchor(nint Handle) : AppKit.NSLayoutXAxisAnchor.ObjCInterface<NSLayoutXAxisAnchor>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSLayoutAnchor.ObjCInterface<AppKit.NSLayoutXAxisAnchor> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSLayoutDimension.ObjCInterface<TInstanceType>
     {
         public AppKit.NSLayoutConstraint constraintEqualToConstant(double c) => throw new NotImplementedException();
         
@@ -75,7 +82,14 @@ public static unsafe partial class AppKit
         public AppKit.NSLayoutConstraint constraintLessThanOrEqualToAnchorMultiplierConstant(AppKit.NSLayoutDimension anchor, double m, double c) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSLayoutYAxisAnchor(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSLayoutDimension(nint Handle) : AppKit.NSLayoutDimension.ObjCInterface<NSLayoutDimension>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSLayoutAnchor.ObjCInterface<AppKit.NSLayoutDimension> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSLayoutYAxisAnchor.ObjCInterface<TInstanceType>
     {
         public AppKit.NSLayoutDimension anchorWithOffsetToAnchor(AppKit.NSLayoutYAxisAnchor otherAnchor) => throw new NotImplementedException();
         
@@ -84,5 +98,12 @@ public static unsafe partial class AppKit
         public AppKit.NSLayoutConstraint constraintGreaterThanOrEqualToSystemSpacingBelowAnchorMultiplier(AppKit.NSLayoutYAxisAnchor anchor, double multiplier) => throw new NotImplementedException();
         
         public AppKit.NSLayoutConstraint constraintLessThanOrEqualToSystemSpacingBelowAnchorMultiplier(AppKit.NSLayoutYAxisAnchor anchor, double multiplier) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSLayoutYAxisAnchor(nint Handle) : AppKit.NSLayoutYAxisAnchor.ObjCInterface<NSLayoutYAxisAnchor>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSLayoutAnchor.ObjCInterface<AppKit.NSLayoutYAxisAnchor> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSAnimationContext(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSAnimationContext.ObjCInterface<TInstanceType>
     {
         public static void runAnimationGroupCompletionHandler(nint changes, nint completionHandler) => throw new NotImplementedException();
         
@@ -42,5 +42,21 @@ public static unsafe partial class AppKit
         public void setAllowsImplicitAnimation([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool allowsImplicitAnimation) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct CAMediaTimingFunction(nint Handle) : ObjCRuntime.IObjCObject;
+    public readonly partial record struct NSAnimationContext(nint Handle) : AppKit.NSAnimationContext.ObjCInterface<NSAnimationContext>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.CAMediaTimingFunction.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct CAMediaTimingFunction(nint Handle) : AppKit.CAMediaTimingFunction.ObjCInterface<CAMediaTimingFunction>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
 }

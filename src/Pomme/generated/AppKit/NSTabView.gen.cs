@@ -81,7 +81,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTabViewBorderType NSTabViewBorderTypeBezel = NSTabViewBorderType.NSTabViewBorderTypeBezel;
     
-    public readonly partial record struct NSTabView(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTabView.ObjCInterface<TInstanceType>
     {
         public void selectTabViewItem(AppKit.NSTabViewItem tabViewItem) => throw new NotImplementedException();
         
@@ -151,9 +151,9 @@ public static unsafe partial class AppKit
         
         public void setControlSize(AppKit.NSControlSize controlSize) => throw new NotImplementedException();
         
-        public AppKit.INSTabViewDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTabViewDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSTabViewDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSTabViewDelegate @delegate) => throw new NotImplementedException();
         
         public Foundation.NSRect contentRect() => throw new NotImplementedException();
         
@@ -164,17 +164,26 @@ public static unsafe partial class AppKit
         public void setControlTint(AppKit.NSControlTint controlTint) => throw new NotImplementedException();
     }
     
-    public interface INSTabViewDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSTabView(nint Handle) : AppKit.NSTabView.ObjCInterface<NSTabView>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool tabViewShouldSelectTabViewItem(AppKit.NSTabView tabView, AppKit.NSTabViewItem tabViewItem);
-        
-        void tabViewWillSelectTabViewItem(AppKit.NSTabView tabView, AppKit.NSTabViewItem tabViewItem);
-        
-        void tabViewDidSelectTabViewItem(AppKit.NSTabView tabView, AppKit.NSTabViewItem tabViewItem);
-        
-        void tabViewDidChangeNumberOfTabViewItems(AppKit.NSTabView tabView);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSTabViewDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSTabViewDelegate<ObjCObject_NSTabViewDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTabViewDelegate<TInstanceType>
+    {
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool tabViewShouldSelectTabViewItem(AppKit.NSTabView tabView, AppKit.NSTabViewItem tabViewItem) => throw new NotImplementedException();
+        
+        public void tabViewWillSelectTabViewItem(AppKit.NSTabView tabView, AppKit.NSTabViewItem tabViewItem) => throw new NotImplementedException();
+        
+        public void tabViewDidSelectTabViewItem(AppKit.NSTabView tabView, AppKit.NSTabViewItem tabViewItem) => throw new NotImplementedException();
+        
+        public void tabViewDidChangeNumberOfTabViewItems(AppKit.NSTabView tabView) => throw new NotImplementedException();
+    }
+    
+    public interface INSTabViewDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTabViewDelegate<TInstanceType>;
 }

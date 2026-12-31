@@ -12,13 +12,13 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSSearchFieldCell(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSearchFieldCell.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSSearchFieldCell initTextCell(Foundation.NSString @string) => throw new NotImplementedException();
+        public Darwin.instancetype initTextCell(Foundation.NSString @string) => throw new NotImplementedException();
         
-        public AppKit.NSSearchFieldCell initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public AppKit.NSSearchFieldCell initImageCell(AppKit.NSImage image) => throw new NotImplementedException();
+        public Darwin.instancetype initImageCell(AppKit.NSImage image) => throw new NotImplementedException();
         
         public void resetSearchButtonCell() => throw new NotImplementedException();
         
@@ -63,5 +63,12 @@ public static unsafe partial class AppKit
         public bool sendsSearchStringImmediately() => throw new NotImplementedException();
         
         public void setSendsSearchStringImmediately([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool sendsSearchStringImmediately) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSearchFieldCell(nint Handle) : AppKit.NSSearchFieldCell.ObjCInterface<NSSearchFieldCell>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTextFieldCell.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

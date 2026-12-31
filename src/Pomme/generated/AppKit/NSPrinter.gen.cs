@@ -27,7 +27,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSPrinterTableStatus NSPrinterTableError = NSPrinterTableStatus.NSPrinterTableError;
     
-    public readonly partial record struct NSPrinter(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPrinter.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSPrinter printerWithName(Foundation.NSString name) => throw new NotImplementedException();
         
@@ -48,6 +48,13 @@ public static unsafe partial class AppKit
         public Foundation.NSDictionary<AppKit.NSDeviceDescriptionKey, ObjCRuntime.ObjCObject> deviceDescription() => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSPrinter(nint Handle) : AppKit.NSPrinter.ObjCInterface<NSPrinter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public readonly partial record struct NSPrinterTypeName(nint Handle) : ObjCRuntime.IObjCObject
     {
         public static implicit operator Foundation.NSString (NSPrinterTypeName from) => new(from.Handle);
@@ -62,7 +69,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSPrinterPaperName (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSPrinter
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPrinter.ObjCInterface<TInstanceType>
     {
         public AppKit.NSPrinterTableStatus statusForTable(Foundation.NSString tableName) => throw new NotImplementedException();
         

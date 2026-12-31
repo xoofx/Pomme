@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSExtensionItem(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSExtensionItem.ObjCInterface<TInstanceType>
     {
         public Foundation.NSAttributedString attributedTitle() => throw new NotImplementedException();
         
@@ -29,6 +29,13 @@ public static unsafe partial class Foundation
         public Foundation.NSDictionary userInfo() => throw new NotImplementedException();
         
         public void setUserInfo(Foundation.NSDictionary userInfo) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSExtensionItem(nint Handle) : Foundation.NSExtensionItem.ObjCInterface<NSExtensionItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public static Foundation.NSString NSExtensionItemAttributedTitleKey => throw new NotImplementedException();

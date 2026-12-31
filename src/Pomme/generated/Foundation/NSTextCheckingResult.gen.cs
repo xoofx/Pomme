@@ -68,14 +68,21 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSTextCheckingType NSTextCheckingTypeTransitInformation = NSTextCheckingType.NSTextCheckingTypeTransitInformation;
     
-    public readonly partial record struct NSTextCheckingResult(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSTextCheckingResult.ObjCInterface<TInstanceType>
     {
         public Foundation.NSTextCheckingType resultType() => throw new NotImplementedException();
         
         public Foundation.NSRange range() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextCheckingResult
+    public readonly partial record struct NSTextCheckingResult(nint Handle) : Foundation.NSTextCheckingResult.ObjCInterface<NSTextCheckingResult>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSTextCheckingResult.ObjCInterface<TInstanceType>
     {
         public Foundation.NSRange rangeAtIndex(ulong idx) => throw new NotImplementedException();
         
@@ -117,7 +124,7 @@ public static unsafe partial class Foundation
         public static implicit operator NSTextCheckingKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSTextCheckingResult
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSTextCheckingResult.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSTextCheckingResult orthographyCheckingResultWithRangeOrthography(Foundation.NSRange range, Foundation.NSOrthography orthography) => throw new NotImplementedException();
         

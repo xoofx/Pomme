@@ -12,29 +12,29 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSOrderedSet(nint Handle) : ObjCRuntime.IObjCObject
+    extension<ObjectType>(Foundation.NSOrderedSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public Foundation.NSOrderedSet<ObjectType> As<ObjectType>() where ObjectType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSOrderedSet<ObjectType>(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSMutableCopying, Foundation.INSSecureCoding, Foundation.INSFastEnumeration where ObjectType : unmanaged
-    {
-        public static implicit operator Foundation.NSOrderedSet (Foundation.NSOrderedSet<ObjectType> from) => new (from.Handle);
-        
         public ObjectType objectAtIndex(ulong idx) => throw new NotImplementedException();
         
         public ulong indexOfObject(ObjectType @object) => throw new NotImplementedException();
         
-        public Foundation.NSOrderedSet<ObjectType> init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSOrderedSet<ObjectType> initWithObjectsCount(ObjectType* objects, ulong cnt) => throw new NotImplementedException();
+        public Darwin.instancetype initWithObjectsCount(ObjectType* objects, ulong cnt) => throw new NotImplementedException();
         
-        public Foundation.NSOrderedSet<ObjectType> initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public ulong count() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSOrderedSet<ObjectType>
+    public readonly partial record struct NSOrderedSet<ObjectType>(nint Handle) : Foundation.NSOrderedSet.ObjCInterface<NSOrderedSet> where ObjectType : unmanaged, ObjCRuntime.IObjCObject
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSMutableCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSFastEnumeration<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<ObjectType>(Foundation.NSOrderedSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public void getObjectsRange(ObjectType* objects, Foundation.NSRange range) => throw new NotImplementedException();
         
@@ -105,50 +105,50 @@ public static unsafe partial class Foundation
         public Foundation.NSString description() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSOrderedSet<ObjectType>
+    extension<ObjectType>(Foundation.NSOrderedSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public static Foundation.NSOrderedSet<ObjectType> orderedSet() => throw new NotImplementedException();
+        public static Darwin.instancetype orderedSet() => throw new NotImplementedException();
         
-        public static Foundation.NSOrderedSet<ObjectType> orderedSetWithObject(ObjectType @object) => throw new NotImplementedException();
+        public static Darwin.instancetype orderedSetWithObject(ObjectType @object) => throw new NotImplementedException();
         
-        public static Foundation.NSOrderedSet<ObjectType> orderedSetWithObjectsCount(ObjectType* objects, ulong cnt) => throw new NotImplementedException();
+        public static Darwin.instancetype orderedSetWithObjectsCount(ObjectType* objects, ulong cnt) => throw new NotImplementedException();
         
-        public static Foundation.NSOrderedSet<ObjectType> orderedSetWithObjects(ObjectType firstObj) => throw new NotImplementedException();
+        public static Darwin.instancetype orderedSetWithObjects(ObjectType firstObj) => throw new NotImplementedException();
         
-        public static Foundation.NSOrderedSet<ObjectType> orderedSetWithOrderedSet(Foundation.NSOrderedSet<ObjectType> set) => throw new NotImplementedException();
+        public static Darwin.instancetype orderedSetWithOrderedSet(Foundation.NSOrderedSet<ObjectType> set) => throw new NotImplementedException();
         
-        public static Foundation.NSOrderedSet<ObjectType> orderedSetWithOrderedSetRangeCopyItems(Foundation.NSOrderedSet<ObjectType> set, Foundation.NSRange range, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
+        public static Darwin.instancetype orderedSetWithOrderedSetRangeCopyItems(Foundation.NSOrderedSet<ObjectType> set, Foundation.NSRange range, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         
-        public static Foundation.NSOrderedSet<ObjectType> orderedSetWithArray(Foundation.NSArray<ObjectType> array) => throw new NotImplementedException();
+        public static Darwin.instancetype orderedSetWithArray(Foundation.NSArray<ObjectType> array) => throw new NotImplementedException();
         
-        public static Foundation.NSOrderedSet<ObjectType> orderedSetWithArrayRangeCopyItems(Foundation.NSArray<ObjectType> array, Foundation.NSRange range, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
+        public static Darwin.instancetype orderedSetWithArrayRangeCopyItems(Foundation.NSArray<ObjectType> array, Foundation.NSRange range, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         
-        public static Foundation.NSOrderedSet<ObjectType> orderedSetWithSet(Foundation.NSSet<ObjectType> set) => throw new NotImplementedException();
+        public static Darwin.instancetype orderedSetWithSet(Foundation.NSSet<ObjectType> set) => throw new NotImplementedException();
         
-        public static Foundation.NSOrderedSet<ObjectType> orderedSetWithSetCopyItems(Foundation.NSSet<ObjectType> set, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
+        public static Darwin.instancetype orderedSetWithSetCopyItems(Foundation.NSSet<ObjectType> set, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         
-        public Foundation.NSOrderedSet<ObjectType> initWithObject(ObjectType @object) => throw new NotImplementedException();
+        public Darwin.instancetype initWithObject(ObjectType @object) => throw new NotImplementedException();
         
-        public Foundation.NSOrderedSet<ObjectType> initWithObjects(ObjectType firstObj) => throw new NotImplementedException();
+        public Darwin.instancetype initWithObjects(ObjectType firstObj) => throw new NotImplementedException();
         
-        public Foundation.NSOrderedSet<ObjectType> initWithOrderedSet(Foundation.NSOrderedSet<ObjectType> set) => throw new NotImplementedException();
+        public Darwin.instancetype initWithOrderedSet(Foundation.NSOrderedSet<ObjectType> set) => throw new NotImplementedException();
         
-        public Foundation.NSOrderedSet<ObjectType> initWithOrderedSetCopyItems(Foundation.NSOrderedSet<ObjectType> set, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
+        public Darwin.instancetype initWithOrderedSetCopyItems(Foundation.NSOrderedSet<ObjectType> set, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         
-        public Foundation.NSOrderedSet<ObjectType> initWithOrderedSetRangeCopyItems(Foundation.NSOrderedSet<ObjectType> set, Foundation.NSRange range, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
+        public Darwin.instancetype initWithOrderedSetRangeCopyItems(Foundation.NSOrderedSet<ObjectType> set, Foundation.NSRange range, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         
-        public Foundation.NSOrderedSet<ObjectType> initWithArray(Foundation.NSArray<ObjectType> array) => throw new NotImplementedException();
+        public Darwin.instancetype initWithArray(Foundation.NSArray<ObjectType> array) => throw new NotImplementedException();
         
-        public Foundation.NSOrderedSet<ObjectType> initWithArrayCopyItems(Foundation.NSArray<ObjectType> set, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
+        public Darwin.instancetype initWithArrayCopyItems(Foundation.NSArray<ObjectType> set, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         
-        public Foundation.NSOrderedSet<ObjectType> initWithArrayRangeCopyItems(Foundation.NSArray<ObjectType> set, Foundation.NSRange range, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
+        public Darwin.instancetype initWithArrayRangeCopyItems(Foundation.NSArray<ObjectType> set, Foundation.NSRange range, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         
-        public Foundation.NSOrderedSet<ObjectType> initWithSet(Foundation.NSSet<ObjectType> set) => throw new NotImplementedException();
+        public Darwin.instancetype initWithSet(Foundation.NSSet<ObjectType> set) => throw new NotImplementedException();
         
-        public Foundation.NSOrderedSet<ObjectType> initWithSetCopyItems(Foundation.NSSet<ObjectType> set, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
+        public Darwin.instancetype initWithSetCopyItems(Foundation.NSSet<ObjectType> set, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSOrderedSet<ObjectType>
+    extension<ObjectType>(Foundation.NSOrderedSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public Foundation.NSOrderedCollectionDifference<ObjectType> differenceFromOrderedSetWithOptionsUsingEquivalenceTest(Foundation.NSOrderedSet<ObjectType> other, Foundation.NSOrderedCollectionDifferenceCalculationOptions options, nint block) => throw new NotImplementedException();
         
@@ -159,29 +159,29 @@ public static unsafe partial class Foundation
         public Foundation.NSOrderedSet<ObjectType> orderedSetByApplyingDifference(Foundation.NSOrderedCollectionDifference<ObjectType> difference) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableOrderedSet(nint Handle) : ObjCRuntime.IObjCObject
+    extension<ObjectType>(Foundation.NSMutableOrderedSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public Foundation.NSMutableOrderedSet<ObjectType> As<ObjectType>() where ObjectType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSMutableOrderedSet<ObjectType>(nint Handle) : ObjCRuntime.IObjCObject where ObjectType : unmanaged
-    {
-        public static implicit operator Foundation.NSMutableOrderedSet (Foundation.NSMutableOrderedSet<ObjectType> from) => new (from.Handle);
-        
         public void insertObjectAtIndex(ObjectType @object, ulong idx) => throw new NotImplementedException();
         
         public void removeObjectAtIndex(ulong idx) => throw new NotImplementedException();
         
         public void replaceObjectAtIndexWithObject(ulong idx, ObjectType @object) => throw new NotImplementedException();
         
-        public Foundation.NSMutableOrderedSet<ObjectType> initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public Foundation.NSMutableOrderedSet<ObjectType> init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSMutableOrderedSet<ObjectType> initWithCapacity(ulong numItems) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCapacity(ulong numItems) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableOrderedSet<ObjectType>
+    public readonly partial record struct NSMutableOrderedSet<ObjectType>(nint Handle) : Foundation.NSMutableOrderedSet.ObjCInterface<NSMutableOrderedSet> where ObjectType : unmanaged, ObjCRuntime.IObjCObject
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSOrderedSet.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<ObjectType>(Foundation.NSMutableOrderedSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public void addObject(ObjectType @object) => throw new NotImplementedException();
         
@@ -232,12 +232,12 @@ public static unsafe partial class Foundation
         public void sortRangeOptionsUsingComparator(Foundation.NSRange range, Foundation.NSSortOptions opts, Foundation.NSComparator cmptr) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableOrderedSet<ObjectType>
+    extension<ObjectType>(Foundation.NSMutableOrderedSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public static Foundation.NSMutableOrderedSet<ObjectType> orderedSetWithCapacity(ulong numItems) => throw new NotImplementedException();
+        public static Darwin.instancetype orderedSetWithCapacity(ulong numItems) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableOrderedSet<ObjectType>
+    extension<ObjectType>(Foundation.NSMutableOrderedSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public void applyDifference(Foundation.NSOrderedCollectionDifference<ObjectType> difference) => throw new NotImplementedException();
     }

@@ -12,17 +12,24 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSNotification(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSNotification.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSNotification initWithNameObjectUserInfo(Foundation.NSNotificationName name, ObjCRuntime.ObjCObject @object, Foundation.NSDictionary userInfo) => throw new NotImplementedException();
+        public Darwin.instancetype initWithNameObjectUserInfo(Foundation.NSNotificationName name, ObjCRuntime.ObjCObject @object, Foundation.NSDictionary userInfo) => throw new NotImplementedException();
         
-        public Foundation.NSNotification initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public Foundation.NSNotificationName name() => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject @object() => throw new NotImplementedException();
         
         public Foundation.NSDictionary userInfo() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSNotification(nint Handle) : Foundation.NSNotification.ObjCInterface<NSNotification>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSNotificationName(nint Handle) : ObjCRuntime.IObjCObject
@@ -32,16 +39,16 @@ public static unsafe partial class Foundation
         public static implicit operator NSNotificationName (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSNotification
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSNotification.ObjCInterface<TInstanceType>
     {
-        public static Foundation.NSNotification notificationWithNameObject(Foundation.NSNotificationName aName, ObjCRuntime.ObjCObject anObject) => throw new NotImplementedException();
+        public static Darwin.instancetype notificationWithNameObject(Foundation.NSNotificationName aName, ObjCRuntime.ObjCObject anObject) => throw new NotImplementedException();
         
-        public static Foundation.NSNotification notificationWithNameObjectUserInfo(Foundation.NSNotificationName aName, ObjCRuntime.ObjCObject anObject, Foundation.NSDictionary aUserInfo) => throw new NotImplementedException();
+        public static Darwin.instancetype notificationWithNameObjectUserInfo(Foundation.NSNotificationName aName, ObjCRuntime.ObjCObject anObject, Foundation.NSDictionary aUserInfo) => throw new NotImplementedException();
         
-        public Foundation.NSNotification init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSNotificationCenter(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSNotificationCenter.ObjCInterface<TInstanceType>
     {
         public void addObserverSelectorNameObject(ObjCRuntime.ObjCObject observer, ObjCRuntime.ObjCSelector aSelector, Foundation.NSNotificationName aName, ObjCRuntime.ObjCObject anObject) => throw new NotImplementedException();
         
@@ -55,8 +62,15 @@ public static unsafe partial class Foundation
         
         public void removeObserverNameObject(ObjCRuntime.ObjCObject observer, Foundation.NSNotificationName aName, ObjCRuntime.ObjCObject anObject) => throw new NotImplementedException();
         
-        public ObjCRuntime.INSObject.ObjCObject addObserverForNameObjectQueueUsingBlock(Foundation.NSNotificationName name, ObjCRuntime.ObjCObject obj, Foundation.NSOperationQueue queue, nint block) => throw new NotImplementedException();
+        public ObjCRuntime.ObjCObject_NSObject addObserverForNameObjectQueueUsingBlock(Foundation.NSNotificationName name, ObjCRuntime.ObjCObject obj, Foundation.NSOperationQueue queue, nint block) => throw new NotImplementedException();
         
         public static Foundation.NSNotificationCenter defaultCenter() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSNotificationCenter(nint Handle) : Foundation.NSNotificationCenter.ObjCInterface<NSNotificationCenter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

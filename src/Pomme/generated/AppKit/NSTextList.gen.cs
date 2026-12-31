@@ -20,13 +20,13 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTextListOptions NSTextListPrependEnclosingMarker = NSTextListOptions.NSTextListPrependEnclosingMarker;
     
-    public readonly partial record struct NSTextList(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextList.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextList initWithMarkerFormatOptionsStartingItemNumber(Foundation.NSString markerFormat, AppKit.NSTextListOptions options, long startingItemNumber) => throw new NotImplementedException();
+        public Darwin.instancetype initWithMarkerFormatOptionsStartingItemNumber(Foundation.NSString markerFormat, AppKit.NSTextListOptions options, long startingItemNumber) => throw new NotImplementedException();
         
-        public AppKit.NSTextList initWithMarkerFormatOptions(Foundation.NSString markerFormat, ulong options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithMarkerFormatOptions(Foundation.NSString markerFormat, ulong options) => throw new NotImplementedException();
         
-        public AppKit.NSTextList initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public Foundation.NSString markerForItemNumber(long itemNumber) => throw new NotImplementedException();
         
@@ -40,6 +40,13 @@ public static unsafe partial class AppKit
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isOrdered() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTextList(nint Handle) : AppKit.NSTextList.ObjCInterface<NSTextList>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSTextListMarkerFormat(nint Handle) : ObjCRuntime.IObjCObject

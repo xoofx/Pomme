@@ -138,11 +138,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSBorderType NSGrooveBorder = NSBorderType.NSGrooveBorder;
     
-    public readonly partial record struct NSView(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSAnimatablePropertyContainer, AppKit.INSUserInterfaceItemIdentification, AppKit.INSDraggingDestination, AppKit.INSAppearanceCustomization, AppKit.INSAccessibilityElement, AppKit.INSAccessibility
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSView initWithFrame(Foundation.NSRect frameRect) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFrame(Foundation.NSRect frameRect) => throw new NotImplementedException();
         
-        public AppKit.NSView initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isDescendantOf(AppKit.NSView view) => throw new NotImplementedException();
@@ -542,28 +542,48 @@ public static unsafe partial class AppKit
         public bool allowsVibrancy() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct CIFilter(nint Handle) : ObjCRuntime.IObjCObject;
-    
-    public interface INSViewLayerContentScaleDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSView(nint Handle) : AppKit.NSView.ObjCInterface<NSView>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool layerShouldInheritContentsScaleFromWindow(QuartzCore.CALayer layer, double newScale, AppKit.NSWindow window);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSResponder.ObjCInterface<TInstanceType>, AppKit.INSAnimatablePropertyContainer<TInstanceType>, AppKit.INSUserInterfaceItemIdentification<TInstanceType>, AppKit.INSDraggingDestination<TInstanceType>, AppKit.INSAppearanceCustomization<TInstanceType>, AppKit.INSAccessibilityElement<TInstanceType>, AppKit.INSAccessibility<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.CIFilter.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct CIFilter(nint Handle) : AppKit.CIFilter.ObjCInterface<CIFilter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    public readonly partial record struct ObjCObject_NSViewLayerContentScaleDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSViewLayerContentScaleDelegate<ObjCObject_NSViewLayerContentScaleDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSViewLayerContentScaleDelegate<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool layerShouldInheritContentsScaleFromWindow(QuartzCore.CALayer layer, double newScale, AppKit.NSWindow window) => throw new NotImplementedException();
     }
     
-    public interface INSViewToolTipOwner : ObjCRuntime.INSObject
+    public interface INSViewLayerContentScaleDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSViewLayerContentScaleDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        Foundation.NSString viewStringForToolTipPointUserData(AppKit.NSView view, AppKit.NSToolTipTag tag, Foundation.NSPoint point, void* data);
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool layerShouldInheritContentsScaleFromWindow(QuartzCore.CALayer layer, double newScale, AppKit.NSWindow window) => throw new NotImplementedException();
     }
+    
+    public readonly partial record struct ObjCObject_NSViewToolTipOwner(nint Handle) : ObjCRuntime.IObjCObject, INSViewToolTipOwner<ObjCObject_NSViewToolTipOwner>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSViewToolTipOwner<TInstanceType>
+    {
+        public Foundation.NSString viewStringForToolTipPointUserData(AppKit.NSView view, AppKit.NSToolTipTag tag, Foundation.NSPoint point, void* data) => throw new NotImplementedException();
+    }
+    
+    public interface INSViewToolTipOwner<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSViewToolTipOwner<TInstanceType>;
     
     public partial record struct NSToolTipTag(long Value)
     {
@@ -572,19 +592,21 @@ public static unsafe partial class AppKit
         public static implicit operator NSToolTipTag (long from) => new (from);
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString viewStringForToolTipPointUserData(AppKit.NSView view, AppKit.NSToolTipTag tag, Foundation.NSPoint point, void* data) => throw new NotImplementedException();
     }
     
-    public interface INSViewContentSelectionInfo : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSViewContentSelectionInfo(nint Handle) : ObjCRuntime.IObjCObject, INSViewContentSelectionInfo<ObjCObject_NSViewContentSelectionInfo>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSViewContentSelectionInfo<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        Foundation.NSRect selectionAnchorRect();
+        public Foundation.NSRect selectionAnchorRect() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    public interface INSViewContentSelectionInfo<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSViewContentSelectionInfo<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public void setKeyboardFocusRingNeedsDisplayInRect(Foundation.NSRect rect) => throw new NotImplementedException();
         
@@ -614,7 +636,7 @@ public static unsafe partial class AppKit
         public Foundation.NSRect focusRingMaskBounds() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public void writeEPSInsideRectToPasteboard(Foundation.NSRect rect, AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
         
@@ -660,9 +682,9 @@ public static unsafe partial class AppKit
         public Foundation.NSString printJobTitle() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSDraggingSession beginDraggingSessionWithItemsEventSource(Foundation.NSArray<AppKit.NSDraggingItem> items, AppKit.NSEvent @event, AppKit.INSDraggingSource.ObjCObject source) => throw new NotImplementedException();
+        public AppKit.NSDraggingSession beginDraggingSessionWithItemsEventSource(Foundation.NSArray<AppKit.NSDraggingItem> items, AppKit.NSEvent @event, AppKit.ObjCObject_NSDraggingSource source) => throw new NotImplementedException();
         
         public void registerForDraggedTypes(Foundation.NSArray<AppKit.NSPasteboardType> newTypes) => throw new NotImplementedException();
         
@@ -671,7 +693,7 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<AppKit.NSPasteboardType> registeredDraggedTypes() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool enterFullScreenModeWithOptions(AppKit.NSScreen screen, Foundation.NSDictionary<AppKit.NSViewFullScreenModeOptionKey, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
@@ -689,7 +711,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSViewFullScreenModeOptionKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public void showDefinitionForAttributedStringAtPoint(Foundation.NSAttributedString attrString, Foundation.NSPoint textBaselineOrigin) => throw new NotImplementedException();
         
@@ -703,13 +725,13 @@ public static unsafe partial class AppKit
         public static implicit operator NSDefinitionOptionKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isDrawingFindIndicator() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public void addGestureRecognizer(AppKit.NSGestureRecognizer gestureRecognizer) => throw new NotImplementedException();
         
@@ -720,14 +742,14 @@ public static unsafe partial class AppKit
         public void setGestureRecognizers(Foundation.NSArray<AppKit.NSGestureRecognizer> gestureRecognizers) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public AppKit.NSTouchTypeMask allowedTouchTypes() => throw new NotImplementedException();
         
         public void setAllowedTouchTypes(AppKit.NSTouchTypeMask allowedTouchTypes) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public Foundation.NSEdgeInsets safeAreaInsets() => throw new NotImplementedException();
         
@@ -742,7 +764,7 @@ public static unsafe partial class AppKit
         public AppKit.NSLayoutGuide layoutMarginsGuide() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public void addTrackingArea(AppKit.NSTrackingArea trackingArea) => throw new NotImplementedException();
         
@@ -772,14 +794,23 @@ public static unsafe partial class AppKit
         public static implicit operator NSTrackingRectTag (long from) => new (from);
     }
     
-    public readonly partial record struct NSView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public AppKit.CADisplayLink displayLinkWithTargetSelector(ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector selector) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct CADisplayLink(nint Handle) : ObjCRuntime.IObjCObject;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.CADisplayLink.ObjCInterface<TInstanceType>
+    {
+    }
     
-    public readonly partial record struct NSView
+    public readonly partial record struct CADisplayLink(nint Handle) : AppKit.CADisplayLink.ObjCInterface<CADisplayLink>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public void dragImageAtOffsetEventPasteboardSourceSlideBack(AppKit.NSImage image, Foundation.NSPoint viewLocation, Foundation.NSSize initialOffset, AppKit.NSEvent @event, AppKit.NSPasteboard pboard, ObjCRuntime.ObjCObject sourceObj, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool slideFlag) => throw new NotImplementedException();
         
@@ -818,7 +849,7 @@ public static unsafe partial class AppKit
         public void renewGState() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public AppKit.NSWritingToolsCoordinator writingToolsCoordinator() => throw new NotImplementedException();
         

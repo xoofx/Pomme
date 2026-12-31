@@ -12,15 +12,15 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSKeyedArchiver(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSKeyedArchiver.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSKeyedArchiver initRequiringSecureCoding([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool requiresSecureCoding) => throw new NotImplementedException();
+        public Darwin.instancetype initRequiringSecureCoding([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool requiresSecureCoding) => throw new NotImplementedException();
         
         public static Foundation.NSData archivedDataWithRootObjectRequiringSecureCodingError(ObjCRuntime.ObjCObject @object, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool requiresSecureCoding, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSKeyedArchiver init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSKeyedArchiver initForWritingWithMutableData(Foundation.NSMutableData data) => throw new NotImplementedException();
+        public Darwin.instancetype initForWritingWithMutableData(Foundation.NSMutableData data) => throw new NotImplementedException();
         
         public static Foundation.NSData archivedDataWithRootObject(ObjCRuntime.ObjCObject rootObject) => throw new NotImplementedException();
         
@@ -55,9 +55,9 @@ public static unsafe partial class Foundation
         
         public void encodeBytesLengthForKey(byte* bytes, ulong length, Foundation.NSString key) => throw new NotImplementedException();
         
-        public Foundation.INSKeyedArchiverDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSKeyedArchiverDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(Foundation.INSKeyedArchiverDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(Foundation.ObjCObject_NSKeyedArchiverDelegate @delegate) => throw new NotImplementedException();
         
         public Foundation.NSPropertyListFormat outputFormat() => throw new NotImplementedException();
         
@@ -71,24 +71,33 @@ public static unsafe partial class Foundation
         public void setRequiresSecureCoding([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool requiresSecureCoding) => throw new NotImplementedException();
     }
     
-    public interface INSKeyedArchiverDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSKeyedArchiver(nint Handle) : Foundation.NSKeyedArchiver.ObjCInterface<NSKeyedArchiver>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject archiverWillEncodeObject(Foundation.NSKeyedArchiver archiver, ObjCRuntime.ObjCObject @object);
-        
-        void archiverDidEncodeObject(Foundation.NSKeyedArchiver archiver, ObjCRuntime.ObjCObject @object);
-        
-        void archiverWillReplaceObjectWithObject(Foundation.NSKeyedArchiver archiver, ObjCRuntime.ObjCObject @object, ObjCRuntime.ObjCObject newObject);
-        
-        void archiverWillFinish(Foundation.NSKeyedArchiver archiver);
-        
-        void archiverDidFinish(Foundation.NSKeyedArchiver archiver);
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSCoder.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSKeyedUnarchiver(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct ObjCObject_NSKeyedArchiverDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSKeyedArchiverDelegate<ObjCObject_NSKeyedArchiverDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSKeyedArchiverDelegate<TInstanceType>
     {
-        public Foundation.NSKeyedUnarchiver initForReadingFromDataError(Foundation.NSData data, Foundation.NSError* error) => throw new NotImplementedException();
+        public ObjCRuntime.ObjCObject archiverWillEncodeObject(Foundation.NSKeyedArchiver archiver, ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();
+        
+        public void archiverDidEncodeObject(Foundation.NSKeyedArchiver archiver, ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();
+        
+        public void archiverWillReplaceObjectWithObject(Foundation.NSKeyedArchiver archiver, ObjCRuntime.ObjCObject @object, ObjCRuntime.ObjCObject newObject) => throw new NotImplementedException();
+        
+        public void archiverWillFinish(Foundation.NSKeyedArchiver archiver) => throw new NotImplementedException();
+        
+        public void archiverDidFinish(Foundation.NSKeyedArchiver archiver) => throw new NotImplementedException();
+    }
+    
+    public interface INSKeyedArchiverDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSKeyedArchiverDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSKeyedUnarchiver.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initForReadingFromDataError(Foundation.NSData data, Foundation.NSError* error) => throw new NotImplementedException();
         
         public static ObjCRuntime.ObjCObject unarchivedObjectOfClassFromDataError(ObjCRuntime.ObjCClass cls, Foundation.NSData data, Foundation.NSError* error) => throw new NotImplementedException();
         
@@ -102,9 +111,9 @@ public static unsafe partial class Foundation
         
         public static Foundation.NSDictionary unarchivedDictionaryWithKeysOfClassesObjectsOfClassesFromDataError(Foundation.NSSet<ObjCRuntime.ObjCClass> keyClasses, Foundation.NSSet<ObjCRuntime.ObjCClass> valueClasses, Foundation.NSData data, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSKeyedUnarchiver init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSKeyedUnarchiver initForReadingWithData(Foundation.NSData data) => throw new NotImplementedException();
+        public Darwin.instancetype initForReadingWithData(Foundation.NSData data) => throw new NotImplementedException();
         
         public static ObjCRuntime.ObjCObject unarchiveObjectWithData(Foundation.NSData data) => throw new NotImplementedException();
         
@@ -142,9 +151,9 @@ public static unsafe partial class Foundation
         
         public byte* decodeBytesForKeyReturnedLength(Foundation.NSString key, ulong* lengthp) => throw new NotImplementedException();
         
-        public Foundation.INSKeyedUnarchiverDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSKeyedUnarchiverDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(Foundation.INSKeyedUnarchiverDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(Foundation.ObjCObject_NSKeyedUnarchiverDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool requiresSecureCoding() => throw new NotImplementedException();
@@ -156,22 +165,31 @@ public static unsafe partial class Foundation
         public void setDecodingFailurePolicy(Foundation.NSDecodingFailurePolicy decodingFailurePolicy) => throw new NotImplementedException();
     }
     
-    public interface INSKeyedUnarchiverDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSKeyedUnarchiver(nint Handle) : Foundation.NSKeyedUnarchiver.ObjCInterface<NSKeyedUnarchiver>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCClass unarchiverCannotDecodeObjectOfClassNameOriginalClasses(Foundation.NSKeyedUnarchiver unarchiver, Foundation.NSString name, Foundation.NSArray<Foundation.NSString> classNames);
-        
-        ObjCRuntime.ObjCObject unarchiverDidDecodeObject(Foundation.NSKeyedUnarchiver unarchiver, ObjCRuntime.ObjCObject @object);
-        
-        void unarchiverWillReplaceObjectWithObject(Foundation.NSKeyedUnarchiver unarchiver, ObjCRuntime.ObjCObject @object, ObjCRuntime.ObjCObject newObject);
-        
-        void unarchiverWillFinish(Foundation.NSKeyedUnarchiver unarchiver);
-        
-        void unarchiverDidFinish(Foundation.NSKeyedUnarchiver unarchiver);
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSCoder.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSObject
+    public readonly partial record struct ObjCObject_NSKeyedUnarchiverDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSKeyedUnarchiverDelegate<ObjCObject_NSKeyedUnarchiverDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSKeyedUnarchiverDelegate<TInstanceType>
+    {
+        public ObjCRuntime.ObjCClass unarchiverCannotDecodeObjectOfClassNameOriginalClasses(Foundation.NSKeyedUnarchiver unarchiver, Foundation.NSString name, Foundation.NSArray<Foundation.NSString> classNames) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject unarchiverDidDecodeObject(Foundation.NSKeyedUnarchiver unarchiver, ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();
+        
+        public void unarchiverWillReplaceObjectWithObject(Foundation.NSKeyedUnarchiver unarchiver, ObjCRuntime.ObjCObject @object, ObjCRuntime.ObjCObject newObject) => throw new NotImplementedException();
+        
+        public void unarchiverWillFinish(Foundation.NSKeyedUnarchiver unarchiver) => throw new NotImplementedException();
+        
+        public void unarchiverDidFinish(Foundation.NSKeyedUnarchiver unarchiver) => throw new NotImplementedException();
+    }
+    
+    public interface INSKeyedUnarchiverDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSKeyedUnarchiverDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject replacementObjectForKeyedArchiver(Foundation.NSKeyedArchiver archiver) => throw new NotImplementedException();
         
@@ -180,7 +198,7 @@ public static unsafe partial class Foundation
         public ObjCRuntime.ObjCClass classForKeyedArchiver() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public static ObjCRuntime.ObjCClass classForKeyedUnarchiver() => throw new NotImplementedException();
     }

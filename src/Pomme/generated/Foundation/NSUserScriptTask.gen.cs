@@ -12,16 +12,23 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSUserScriptTask(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUserScriptTask.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSUserScriptTask initWithURLError(Foundation.NSURL url, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithURLError(Foundation.NSURL url, Foundation.NSError* error) => throw new NotImplementedException();
         
         public void executeWithCompletionHandler(nint handler) => throw new NotImplementedException();
         
         public Foundation.NSURL scriptURL() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUserUnixTask(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSUserScriptTask(nint Handle) : Foundation.NSUserScriptTask.ObjCInterface<NSUserScriptTask>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUserUnixTask.ObjCInterface<TInstanceType>
     {
         public void executeWithArgumentsCompletionHandler(Foundation.NSArray<Foundation.NSString> arguments, nint handler) => throw new NotImplementedException();
         
@@ -38,18 +45,39 @@ public static unsafe partial class Foundation
         public void setStandardError(Foundation.NSFileHandle standardError) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUserAppleScriptTask(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSUserUnixTask(nint Handle) : Foundation.NSUserUnixTask.ObjCInterface<NSUserUnixTask>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSUserScriptTask.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUserAppleScriptTask.ObjCInterface<TInstanceType>
     {
         public void executeWithAppleEventCompletionHandler(Foundation.NSAppleEventDescriptor @event, nint handler) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUserAutomatorTask(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSUserAppleScriptTask(nint Handle) : Foundation.NSUserAppleScriptTask.ObjCInterface<NSUserAppleScriptTask>
     {
-        public void executeWithInputCompletionHandler(Foundation.INSSecureCoding.ObjCObject input, nint handler) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSUserScriptTask.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUserAutomatorTask.ObjCInterface<TInstanceType>
+    {
+        public void executeWithInputCompletionHandler(Foundation.ObjCObject_NSSecureCoding input, nint handler) => throw new NotImplementedException();
         
         public Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> variables() => throw new NotImplementedException();
         
         public void setVariables(Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> variables) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSUserAutomatorTask(nint Handle) : Foundation.NSUserAutomatorTask.ObjCInterface<NSUserAutomatorTask>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSUserScriptTask.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial struct NSUserScriptTaskCompletionHandler : IEquatable<NSUserScriptTaskCompletionHandler>

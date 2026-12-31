@@ -28,7 +28,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSFontCollectionVisibility NSFontCollectionVisibilityComputer = NSFontCollectionVisibility.NSFontCollectionVisibilityComputer;
     
-    public readonly partial record struct NSFontCollection(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSMutableCopying, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSFontCollection.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSFontCollection fontCollectionWithDescriptors(Foundation.NSArray<AppKit.NSFontDescriptor> queryDescriptors) => throw new NotImplementedException();
         
@@ -64,6 +64,13 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<AppKit.NSFontDescriptor> matchingDescriptors() => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSFontCollection(nint Handle) : AppKit.NSFontCollection.ObjCInterface<NSFontCollection>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSMutableCopying<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public readonly partial record struct NSFontCollectionName(nint Handle) : ObjCRuntime.IObjCObject
     {
         public static implicit operator Foundation.NSString (NSFontCollectionName from) => new(from.Handle);
@@ -78,7 +85,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSFontCollectionMatchingOptionKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSMutableFontCollection(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSMutableFontCollection.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSMutableFontCollection fontCollectionWithDescriptors(Foundation.NSArray<AppKit.NSFontDescriptor> queryDescriptors) => throw new NotImplementedException();
         
@@ -101,6 +108,13 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<AppKit.NSFontDescriptor> exclusionDescriptors() => throw new NotImplementedException();
         
         public void setExclusionDescriptors(Foundation.NSArray<AppKit.NSFontDescriptor> exclusionDescriptors) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSMutableFontCollection(nint Handle) : AppKit.NSMutableFontCollection.ObjCInterface<NSMutableFontCollection>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSFontCollection.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSFontCollectionUserInfoKey(nint Handle) : ObjCRuntime.IObjCObject

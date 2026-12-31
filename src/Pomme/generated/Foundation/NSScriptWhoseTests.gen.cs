@@ -47,35 +47,56 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSTestComparisonOperation NSContainsComparison = NSTestComparisonOperation.NSContainsComparison;
     
-    public readonly partial record struct NSScriptWhoseTest(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSScriptWhoseTest.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isTrue() => throw new NotImplementedException();
         
-        public Foundation.NSScriptWhoseTest init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSScriptWhoseTest initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSLogicalTest(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSScriptWhoseTest(nint Handle) : Foundation.NSScriptWhoseTest.ObjCInterface<NSScriptWhoseTest>
     {
-        public Foundation.NSLogicalTest initAndTestWithTests(Foundation.NSArray<Foundation.NSSpecifierTest> subTests) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Foundation.NSLogicalTest initOrTestWithTests(Foundation.NSArray<Foundation.NSSpecifierTest> subTests) => throw new NotImplementedException();
-        
-        public Foundation.NSLogicalTest initNotTestWithTest(Foundation.NSScriptWhoseTest subTest) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSSpecifierTest(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSLogicalTest.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSSpecifierTest init() => throw new NotImplementedException();
+        public Darwin.instancetype initAndTestWithTests(Foundation.NSArray<Foundation.NSSpecifierTest> subTests) => throw new NotImplementedException();
         
-        public Foundation.NSSpecifierTest initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
+        public Darwin.instancetype initOrTestWithTests(Foundation.NSArray<Foundation.NSSpecifierTest> subTests) => throw new NotImplementedException();
         
-        public Foundation.NSSpecifierTest initWithObjectSpecifierComparisonOperatorTestObject(Foundation.NSScriptObjectSpecifier obj1, Foundation.NSTestComparisonOperation compOp, ObjCRuntime.ObjCObject obj2) => throw new NotImplementedException();
+        public Darwin.instancetype initNotTestWithTest(Foundation.NSScriptWhoseTest subTest) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    public readonly partial record struct NSLogicalTest(nint Handle) : Foundation.NSLogicalTest.ObjCInterface<NSLogicalTest>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptWhoseTest.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSSpecifierTest.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype init() => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithObjectSpecifierComparisonOperatorTestObject(Foundation.NSScriptObjectSpecifier obj1, Foundation.NSTestComparisonOperation compOp, ObjCRuntime.ObjCObject obj2) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSpecifierTest(nint Handle) : Foundation.NSSpecifierTest.ObjCInterface<NSSpecifierTest>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptWhoseTest.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isEqualTo(ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();
@@ -105,7 +126,7 @@ public static unsafe partial class Foundation
         public bool isCaseInsensitiveLike(Foundation.NSString @object) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool scriptingIsEqualTo(ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();

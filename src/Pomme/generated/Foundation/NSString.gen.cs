@@ -106,18 +106,25 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSStringEnumerationOptions NSStringEnumerationLocalized = NSStringEnumerationOptions.NSStringEnumerationLocalized;
     
-    public readonly partial record struct NSString(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSMutableCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSString.ObjCInterface<TInstanceType>
     {
         public ushort characterAtIndex(ulong index) => throw new NotImplementedException();
         
-        public Foundation.NSString init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSString initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public ulong length() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSString
+    public readonly partial record struct NSString(nint Handle) : Foundation.NSString.ObjCInterface<NSString>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSMutableCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSItemProviderReading<TInstanceType>, Foundation.INSItemProviderWriting<TInstanceType>, AppKit.INSPasteboardWriting<TInstanceType>, AppKit.INSPasteboardReading<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSString.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString substringFromIndex(ulong from) => throw new NotImplementedException();
         
@@ -250,75 +257,75 @@ public static unsafe partial class Foundation
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool writeToFileAtomicallyEncodingError(Foundation.NSString path, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool useAuxiliaryFile, Foundation.NSStringEncoding enc, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithCharactersNoCopyLengthFreeWhenDone(Foundation.unichar* characters, ulong length, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool freeBuffer) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCharactersNoCopyLengthFreeWhenDone(Foundation.unichar* characters, ulong length, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool freeBuffer) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithCharactersNoCopyLengthDeallocator(Foundation.unichar* chars, ulong len, nint deallocator) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCharactersNoCopyLengthDeallocator(Foundation.unichar* chars, ulong len, nint deallocator) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithCharactersLength(Foundation.unichar* characters, ulong length) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCharactersLength(Foundation.unichar* characters, ulong length) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithUTF8String(byte* nullTerminatedCString) => throw new NotImplementedException();
+        public Darwin.instancetype initWithUTF8String(byte* nullTerminatedCString) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithString(Foundation.NSString aString) => throw new NotImplementedException();
+        public Darwin.instancetype initWithString(Foundation.NSString aString) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithFormat(Foundation.NSString format) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFormat(Foundation.NSString format) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithFormatArguments(Foundation.NSString format, CRuntime.va_list argList) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFormatArguments(Foundation.NSString format, CRuntime.va_list argList) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithFormatLocale(Foundation.NSString format, ObjCRuntime.ObjCObject locale) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFormatLocale(Foundation.NSString format, ObjCRuntime.ObjCObject locale) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithFormatLocaleArguments(Foundation.NSString format, ObjCRuntime.ObjCObject locale, CRuntime.va_list argList) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFormatLocaleArguments(Foundation.NSString format, ObjCRuntime.ObjCObject locale, CRuntime.va_list argList) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithValidatedFormatValidFormatSpecifiersError(Foundation.NSString format, Foundation.NSString validFormatSpecifiers, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithValidatedFormatValidFormatSpecifiersError(Foundation.NSString format, Foundation.NSString validFormatSpecifiers, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithValidatedFormatValidFormatSpecifiersLocaleError(Foundation.NSString format, Foundation.NSString validFormatSpecifiers, ObjCRuntime.ObjCObject locale, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithValidatedFormatValidFormatSpecifiersLocaleError(Foundation.NSString format, Foundation.NSString validFormatSpecifiers, ObjCRuntime.ObjCObject locale, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithValidatedFormatValidFormatSpecifiersArgumentsError(Foundation.NSString format, Foundation.NSString validFormatSpecifiers, CRuntime.va_list argList, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithValidatedFormatValidFormatSpecifiersArgumentsError(Foundation.NSString format, Foundation.NSString validFormatSpecifiers, CRuntime.va_list argList, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithValidatedFormatValidFormatSpecifiersLocaleArgumentsError(Foundation.NSString format, Foundation.NSString validFormatSpecifiers, ObjCRuntime.ObjCObject locale, CRuntime.va_list argList, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithValidatedFormatValidFormatSpecifiersLocaleArgumentsError(Foundation.NSString format, Foundation.NSString validFormatSpecifiers, ObjCRuntime.ObjCObject locale, CRuntime.va_list argList, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithDataEncoding(Foundation.NSData data, Foundation.NSStringEncoding encoding) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDataEncoding(Foundation.NSData data, Foundation.NSStringEncoding encoding) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithBytesLengthEncoding(void* bytes, ulong len, Foundation.NSStringEncoding encoding) => throw new NotImplementedException();
+        public Darwin.instancetype initWithBytesLengthEncoding(void* bytes, ulong len, Foundation.NSStringEncoding encoding) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithBytesNoCopyLengthEncodingFreeWhenDone(void* bytes, ulong len, Foundation.NSStringEncoding encoding, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool freeBuffer) => throw new NotImplementedException();
+        public Darwin.instancetype initWithBytesNoCopyLengthEncodingFreeWhenDone(void* bytes, ulong len, Foundation.NSStringEncoding encoding, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool freeBuffer) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithBytesNoCopyLengthEncodingDeallocator(void* bytes, ulong len, Foundation.NSStringEncoding encoding, nint deallocator) => throw new NotImplementedException();
+        public Darwin.instancetype initWithBytesNoCopyLengthEncodingDeallocator(void* bytes, ulong len, Foundation.NSStringEncoding encoding, nint deallocator) => throw new NotImplementedException();
         
-        public static Foundation.NSString @string() => throw new NotImplementedException();
+        public static Darwin.instancetype @string() => throw new NotImplementedException();
         
-        public static Foundation.NSString stringWithString(Foundation.NSString @string) => throw new NotImplementedException();
+        public static Darwin.instancetype stringWithString(Foundation.NSString @string) => throw new NotImplementedException();
         
-        public static Foundation.NSString stringWithCharactersLength(Foundation.unichar* characters, ulong length) => throw new NotImplementedException();
+        public static Darwin.instancetype stringWithCharactersLength(Foundation.unichar* characters, ulong length) => throw new NotImplementedException();
         
-        public static Foundation.NSString stringWithUTF8String(byte* nullTerminatedCString) => throw new NotImplementedException();
+        public static Darwin.instancetype stringWithUTF8String(byte* nullTerminatedCString) => throw new NotImplementedException();
         
-        public static Foundation.NSString stringWithFormat(Foundation.NSString format) => throw new NotImplementedException();
+        public static Darwin.instancetype stringWithFormat(Foundation.NSString format) => throw new NotImplementedException();
         
-        public static Foundation.NSString localizedStringWithFormat(Foundation.NSString format) => throw new NotImplementedException();
+        public static Darwin.instancetype localizedStringWithFormat(Foundation.NSString format) => throw new NotImplementedException();
         
-        public static Foundation.NSString stringWithValidatedFormatValidFormatSpecifiersError(Foundation.NSString format, Foundation.NSString validFormatSpecifiers, Foundation.NSError* error) => throw new NotImplementedException();
+        public static Darwin.instancetype stringWithValidatedFormatValidFormatSpecifiersError(Foundation.NSString format, Foundation.NSString validFormatSpecifiers, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public static Foundation.NSString localizedStringWithValidatedFormatValidFormatSpecifiersError(Foundation.NSString format, Foundation.NSString validFormatSpecifiers, Foundation.NSError* error) => throw new NotImplementedException();
+        public static Darwin.instancetype localizedStringWithValidatedFormatValidFormatSpecifiersError(Foundation.NSString format, Foundation.NSString validFormatSpecifiers, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithCStringEncoding(byte* nullTerminatedCString, Foundation.NSStringEncoding encoding) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCStringEncoding(byte* nullTerminatedCString, Foundation.NSStringEncoding encoding) => throw new NotImplementedException();
         
-        public static Foundation.NSString stringWithCStringEncoding(byte* cString, Foundation.NSStringEncoding enc) => throw new NotImplementedException();
+        public static Darwin.instancetype stringWithCStringEncoding(byte* cString, Foundation.NSStringEncoding enc) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithContentsOfURLEncodingError(Foundation.NSURL url, Foundation.NSStringEncoding enc, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfURLEncodingError(Foundation.NSURL url, Foundation.NSStringEncoding enc, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithContentsOfFileEncodingError(Foundation.NSString path, Foundation.NSStringEncoding enc, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfFileEncodingError(Foundation.NSString path, Foundation.NSStringEncoding enc, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public static Foundation.NSString stringWithContentsOfURLEncodingError(Foundation.NSURL url, Foundation.NSStringEncoding enc, Foundation.NSError* error) => throw new NotImplementedException();
+        public static Darwin.instancetype stringWithContentsOfURLEncodingError(Foundation.NSURL url, Foundation.NSStringEncoding enc, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public static Foundation.NSString stringWithContentsOfFileEncodingError(Foundation.NSString path, Foundation.NSStringEncoding enc, Foundation.NSError* error) => throw new NotImplementedException();
+        public static Darwin.instancetype stringWithContentsOfFileEncodingError(Foundation.NSString path, Foundation.NSStringEncoding enc, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithContentsOfURLUsedEncodingError(Foundation.NSURL url, Foundation.NSStringEncoding* enc, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfURLUsedEncodingError(Foundation.NSURL url, Foundation.NSStringEncoding* enc, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSString initWithContentsOfFileUsedEncodingError(Foundation.NSString path, Foundation.NSStringEncoding* enc, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfFileUsedEncodingError(Foundation.NSString path, Foundation.NSStringEncoding* enc, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public static Foundation.NSString stringWithContentsOfURLUsedEncodingError(Foundation.NSURL url, Foundation.NSStringEncoding* enc, Foundation.NSError* error) => throw new NotImplementedException();
+        public static Darwin.instancetype stringWithContentsOfURLUsedEncodingError(Foundation.NSURL url, Foundation.NSStringEncoding* enc, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public static Foundation.NSString stringWithContentsOfFileUsedEncodingError(Foundation.NSString path, Foundation.NSStringEncoding* enc, Foundation.NSError* error) => throw new NotImplementedException();
+        public static Darwin.instancetype stringWithContentsOfFileUsedEncodingError(Foundation.NSString path, Foundation.NSStringEncoding* enc, Foundation.NSError* error) => throw new NotImplementedException();
         
         public double doubleValue() => throw new NotImplementedException();
         
@@ -382,7 +389,7 @@ public static unsafe partial class Foundation
         public static implicit operator NSStringEncoding (ulong from) => new (from);
     }
     
-    public readonly partial record struct NSString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSString.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSStringEncoding stringEncodingForDataEncodingOptionsConvertedStringUsedLossyConversion(Foundation.NSData data, Foundation.NSDictionary<Foundation.NSStringEncodingDetectionOptionsKey, ObjCRuntime.ObjCObject> opts, Foundation.NSString* @string, bool* usedLossyConversion) => throw new NotImplementedException();
     }
@@ -394,14 +401,23 @@ public static unsafe partial class Foundation
         public static implicit operator NSStringEncodingDetectionOptionsKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSString : Foundation.INSItemProviderReading, Foundation.INSItemProviderWriting;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSString.ObjCInterface<TInstanceType>
+    {
+    }
     
-    public readonly partial record struct NSMutableString(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableString.ObjCInterface<TInstanceType>
     {
         public void replaceCharactersInRangeWithString(Foundation.NSRange range, Foundation.NSString aString) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableString
+    public readonly partial record struct NSMutableString(nint Handle) : Foundation.NSMutableString.ObjCInterface<NSMutableString>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSString.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableString.ObjCInterface<TInstanceType>
     {
         public void insertStringAtIndex(Foundation.NSString aString, ulong loc) => throw new NotImplementedException();
         
@@ -430,14 +446,14 @@ public static unsafe partial class Foundation
         public static implicit operator NSStringTransform (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSString.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject propertyList() => throw new NotImplementedException();
         
         public Foundation.NSDictionary propertyListFromStringsFileFormat() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSString.ObjCInterface<TInstanceType>
     {
         public byte* cString() => throw new NotImplementedException();
         
@@ -478,9 +494,27 @@ public static unsafe partial class Foundation
         public void getCharacters(Foundation.unichar* buffer) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSimpleCString(nint Handle) : ObjCRuntime.IObjCObject;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSSimpleCString.ObjCInterface<TInstanceType>
+    {
+    }
     
-    public readonly partial record struct NSConstantString(nint Handle) : ObjCRuntime.IObjCObject;
+    public readonly partial record struct NSSimpleCString(nint Handle) : Foundation.NSSimpleCString.ObjCInterface<NSSimpleCString>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSString.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSConstantString.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSConstantString(nint Handle) : Foundation.NSConstantString.ObjCInterface<NSConstantString>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSSimpleCString.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
     
     public static Foundation.NSStringTransform NSStringTransformLatinToKatakana => throw new NotImplementedException();
     

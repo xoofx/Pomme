@@ -184,11 +184,11 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSCalendarOptions NSCalendarMatchLast = NSCalendarOptions.NSCalendarMatchLast;
     
-    public readonly partial record struct NSCalendar(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSCalendar.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSCalendar calendarWithIdentifier(Foundation.NSCalendarIdentifier calendarIdentifierConstant) => throw new NotImplementedException();
         
-        public Foundation.NSCalendar init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject initWithCalendarIdentifier(Foundation.NSCalendarIdentifier ident) => throw new NotImplementedException();
         
@@ -335,6 +335,13 @@ public static unsafe partial class Foundation
         public Foundation.NSString PMSymbol() => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSCalendar(nint Handle) : Foundation.NSCalendar.ObjCInterface<NSCalendar>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public readonly partial record struct NSCalendarIdentifier(nint Handle) : ObjCRuntime.IObjCObject
     {
         public static implicit operator Foundation.NSString (NSCalendarIdentifier from) => new(from.Handle);
@@ -342,7 +349,7 @@ public static unsafe partial class Foundation
         public static implicit operator NSCalendarIdentifier (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSDateComponents(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDateComponents.ObjCInterface<TInstanceType>
     {
         public long week() => throw new NotImplementedException();
         
@@ -432,6 +439,13 @@ public static unsafe partial class Foundation
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isValidDate() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSDateComponents(nint Handle) : Foundation.NSDateComponents.ObjCInterface<NSDateComponents>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public static Foundation.NSCalendarIdentifier NSCalendarIdentifierGregorian => throw new NotImplementedException();

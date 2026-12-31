@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSPortNameServer(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSPortNameServer.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSPortNameServer systemDefaultPortNameServer() => throw new NotImplementedException();
         
@@ -27,7 +27,14 @@ public static unsafe partial class Foundation
         public bool removePortForName(Foundation.NSString name) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMachBootstrapServer(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSPortNameServer(nint Handle) : Foundation.NSPortNameServer.ObjCInterface<NSPortNameServer>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMachBootstrapServer.ObjCInterface<TInstanceType>
     {
         public static ObjCRuntime.ObjCObject sharedInstance() => throw new NotImplementedException();
         
@@ -41,7 +48,14 @@ public static unsafe partial class Foundation
         public Foundation.NSPort servicePortWithName(Foundation.NSString name) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMessagePortNameServer(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSMachBootstrapServer(nint Handle) : Foundation.NSMachBootstrapServer.ObjCInterface<NSMachBootstrapServer>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSPortNameServer.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMessagePortNameServer.ObjCInterface<TInstanceType>
     {
         public static ObjCRuntime.ObjCObject sharedInstance() => throw new NotImplementedException();
         
@@ -50,7 +64,14 @@ public static unsafe partial class Foundation
         public Foundation.NSPort portForNameHost(Foundation.NSString name, Foundation.NSString host) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSocketPortNameServer(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSMessagePortNameServer(nint Handle) : Foundation.NSMessagePortNameServer.ObjCInterface<NSMessagePortNameServer>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSPortNameServer.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSSocketPortNameServer.ObjCInterface<TInstanceType>
     {
         public static ObjCRuntime.ObjCObject sharedInstance() => throw new NotImplementedException();
         
@@ -72,5 +93,12 @@ public static unsafe partial class Foundation
         public ushort defaultNameServerPortNumber() => throw new NotImplementedException();
         
         public void setDefaultNameServerPortNumber(ushort defaultNameServerPortNumber) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSocketPortNameServer(nint Handle) : Foundation.NSSocketPortNameServer.ObjCInterface<NSSocketPortNameServer>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSPortNameServer.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

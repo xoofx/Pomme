@@ -12,10 +12,17 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSMagnificationGestureRecognizer(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSMagnificationGestureRecognizer.ObjCInterface<TInstanceType>
     {
         public double magnification() => throw new NotImplementedException();
         
         public void setMagnification(double magnification) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSMagnificationGestureRecognizer(nint Handle) : AppKit.NSMagnificationGestureRecognizer.ObjCInterface<NSMagnificationGestureRecognizer>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSGestureRecognizer.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

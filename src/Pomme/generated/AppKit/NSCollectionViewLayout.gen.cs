@@ -54,15 +54,15 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSCollectionUpdateAction NSCollectionUpdateActionNone = NSCollectionUpdateAction.NSCollectionUpdateActionNone;
     
-    public readonly partial record struct NSCollectionViewLayoutAttributes(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionViewLayoutAttributes.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSCollectionViewLayoutAttributes layoutAttributesForItemWithIndexPath(Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
+        public static Darwin.instancetype layoutAttributesForItemWithIndexPath(Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionViewLayoutAttributes layoutAttributesForInterItemGapBeforeIndexPath(Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
+        public static Darwin.instancetype layoutAttributesForInterItemGapBeforeIndexPath(Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionViewLayoutAttributes layoutAttributesForSupplementaryViewOfKindWithIndexPath(AppKit.NSCollectionViewSupplementaryElementKind elementKind, Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
+        public static Darwin.instancetype layoutAttributesForSupplementaryViewOfKindWithIndexPath(AppKit.NSCollectionViewSupplementaryElementKind elementKind, Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
         
-        public static AppKit.NSCollectionViewLayoutAttributes layoutAttributesForDecorationViewOfKindWithIndexPath(Foundation.NSString decorationViewKind, Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
+        public static Darwin.instancetype layoutAttributesForDecorationViewOfKindWithIndexPath(Foundation.NSString decorationViewKind, Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
         
         public Foundation.NSRect frame() => throw new NotImplementedException();
         
@@ -94,7 +94,14 @@ public static unsafe partial class AppKit
         public Foundation.NSString representedElementKind() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCollectionViewLayout(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    public readonly partial record struct NSCollectionViewLayoutAttributes(nint Handle) : AppKit.NSCollectionViewLayoutAttributes.ObjCInterface<NSCollectionViewLayoutAttributes>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionViewLayout.ObjCInterface<TInstanceType>
     {
         public void invalidateLayout() => throw new NotImplementedException();
         
@@ -107,7 +114,14 @@ public static unsafe partial class AppKit
         public AppKit.NSCollectionView collectionView() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCollectionViewLayoutInvalidationContext(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSCollectionViewLayout(nint Handle) : AppKit.NSCollectionViewLayout.ObjCInterface<NSCollectionViewLayout>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionViewLayoutInvalidationContext.ObjCInterface<TInstanceType>
     {
         public void invalidateItemsAtIndexPaths(Foundation.NSSet<Foundation.NSIndexPath> indexPaths) => throw new NotImplementedException();
         
@@ -136,7 +150,14 @@ public static unsafe partial class AppKit
         public void setContentSizeAdjustment(Foundation.NSSize contentSizeAdjustment) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCollectionViewUpdateItem(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSCollectionViewLayoutInvalidationContext(nint Handle) : AppKit.NSCollectionViewLayoutInvalidationContext.ObjCInterface<NSCollectionViewLayoutInvalidationContext>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionViewUpdateItem.ObjCInterface<TInstanceType>
     {
         public Foundation.NSIndexPath indexPathBeforeUpdate() => throw new NotImplementedException();
         
@@ -145,7 +166,14 @@ public static unsafe partial class AppKit
         public AppKit.NSCollectionUpdateAction updateAction() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCollectionViewLayout
+    public readonly partial record struct NSCollectionViewUpdateItem(nint Handle) : AppKit.NSCollectionViewUpdateItem.ObjCInterface<NSCollectionViewUpdateItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionViewLayout.ObjCInterface<TInstanceType>
     {
         public void prepareLayout() => throw new NotImplementedException();
         
@@ -189,7 +217,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSCollectionViewDecorationElementKind (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSCollectionViewLayout
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCollectionViewLayout.ObjCInterface<TInstanceType>
     {
         public void prepareForCollectionViewUpdates(Foundation.NSArray<AppKit.NSCollectionViewUpdateItem> updateItems) => throw new NotImplementedException();
         

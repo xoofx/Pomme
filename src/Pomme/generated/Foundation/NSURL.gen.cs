@@ -60,17 +60,17 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSURLBookmarkResolutionOptions NSURLBookmarkResolutionWithoutImplicitStartAccessing = NSURLBookmarkResolutionOptions.NSURLBookmarkResolutionWithoutImplicitStartAccessing;
     
-    public readonly partial record struct NSURL(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURL.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSURL initWithSchemeHostPath(Foundation.NSString scheme, Foundation.NSString host, Foundation.NSString path) => throw new NotImplementedException();
+        public Darwin.instancetype initWithSchemeHostPath(Foundation.NSString scheme, Foundation.NSString host, Foundation.NSString path) => throw new NotImplementedException();
         
-        public Foundation.NSURL initFileURLWithPathIsDirectoryRelativeToURL(Foundation.NSString path, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isDir, Foundation.NSURL baseURL) => throw new NotImplementedException();
+        public Darwin.instancetype initFileURLWithPathIsDirectoryRelativeToURL(Foundation.NSString path, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isDir, Foundation.NSURL baseURL) => throw new NotImplementedException();
         
-        public Foundation.NSURL initFileURLWithPathRelativeToURL(Foundation.NSString path, Foundation.NSURL baseURL) => throw new NotImplementedException();
+        public Darwin.instancetype initFileURLWithPathRelativeToURL(Foundation.NSString path, Foundation.NSURL baseURL) => throw new NotImplementedException();
         
-        public Foundation.NSURL initFileURLWithPathIsDirectory(Foundation.NSString path, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isDir) => throw new NotImplementedException();
+        public Darwin.instancetype initFileURLWithPathIsDirectory(Foundation.NSString path, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isDir) => throw new NotImplementedException();
         
-        public Foundation.NSURL initFileURLWithPath(Foundation.NSString path) => throw new NotImplementedException();
+        public Darwin.instancetype initFileURLWithPath(Foundation.NSString path) => throw new NotImplementedException();
         
         public static Foundation.NSURL fileURLWithPathIsDirectoryRelativeToURL(Foundation.NSString path, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isDir, Foundation.NSURL baseURL) => throw new NotImplementedException();
         
@@ -80,27 +80,27 @@ public static unsafe partial class Foundation
         
         public static Foundation.NSURL fileURLWithPath(Foundation.NSString path) => throw new NotImplementedException();
         
-        public Foundation.NSURL initFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL(byte* path, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isDir, Foundation.NSURL baseURL) => throw new NotImplementedException();
+        public Darwin.instancetype initFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL(byte* path, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isDir, Foundation.NSURL baseURL) => throw new NotImplementedException();
         
         public static Foundation.NSURL fileURLWithFileSystemRepresentationIsDirectoryRelativeToURL(byte* path, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isDir, Foundation.NSURL baseURL) => throw new NotImplementedException();
         
-        public Foundation.NSURL initWithString(Foundation.NSString URLString) => throw new NotImplementedException();
+        public Darwin.instancetype initWithString(Foundation.NSString URLString) => throw new NotImplementedException();
         
-        public Foundation.NSURL initWithStringRelativeToURL(Foundation.NSString URLString, Foundation.NSURL baseURL) => throw new NotImplementedException();
+        public Darwin.instancetype initWithStringRelativeToURL(Foundation.NSString URLString, Foundation.NSURL baseURL) => throw new NotImplementedException();
         
-        public static Foundation.NSURL URLWithString(Foundation.NSString URLString) => throw new NotImplementedException();
+        public static Darwin.instancetype URLWithString(Foundation.NSString URLString) => throw new NotImplementedException();
         
-        public static Foundation.NSURL URLWithStringRelativeToURL(Foundation.NSString URLString, Foundation.NSURL baseURL) => throw new NotImplementedException();
+        public static Darwin.instancetype URLWithStringRelativeToURL(Foundation.NSString URLString, Foundation.NSURL baseURL) => throw new NotImplementedException();
         
-        public Foundation.NSURL initWithStringEncodingInvalidCharacters(Foundation.NSString URLString, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool encodingInvalidCharacters) => throw new NotImplementedException();
+        public Darwin.instancetype initWithStringEncodingInvalidCharacters(Foundation.NSString URLString, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool encodingInvalidCharacters) => throw new NotImplementedException();
         
-        public static Foundation.NSURL URLWithStringEncodingInvalidCharacters(Foundation.NSString URLString, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool encodingInvalidCharacters) => throw new NotImplementedException();
+        public static Darwin.instancetype URLWithStringEncodingInvalidCharacters(Foundation.NSString URLString, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool encodingInvalidCharacters) => throw new NotImplementedException();
         
-        public Foundation.NSURL initWithDataRepresentationRelativeToURL(Foundation.NSData data, Foundation.NSURL baseURL) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDataRepresentationRelativeToURL(Foundation.NSData data, Foundation.NSURL baseURL) => throw new NotImplementedException();
         
         public static Foundation.NSURL URLWithDataRepresentationRelativeToURL(Foundation.NSData data, Foundation.NSURL baseURL) => throw new NotImplementedException();
         
-        public Foundation.NSURL initAbsoluteURLWithDataRepresentationRelativeToURL(Foundation.NSData data, Foundation.NSURL baseURL) => throw new NotImplementedException();
+        public Darwin.instancetype initAbsoluteURLWithDataRepresentationRelativeToURL(Foundation.NSData data, Foundation.NSURL baseURL) => throw new NotImplementedException();
         
         public static Foundation.NSURL absoluteURLWithDataRepresentationRelativeToURL(Foundation.NSData data, Foundation.NSURL baseURL) => throw new NotImplementedException();
         
@@ -131,9 +131,9 @@ public static unsafe partial class Foundation
         
         public Foundation.NSData bookmarkDataWithOptionsIncludingResourceValuesForKeysRelativeToURLError(Foundation.NSURLBookmarkCreationOptions options, Foundation.NSArray<Foundation.NSURLResourceKey> keys, Foundation.NSURL relativeURL, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSURL initByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError(Foundation.NSData bookmarkData, Foundation.NSURLBookmarkResolutionOptions options, Foundation.NSURL relativeURL, bool* isStale, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError(Foundation.NSData bookmarkData, Foundation.NSURLBookmarkResolutionOptions options, Foundation.NSURL relativeURL, bool* isStale, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public static Foundation.NSURL URLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError(Foundation.NSData bookmarkData, Foundation.NSURLBookmarkResolutionOptions options, Foundation.NSURL relativeURL, bool* isStale, Foundation.NSError* error) => throw new NotImplementedException();
+        public static Darwin.instancetype URLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError(Foundation.NSData bookmarkData, Foundation.NSURLBookmarkResolutionOptions options, Foundation.NSURL relativeURL, bool* isStale, Foundation.NSError* error) => throw new NotImplementedException();
         
         public static Foundation.NSDictionary<Foundation.NSURLResourceKey, ObjCRuntime.ObjCObject> resourceValuesForKeysFromBookmarkData(Foundation.NSArray<Foundation.NSURLResourceKey> keys, Foundation.NSData bookmarkData) => throw new NotImplementedException();
         
@@ -142,7 +142,7 @@ public static unsafe partial class Foundation
         
         public static Foundation.NSData bookmarkDataWithContentsOfURLError(Foundation.NSURL bookmarkFileURL, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public static Foundation.NSURL URLByResolvingAliasFileAtURLOptionsError(Foundation.NSURL url, Foundation.NSURLBookmarkResolutionOptions options, Foundation.NSError* error) => throw new NotImplementedException();
+        public static Darwin.instancetype URLByResolvingAliasFileAtURLOptionsError(Foundation.NSURL url, Foundation.NSURLBookmarkResolutionOptions options, Foundation.NSError* error) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool startAccessingSecurityScopedResource() => throw new NotImplementedException();
@@ -194,6 +194,13 @@ public static unsafe partial class Foundation
         public Foundation.NSURL filePathURL() => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSURL(nint Handle) : Foundation.NSURL.ObjCInterface<NSURL>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSItemProviderReading<TInstanceType>, Foundation.INSItemProviderWriting<TInstanceType>, AppKit.INSPasteboardWriting<TInstanceType>, AppKit.INSPasteboardReading<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public readonly partial record struct NSURLResourceKey(nint Handle) : ObjCRuntime.IObjCObject
     {
         public static implicit operator Foundation.NSString (NSURLResourceKey from) => new(from.Handle);
@@ -201,7 +208,7 @@ public static unsafe partial class Foundation
         public static implicit operator NSURLResourceKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSURL
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURL.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool getPromisedItemResourceValueForKeyError(ObjCRuntime.ObjCObject value, Foundation.NSURLResourceKey key, Foundation.NSError* error) => throw new NotImplementedException();
@@ -212,34 +219,43 @@ public static unsafe partial class Foundation
         public bool checkPromisedItemIsReachableAndReturnError(Foundation.NSError* error) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURL : Foundation.INSItemProviderReading, Foundation.INSItemProviderWriting;
-    
-    public readonly partial record struct NSURLQueryItem(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURL.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSURLQueryItem initWithNameValue(Foundation.NSString name, Foundation.NSString value) => throw new NotImplementedException();
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLQueryItem.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithNameValue(Foundation.NSString name, Foundation.NSString value) => throw new NotImplementedException();
         
-        public static Foundation.NSURLQueryItem queryItemWithNameValue(Foundation.NSString name, Foundation.NSString value) => throw new NotImplementedException();
+        public static Darwin.instancetype queryItemWithNameValue(Foundation.NSString name, Foundation.NSString value) => throw new NotImplementedException();
         
         public Foundation.NSString name() => throw new NotImplementedException();
         
         public Foundation.NSString value() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLComponents(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    public readonly partial record struct NSURLQueryItem(nint Handle) : Foundation.NSURLQueryItem.ObjCInterface<NSURLQueryItem>
     {
-        public Foundation.NSURLComponents init() => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Foundation.NSURLComponents initWithURLResolvingAgainstBaseURL(Foundation.NSURL url, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool resolve) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLComponents.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public static Foundation.NSURLComponents componentsWithURLResolvingAgainstBaseURL(Foundation.NSURL url, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool resolve) => throw new NotImplementedException();
+        public Darwin.instancetype initWithURLResolvingAgainstBaseURL(Foundation.NSURL url, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool resolve) => throw new NotImplementedException();
         
-        public Foundation.NSURLComponents initWithString(Foundation.NSString URLString) => throw new NotImplementedException();
+        public static Darwin.instancetype componentsWithURLResolvingAgainstBaseURL(Foundation.NSURL url, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool resolve) => throw new NotImplementedException();
         
-        public static Foundation.NSURLComponents componentsWithString(Foundation.NSString URLString) => throw new NotImplementedException();
+        public Darwin.instancetype initWithString(Foundation.NSString URLString) => throw new NotImplementedException();
         
-        public Foundation.NSURLComponents initWithStringEncodingInvalidCharacters(Foundation.NSString URLString, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool encodingInvalidCharacters) => throw new NotImplementedException();
+        public static Darwin.instancetype componentsWithString(Foundation.NSString URLString) => throw new NotImplementedException();
         
-        public static Foundation.NSURLComponents componentsWithStringEncodingInvalidCharacters(Foundation.NSString URLString, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool encodingInvalidCharacters) => throw new NotImplementedException();
+        public Darwin.instancetype initWithStringEncodingInvalidCharacters(Foundation.NSString URLString, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool encodingInvalidCharacters) => throw new NotImplementedException();
+        
+        public static Darwin.instancetype componentsWithStringEncodingInvalidCharacters(Foundation.NSString URLString, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool encodingInvalidCharacters) => throw new NotImplementedException();
         
         public Foundation.NSURL URLRelativeToURL(Foundation.NSURL baseURL) => throw new NotImplementedException();
         
@@ -332,7 +348,14 @@ public static unsafe partial class Foundation
         public void setPercentEncodedQueryItems(Foundation.NSArray<Foundation.NSURLQueryItem> percentEncodedQueryItems) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCharacterSet
+    public readonly partial record struct NSURLComponents(nint Handle) : Foundation.NSURLComponents.ObjCInterface<NSURLComponents>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSCharacterSet.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSCharacterSet URLUserAllowedCharacterSet() => throw new NotImplementedException();
         
@@ -347,7 +370,7 @@ public static unsafe partial class Foundation
         public static Foundation.NSCharacterSet URLFragmentAllowedCharacterSet() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSString.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString stringByAddingPercentEncodingWithAllowedCharacters(Foundation.NSCharacterSet allowedCharacters) => throw new NotImplementedException();
         
@@ -358,7 +381,7 @@ public static unsafe partial class Foundation
         public Foundation.NSString stringByRemovingPercentEncoding() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURL
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURL.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSURL fileURLWithPathComponents(Foundation.NSArray<Foundation.NSString> components) => throw new NotImplementedException();
         
@@ -386,12 +409,19 @@ public static unsafe partial class Foundation
         public Foundation.NSURL URLByResolvingSymlinksInPath() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSFileSecurity(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSFileSecurity.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSFileSecurity initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    public readonly partial record struct NSFileSecurity(nint Handle) : Foundation.NSFileSecurity.ObjCInterface<NSFileSecurity>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public void URLResourceDataDidBecomeAvailable(Foundation.NSURL sender, Foundation.NSData newBytes) => throw new NotImplementedException();
         
@@ -402,7 +432,7 @@ public static unsafe partial class Foundation
         public void URLResourceDidFailLoadingWithReason(Foundation.NSURL sender, Foundation.NSString reason) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURL
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURL.ObjCInterface<TInstanceType>
     {
         public Foundation.NSData resourceDataUsingCache([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool shouldUseCache) => throw new NotImplementedException();
         

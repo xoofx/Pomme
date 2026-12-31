@@ -12,13 +12,13 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSGroupTouchBarItem(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSGroupTouchBarItem.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSGroupTouchBarItem groupItemWithIdentifierItems(AppKit.NSTouchBarItemIdentifier identifier, Foundation.NSArray<AppKit.NSTouchBarItem> items) => throw new NotImplementedException();
+        public static Darwin.instancetype groupItemWithIdentifierItems(AppKit.NSTouchBarItemIdentifier identifier, Foundation.NSArray<AppKit.NSTouchBarItem> items) => throw new NotImplementedException();
         
-        public static AppKit.NSGroupTouchBarItem groupItemWithIdentifierItemsAllowedCompressionOptions(AppKit.NSTouchBarItemIdentifier identifier, Foundation.NSArray<AppKit.NSTouchBarItem> items, AppKit.NSUserInterfaceCompressionOptions allowedCompressionOptions) => throw new NotImplementedException();
+        public static Darwin.instancetype groupItemWithIdentifierItemsAllowedCompressionOptions(AppKit.NSTouchBarItemIdentifier identifier, Foundation.NSArray<AppKit.NSTouchBarItem> items, AppKit.NSUserInterfaceCompressionOptions allowedCompressionOptions) => throw new NotImplementedException();
         
-        public static AppKit.NSGroupTouchBarItem alertStyleGroupItemWithIdentifier(AppKit.NSTouchBarItemIdentifier identifier) => throw new NotImplementedException();
+        public static Darwin.instancetype alertStyleGroupItemWithIdentifier(AppKit.NSTouchBarItemIdentifier identifier) => throw new NotImplementedException();
         
         public AppKit.NSTouchBar groupTouchBar() => throw new NotImplementedException();
         
@@ -46,5 +46,12 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<AppKit.NSUserInterfaceCompressionOptions> prioritizedCompressionOptions() => throw new NotImplementedException();
         
         public void setPrioritizedCompressionOptions(Foundation.NSArray<AppKit.NSUserInterfaceCompressionOptions> prioritizedCompressionOptions) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSGroupTouchBarItem(nint Handle) : AppKit.NSGroupTouchBarItem.ObjCInterface<NSGroupTouchBarItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTouchBarItem.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

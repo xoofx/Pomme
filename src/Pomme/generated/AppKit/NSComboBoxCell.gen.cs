@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSComboBoxCell(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSComboBoxCell.ObjCInterface<TInstanceType>
     {
         public void reloadData() => throw new NotImplementedException();
         
@@ -82,25 +82,34 @@ public static unsafe partial class AppKit
         
         public void setCompletes([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool completes) => throw new NotImplementedException();
         
-        public AppKit.INSComboBoxCellDataSource.ObjCObject dataSource() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSComboBoxCellDataSource dataSource() => throw new NotImplementedException();
         
-        public void setDataSource(AppKit.INSComboBoxCellDataSource.ObjCObject dataSource) => throw new NotImplementedException();
+        public void setDataSource(AppKit.ObjCObject_NSComboBoxCellDataSource dataSource) => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject objectValueOfSelectedItem() => throw new NotImplementedException();
         
         public Foundation.NSArray objectValues() => throw new NotImplementedException();
     }
     
-    public interface INSComboBoxCellDataSource : ObjCRuntime.INSObject
+    public readonly partial record struct NSComboBoxCell(nint Handle) : AppKit.NSComboBoxCell.ObjCInterface<NSComboBoxCell>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        long numberOfItemsInComboBoxCell(AppKit.NSComboBoxCell comboBoxCell);
-        
-        ObjCRuntime.ObjCObject comboBoxCellObjectValueForItemAtIndex(AppKit.NSComboBoxCell comboBoxCell, long index);
-        
-        ulong comboBoxCellIndexOfItemWithStringValue(AppKit.NSComboBoxCell comboBoxCell, Foundation.NSString @string);
-        
-        Foundation.NSString comboBoxCellCompletedString(AppKit.NSComboBoxCell comboBoxCell, Foundation.NSString uncompletedString);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTextFieldCell.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSComboBoxCellDataSource(nint Handle) : ObjCRuntime.IObjCObject, INSComboBoxCellDataSource<ObjCObject_NSComboBoxCellDataSource>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSComboBoxCellDataSource<TInstanceType>
+    {
+        public long numberOfItemsInComboBoxCell(AppKit.NSComboBoxCell comboBoxCell) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject comboBoxCellObjectValueForItemAtIndex(AppKit.NSComboBoxCell comboBoxCell, long index) => throw new NotImplementedException();
+        
+        public ulong comboBoxCellIndexOfItemWithStringValue(AppKit.NSComboBoxCell comboBoxCell, Foundation.NSString @string) => throw new NotImplementedException();
+        
+        public Foundation.NSString comboBoxCellCompletedString(AppKit.NSComboBoxCell comboBoxCell, Foundation.NSString uncompletedString) => throw new NotImplementedException();
+    }
+    
+    public interface INSComboBoxCellDataSource<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSComboBoxCellDataSource<TInstanceType>;
 }

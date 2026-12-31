@@ -12,9 +12,9 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSShadow(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSShadow.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSShadow init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public void set() => throw new NotImplementedException();
         
@@ -29,5 +29,12 @@ public static unsafe partial class AppKit
         public AppKit.NSColor shadowColor() => throw new NotImplementedException();
         
         public void setShadowColor(AppKit.NSColor shadowColor) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSShadow(nint Handle) : AppKit.NSShadow.ObjCInterface<NSShadow>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

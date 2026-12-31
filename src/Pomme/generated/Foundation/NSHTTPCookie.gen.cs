@@ -12,9 +12,9 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSHTTPCookie(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSHTTPCookie.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSHTTPCookie initWithProperties(Foundation.NSDictionary<Foundation.NSHTTPCookiePropertyKey, ObjCRuntime.ObjCObject> properties) => throw new NotImplementedException();
+        public Darwin.instancetype initWithProperties(Foundation.NSDictionary<Foundation.NSHTTPCookiePropertyKey, ObjCRuntime.ObjCObject> properties) => throw new NotImplementedException();
         
         public static Foundation.NSHTTPCookie cookieWithProperties(Foundation.NSDictionary<Foundation.NSHTTPCookiePropertyKey, ObjCRuntime.ObjCObject> properties) => throw new NotImplementedException();
         
@@ -52,6 +52,13 @@ public static unsafe partial class Foundation
         public Foundation.NSArray<Foundation.NSNumber> portList() => throw new NotImplementedException();
         
         public Foundation.NSHTTPCookieStringPolicy sameSitePolicy() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSHTTPCookie(nint Handle) : Foundation.NSHTTPCookie.ObjCInterface<NSHTTPCookie>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSHTTPCookiePropertyKey(nint Handle) : ObjCRuntime.IObjCObject

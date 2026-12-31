@@ -23,13 +23,13 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSComboButtonStyle NSComboButtonStyleUnified = NSComboButtonStyle.NSComboButtonStyleUnified;
     
-    public readonly partial record struct NSComboButton(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSComboButton.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSComboButton comboButtonWithTitleMenuTargetAction(Foundation.NSString title, AppKit.NSMenu menu, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static Darwin.instancetype comboButtonWithTitleMenuTargetAction(Foundation.NSString title, AppKit.NSMenu menu, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
-        public static AppKit.NSComboButton comboButtonWithImageMenuTargetAction(AppKit.NSImage image, AppKit.NSMenu menu, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static Darwin.instancetype comboButtonWithImageMenuTargetAction(AppKit.NSImage image, AppKit.NSMenu menu, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
-        public static AppKit.NSComboButton comboButtonWithTitleImageMenuTargetAction(Foundation.NSString title, AppKit.NSImage image, AppKit.NSMenu menu, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static Darwin.instancetype comboButtonWithTitleImageMenuTargetAction(Foundation.NSString title, AppKit.NSImage image, AppKit.NSMenu menu, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
         public Foundation.NSString title() => throw new NotImplementedException();
         
@@ -50,5 +50,12 @@ public static unsafe partial class AppKit
         public AppKit.NSComboButtonStyle style() => throw new NotImplementedException();
         
         public void setStyle(AppKit.NSComboButtonStyle style) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSComboButton(nint Handle) : AppKit.NSComboButton.ObjCInterface<NSComboButton>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSControl.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

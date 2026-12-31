@@ -42,7 +42,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSProgressIndicatorThickness NSProgressIndicatorPreferredAquaThickness = NSProgressIndicatorThickness.NSProgressIndicatorPreferredAquaThickness;
     
-    public readonly partial record struct NSProgressIndicator(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSAccessibilityProgressIndicator
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSProgressIndicator.ObjCInterface<TInstanceType>
     {
         public void incrementBy(double delta) => throw new NotImplementedException();
         
@@ -92,7 +92,14 @@ public static unsafe partial class AppKit
         public void setDisplayedWhenStopped([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool displayedWhenStopped) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSProgressIndicator
+    public readonly partial record struct NSProgressIndicator(nint Handle) : AppKit.NSProgressIndicator.ObjCInterface<NSProgressIndicator>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType>, AppKit.INSAccessibilityProgressIndicator<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSProgressIndicator.ObjCInterface<TInstanceType>
     {
         public Foundation.NSTimeInterval animationDelay() => throw new NotImplementedException();
         

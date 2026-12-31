@@ -27,13 +27,13 @@ public static unsafe partial class CoreData
     
     public const CoreData.NSManagedObjectContextConcurrencyType NSMainQueueConcurrencyType = NSManagedObjectContextConcurrencyType.NSMainQueueConcurrencyType;
     
-    public readonly partial record struct NSManagedObjectContext(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding, Foundation.INSLocking
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreData.NSManagedObjectContext.ObjCInterface<TInstanceType>
     {
-        public static CoreData.NSManagedObjectContext @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
-        public CoreData.NSManagedObjectContext init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public CoreData.NSManagedObjectContext initWithConcurrencyType(CoreData.NSManagedObjectContextConcurrencyType ct) => throw new NotImplementedException();
+        public Darwin.instancetype initWithConcurrencyType(CoreData.NSManagedObjectContextConcurrencyType ct) => throw new NotImplementedException();
         
         public void performBlock(nint block) => throw new NotImplementedException();
         
@@ -164,21 +164,100 @@ public static unsafe partial class CoreData
         public void setTransactionAuthor(Foundation.NSString transactionAuthor) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSManagedObject(nint Handle) : ObjCRuntime.IObjCObject;
+    public readonly partial record struct NSManagedObjectContext(nint Handle) : CoreData.NSManagedObjectContext.ObjCInterface<NSManagedObjectContext>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType>, Foundation.INSLocking<TInstanceType>, AppKit.INSEditor<TInstanceType>, AppKit.INSEditorRegistration<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
     
-    public readonly partial record struct NSManagedObjectID(nint Handle) : ObjCRuntime.IObjCObject;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreData.NSManagedObject.ObjCInterface<TInstanceType>
+    {
+    }
     
-    public readonly partial record struct NSFetchRequest(nint Handle) : ObjCRuntime.IObjCObject;
+    public readonly partial record struct NSManagedObject(nint Handle) : CoreData.NSManagedObject.ObjCInterface<NSManagedObject>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
     
-    public readonly partial record struct NSPersistentStoreResult(nint Handle) : ObjCRuntime.IObjCObject;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreData.NSManagedObjectID.ObjCInterface<TInstanceType>
+    {
+    }
     
-    public readonly partial record struct NSPersistentStoreRequest(nint Handle) : ObjCRuntime.IObjCObject;
+    public readonly partial record struct NSManagedObjectID(nint Handle) : CoreData.NSManagedObjectID.ObjCInterface<NSManagedObjectID>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
     
-    public readonly partial record struct NSPersistentStore(nint Handle) : ObjCRuntime.IObjCObject;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreData.NSFetchRequest.ObjCInterface<TInstanceType>
+    {
+    }
     
-    public readonly partial record struct NSQueryGenerationToken(nint Handle) : ObjCRuntime.IObjCObject;
+    public readonly partial record struct NSFetchRequest(nint Handle) : CoreData.NSFetchRequest.ObjCInterface<NSFetchRequest>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
     
-    public readonly partial record struct NSPersistentStoreCoordinator(nint Handle) : ObjCRuntime.IObjCObject;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreData.NSPersistentStoreResult.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSPersistentStoreResult(nint Handle) : CoreData.NSPersistentStoreResult.ObjCInterface<NSPersistentStoreResult>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreData.NSPersistentStoreRequest.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSPersistentStoreRequest(nint Handle) : CoreData.NSPersistentStoreRequest.ObjCInterface<NSPersistentStoreRequest>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreData.NSPersistentStore.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSPersistentStore(nint Handle) : CoreData.NSPersistentStore.ObjCInterface<NSPersistentStore>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreData.NSQueryGenerationToken.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSQueryGenerationToken(nint Handle) : CoreData.NSQueryGenerationToken.ObjCInterface<NSQueryGenerationToken>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreData.NSPersistentStoreCoordinator.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSPersistentStoreCoordinator(nint Handle) : CoreData.NSPersistentStoreCoordinator.ObjCInterface<NSPersistentStoreCoordinator>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
     
     public static Foundation.NSString NSManagedObjectContextWillSaveNotification => throw new NotImplementedException();
     

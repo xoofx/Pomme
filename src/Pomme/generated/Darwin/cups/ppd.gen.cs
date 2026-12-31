@@ -117,9 +117,7 @@ public static unsafe partial class Darwin
         public Darwin._ppd_cache_t cache;
     }
     
-    public enum ppd_cs_e : int
-    {
-    }
+    public enum ppd_cs_e : int;
     
     public partial record struct ppd_cs_t(Darwin.ppd_cs_e Value)
     {
@@ -180,9 +178,7 @@ public static unsafe partial class Darwin
         public Darwin.ppd_choice_t* choices;
     }
     
-    public enum ppd_ui_e : uint
-    {
-    }
+    public enum ppd_ui_e : uint;
     
     public partial record struct ppd_ui_t(Darwin.ppd_ui_e Value)
     {
@@ -191,9 +187,7 @@ public static unsafe partial class Darwin
         public static implicit operator ppd_ui_t (Darwin.ppd_ui_e from) => new (from);
     }
     
-    public enum ppd_section_e : uint
-    {
-    }
+    public enum ppd_section_e : uint;
     
     public partial record struct ppd_section_t(Darwin.ppd_section_e Value)
     {

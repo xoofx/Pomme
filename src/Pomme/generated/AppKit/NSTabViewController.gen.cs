@@ -31,7 +31,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTabViewControllerTabStyle NSTabViewControllerTabStyleUnspecified = NSTabViewControllerTabStyle.NSTabViewControllerTabStyleUnspecified;
     
-    public readonly partial record struct NSTabViewController(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSTabViewDelegate, AppKit.INSToolbarDelegate
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTabViewController.ObjCInterface<TInstanceType>
     {
         public void addTabViewItem(AppKit.NSTabViewItem tabViewItem) => throw new NotImplementedException();
         
@@ -82,5 +82,12 @@ public static unsafe partial class AppKit
         public long selectedTabViewItemIndex() => throw new NotImplementedException();
         
         public void setSelectedTabViewItemIndex(long selectedTabViewItemIndex) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTabViewController(nint Handle) : AppKit.NSTabViewController.ObjCInterface<NSTabViewController>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSViewController.ObjCInterface<TInstanceType>, AppKit.INSTabViewDelegate<TInstanceType>, AppKit.INSToolbarDelegate<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

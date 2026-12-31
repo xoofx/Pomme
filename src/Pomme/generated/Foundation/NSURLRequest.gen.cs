@@ -93,15 +93,15 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSURLRequestAttribution NSURLRequestAttributionUser = NSURLRequestAttribution.NSURLRequestAttributionUser;
     
-    public readonly partial record struct NSURLRequest(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding, Foundation.INSCopying, Foundation.INSMutableCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLRequest.ObjCInterface<TInstanceType>
     {
-        public static Foundation.NSURLRequest requestWithURL(Foundation.NSURL URL) => throw new NotImplementedException();
+        public static Darwin.instancetype requestWithURL(Foundation.NSURL URL) => throw new NotImplementedException();
         
-        public static Foundation.NSURLRequest requestWithURLCachePolicyTimeoutInterval(Foundation.NSURL URL, Foundation.NSURLRequestCachePolicy cachePolicy, Foundation.NSTimeInterval timeoutInterval) => throw new NotImplementedException();
+        public static Darwin.instancetype requestWithURLCachePolicyTimeoutInterval(Foundation.NSURL URL, Foundation.NSURLRequestCachePolicy cachePolicy, Foundation.NSTimeInterval timeoutInterval) => throw new NotImplementedException();
         
-        public Foundation.NSURLRequest initWithURL(Foundation.NSURL URL) => throw new NotImplementedException();
+        public Darwin.instancetype initWithURL(Foundation.NSURL URL) => throw new NotImplementedException();
         
-        public Foundation.NSURLRequest initWithURLCachePolicyTimeoutInterval(Foundation.NSURL URL, Foundation.NSURLRequestCachePolicy cachePolicy, Foundation.NSTimeInterval timeoutInterval) => throw new NotImplementedException();
+        public Darwin.instancetype initWithURLCachePolicyTimeoutInterval(Foundation.NSURL URL, Foundation.NSURLRequestCachePolicy cachePolicy, Foundation.NSTimeInterval timeoutInterval) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static bool supportsSecureCoding() => throw new NotImplementedException();
@@ -139,7 +139,14 @@ public static unsafe partial class Foundation
         public Foundation.NSString cookiePartitionIdentifier() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableURLRequest(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSURLRequest(nint Handle) : Foundation.NSURLRequest.ObjCInterface<NSURLRequest>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSMutableCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableURLRequest.ObjCInterface<TInstanceType>
     {
         public Foundation.NSURL URL() => throw new NotImplementedException();
         
@@ -200,7 +207,14 @@ public static unsafe partial class Foundation
         public void setCookiePartitionIdentifier(Foundation.NSString cookiePartitionIdentifier) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLRequest
+    public readonly partial record struct NSMutableURLRequest(nint Handle) : Foundation.NSMutableURLRequest.ObjCInterface<NSMutableURLRequest>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSURLRequest.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLRequest.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString valueForHTTPHeaderField(Foundation.NSString field) => throw new NotImplementedException();
         
@@ -219,7 +233,7 @@ public static unsafe partial class Foundation
         public bool HTTPShouldUsePipelining() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableURLRequest
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableURLRequest.ObjCInterface<TInstanceType>
     {
         public void setValueForHTTPHeaderField(Foundation.NSString value, Foundation.NSString field) => throw new NotImplementedException();
         

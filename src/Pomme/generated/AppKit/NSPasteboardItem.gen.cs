@@ -12,12 +12,12 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSPasteboardItem(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSPasteboardWriting, AppKit.INSPasteboardReading
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPasteboardItem.ObjCInterface<TInstanceType>
     {
         public AppKit.NSPasteboardType availableTypeFromArray(Foundation.NSArray<AppKit.NSPasteboardType> types) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        public bool setDataProviderForTypes(AppKit.INSPasteboardItemDataProvider.ObjCObject dataProvider, Foundation.NSArray<AppKit.NSPasteboardType> types) => throw new NotImplementedException();
+        public bool setDataProviderForTypes(AppKit.ObjCObject_NSPasteboardItemDataProvider dataProvider, Foundation.NSArray<AppKit.NSPasteboardType> types) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool setDataForType(Foundation.NSData data, AppKit.NSPasteboardType type) => throw new NotImplementedException();
@@ -43,12 +43,21 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<AppKit.NSPasteboardType> types() => throw new NotImplementedException();
     }
     
-    public interface INSPasteboardItemDataProvider : ObjCRuntime.INSObject
+    public readonly partial record struct NSPasteboardItem(nint Handle) : AppKit.NSPasteboardItem.ObjCInterface<NSPasteboardItem>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void pasteboardItemProvideDataForType(AppKit.NSPasteboard pasteboard, AppKit.NSPasteboardItem item, AppKit.NSPasteboardType type);
-        
-        void pasteboardFinishedWithDataProvider(AppKit.NSPasteboard pasteboard);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, AppKit.INSPasteboardWriting<TInstanceType>, AppKit.INSPasteboardReading<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSPasteboardItemDataProvider(nint Handle) : ObjCRuntime.IObjCObject, INSPasteboardItemDataProvider<ObjCObject_NSPasteboardItemDataProvider>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSPasteboardItemDataProvider<TInstanceType>
+    {
+        public void pasteboardItemProvideDataForType(AppKit.NSPasteboard pasteboard, AppKit.NSPasteboardItem item, AppKit.NSPasteboardType type) => throw new NotImplementedException();
+        
+        public void pasteboardFinishedWithDataProvider(AppKit.NSPasteboard pasteboard) => throw new NotImplementedException();
+    }
+    
+    public interface INSPasteboardItemDataProvider<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSPasteboardItemDataProvider<TInstanceType>;
 }

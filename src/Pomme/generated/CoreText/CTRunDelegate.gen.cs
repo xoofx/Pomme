@@ -16,12 +16,14 @@ using System.Runtime.CompilerServices;
 
 public static unsafe partial class CoreText
 {
-    public interface ICTAdaptiveImageProviding : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_CTAdaptiveImageProviding(nint Handle) : ObjCRuntime.IObjCObject, ICTAdaptiveImageProviding<ObjCObject_CTAdaptiveImageProviding>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreText.ICTAdaptiveImageProviding<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        CoreGraphics.CGImageRef imageForProposedSizeScaleFactorImageOffsetImageSize(CoreFoundation.CGSize proposedSize, double scaleFactor, CoreFoundation.CGPoint* outImageOffset, CoreFoundation.CGSize* outImageSize);
+        public CoreGraphics.CGImageRef imageForProposedSizeScaleFactorImageOffsetImageSize(CoreFoundation.CGSize proposedSize, double scaleFactor, CoreFoundation.CGPoint* outImageOffset, CoreFoundation.CGSize* outImageSize) => throw new NotImplementedException();
     }
+    
+    public interface ICTAdaptiveImageProviding<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : ICTAdaptiveImageProviding<TInstanceType>;
     
     public readonly partial record struct __CTRunDelegate(nint Handle)
     {

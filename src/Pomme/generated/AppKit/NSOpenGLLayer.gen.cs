@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSOpenGLLayer(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSOpenGLLayer.ObjCInterface<TInstanceType>
     {
         public AppKit.NSOpenGLPixelFormat openGLPixelFormatForDisplayMask(uint mask) => throw new NotImplementedException();
         
@@ -34,5 +34,12 @@ public static unsafe partial class AppKit
         public AppKit.NSOpenGLContext openGLContext() => throw new NotImplementedException();
         
         public void setOpenGLContext(AppKit.NSOpenGLContext openGLContext) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSOpenGLLayer(nint Handle) : AppKit.NSOpenGLLayer.ObjCInterface<NSOpenGLLayer>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : QuartzCore.CAOpenGLLayer.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

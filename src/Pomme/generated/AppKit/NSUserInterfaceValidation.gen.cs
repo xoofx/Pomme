@@ -12,20 +12,24 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSValidatedUserInterfaceItem : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_NSValidatedUserInterfaceItem(nint Handle) : ObjCRuntime.IObjCObject, INSValidatedUserInterfaceItem<ObjCObject_NSValidatedUserInterfaceItem>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSValidatedUserInterfaceItem<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public ObjCRuntime.ObjCSelector* action() => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCSelector* action();
-        
-        long tag();
+        public long tag() => throw new NotImplementedException();
     }
     
-    public interface INSUserInterfaceValidations : ObjCRuntime.IObjCProtocol
+    public interface INSValidatedUserInterfaceItem<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSValidatedUserInterfaceItem<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSUserInterfaceValidations(nint Handle) : ObjCRuntime.IObjCObject, INSUserInterfaceValidations<ObjCObject_NSUserInterfaceValidations>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSUserInterfaceValidations<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool validateUserInterfaceItem(AppKit.INSValidatedUserInterfaceItem.ObjCObject item);
+        public bool validateUserInterfaceItem(AppKit.ObjCObject_NSValidatedUserInterfaceItem item) => throw new NotImplementedException();
     }
+    
+    public interface INSUserInterfaceValidations<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSUserInterfaceValidations<TInstanceType>;
 }

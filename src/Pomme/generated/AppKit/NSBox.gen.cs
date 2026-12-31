@@ -58,7 +58,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSBoxType NSBoxCustom = NSBoxType.NSBoxCustom;
     
-    public readonly partial record struct NSBox(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSBox.ObjCInterface<TInstanceType>
     {
         public void sizeToFit() => throw new NotImplementedException();
         
@@ -116,7 +116,14 @@ public static unsafe partial class AppKit
         public void setFillColor(AppKit.NSColor fillColor) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSBox
+    public readonly partial record struct NSBox(nint Handle) : AppKit.NSBox.ObjCInterface<NSBox>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSBox.ObjCInterface<TInstanceType>
     {
         public void setTitleWithMnemonic(Foundation.NSString stringWithAmpersand) => throw new NotImplementedException();
         

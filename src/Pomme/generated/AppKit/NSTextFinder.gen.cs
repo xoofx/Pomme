@@ -86,29 +86,31 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTextFinderMatchingType NSTextFinderMatchingTypeEndsWith = NSTextFinderMatchingType.NSTextFinderMatchingTypeEndsWith;
     
-    public interface INSTextFinderBarContainer : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSTextFinderBarContainer(nint Handle) : ObjCRuntime.IObjCObject, INSTextFinderBarContainer<ObjCObject_NSTextFinderBarContainer>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextFinderBarContainer<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void findBarViewDidChangeHeight() => throw new NotImplementedException();
         
-        void findBarViewDidChangeHeight();
+        public AppKit.NSView contentView() => throw new NotImplementedException();
         
-        AppKit.NSView contentView();
+        public AppKit.NSView findBarView() => throw new NotImplementedException();
         
-        AppKit.NSView findBarView();
-        
-        void setFindBarView(AppKit.NSView findBarView);
+        public void setFindBarView(AppKit.NSView findBarView) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isFindBarVisible();
+        public bool isFindBarVisible() => throw new NotImplementedException();
         
-        void setFindBarVisible([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool findBarVisible);
+        public void setFindBarVisible([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool findBarVisible) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextFinder(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    public interface INSTextFinderBarContainer<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTextFinderBarContainer<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextFinder.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextFinder init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public AppKit.NSTextFinder initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void performAction(AppKit.NSTextFinderAction op) => throw new NotImplementedException();
         
@@ -121,13 +123,13 @@ public static unsafe partial class AppKit
         
         public void noteClientStringWillChange() => throw new NotImplementedException();
         
-        public AppKit.INSTextFinderClient.ObjCObject client() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextFinderClient client() => throw new NotImplementedException();
         
-        public void setClient(AppKit.INSTextFinderClient.ObjCObject client) => throw new NotImplementedException();
+        public void setClient(AppKit.ObjCObject_NSTextFinderClient client) => throw new NotImplementedException();
         
-        public AppKit.INSTextFinderBarContainer.ObjCObject findBarContainer() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextFinderBarContainer findBarContainer() => throw new NotImplementedException();
         
-        public void setFindBarContainer(AppKit.INSTextFinderBarContainer.ObjCObject findBarContainer) => throw new NotImplementedException();
+        public void setFindBarContainer(AppKit.ObjCObject_NSTextFinderBarContainer findBarContainer) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool findIndicatorNeedsUpdate() => throw new NotImplementedException();
@@ -147,48 +149,57 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<Foundation.NSValue> incrementalMatchRanges() => throw new NotImplementedException();
     }
     
-    public interface INSTextFinderClient : ObjCRuntime.INSObject
+    public readonly partial record struct NSTextFinder(nint Handle) : AppKit.NSTextFinder.ObjCInterface<NSTextFinder>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        Foundation.NSString stringAtIndexEffectiveRangeEndsWithSearchBoundary(ulong characterIndex, Foundation.NSRangePointer outRange, bool* outFlag);
-        
-        ulong stringLength();
-        
-        void scrollRangeToVisible(Foundation.NSRange range);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool shouldReplaceCharactersInRangesWithStrings(Foundation.NSArray<Foundation.NSValue> ranges, Foundation.NSArray<Foundation.NSString> strings);
-        
-        void replaceCharactersInRangeWithString(Foundation.NSRange range, Foundation.NSString @string);
-        
-        void didReplaceCharacters();
-        
-        AppKit.NSView contentViewAtIndexEffectiveCharacterRange(ulong index, Foundation.NSRangePointer outRange);
-        
-        Foundation.NSArray<Foundation.NSValue> rectsForCharacterRange(Foundation.NSRange range);
-        
-        void drawCharactersInRangeForContentView(Foundation.NSRange range, AppKit.NSView view);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isSelectable();
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool allowsMultipleSelection();
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isEditable();
-        
-        Foundation.NSString @string();
-        
-        Foundation.NSRange firstSelectedRange();
-        
-        Foundation.NSArray<Foundation.NSValue> selectedRanges();
-        
-        void setSelectedRanges(Foundation.NSArray<Foundation.NSValue> selectedRanges);
-        
-        Foundation.NSArray<Foundation.NSValue> visibleCharacterRanges();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSTextFinderClient(nint Handle) : ObjCRuntime.IObjCObject, INSTextFinderClient<ObjCObject_NSTextFinderClient>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextFinderClient<TInstanceType>
+    {
+        public Foundation.NSString stringAtIndexEffectiveRangeEndsWithSearchBoundary(ulong characterIndex, Foundation.NSRangePointer outRange, bool* outFlag) => throw new NotImplementedException();
+        
+        public ulong stringLength() => throw new NotImplementedException();
+        
+        public void scrollRangeToVisible(Foundation.NSRange range) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool shouldReplaceCharactersInRangesWithStrings(Foundation.NSArray<Foundation.NSValue> ranges, Foundation.NSArray<Foundation.NSString> strings) => throw new NotImplementedException();
+        
+        public void replaceCharactersInRangeWithString(Foundation.NSRange range, Foundation.NSString @string) => throw new NotImplementedException();
+        
+        public void didReplaceCharacters() => throw new NotImplementedException();
+        
+        public AppKit.NSView contentViewAtIndexEffectiveCharacterRange(ulong index, Foundation.NSRangePointer outRange) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<Foundation.NSValue> rectsForCharacterRange(Foundation.NSRange range) => throw new NotImplementedException();
+        
+        public void drawCharactersInRangeForContentView(Foundation.NSRange range, AppKit.NSView view) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool isSelectable() => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool allowsMultipleSelection() => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool isEditable() => throw new NotImplementedException();
+        
+        public Foundation.NSString @string() => throw new NotImplementedException();
+        
+        public Foundation.NSRange firstSelectedRange() => throw new NotImplementedException();
+        
+        public Foundation.NSArray<Foundation.NSValue> selectedRanges() => throw new NotImplementedException();
+        
+        public void setSelectedRanges(Foundation.NSArray<Foundation.NSValue> selectedRanges) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<Foundation.NSValue> visibleCharacterRanges() => throw new NotImplementedException();
+    }
+    
+    public interface INSTextFinderClient<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTextFinderClient<TInstanceType>;
     
     public readonly partial record struct NSPasteboardTypeTextFinderOptionKey(nint Handle) : ObjCRuntime.IObjCObject
     {

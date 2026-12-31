@@ -12,19 +12,19 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSIndexSet(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSMutableCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSIndexSet.ObjCInterface<TInstanceType>
     {
-        public static Foundation.NSIndexSet indexSet() => throw new NotImplementedException();
+        public static Darwin.instancetype indexSet() => throw new NotImplementedException();
         
-        public static Foundation.NSIndexSet indexSetWithIndex(ulong value) => throw new NotImplementedException();
+        public static Darwin.instancetype indexSetWithIndex(ulong value) => throw new NotImplementedException();
         
-        public static Foundation.NSIndexSet indexSetWithIndexesInRange(Foundation.NSRange range) => throw new NotImplementedException();
+        public static Darwin.instancetype indexSetWithIndexesInRange(Foundation.NSRange range) => throw new NotImplementedException();
         
-        public Foundation.NSIndexSet initWithIndexesInRange(Foundation.NSRange range) => throw new NotImplementedException();
+        public Darwin.instancetype initWithIndexesInRange(Foundation.NSRange range) => throw new NotImplementedException();
         
-        public Foundation.NSIndexSet initWithIndexSet(Foundation.NSIndexSet indexSet) => throw new NotImplementedException();
+        public Darwin.instancetype initWithIndexSet(Foundation.NSIndexSet indexSet) => throw new NotImplementedException();
         
-        public Foundation.NSIndexSet initWithIndex(ulong value) => throw new NotImplementedException();
+        public Darwin.instancetype initWithIndex(ulong value) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isEqualToIndexSet(Foundation.NSIndexSet indexSet) => throw new NotImplementedException();
@@ -84,7 +84,14 @@ public static unsafe partial class Foundation
         public ulong lastIndex() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableIndexSet(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSIndexSet(nint Handle) : Foundation.NSIndexSet.ObjCInterface<NSIndexSet>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSMutableCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMutableIndexSet.ObjCInterface<TInstanceType>
     {
         public void addIndexes(Foundation.NSIndexSet indexSet) => throw new NotImplementedException();
         
@@ -101,5 +108,12 @@ public static unsafe partial class Foundation
         public void removeIndexesInRange(Foundation.NSRange range) => throw new NotImplementedException();
         
         public void shiftIndexesStartingAtIndexBy(ulong index, long delta) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSMutableIndexSet(nint Handle) : Foundation.NSMutableIndexSet.ObjCInterface<NSMutableIndexSet>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSIndexSet.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

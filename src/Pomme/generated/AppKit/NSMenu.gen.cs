@@ -66,19 +66,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSMenuProperties NSMenuPropertyItemAccessibilityDescription = NSMenuProperties.NSMenuPropertyItemAccessibilityDescription;
     
-    public interface INSMenuItemValidation : ObjCRuntime.INSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSMenu.ObjCInterface<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public Darwin.instancetype initWithTitle(Foundation.NSString title) => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool validateMenuItem(AppKit.NSMenuItem menuItem);
-    }
-    
-    public readonly partial record struct NSMenu(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSCoding, AppKit.INSUserInterfaceItemIdentification, AppKit.INSAppearanceCustomization, AppKit.INSAccessibilityElement, AppKit.INSAccessibility
-    {
-        public AppKit.NSMenu initWithTitle(Foundation.NSString title) => throw new NotImplementedException();
-        
-        public AppKit.NSMenu initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public static void popUpContextMenuWithEventForView(AppKit.NSMenu menu, AppKit.NSEvent @event, AppKit.NSView view) => throw new NotImplementedException();
         
@@ -158,9 +150,9 @@ public static unsafe partial class AppKit
         
         public void setAutoenablesItems([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool autoenablesItems) => throw new NotImplementedException();
         
-        public AppKit.INSMenuDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSMenuDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSMenuDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSMenuDelegate @delegate) => throw new NotImplementedException();
         
         public double menuBarHeight() => throw new NotImplementedException();
         
@@ -196,34 +188,53 @@ public static unsafe partial class AppKit
         public void setUserInterfaceLayoutDirection(AppKit.NSUserInterfaceLayoutDirection userInterfaceLayoutDirection) => throw new NotImplementedException();
     }
     
-    public interface INSMenuDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSMenu(nint Handle) : AppKit.NSMenu.ObjCInterface<NSMenu>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void menuNeedsUpdate(AppKit.NSMenu menu);
-        
-        long numberOfItemsInMenu(AppKit.NSMenu menu);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool menuUpdateItemAtIndexShouldCancel(AppKit.NSMenu menu, AppKit.NSMenuItem item, long index, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool shouldCancel);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool menuHasKeyEquivalentForEventTargetAction(AppKit.NSMenu menu, AppKit.NSEvent @event, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector* action);
-        
-        void menuWillOpen(AppKit.NSMenu menu);
-        
-        void menuDidClose(AppKit.NSMenu menu);
-        
-        void menuWillHighlightItem(AppKit.NSMenu menu, AppKit.NSMenuItem item);
-        
-        Foundation.NSRect confinementRectForMenuOnScreen(AppKit.NSMenu menu, AppKit.NSScreen screen);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSCoding<TInstanceType>, AppKit.INSUserInterfaceItemIdentification<TInstanceType>, AppKit.INSAppearanceCustomization<TInstanceType>, AppKit.INSAccessibilityElement<TInstanceType>, AppKit.INSAccessibility<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSMenu
+    public readonly partial record struct ObjCObject_NSMenuDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSMenuDelegate<ObjCObject_NSMenuDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSMenuDelegate<TInstanceType>
     {
-        public static AppKit.NSMenu paletteMenuWithColorsTitlesSelectionHandler(Foundation.NSArray<AppKit.NSColor> colors, Foundation.NSArray<Foundation.NSString> itemTitles, nint onSelectionChange) => throw new NotImplementedException();
+        public void menuNeedsUpdate(AppKit.NSMenu menu) => throw new NotImplementedException();
         
-        public static AppKit.NSMenu paletteMenuWithColorsTitlesTemplateImageSelectionHandler(Foundation.NSArray<AppKit.NSColor> colors, Foundation.NSArray<Foundation.NSString> itemTitles, AppKit.NSImage image, nint onSelectionChange) => throw new NotImplementedException();
+        public long numberOfItemsInMenu(AppKit.NSMenu menu) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool menuUpdateItemAtIndexShouldCancel(AppKit.NSMenu menu, AppKit.NSMenuItem item, long index, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool shouldCancel) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool menuHasKeyEquivalentForEventTargetAction(AppKit.NSMenu menu, AppKit.NSEvent @event, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector* action) => throw new NotImplementedException();
+        
+        public void menuWillOpen(AppKit.NSMenu menu) => throw new NotImplementedException();
+        
+        public void menuDidClose(AppKit.NSMenu menu) => throw new NotImplementedException();
+        
+        public void menuWillHighlightItem(AppKit.NSMenu menu, AppKit.NSMenuItem item) => throw new NotImplementedException();
+        
+        public Foundation.NSRect confinementRectForMenuOnScreen(AppKit.NSMenu menu, AppKit.NSScreen screen) => throw new NotImplementedException();
+    }
+    
+    public interface INSMenuDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSMenuDelegate<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSMenuItemValidation(nint Handle) : ObjCRuntime.IObjCObject, INSMenuItemValidation<ObjCObject_NSMenuItemValidation>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSMenuItemValidation<TInstanceType>
+    {
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool validateMenuItem(AppKit.NSMenuItem menuItem) => throw new NotImplementedException();
+    }
+    
+    public interface INSMenuItemValidation<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSMenuItemValidation<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSMenu.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype paletteMenuWithColorsTitlesSelectionHandler(Foundation.NSArray<AppKit.NSColor> colors, Foundation.NSArray<Foundation.NSString> itemTitles, nint onSelectionChange) => throw new NotImplementedException();
+        
+        public static Darwin.instancetype paletteMenuWithColorsTitlesTemplateImageSelectionHandler(Foundation.NSArray<AppKit.NSColor> colors, Foundation.NSArray<Foundation.NSString> itemTitles, AppKit.NSImage image, nint onSelectionChange) => throw new NotImplementedException();
         
         public AppKit.NSMenuPresentationStyle presentationStyle() => throw new NotImplementedException();
         
@@ -238,23 +249,23 @@ public static unsafe partial class AppKit
         public void setSelectedItems(Foundation.NSArray<AppKit.NSMenuItem> selectedItems) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMenu
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSMenu.ObjCInterface<TInstanceType>
     {
         public void submenuAction(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool validateMenuItem(AppKit.NSMenuItem menuItem) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMenu
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSMenu.ObjCInterface<TInstanceType>
     {
         public AppKit.NSMenuProperties propertiesToUpdate() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMenu
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSMenu.ObjCInterface<TInstanceType>
     {
         public void setMenuRepresentation(ObjCRuntime.ObjCObject menuRep) => throw new NotImplementedException();
         

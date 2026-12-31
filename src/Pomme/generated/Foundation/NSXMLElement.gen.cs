@@ -12,17 +12,17 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSXMLElement(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSXMLElement.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSXMLElement initWithName(Foundation.NSString name) => throw new NotImplementedException();
+        public Darwin.instancetype initWithName(Foundation.NSString name) => throw new NotImplementedException();
         
-        public Foundation.NSXMLElement initWithNameURI(Foundation.NSString name, Foundation.NSString URI) => throw new NotImplementedException();
+        public Darwin.instancetype initWithNameURI(Foundation.NSString name, Foundation.NSString URI) => throw new NotImplementedException();
         
-        public Foundation.NSXMLElement initWithNameStringValue(Foundation.NSString name, Foundation.NSString @string) => throw new NotImplementedException();
+        public Darwin.instancetype initWithNameStringValue(Foundation.NSString name, Foundation.NSString @string) => throw new NotImplementedException();
         
-        public Foundation.NSXMLElement initWithXMLStringError(Foundation.NSString @string, Foundation.NSError* error) => throw new NotImplementedException();
+        public Darwin.instancetype initWithXMLStringError(Foundation.NSString @string, Foundation.NSError* error) => throw new NotImplementedException();
         
-        public Foundation.NSXMLElement initWithKindOptions(Foundation.NSXMLNodeKind kind, Foundation.NSXMLNodeOptions options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithKindOptions(Foundation.NSXMLNodeKind kind, Foundation.NSXMLNodeOptions options) => throw new NotImplementedException();
         
         public Foundation.NSArray<Foundation.NSXMLElement> elementsForName(Foundation.NSString name) => throw new NotImplementedException();
         
@@ -71,7 +71,14 @@ public static unsafe partial class Foundation
         public void setNamespaces(Foundation.NSArray<Foundation.NSXMLNode> namespaces) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSXMLElement
+    public readonly partial record struct NSXMLElement(nint Handle) : Foundation.NSXMLElement.ObjCInterface<NSXMLElement>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSXMLNode.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSXMLElement.ObjCInterface<TInstanceType>
     {
         public void setAttributesAsDictionary(Foundation.NSDictionary attributes) => throw new NotImplementedException();
     }

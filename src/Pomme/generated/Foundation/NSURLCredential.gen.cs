@@ -31,14 +31,21 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSURLCredentialPersistence NSURLCredentialPersistenceSynchronizable = NSURLCredentialPersistence.NSURLCredentialPersistenceSynchronizable;
     
-    public readonly partial record struct NSURLCredential(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLCredential.ObjCInterface<TInstanceType>
     {
         public Foundation.NSURLCredentialPersistence persistence() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLCredential
+    public readonly partial record struct NSURLCredential(nint Handle) : Foundation.NSURLCredential.ObjCInterface<NSURLCredential>
     {
-        public Foundation.NSURLCredential initWithUserPasswordPersistence(Foundation.NSString user, Foundation.NSString password, Foundation.NSURLCredentialPersistence persistence) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLCredential.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithUserPasswordPersistence(Foundation.NSString user, Foundation.NSString password, Foundation.NSURLCredentialPersistence persistence) => throw new NotImplementedException();
         
         public static Foundation.NSURLCredential credentialWithUserPasswordPersistence(Foundation.NSString user, Foundation.NSString password, Foundation.NSURLCredentialPersistence persistence) => throw new NotImplementedException();
         
@@ -50,9 +57,9 @@ public static unsafe partial class Foundation
         public bool hasPassword() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLCredential
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLCredential.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSURLCredential initWithIdentityCertificatesPersistence(Security.SecIdentityRef identity, Foundation.NSArray certArray, Foundation.NSURLCredentialPersistence persistence) => throw new NotImplementedException();
+        public Darwin.instancetype initWithIdentityCertificatesPersistence(Security.SecIdentityRef identity, Foundation.NSArray certArray, Foundation.NSURLCredentialPersistence persistence) => throw new NotImplementedException();
         
         public static Foundation.NSURLCredential credentialWithIdentityCertificatesPersistence(Security.SecIdentityRef identity, Foundation.NSArray certArray, Foundation.NSURLCredentialPersistence persistence) => throw new NotImplementedException();
         
@@ -61,9 +68,9 @@ public static unsafe partial class Foundation
         public Foundation.NSArray certificates() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLCredential
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLCredential.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSURLCredential initWithTrust(Security.SecTrustRef trust) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTrust(Security.SecTrustRef trust) => throw new NotImplementedException();
         
         public static Foundation.NSURLCredential credentialForTrust(Security.SecTrustRef trust) => throw new NotImplementedException();
     }

@@ -55,9 +55,9 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSLinguisticTaggerOptions NSLinguisticTaggerJoinNames = NSLinguisticTaggerOptions.NSLinguisticTaggerJoinNames;
     
-    public readonly partial record struct NSLinguisticTagger(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSLinguisticTagger.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSLinguisticTagger initWithTagSchemesOptions(Foundation.NSArray<Foundation.NSLinguisticTagScheme> tagSchemes, ulong opts) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTagSchemesOptions(Foundation.NSArray<Foundation.NSLinguisticTagScheme> tagSchemes, ulong opts) => throw new NotImplementedException();
         
         public static Foundation.NSArray<Foundation.NSLinguisticTagScheme> availableTagSchemesForUnitLanguage(Foundation.NSLinguisticTaggerUnit unit, Foundation.NSString language) => throw new NotImplementedException();
         
@@ -104,6 +104,13 @@ public static unsafe partial class Foundation
         public Foundation.NSString dominantLanguage() => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSLinguisticTagger(nint Handle) : Foundation.NSLinguisticTagger.ObjCInterface<NSLinguisticTagger>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public readonly partial record struct NSLinguisticTagScheme(nint Handle) : ObjCRuntime.IObjCObject
     {
         public static implicit operator Foundation.NSString (NSLinguisticTagScheme from) => new(from.Handle);
@@ -118,7 +125,7 @@ public static unsafe partial class Foundation
         public static implicit operator NSLinguisticTag (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSString.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray<Foundation.NSLinguisticTag> linguisticTagsInRangeSchemeOptionsOrthographyTokenRanges(Foundation.NSRange range, Foundation.NSLinguisticTagScheme scheme, Foundation.NSLinguisticTaggerOptions options, Foundation.NSOrthography orthography, Foundation.NSArray<Foundation.NSValue>* tokenRanges) => throw new NotImplementedException();
         

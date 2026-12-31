@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSCachedImageRep(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCachedImageRep.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject initWithWindowRect(AppKit.NSWindow win, Foundation.NSRect rect) => throw new NotImplementedException();
         
@@ -21,5 +21,12 @@ public static unsafe partial class AppKit
         public AppKit.NSWindow window() => throw new NotImplementedException();
         
         public Foundation.NSRect rect() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSCachedImageRep(nint Handle) : AppKit.NSCachedImageRep.ObjCInterface<NSCachedImageRep>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSImageRep.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

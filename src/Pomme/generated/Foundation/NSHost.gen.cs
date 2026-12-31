@@ -12,13 +12,13 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSHost(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSHost.ObjCInterface<TInstanceType>
     {
-        public static Foundation.NSHost currentHost() => throw new NotImplementedException();
+        public static Darwin.instancetype currentHost() => throw new NotImplementedException();
         
-        public static Foundation.NSHost hostWithName(Foundation.NSString name) => throw new NotImplementedException();
+        public static Darwin.instancetype hostWithName(Foundation.NSString name) => throw new NotImplementedException();
         
-        public static Foundation.NSHost hostWithAddress(Foundation.NSString address) => throw new NotImplementedException();
+        public static Darwin.instancetype hostWithAddress(Foundation.NSString address) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isEqualToHost(Foundation.NSHost aHost) => throw new NotImplementedException();
@@ -39,5 +39,12 @@ public static unsafe partial class Foundation
         public Foundation.NSArray<Foundation.NSString> addresses() => throw new NotImplementedException();
         
         public Foundation.NSString localizedName() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSHost(nint Handle) : Foundation.NSHost.ObjCInterface<NSHost>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

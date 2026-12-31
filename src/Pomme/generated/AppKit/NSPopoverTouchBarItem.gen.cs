@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSPopoverTouchBarItem(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPopoverTouchBarItem.ObjCInterface<TInstanceType>
     {
         public void showPopover(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
         
@@ -48,5 +48,12 @@ public static unsafe partial class AppKit
         public bool showsCloseButton() => throw new NotImplementedException();
         
         public void setShowsCloseButton([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool showsCloseButton) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPopoverTouchBarItem(nint Handle) : AppKit.NSPopoverTouchBarItem.ObjCInterface<NSPopoverTouchBarItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTouchBarItem.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

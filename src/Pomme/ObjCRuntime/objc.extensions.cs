@@ -9,9 +9,9 @@
 using System;
 namespace Pomme;
 
-using System.Runtime.InteropServices;
-
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using static Pomme.ObjCRuntime;
 
 public static unsafe partial class ObjCRuntime
 {
@@ -39,11 +39,25 @@ public static unsafe partial class ObjCRuntime
         }
     }
 
+    public partial record struct ObjCProtocol(nint Handle) : IObjCObject
+    {
+        public override string ToString()
+        {
+            return $"ObjCProtocol(0x{Handle:X16})";
+        }
+    }
 
     public partial interface IObjCObject
     {
-        public nint Handle { get; }
+        nint Handle { get; }
     }
 
     public partial interface IObjCProtocol;
+
+    public partial interface IObjCInterface : IObjCObject
+    {
+        static abstract ObjCClass ClassStatic { get; }
+    }
+
+    public static unsafe ObjCRuntime.ObjCSelector sel_registerName(ReadOnlySpanUtf8 name) => sel_registerName((byte*)name);
 }

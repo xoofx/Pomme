@@ -64,11 +64,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSCursorFrameResizeDirections NSCursorFrameResizeDirectionsAll = NSCursorFrameResizeDirections.NSCursorFrameResizeDirectionsAll;
     
-    public readonly partial record struct NSCursor(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCursor.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSCursor initWithImageHotSpot(AppKit.NSImage newImage, Foundation.NSPoint point) => throw new NotImplementedException();
+        public Darwin.instancetype initWithImageHotSpot(AppKit.NSImage newImage, Foundation.NSPoint point) => throw new NotImplementedException();
         
-        public AppKit.NSCursor initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public static void hide() => throw new NotImplementedException();
         
@@ -129,7 +129,14 @@ public static unsafe partial class AppKit
         public static AppKit.NSCursor rowResizeCursor() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCursor
+    public readonly partial record struct NSCursor(nint Handle) : AppKit.NSCursor.ObjCInterface<NSCursor>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCursor.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSCursor currentSystemCursor() => throw new NotImplementedException();
         
@@ -146,9 +153,9 @@ public static unsafe partial class AppKit
         public static AppKit.NSCursor resizeUpDownCursor() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCursor
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSCursor.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSCursor initWithImageForegroundColorHintBackgroundColorHintHotSpot(AppKit.NSImage newImage, AppKit.NSColor fg, AppKit.NSColor bg, Foundation.NSPoint hotSpot) => throw new NotImplementedException();
+        public Darwin.instancetype initWithImageForegroundColorHintBackgroundColorHintHotSpot(AppKit.NSImage newImage, AppKit.NSColor fg, AppKit.NSColor bg, Foundation.NSPoint hotSpot) => throw new NotImplementedException();
         
         public void setOnMouseExited([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         

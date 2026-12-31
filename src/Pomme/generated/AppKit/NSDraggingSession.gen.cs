@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSDraggingSession(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSDraggingSession.ObjCInterface<TInstanceType>
     {
         public void enumerateDraggingItemsWithOptionsForViewClassesSearchOptionsUsingBlock(AppKit.NSDraggingItemEnumerationOptions enumOpts, AppKit.NSView view, Foundation.NSArray<ObjCRuntime.ObjCClass> classArray, Foundation.NSDictionary<AppKit.NSPasteboardReadingOptionKey, ObjCRuntime.ObjCObject> searchOptions, nint block) => throw new NotImplementedException();
         
@@ -34,5 +34,12 @@ public static unsafe partial class AppKit
         public long draggingSequenceNumber() => throw new NotImplementedException();
         
         public Foundation.NSPoint draggingLocation() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSDraggingSession(nint Handle) : AppKit.NSDraggingSession.ObjCInterface<NSDraggingSession>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

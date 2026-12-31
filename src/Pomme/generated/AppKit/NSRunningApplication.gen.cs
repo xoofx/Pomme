@@ -39,7 +39,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSApplicationActivationOptions NSApplicationActivateIgnoringOtherApps = NSApplicationActivationOptions.NSApplicationActivateIgnoringOtherApps;
     
-    public readonly partial record struct NSRunningApplication(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSRunningApplication.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool hide() => throw new NotImplementedException();
@@ -61,7 +61,7 @@ public static unsafe partial class AppKit
         
         public static Foundation.NSArray<AppKit.NSRunningApplication> runningApplicationsWithBundleIdentifier(Foundation.NSString bundleIdentifier) => throw new NotImplementedException();
         
-        public static AppKit.NSRunningApplication runningApplicationWithProcessIdentifier(Darwin.pid_t pid) => throw new NotImplementedException();
+        public static Darwin.instancetype runningApplicationWithProcessIdentifier(Darwin.pid_t pid) => throw new NotImplementedException();
         
         public static void terminateAutomaticallyTerminableApplications() => throw new NotImplementedException();
         
@@ -101,7 +101,14 @@ public static unsafe partial class AppKit
         public static AppKit.NSRunningApplication currentApplication() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSWorkspace
+    public readonly partial record struct NSRunningApplication(nint Handle) : AppKit.NSRunningApplication.ObjCInterface<NSRunningApplication>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWorkspace.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray<AppKit.NSRunningApplication> runningApplications() => throw new NotImplementedException();
     }

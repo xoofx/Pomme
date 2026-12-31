@@ -12,26 +12,44 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public interface INSDecimalNumberBehaviors : ObjCRuntime.IObjCProtocol
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDecimalNumberHandler.ObjCInterface<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public Darwin.instancetype initWithRoundingModeScaleRaiseOnExactnessRaiseOnOverflowRaiseOnUnderflowRaiseOnDivideByZero(Foundation.NSRoundingMode roundingMode, short scale, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool exact, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool overflow, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool underflow, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool divideByZero) => throw new NotImplementedException();
         
-        Foundation.NSRoundingMode roundingMode();
+        public static Darwin.instancetype decimalNumberHandlerWithRoundingModeScaleRaiseOnExactnessRaiseOnOverflowRaiseOnUnderflowRaiseOnDivideByZero(Foundation.NSRoundingMode roundingMode, short scale, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool exact, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool overflow, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool underflow, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool divideByZero) => throw new NotImplementedException();
         
-        short scale();
-        
-        Foundation.NSDecimalNumber exceptionDuringOperationErrorLeftOperandRightOperand(ObjCRuntime.ObjCSelector operation, Foundation.NSCalculationError error, Foundation.NSDecimalNumber leftOperand, Foundation.NSDecimalNumber rightOperand);
+        public static Foundation.NSDecimalNumberHandler defaultDecimalNumberHandler() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDecimalNumber(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSDecimalNumberHandler(nint Handle) : Foundation.NSDecimalNumberHandler.ObjCInterface<NSDecimalNumberHandler>
     {
-        public Foundation.NSDecimalNumber initWithMantissaExponentIsNegative(ulong mantissa, short exponent, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Foundation.NSDecimalNumber initWithDecimal(Foundation.NSDecimal dcm) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSDecimalNumberBehaviors<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    public readonly partial record struct ObjCObject_NSDecimalNumberBehaviors(nint Handle) : ObjCRuntime.IObjCObject, INSDecimalNumberBehaviors<ObjCObject_NSDecimalNumberBehaviors>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSDecimalNumberBehaviors<TInstanceType>
+    {
+        public Foundation.NSRoundingMode roundingMode() => throw new NotImplementedException();
         
-        public Foundation.NSDecimalNumber initWithString(Foundation.NSString numberValue) => throw new NotImplementedException();
+        public short scale() => throw new NotImplementedException();
         
-        public Foundation.NSDecimalNumber initWithStringLocale(Foundation.NSString numberValue, ObjCRuntime.ObjCObject locale) => throw new NotImplementedException();
+        public Foundation.NSDecimalNumber exceptionDuringOperationErrorLeftOperandRightOperand(ObjCRuntime.ObjCSelector operation, Foundation.NSCalculationError error, Foundation.NSDecimalNumber leftOperand, Foundation.NSDecimalNumber rightOperand) => throw new NotImplementedException();
+    }
+    
+    public interface INSDecimalNumberBehaviors<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSDecimalNumberBehaviors<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDecimalNumber.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithMantissaExponentIsNegative(ulong mantissa, short exponent, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithDecimal(Foundation.NSDecimal dcm) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithString(Foundation.NSString numberValue) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithStringLocale(Foundation.NSString numberValue, ObjCRuntime.ObjCObject locale) => throw new NotImplementedException();
         
         public Foundation.NSString descriptionWithLocale(ObjCRuntime.ObjCObject locale) => throw new NotImplementedException();
         
@@ -45,29 +63,29 @@ public static unsafe partial class Foundation
         
         public Foundation.NSDecimalNumber decimalNumberByAdding(Foundation.NSDecimalNumber decimalNumber) => throw new NotImplementedException();
         
-        public Foundation.NSDecimalNumber decimalNumberByAddingWithBehavior(Foundation.NSDecimalNumber decimalNumber, Foundation.INSDecimalNumberBehaviors.ObjCObject behavior) => throw new NotImplementedException();
+        public Foundation.NSDecimalNumber decimalNumberByAddingWithBehavior(Foundation.NSDecimalNumber decimalNumber, Foundation.ObjCObject_NSDecimalNumberBehaviors behavior) => throw new NotImplementedException();
         
         public Foundation.NSDecimalNumber decimalNumberBySubtracting(Foundation.NSDecimalNumber decimalNumber) => throw new NotImplementedException();
         
-        public Foundation.NSDecimalNumber decimalNumberBySubtractingWithBehavior(Foundation.NSDecimalNumber decimalNumber, Foundation.INSDecimalNumberBehaviors.ObjCObject behavior) => throw new NotImplementedException();
+        public Foundation.NSDecimalNumber decimalNumberBySubtractingWithBehavior(Foundation.NSDecimalNumber decimalNumber, Foundation.ObjCObject_NSDecimalNumberBehaviors behavior) => throw new NotImplementedException();
         
         public Foundation.NSDecimalNumber decimalNumberByMultiplyingBy(Foundation.NSDecimalNumber decimalNumber) => throw new NotImplementedException();
         
-        public Foundation.NSDecimalNumber decimalNumberByMultiplyingByWithBehavior(Foundation.NSDecimalNumber decimalNumber, Foundation.INSDecimalNumberBehaviors.ObjCObject behavior) => throw new NotImplementedException();
+        public Foundation.NSDecimalNumber decimalNumberByMultiplyingByWithBehavior(Foundation.NSDecimalNumber decimalNumber, Foundation.ObjCObject_NSDecimalNumberBehaviors behavior) => throw new NotImplementedException();
         
         public Foundation.NSDecimalNumber decimalNumberByDividingBy(Foundation.NSDecimalNumber decimalNumber) => throw new NotImplementedException();
         
-        public Foundation.NSDecimalNumber decimalNumberByDividingByWithBehavior(Foundation.NSDecimalNumber decimalNumber, Foundation.INSDecimalNumberBehaviors.ObjCObject behavior) => throw new NotImplementedException();
+        public Foundation.NSDecimalNumber decimalNumberByDividingByWithBehavior(Foundation.NSDecimalNumber decimalNumber, Foundation.ObjCObject_NSDecimalNumberBehaviors behavior) => throw new NotImplementedException();
         
         public Foundation.NSDecimalNumber decimalNumberByRaisingToPower(ulong power) => throw new NotImplementedException();
         
-        public Foundation.NSDecimalNumber decimalNumberByRaisingToPowerWithBehavior(ulong power, Foundation.INSDecimalNumberBehaviors.ObjCObject behavior) => throw new NotImplementedException();
+        public Foundation.NSDecimalNumber decimalNumberByRaisingToPowerWithBehavior(ulong power, Foundation.ObjCObject_NSDecimalNumberBehaviors behavior) => throw new NotImplementedException();
         
         public Foundation.NSDecimalNumber decimalNumberByMultiplyingByPowerOf10(short power) => throw new NotImplementedException();
         
-        public Foundation.NSDecimalNumber decimalNumberByMultiplyingByPowerOf10WithBehavior(short power, Foundation.INSDecimalNumberBehaviors.ObjCObject behavior) => throw new NotImplementedException();
+        public Foundation.NSDecimalNumber decimalNumberByMultiplyingByPowerOf10WithBehavior(short power, Foundation.ObjCObject_NSDecimalNumberBehaviors behavior) => throw new NotImplementedException();
         
-        public Foundation.NSDecimalNumber decimalNumberByRoundingAccordingToBehavior(Foundation.INSDecimalNumberBehaviors.ObjCObject behavior) => throw new NotImplementedException();
+        public Foundation.NSDecimalNumber decimalNumberByRoundingAccordingToBehavior(Foundation.ObjCObject_NSDecimalNumberBehaviors behavior) => throw new NotImplementedException();
         
         public Foundation.NSComparisonResult compare(Foundation.NSNumber decimalNumber) => throw new NotImplementedException();
         
@@ -83,30 +101,28 @@ public static unsafe partial class Foundation
         
         public static Foundation.NSDecimalNumber notANumber() => throw new NotImplementedException();
         
-        public static Foundation.INSDecimalNumberBehaviors.ObjCObject defaultBehavior() => throw new NotImplementedException();
+        public static Foundation.ObjCObject_NSDecimalNumberBehaviors defaultBehavior() => throw new NotImplementedException();
         
-        public static void setDefaultBehavior(Foundation.INSDecimalNumberBehaviors.ObjCObject defaultBehavior) => throw new NotImplementedException();
+        public static void setDefaultBehavior(Foundation.ObjCObject_NSDecimalNumberBehaviors defaultBehavior) => throw new NotImplementedException();
         
         public byte* objCType() => throw new NotImplementedException();
         
         public double doubleValue() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDecimalNumberHandler(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSDecimalNumberBehaviors, Foundation.INSCoding
+    public readonly partial record struct NSDecimalNumber(nint Handle) : Foundation.NSDecimalNumber.ObjCInterface<NSDecimalNumber>
     {
-        public Foundation.NSDecimalNumberHandler initWithRoundingModeScaleRaiseOnExactnessRaiseOnOverflowRaiseOnUnderflowRaiseOnDivideByZero(Foundation.NSRoundingMode roundingMode, short scale, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool exact, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool overflow, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool underflow, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool divideByZero) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public static Foundation.NSDecimalNumberHandler decimalNumberHandlerWithRoundingModeScaleRaiseOnExactnessRaiseOnOverflowRaiseOnUnderflowRaiseOnDivideByZero(Foundation.NSRoundingMode roundingMode, short scale, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool exact, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool overflow, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool underflow, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool divideByZero) => throw new NotImplementedException();
-        
-        public static Foundation.NSDecimalNumberHandler defaultDecimalNumberHandler() => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSNumber.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSNumber
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSNumber.ObjCInterface<TInstanceType>
     {
         public Foundation.NSDecimal decimalValue() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSScanner
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSScanner.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool scanDecimal(Foundation.NSDecimal* dcm) => throw new NotImplementedException();

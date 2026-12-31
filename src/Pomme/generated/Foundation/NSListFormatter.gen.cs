@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSListFormatter(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSListFormatter.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSString localizedStringByJoiningStrings(Foundation.NSArray<Foundation.NSString> strings) => throw new NotImplementedException();
         
@@ -27,5 +27,12 @@ public static unsafe partial class Foundation
         public Foundation.NSFormatter itemFormatter() => throw new NotImplementedException();
         
         public void setItemFormatter(Foundation.NSFormatter itemFormatter) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSListFormatter(nint Handle) : Foundation.NSListFormatter.ObjCInterface<NSListFormatter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSFormatter.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

@@ -12,11 +12,18 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSStatusBarButton(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSStatusBarButton.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool appearsDisabled() => throw new NotImplementedException();
         
         public void setAppearsDisabled([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool appearsDisabled) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSStatusBarButton(nint Handle) : AppKit.NSStatusBarButton.ObjCInterface<NSStatusBarButton>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSButton.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

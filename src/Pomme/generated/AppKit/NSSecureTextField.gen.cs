@@ -12,13 +12,29 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSSecureTextField(nint Handle) : ObjCRuntime.IObjCObject;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSecureTextField.ObjCInterface<TInstanceType>
+    {
+    }
     
-    public readonly partial record struct NSSecureTextFieldCell(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSSecureTextField(nint Handle) : AppKit.NSSecureTextField.ObjCInterface<NSSecureTextField>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTextField.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSecureTextFieldCell.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool echosBullets() => throw new NotImplementedException();
         
         public void setEchosBullets([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool echosBullets) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSecureTextFieldCell(nint Handle) : AppKit.NSSecureTextFieldCell.ObjCInterface<NSSecureTextFieldCell>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTextFieldCell.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

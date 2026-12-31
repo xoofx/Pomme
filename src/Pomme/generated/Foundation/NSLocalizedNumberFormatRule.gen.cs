@@ -12,12 +12,19 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSLocalizedNumberFormatRule(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSLocalizedNumberFormatRule.ObjCInterface<TInstanceType>
     {
         public static ObjCRuntime.ObjCObject @new() => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject init() => throw new NotImplementedException();
         
         public static Foundation.NSLocalizedNumberFormatRule automatic() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSLocalizedNumberFormatRule(nint Handle) : Foundation.NSLocalizedNumberFormatRule.ObjCInterface<NSLocalizedNumberFormatRule>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

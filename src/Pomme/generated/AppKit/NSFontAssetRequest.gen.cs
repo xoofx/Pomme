@@ -20,16 +20,23 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSFontAssetRequestOptions NSFontAssetRequestOptionUsesStandardUI = NSFontAssetRequestOptions.NSFontAssetRequestOptionUsesStandardUI;
     
-    public readonly partial record struct NSFontAssetRequest(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSProgressReporting
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSFontAssetRequest.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSFontAssetRequest init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public AppKit.NSFontAssetRequest initWithFontDescriptorsOptions(Foundation.NSArray<AppKit.NSFontDescriptor> fontDescriptors, AppKit.NSFontAssetRequestOptions options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFontDescriptorsOptions(Foundation.NSArray<AppKit.NSFontDescriptor> fontDescriptors, AppKit.NSFontAssetRequestOptions options) => throw new NotImplementedException();
         
         public void downloadFontAssetsWithCompletionHandler(nint completionHandler) => throw new NotImplementedException();
         
         public Foundation.NSArray<AppKit.NSFontDescriptor> downloadedFontDescriptors() => throw new NotImplementedException();
         
         public Foundation.NSProgress progress() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSFontAssetRequest(nint Handle) : AppKit.NSFontAssetRequest.ObjCInterface<NSFontAssetRequest>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSProgressReporting<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

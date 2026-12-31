@@ -12,26 +12,28 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSUserInterfaceCompression : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_NSUserInterfaceCompression(nint Handle) : ObjCRuntime.IObjCObject, INSUserInterfaceCompression<ObjCObject_NSUserInterfaceCompression>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSUserInterfaceCompression<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void compressWithPrioritizedCompressionOptions(Foundation.NSArray<AppKit.NSUserInterfaceCompressionOptions> prioritizedOptions) => throw new NotImplementedException();
         
-        void compressWithPrioritizedCompressionOptions(Foundation.NSArray<AppKit.NSUserInterfaceCompressionOptions> prioritizedOptions);
+        public Foundation.NSSize minimumSizeWithPrioritizedCompressionOptions(Foundation.NSArray<AppKit.NSUserInterfaceCompressionOptions> prioritizedOptions) => throw new NotImplementedException();
         
-        Foundation.NSSize minimumSizeWithPrioritizedCompressionOptions(Foundation.NSArray<AppKit.NSUserInterfaceCompressionOptions> prioritizedOptions);
-        
-        AppKit.NSUserInterfaceCompressionOptions activeCompressionOptions();
+        public AppKit.NSUserInterfaceCompressionOptions activeCompressionOptions() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUserInterfaceCompressionOptions(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSCoding
+    public interface INSUserInterfaceCompression<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSUserInterfaceCompression<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSUserInterfaceCompressionOptions.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSUserInterfaceCompressionOptions init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public AppKit.NSUserInterfaceCompressionOptions initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public AppKit.NSUserInterfaceCompressionOptions initWithIdentifier(Foundation.NSString identifier) => throw new NotImplementedException();
+        public Darwin.instancetype initWithIdentifier(Foundation.NSString identifier) => throw new NotImplementedException();
         
-        public AppKit.NSUserInterfaceCompressionOptions initWithCompressionOptions(Foundation.NSSet<AppKit.NSUserInterfaceCompressionOptions> options) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCompressionOptions(Foundation.NSSet<AppKit.NSUserInterfaceCompressionOptions> options) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool containsOptions(AppKit.NSUserInterfaceCompressionOptions options) => throw new NotImplementedException();
@@ -55,5 +57,12 @@ public static unsafe partial class AppKit
         public static AppKit.NSUserInterfaceCompressionOptions breakEqualWidthsOption() => throw new NotImplementedException();
         
         public static AppKit.NSUserInterfaceCompressionOptions standardOptions() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSUserInterfaceCompressionOptions(nint Handle) : AppKit.NSUserInterfaceCompressionOptions.ObjCInterface<NSUserInterfaceCompressionOptions>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

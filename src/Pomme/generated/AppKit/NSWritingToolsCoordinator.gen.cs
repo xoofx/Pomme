@@ -91,9 +91,9 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSWritingToolsCoordinatorTextAnimation NSWritingToolsCoordinatorTextAnimationTranslate = NSWritingToolsCoordinatorTextAnimation.NSWritingToolsCoordinatorTextAnimationTranslate;
     
-    public readonly partial record struct NSWritingToolsCoordinator(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWritingToolsCoordinator.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSWritingToolsCoordinator initWithDelegate(AppKit.INSWritingToolsCoordinatorDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDelegate(AppKit.ObjCObject_NSWritingToolsCoordinatorDelegate @delegate) => throw new NotImplementedException();
         
         public void stopWritingTools() => throw new NotImplementedException();
         
@@ -104,7 +104,7 @@ public static unsafe partial class AppKit
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static bool isWritingToolsAvailable() => throw new NotImplementedException();
         
-        public AppKit.INSWritingToolsCoordinatorDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSWritingToolsCoordinatorDelegate @delegate() => throw new NotImplementedException();
         
         public AppKit.NSView view() => throw new NotImplementedException();
         
@@ -131,49 +131,65 @@ public static unsafe partial class AppKit
         public AppKit.NSWritingToolsResultOptions resultOptions() => throw new NotImplementedException();
     }
     
-    public interface INSWritingToolsCoordinatorDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSWritingToolsCoordinator(nint Handle) : AppKit.NSWritingToolsCoordinator.ObjCInterface<NSWritingToolsCoordinator>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void writingToolsCoordinatorRequestsContextsForScopeCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, AppKit.NSWritingToolsCoordinatorContextScope scope, nint completion);
-        
-        void writingToolsCoordinatorReplaceRangeInContextProposedTextReasonAnimationParametersCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, Foundation.NSRange range, AppKit.NSWritingToolsCoordinatorContext context, Foundation.NSAttributedString replacementText, AppKit.NSWritingToolsCoordinatorTextReplacementReason reason, AppKit.NSWritingToolsCoordinatorAnimationParameters animationParameters, nint completion);
-        
-        void writingToolsCoordinatorSelectRangesInContextCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, Foundation.NSArray<Foundation.NSValue> ranges, AppKit.NSWritingToolsCoordinatorContext context, nint completion);
-        
-        void writingToolsCoordinatorRequestsBoundingBezierPathsForRangeInContextCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, Foundation.NSRange range, AppKit.NSWritingToolsCoordinatorContext context, nint completion);
-        
-        void writingToolsCoordinatorRequestsUnderlinePathsForRangeInContextCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, Foundation.NSRange range, AppKit.NSWritingToolsCoordinatorContext context, nint completion);
-        
-        void writingToolsCoordinatorPrepareForTextAnimationForRangeInContextCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, AppKit.NSWritingToolsCoordinatorTextAnimation textAnimation, Foundation.NSRange range, AppKit.NSWritingToolsCoordinatorContext context, nint completion);
-        
-        void writingToolsCoordinatorRequestsPreviewForTextAnimationOfRangeInContextCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, AppKit.NSWritingToolsCoordinatorTextAnimation textAnimation, Foundation.NSRange range, AppKit.NSWritingToolsCoordinatorContext context, nint completion);
-        
-        void writingToolsCoordinatorRequestsPreviewForRectInContextCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, Foundation.NSRect rect, AppKit.NSWritingToolsCoordinatorContext context, nint completion);
-        
-        void writingToolsCoordinatorFinishTextAnimationForRangeInContextCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, AppKit.NSWritingToolsCoordinatorTextAnimation textAnimation, Foundation.NSRange range, AppKit.NSWritingToolsCoordinatorContext context, nint completion);
-        
-        void writingToolsCoordinatorRequestsSingleContainerSubrangesOfRangeInContextCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, Foundation.NSRange range, AppKit.NSWritingToolsCoordinatorContext context, nint completion);
-        
-        void writingToolsCoordinatorRequestsDecorationContainerViewForRangeInContextCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, Foundation.NSRange range, AppKit.NSWritingToolsCoordinatorContext context, nint completion);
-        
-        void writingToolsCoordinatorWillChangeToStateCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, AppKit.NSWritingToolsCoordinatorState newState, nint completion);
-        
-        void writingToolsCoordinatorRequestsRangeInContextWithIdentifierForPointCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, Foundation.NSPoint point, nint completion);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSTextPreview(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct ObjCObject_NSWritingToolsCoordinatorDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSWritingToolsCoordinatorDelegate<ObjCObject_NSWritingToolsCoordinatorDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSWritingToolsCoordinatorDelegate<TInstanceType>
     {
-        public AppKit.NSTextPreview initWithSnapshotImagePresentationFrameCandidateRects(CoreGraphics.CGImageRef snapshotImage, Foundation.NSRect presentationFrame, Foundation.NSArray<Foundation.NSValue> candidateRects) => throw new NotImplementedException();
+        public void writingToolsCoordinatorRequestsContextsForScopeCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, AppKit.NSWritingToolsCoordinatorContextScope scope, nint completion) => throw new NotImplementedException();
         
-        public AppKit.NSTextPreview initWithSnapshotImagePresentationFrame(CoreGraphics.CGImageRef snapshotImage, Foundation.NSRect presentationFrame) => throw new NotImplementedException();
+        public void writingToolsCoordinatorReplaceRangeInContextProposedTextReasonAnimationParametersCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, Foundation.NSRange range, AppKit.NSWritingToolsCoordinatorContext context, Foundation.NSAttributedString replacementText, AppKit.NSWritingToolsCoordinatorTextReplacementReason reason, AppKit.NSWritingToolsCoordinatorAnimationParameters animationParameters, nint completion) => throw new NotImplementedException();
         
-        public AppKit.NSTextPreview init() => throw new NotImplementedException();
+        public void writingToolsCoordinatorSelectRangesInContextCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, Foundation.NSArray<Foundation.NSValue> ranges, AppKit.NSWritingToolsCoordinatorContext context, nint completion) => throw new NotImplementedException();
+        
+        public void writingToolsCoordinatorRequestsBoundingBezierPathsForRangeInContextCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, Foundation.NSRange range, AppKit.NSWritingToolsCoordinatorContext context, nint completion) => throw new NotImplementedException();
+        
+        public void writingToolsCoordinatorRequestsUnderlinePathsForRangeInContextCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, Foundation.NSRange range, AppKit.NSWritingToolsCoordinatorContext context, nint completion) => throw new NotImplementedException();
+        
+        public void writingToolsCoordinatorPrepareForTextAnimationForRangeInContextCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, AppKit.NSWritingToolsCoordinatorTextAnimation textAnimation, Foundation.NSRange range, AppKit.NSWritingToolsCoordinatorContext context, nint completion) => throw new NotImplementedException();
+        
+        public void writingToolsCoordinatorRequestsPreviewForTextAnimationOfRangeInContextCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, AppKit.NSWritingToolsCoordinatorTextAnimation textAnimation, Foundation.NSRange range, AppKit.NSWritingToolsCoordinatorContext context, nint completion) => throw new NotImplementedException();
+        
+        public void writingToolsCoordinatorRequestsPreviewForRectInContextCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, Foundation.NSRect rect, AppKit.NSWritingToolsCoordinatorContext context, nint completion) => throw new NotImplementedException();
+        
+        public void writingToolsCoordinatorFinishTextAnimationForRangeInContextCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, AppKit.NSWritingToolsCoordinatorTextAnimation textAnimation, Foundation.NSRange range, AppKit.NSWritingToolsCoordinatorContext context, nint completion) => throw new NotImplementedException();
+        
+        public void writingToolsCoordinatorRequestsSingleContainerSubrangesOfRangeInContextCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, Foundation.NSRange range, AppKit.NSWritingToolsCoordinatorContext context, nint completion) => throw new NotImplementedException();
+        
+        public void writingToolsCoordinatorRequestsDecorationContainerViewForRangeInContextCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, Foundation.NSRange range, AppKit.NSWritingToolsCoordinatorContext context, nint completion) => throw new NotImplementedException();
+        
+        public void writingToolsCoordinatorWillChangeToStateCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, AppKit.NSWritingToolsCoordinatorState newState, nint completion) => throw new NotImplementedException();
+        
+        public void writingToolsCoordinatorRequestsRangeInContextWithIdentifierForPointCompletion(AppKit.NSWritingToolsCoordinator writingToolsCoordinator, Foundation.NSPoint point, nint completion) => throw new NotImplementedException();
+    }
+    
+    public interface INSWritingToolsCoordinatorDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSWritingToolsCoordinatorDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextPreview.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithSnapshotImagePresentationFrameCandidateRects(CoreGraphics.CGImageRef snapshotImage, Foundation.NSRect presentationFrame, Foundation.NSArray<Foundation.NSValue> candidateRects) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithSnapshotImagePresentationFrame(CoreGraphics.CGImageRef snapshotImage, Foundation.NSRect presentationFrame) => throw new NotImplementedException();
+        
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public CoreGraphics.CGImageRef previewImage() => throw new NotImplementedException();
         
         public Foundation.NSRect presentationFrame() => throw new NotImplementedException();
         
         public Foundation.NSArray<Foundation.NSValue> candidateRects() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTextPreview(nint Handle) : AppKit.NSTextPreview.ObjCInterface<NSTextPreview>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

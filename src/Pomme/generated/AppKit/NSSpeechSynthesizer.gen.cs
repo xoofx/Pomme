@@ -27,9 +27,9 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSSpeechBoundary NSSpeechSentenceBoundary = NSSpeechBoundary.NSSpeechSentenceBoundary;
     
-    public readonly partial record struct NSSpeechSynthesizer(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSpeechSynthesizer.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSSpeechSynthesizer initWithVoice(AppKit.NSSpeechSynthesizerVoiceName voice) => throw new NotImplementedException();
+        public Darwin.instancetype initWithVoice(AppKit.NSSpeechSynthesizerVoiceName voice) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool startSpeakingString(Foundation.NSString @string) => throw new NotImplementedException();
@@ -64,9 +64,9 @@ public static unsafe partial class AppKit
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isSpeaking() => throw new NotImplementedException();
         
-        public AppKit.INSSpeechSynthesizerDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSSpeechSynthesizerDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSSpeechSynthesizerDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSSpeechSynthesizerDelegate @delegate) => throw new NotImplementedException();
         
         public float rate() => throw new NotImplementedException();
         
@@ -87,6 +87,13 @@ public static unsafe partial class AppKit
         public static AppKit.NSSpeechSynthesizerVoiceName defaultVoice() => throw new NotImplementedException();
         
         public static Foundation.NSArray<AppKit.NSSpeechSynthesizerVoiceName> availableVoices() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSpeechSynthesizer(nint Handle) : AppKit.NSSpeechSynthesizer.ObjCInterface<NSSpeechSynthesizer>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSSpeechSynthesizerVoiceName(nint Handle) : ObjCRuntime.IObjCObject
@@ -117,20 +124,22 @@ public static unsafe partial class AppKit
         public static implicit operator NSVoiceAttributeKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public interface INSSpeechSynthesizerDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSSpeechSynthesizerDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSSpeechSynthesizerDelegate<ObjCObject_NSSpeechSynthesizerDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSSpeechSynthesizerDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void speechSynthesizerDidFinishSpeaking(AppKit.NSSpeechSynthesizer sender, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool finishedSpeaking) => throw new NotImplementedException();
         
-        void speechSynthesizerDidFinishSpeaking(AppKit.NSSpeechSynthesizer sender, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool finishedSpeaking);
+        public void speechSynthesizerWillSpeakWordOfString(AppKit.NSSpeechSynthesizer sender, Foundation.NSRange characterRange, Foundation.NSString @string) => throw new NotImplementedException();
         
-        void speechSynthesizerWillSpeakWordOfString(AppKit.NSSpeechSynthesizer sender, Foundation.NSRange characterRange, Foundation.NSString @string);
+        public void speechSynthesizerWillSpeakPhoneme(AppKit.NSSpeechSynthesizer sender, short phonemeOpcode) => throw new NotImplementedException();
         
-        void speechSynthesizerWillSpeakPhoneme(AppKit.NSSpeechSynthesizer sender, short phonemeOpcode);
+        public void speechSynthesizerDidEncounterErrorAtIndexOfStringMessage(AppKit.NSSpeechSynthesizer sender, ulong characterIndex, Foundation.NSString @string, Foundation.NSString message) => throw new NotImplementedException();
         
-        void speechSynthesizerDidEncounterErrorAtIndexOfStringMessage(AppKit.NSSpeechSynthesizer sender, ulong characterIndex, Foundation.NSString @string, Foundation.NSString message);
-        
-        void speechSynthesizerDidEncounterSyncMessage(AppKit.NSSpeechSynthesizer sender, Foundation.NSString message);
+        public void speechSynthesizerDidEncounterSyncMessage(AppKit.NSSpeechSynthesizer sender, Foundation.NSString message) => throw new NotImplementedException();
     }
+    
+    public interface INSSpeechSynthesizerDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSSpeechSynthesizerDelegate<TInstanceType>;
     
     public readonly partial record struct NSVoiceGenderName(nint Handle) : ObjCRuntime.IObjCObject
     {

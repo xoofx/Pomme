@@ -12,26 +12,19 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSCandidateListTouchBarItem(nint Handle) : ObjCRuntime.IObjCObject
+    extension<CandidateType>(AppKit.NSCandidateListTouchBarItem<CandidateType> @this) where CandidateType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public AppKit.NSCandidateListTouchBarItem<CandidateType> As<CandidateType>() where CandidateType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSCandidateListTouchBarItem<CandidateType>(nint Handle) : ObjCRuntime.IObjCObject where CandidateType : unmanaged
-    {
-        public static implicit operator AppKit.NSCandidateListTouchBarItem (AppKit.NSCandidateListTouchBarItem<CandidateType> from) => new (from.Handle);
-        
         public void updateWithInsertionPointVisibility([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isVisible) => throw new NotImplementedException();
         
         public void setCandidatesForSelectedRangeInString(Foundation.NSArray<CandidateType> candidates, Foundation.NSRange selectedRange, Foundation.NSString originalString) => throw new NotImplementedException();
         
-        public AppKit.INSTextInputClient.ObjCObject client() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextInputClient client() => throw new NotImplementedException();
         
-        public void setClient(AppKit.INSTextInputClient.ObjCObject client) => throw new NotImplementedException();
+        public void setClient(AppKit.ObjCObject_NSTextInputClient client) => throw new NotImplementedException();
         
-        public AppKit.INSCandidateListTouchBarItemDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSCandidateListTouchBarItemDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSCandidateListTouchBarItemDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSCandidateListTouchBarItemDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isCollapsed() => throw new NotImplementedException();
@@ -62,20 +55,29 @@ public static unsafe partial class AppKit
         public void setCustomizationLabel(Foundation.NSString customizationLabel) => throw new NotImplementedException();
     }
     
-    public interface INSCandidateListTouchBarItemDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSCandidateListTouchBarItem<CandidateType>(nint Handle) : AppKit.NSCandidateListTouchBarItem.ObjCInterface<NSCandidateListTouchBarItem> where CandidateType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void candidateListTouchBarItemBeginSelectingCandidateAtIndex(AppKit.NSCandidateListTouchBarItem anItem, long index);
-        
-        void candidateListTouchBarItemChangeSelectionFromCandidateAtIndexToIndex(AppKit.NSCandidateListTouchBarItem anItem, long previousIndex, long index);
-        
-        void candidateListTouchBarItemEndSelectingCandidateAtIndex(AppKit.NSCandidateListTouchBarItem anItem, long index);
-        
-        void candidateListTouchBarItemChangedCandidateListVisibility(AppKit.NSCandidateListTouchBarItem anItem, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isVisible);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTouchBarItem.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSView
+    public readonly partial record struct ObjCObject_NSCandidateListTouchBarItemDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSCandidateListTouchBarItemDelegate<ObjCObject_NSCandidateListTouchBarItemDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSCandidateListTouchBarItemDelegate<TInstanceType>
+    {
+        public void candidateListTouchBarItemBeginSelectingCandidateAtIndex(AppKit.NSCandidateListTouchBarItem anItem, long index) => throw new NotImplementedException();
+        
+        public void candidateListTouchBarItemChangeSelectionFromCandidateAtIndexToIndex(AppKit.NSCandidateListTouchBarItem anItem, long previousIndex, long index) => throw new NotImplementedException();
+        
+        public void candidateListTouchBarItemEndSelectingCandidateAtIndex(AppKit.NSCandidateListTouchBarItem anItem, long index) => throw new NotImplementedException();
+        
+        public void candidateListTouchBarItemChangedCandidateListVisibility(AppKit.NSCandidateListTouchBarItem anItem, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isVisible) => throw new NotImplementedException();
+    }
+    
+    public interface INSCandidateListTouchBarItemDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSCandidateListTouchBarItemDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public AppKit.NSCandidateListTouchBarItem candidateListTouchBarItem() => throw new NotImplementedException();
     }

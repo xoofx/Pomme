@@ -12,24 +12,31 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSTermOfAddress(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSTermOfAddress.ObjCInterface<TInstanceType>
     {
-        public static Foundation.NSTermOfAddress neutral() => throw new NotImplementedException();
+        public static Darwin.instancetype neutral() => throw new NotImplementedException();
         
-        public static Foundation.NSTermOfAddress feminine() => throw new NotImplementedException();
+        public static Darwin.instancetype feminine() => throw new NotImplementedException();
         
-        public static Foundation.NSTermOfAddress masculine() => throw new NotImplementedException();
+        public static Darwin.instancetype masculine() => throw new NotImplementedException();
         
-        public static Foundation.NSTermOfAddress currentUser() => throw new NotImplementedException();
+        public static Darwin.instancetype currentUser() => throw new NotImplementedException();
         
-        public static Foundation.NSTermOfAddress localizedForLanguageIdentifierWithPronouns(Foundation.NSString language, Foundation.NSArray<Foundation.NSMorphologyPronoun> pronouns) => throw new NotImplementedException();
+        public static Darwin.instancetype localizedForLanguageIdentifierWithPronouns(Foundation.NSString language, Foundation.NSArray<Foundation.NSMorphologyPronoun> pronouns) => throw new NotImplementedException();
         
-        public static Foundation.NSTermOfAddress @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
-        public Foundation.NSTermOfAddress init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public Foundation.NSString languageIdentifier() => throw new NotImplementedException();
         
         public Foundation.NSArray<Foundation.NSMorphologyPronoun> pronouns() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTermOfAddress(nint Handle) : Foundation.NSTermOfAddress.ObjCInterface<NSTermOfAddress>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

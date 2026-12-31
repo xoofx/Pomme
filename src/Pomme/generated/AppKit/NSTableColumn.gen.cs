@@ -28,11 +28,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTableColumnResizingOptions NSTableColumnUserResizingMask = NSTableColumnResizingOptions.NSTableColumnUserResizingMask;
     
-    public readonly partial record struct NSTableColumn(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding, AppKit.INSUserInterfaceItemIdentification
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTableColumn.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTableColumn initWithIdentifier(AppKit.NSUserInterfaceItemIdentifier identifier) => throw new NotImplementedException();
+        public Darwin.instancetype initWithIdentifier(AppKit.NSUserInterfaceItemIdentifier identifier) => throw new NotImplementedException();
         
-        public AppKit.NSTableColumn initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void sizeToFit() => throw new NotImplementedException();
         
@@ -87,7 +87,14 @@ public static unsafe partial class AppKit
         public void setHidden([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool hidden) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTableColumn
+    public readonly partial record struct NSTableColumn(nint Handle) : AppKit.NSTableColumn.ObjCInterface<NSTableColumn>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType>, AppKit.INSUserInterfaceItemIdentification<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTableColumn.ObjCInterface<TInstanceType>
     {
         public void setResizable([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         

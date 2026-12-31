@@ -20,7 +20,5 @@ namespace Pomme
             
             public static implicit operator instancetype (ObjCRuntime.ObjCObject from) => new (from);
         }
-        
-        public readonly partial record struct Protocol(nint Handle) : ObjCRuntime.IObjCObject;
     }
 }

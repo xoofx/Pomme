@@ -12,9 +12,9 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSScanner(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSScanner.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSScanner initWithString(Foundation.NSString @string) => throw new NotImplementedException();
+        public Darwin.instancetype initWithString(Foundation.NSString @string) => throw new NotImplementedException();
         
         public Foundation.NSString @string() => throw new NotImplementedException();
         
@@ -36,7 +36,14 @@ public static unsafe partial class Foundation
         public void setLocale(ObjCRuntime.ObjCObject locale) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSScanner
+    public readonly partial record struct NSScanner(nint Handle) : Foundation.NSScanner.ObjCInterface<NSScanner>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSScanner.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool scanInt(int* result) => throw new NotImplementedException();
@@ -80,7 +87,7 @@ public static unsafe partial class Foundation
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool scanUpToCharactersFromSetIntoString(Foundation.NSCharacterSet set, Foundation.NSString* result) => throw new NotImplementedException();
         
-        public static Foundation.NSScanner scannerWithString(Foundation.NSString @string) => throw new NotImplementedException();
+        public static Darwin.instancetype scannerWithString(Foundation.NSString @string) => throw new NotImplementedException();
         
         public static ObjCRuntime.ObjCObject localizedScannerWithString(Foundation.NSString @string) => throw new NotImplementedException();
         

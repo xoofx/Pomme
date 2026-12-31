@@ -46,11 +46,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSToolbarSizeMode NSToolbarSizeModeSmall = NSToolbarSizeMode.NSToolbarSizeModeSmall;
     
-    public readonly partial record struct NSToolbar(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSToolbar.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSToolbar initWithIdentifier(Foundation.NSString identifier) => throw new NotImplementedException();
+        public Darwin.instancetype initWithIdentifier(Foundation.NSString identifier) => throw new NotImplementedException();
         
-        public AppKit.NSToolbar init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public void insertItemWithItemIdentifierAtIndex(Foundation.NSString itemIdentifier, long index) => throw new NotImplementedException();
         
@@ -62,9 +62,9 @@ public static unsafe partial class AppKit
         
         public void validateVisibleItems() => throw new NotImplementedException();
         
-        public AppKit.INSToolbarDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSToolbarDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSToolbarDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSToolbarDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isVisible() => throw new NotImplementedException();
@@ -117,27 +117,36 @@ public static unsafe partial class AppKit
         public void setAllowsExtensionItems([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool allowsExtensionItems) => throw new NotImplementedException();
     }
     
-    public interface INSToolbarDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSToolbar(nint Handle) : AppKit.NSToolbar.ObjCInterface<NSToolbar>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        AppKit.NSToolbarItem toolbarItemForItemIdentifierWillBeInsertedIntoToolbar(AppKit.NSToolbar toolbar, AppKit.NSToolbarItemIdentifier itemIdentifier, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    public readonly partial record struct ObjCObject_NSToolbarDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSToolbarDelegate<ObjCObject_NSToolbarDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSToolbarDelegate<TInstanceType>
+    {
+        public AppKit.NSToolbarItem toolbarItemForItemIdentifierWillBeInsertedIntoToolbar(AppKit.NSToolbar toolbar, AppKit.NSToolbarItemIdentifier itemIdentifier, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         
-        Foundation.NSArray<AppKit.NSToolbarItemIdentifier> toolbarDefaultItemIdentifiers(AppKit.NSToolbar toolbar);
+        public Foundation.NSArray<AppKit.NSToolbarItemIdentifier> toolbarDefaultItemIdentifiers(AppKit.NSToolbar toolbar) => throw new NotImplementedException();
         
-        Foundation.NSArray<AppKit.NSToolbarItemIdentifier> toolbarAllowedItemIdentifiers(AppKit.NSToolbar toolbar);
+        public Foundation.NSArray<AppKit.NSToolbarItemIdentifier> toolbarAllowedItemIdentifiers(AppKit.NSToolbar toolbar) => throw new NotImplementedException();
         
-        Foundation.NSArray<AppKit.NSToolbarItemIdentifier> toolbarSelectableItemIdentifiers(AppKit.NSToolbar toolbar);
+        public Foundation.NSArray<AppKit.NSToolbarItemIdentifier> toolbarSelectableItemIdentifiers(AppKit.NSToolbar toolbar) => throw new NotImplementedException();
         
-        Foundation.NSSet<AppKit.NSToolbarItemIdentifier> toolbarImmovableItemIdentifiers(AppKit.NSToolbar toolbar);
+        public Foundation.NSSet<AppKit.NSToolbarItemIdentifier> toolbarImmovableItemIdentifiers(AppKit.NSToolbar toolbar) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool toolbarItemIdentifierCanBeInsertedAtIndex(AppKit.NSToolbar toolbar, AppKit.NSToolbarItemIdentifier itemIdentifier, long index);
+        public bool toolbarItemIdentifierCanBeInsertedAtIndex(AppKit.NSToolbar toolbar, AppKit.NSToolbarItemIdentifier itemIdentifier, long index) => throw new NotImplementedException();
         
-        void toolbarWillAddItem(Foundation.NSNotification notification);
+        public void toolbarWillAddItem(Foundation.NSNotification notification) => throw new NotImplementedException();
         
-        void toolbarDidRemoveItem(Foundation.NSNotification notification);
+        public void toolbarDidRemoveItem(Foundation.NSNotification notification) => throw new NotImplementedException();
     }
+    
+    public interface INSToolbarDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSToolbarDelegate<TInstanceType>;
     
     public readonly partial record struct NSToolbarItemIdentifier(nint Handle) : ObjCRuntime.IObjCObject
     {
@@ -146,7 +155,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSToolbarItemIdentifier (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSToolbar
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSToolbar.ObjCInterface<TInstanceType>
     {
         public void setConfigurationFromDictionary(Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> configDict) => throw new NotImplementedException();
         

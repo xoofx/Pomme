@@ -42,11 +42,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSToolbarItemGroupControlRepresentation NSToolbarItemGroupControlRepresentationCollapsed = NSToolbarItemGroupControlRepresentation.NSToolbarItemGroupControlRepresentationCollapsed;
     
-    public readonly partial record struct NSToolbarItemGroup(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSToolbarItemGroup.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSToolbarItemGroup groupWithItemIdentifierTitlesSelectionModeLabelsTargetAction(AppKit.NSToolbarItemIdentifier itemIdentifier, Foundation.NSArray<Foundation.NSString> titles, AppKit.NSToolbarItemGroupSelectionMode selectionMode, Foundation.NSArray<Foundation.NSString> labels, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static Darwin.instancetype groupWithItemIdentifierTitlesSelectionModeLabelsTargetAction(AppKit.NSToolbarItemIdentifier itemIdentifier, Foundation.NSArray<Foundation.NSString> titles, AppKit.NSToolbarItemGroupSelectionMode selectionMode, Foundation.NSArray<Foundation.NSString> labels, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
-        public static AppKit.NSToolbarItemGroup groupWithItemIdentifierImagesSelectionModeLabelsTargetAction(AppKit.NSToolbarItemIdentifier itemIdentifier, Foundation.NSArray<AppKit.NSImage> images, AppKit.NSToolbarItemGroupSelectionMode selectionMode, Foundation.NSArray<Foundation.NSString> labels, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
+        public static Darwin.instancetype groupWithItemIdentifierImagesSelectionModeLabelsTargetAction(AppKit.NSToolbarItemIdentifier itemIdentifier, Foundation.NSArray<AppKit.NSImage> images, AppKit.NSToolbarItemGroupSelectionMode selectionMode, Foundation.NSArray<Foundation.NSString> labels, ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
         public void setSelectedAtIndex([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool selected, long index) => throw new NotImplementedException();
         
@@ -68,5 +68,12 @@ public static unsafe partial class AppKit
         public long selectedIndex() => throw new NotImplementedException();
         
         public void setSelectedIndex(long selectedIndex) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSToolbarItemGroup(nint Handle) : AppKit.NSToolbarItemGroup.ObjCInterface<NSToolbarItemGroup>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSToolbarItem.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

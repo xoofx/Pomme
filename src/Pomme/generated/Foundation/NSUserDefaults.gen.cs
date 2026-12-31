@@ -12,13 +12,13 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSUserDefaults(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUserDefaults.ObjCInterface<TInstanceType>
     {
         public static void resetStandardUserDefaults() => throw new NotImplementedException();
         
-        public Foundation.NSUserDefaults init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSUserDefaults initWithSuiteName(Foundation.NSString suitename) => throw new NotImplementedException();
+        public Darwin.instancetype initWithSuiteName(Foundation.NSString suitename) => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject initWithUser(Foundation.NSString username) => throw new NotImplementedException();
         
@@ -93,6 +93,13 @@ public static unsafe partial class Foundation
         public static Foundation.NSUserDefaults standardUserDefaults() => throw new NotImplementedException();
         
         public Foundation.NSArray<Foundation.NSString> volatileDomainNames() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSUserDefaults(nint Handle) : Foundation.NSUserDefaults.ObjCInterface<NSUserDefaults>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public static Foundation.NSString NSGlobalDomain => throw new NotImplementedException();

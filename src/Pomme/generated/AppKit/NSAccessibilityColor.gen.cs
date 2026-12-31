@@ -12,12 +12,16 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSAccessibilityColor : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_NSAccessibilityColor(nint Handle) : ObjCRuntime.IObjCObject, INSAccessibilityColor<ObjCObject_NSAccessibilityColor>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSAccessibilityColor<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        Foundation.NSString accessibilityName();
+        public Foundation.NSString accessibilityName() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSColor : AppKit.INSAccessibilityColor;
+    public interface INSAccessibilityColor<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSAccessibilityColor<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSColor.ObjCInterface<TInstanceType>
+    {
+    }
 }

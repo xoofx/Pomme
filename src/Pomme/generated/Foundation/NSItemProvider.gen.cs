@@ -57,33 +57,37 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSItemProviderErrorCode NSItemProviderUnavailableCoercionError = NSItemProviderErrorCode.NSItemProviderUnavailableCoercionError;
     
-    public interface INSItemProviderWriting : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSItemProviderWriting(nint Handle) : ObjCRuntime.IObjCObject, INSItemProviderWriting<ObjCObject_NSItemProviderWriting>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSItemProviderWriting<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static Foundation.NSItemProviderRepresentationVisibility itemProviderVisibilityForRepresentationWithTypeIdentifierStatic(Foundation.NSString typeIdentifier) => throw new NotImplementedException();
         
-        static Foundation.NSItemProviderRepresentationVisibility itemProviderVisibilityForRepresentationWithTypeIdentifierStatic(Foundation.NSString typeIdentifier);
+        public Foundation.NSItemProviderRepresentationVisibility itemProviderVisibilityForRepresentationWithTypeIdentifier(Foundation.NSString typeIdentifier) => throw new NotImplementedException();
         
-        Foundation.NSItemProviderRepresentationVisibility itemProviderVisibilityForRepresentationWithTypeIdentifier(Foundation.NSString typeIdentifier);
+        public Foundation.NSProgress loadDataWithTypeIdentifierForItemProviderCompletionHandler(Foundation.NSString typeIdentifier, nint completionHandler) => throw new NotImplementedException();
         
-        Foundation.NSProgress loadDataWithTypeIdentifierForItemProviderCompletionHandler(Foundation.NSString typeIdentifier, nint completionHandler);
+        public static Foundation.NSArray<Foundation.NSString> writableTypeIdentifiersForItemProviderStatic() => throw new NotImplementedException();
         
-        static Foundation.NSArray<Foundation.NSString> writableTypeIdentifiersForItemProviderStatic();
-        
-        Foundation.NSArray<Foundation.NSString> writableTypeIdentifiersForItemProvider();
+        public Foundation.NSArray<Foundation.NSString> writableTypeIdentifiersForItemProvider() => throw new NotImplementedException();
     }
     
-    public interface INSItemProviderReading : ObjCRuntime.INSObject
+    public interface INSItemProviderWriting<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSItemProviderWriting<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSItemProviderReading(nint Handle) : ObjCRuntime.IObjCObject, INSItemProviderReading<ObjCObject_NSItemProviderReading>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSItemProviderReading<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static Darwin.instancetype objectWithItemProviderDataTypeIdentifierError(Foundation.NSData data, Foundation.NSString typeIdentifier, Foundation.NSError* outError) => throw new NotImplementedException();
         
-        static Darwin.instancetype objectWithItemProviderDataTypeIdentifierError(Foundation.NSData data, Foundation.NSString typeIdentifier, Foundation.NSError* outError);
-        
-        static Foundation.NSArray<Foundation.NSString> readableTypeIdentifiersForItemProvider();
+        public static Foundation.NSArray<Foundation.NSString> readableTypeIdentifiersForItemProvider() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSItemProvider(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    public interface INSItemProviderReading<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSItemProviderReading<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSItemProvider.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSItemProvider init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public void registerDataRepresentationForTypeIdentifierVisibilityLoadHandler(Foundation.NSString typeIdentifier, Foundation.NSItemProviderRepresentationVisibility visibility, nint loadHandler) => throw new NotImplementedException();
         
@@ -103,9 +107,9 @@ public static unsafe partial class Foundation
         
         public Foundation.NSProgress loadInPlaceFileRepresentationForTypeIdentifierCompletionHandler(Foundation.NSString typeIdentifier, nint completionHandler) => throw new NotImplementedException();
         
-        public Foundation.NSItemProvider initWithObject(Foundation.INSItemProviderWriting.ObjCObject @object) => throw new NotImplementedException();
+        public Darwin.instancetype initWithObject(Foundation.ObjCObject_NSItemProviderWriting @object) => throw new NotImplementedException();
         
-        public void registerObjectVisibility(Foundation.INSItemProviderWriting.ObjCObject @object, Foundation.NSItemProviderRepresentationVisibility visibility) => throw new NotImplementedException();
+        public void registerObjectVisibility(Foundation.ObjCObject_NSItemProviderWriting @object, Foundation.NSItemProviderRepresentationVisibility visibility) => throw new NotImplementedException();
         
         public void registerObjectOfClassVisibilityLoadHandler(Foundation.INSItemProviderWriting.ObjCClass aClass, Foundation.NSItemProviderRepresentationVisibility visibility, nint loadHandler) => throw new NotImplementedException();
         
@@ -114,9 +118,9 @@ public static unsafe partial class Foundation
         
         public Foundation.NSProgress loadObjectOfClassCompletionHandler(Foundation.INSItemProviderReading.ObjCClass aClass, nint completionHandler) => throw new NotImplementedException();
         
-        public Foundation.NSItemProvider initWithItemTypeIdentifier(Foundation.INSSecureCoding.ObjCObject item, Foundation.NSString typeIdentifier) => throw new NotImplementedException();
+        public Darwin.instancetype initWithItemTypeIdentifier(Foundation.ObjCObject_NSSecureCoding item, Foundation.NSString typeIdentifier) => throw new NotImplementedException();
         
-        public Foundation.NSItemProvider initWithContentsOfURL(Foundation.NSURL fileURL) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentsOfURL(Foundation.NSURL fileURL) => throw new NotImplementedException();
         
         public void registerItemForTypeIdentifierLoadHandler(Foundation.NSString typeIdentifier, Foundation.NSItemProviderLoadHandler loadHandler) => throw new NotImplementedException();
         
@@ -127,6 +131,13 @@ public static unsafe partial class Foundation
         public Foundation.NSString suggestedName() => throw new NotImplementedException();
         
         public void setSuggestedName(Foundation.NSString suggestedName) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSItemProvider(nint Handle) : Foundation.NSItemProvider.ObjCInterface<NSItemProvider>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial struct NSItemProviderLoadHandler : IEquatable<NSItemProviderLoadHandler>
@@ -175,7 +186,7 @@ public static unsafe partial class Foundation
         public static implicit operator NSItemProviderCompletionHandler (nint from) => new (from);
     }
     
-    public readonly partial record struct NSItemProvider
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSItemProvider.ObjCInterface<TInstanceType>
     {
         public void loadPreviewImageWithOptionsCompletionHandler(Foundation.NSDictionary options, Foundation.NSItemProviderCompletionHandler completionHandler) => throw new NotImplementedException();
         

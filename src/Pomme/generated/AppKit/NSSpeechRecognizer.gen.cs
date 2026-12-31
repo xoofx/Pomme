@@ -12,17 +12,17 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSSpeechRecognizer(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSpeechRecognizer.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSSpeechRecognizer init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public void startListening() => throw new NotImplementedException();
         
         public void stopListening() => throw new NotImplementedException();
         
-        public AppKit.INSSpeechRecognizerDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSSpeechRecognizerDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSSpeechRecognizerDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSSpeechRecognizerDelegate @delegate) => throw new NotImplementedException();
         
         public Foundation.NSArray<Foundation.NSString> commands() => throw new NotImplementedException();
         
@@ -43,10 +43,19 @@ public static unsafe partial class AppKit
         public void setBlocksOtherRecognizers([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool blocksOtherRecognizers) => throw new NotImplementedException();
     }
     
-    public interface INSSpeechRecognizerDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSSpeechRecognizer(nint Handle) : AppKit.NSSpeechRecognizer.ObjCInterface<NSSpeechRecognizer>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void speechRecognizerDidRecognizeCommand(AppKit.NSSpeechRecognizer sender, Foundation.NSString command);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSSpeechRecognizerDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSSpeechRecognizerDelegate<ObjCObject_NSSpeechRecognizerDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSSpeechRecognizerDelegate<TInstanceType>
+    {
+        public void speechRecognizerDidRecognizeCommand(AppKit.NSSpeechRecognizer sender, Foundation.NSString command) => throw new NotImplementedException();
+    }
+    
+    public interface INSSpeechRecognizerDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSSpeechRecognizerDelegate<TInstanceType>;
 }

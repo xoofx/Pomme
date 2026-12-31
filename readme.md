@@ -19,3 +19,9 @@ This software is released under the [BSD-2-Clause license](https://opensource.or
 ## 🤗 Author
 
 Alexandre Mutel aka [xoofx](https://xoofx.github.io).
+
+
+## Notes
+
+- [The Objective-C Runtime in Practice](https://ko9.org/posts/runtime-intro/)
+- [Let's Build objc_msgSend](https://www.mikeash.com/pyblog/friday-qa-2012-11-16-lets-build-objc_msgsend.html)

@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSPredicate(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSPredicate.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSPredicate predicateWithFormatArgumentArray(Foundation.NSString predicateFormat, Foundation.NSArray arguments) => throw new NotImplementedException();
         
@@ -26,7 +26,7 @@ public static unsafe partial class Foundation
         
         public static Foundation.NSPredicate predicateWithBlock(nint block) => throw new NotImplementedException();
         
-        public Foundation.NSPredicate predicateWithSubstitutionVariables(Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> variables) => throw new NotImplementedException();
+        public Darwin.instancetype predicateWithSubstitutionVariables(Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> variables) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool evaluateWithObject(ObjCRuntime.ObjCObject @object) => throw new NotImplementedException();
@@ -37,6 +37,13 @@ public static unsafe partial class Foundation
         public void allowEvaluation() => throw new NotImplementedException();
         
         public Foundation.NSString predicateFormat() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPredicate(nint Handle) : Foundation.NSPredicate.ObjCInterface<NSPredicate>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public partial struct _predicateFlags
@@ -68,32 +75,32 @@ public static unsafe partial class Foundation
         }
     }
     
-    public readonly partial record struct NSArray<ObjectType>
+    extension<ObjectType>(Foundation.NSArray<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public Foundation.NSArray<ObjectType> filteredArrayUsingPredicate(Foundation.NSPredicate predicate) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableArray<ObjectType>
+    extension<ObjectType>(Foundation.NSMutableArray<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public void filterUsingPredicate(Foundation.NSPredicate predicate) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSet<ObjectType>
+    extension<ObjectType>(Foundation.NSSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public Foundation.NSSet<ObjectType> filteredSetUsingPredicate(Foundation.NSPredicate predicate) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableSet<ObjectType>
+    extension<ObjectType>(Foundation.NSMutableSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public void filterUsingPredicate(Foundation.NSPredicate predicate) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSOrderedSet<ObjectType>
+    extension<ObjectType>(Foundation.NSOrderedSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public Foundation.NSOrderedSet<ObjectType> filteredOrderedSetUsingPredicate(Foundation.NSPredicate p) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableOrderedSet<ObjectType>
+    extension<ObjectType>(Foundation.NSMutableOrderedSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public void filterUsingPredicate(Foundation.NSPredicate p) => throw new NotImplementedException();
     }

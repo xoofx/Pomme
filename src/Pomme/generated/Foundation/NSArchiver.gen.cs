@@ -12,9 +12,9 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSArchiver(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSArchiver.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSArchiver initForWritingWithMutableData(Foundation.NSMutableData mdata) => throw new NotImplementedException();
+        public Darwin.instancetype initForWritingWithMutableData(Foundation.NSMutableData mdata) => throw new NotImplementedException();
         
         public void encodeRootObject(ObjCRuntime.ObjCObject rootObject) => throw new NotImplementedException();
         
@@ -34,9 +34,16 @@ public static unsafe partial class Foundation
         public Foundation.NSMutableData archiverData() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUnarchiver(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSArchiver(nint Handle) : Foundation.NSArchiver.ObjCInterface<NSArchiver>
     {
-        public Foundation.NSUnarchiver initForReadingWithData(Foundation.NSData data) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSCoder.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUnarchiver.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initForReadingWithData(Foundation.NSData data) => throw new NotImplementedException();
         
         public void setObjectZone(ObjCRuntime.NSZone zone) => throw new NotImplementedException();
         
@@ -62,7 +69,14 @@ public static unsafe partial class Foundation
         public uint systemVersion() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    public readonly partial record struct NSUnarchiver(nint Handle) : Foundation.NSUnarchiver.ObjCInterface<NSUnarchiver>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSCoder.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject replacementObjectForArchiver(Foundation.NSArchiver archiver) => throw new NotImplementedException();
         

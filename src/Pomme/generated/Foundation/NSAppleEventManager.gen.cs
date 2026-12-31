@@ -17,7 +17,7 @@ public static unsafe partial class Foundation
         public override string ToString() => "0x" + (nint.Size == 8 ? Handle.ToString("X16") : Handle.ToString("X8"));
     }
     
-    public readonly partial record struct NSAppleEventManager(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAppleEventManager.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSAppleEventManager sharedAppleEventManager() => throw new NotImplementedException();
         
@@ -40,6 +40,13 @@ public static unsafe partial class Foundation
         public Foundation.NSAppleEventDescriptor currentAppleEvent() => throw new NotImplementedException();
         
         public Foundation.NSAppleEventDescriptor currentReplyAppleEvent() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSAppleEventManager(nint Handle) : Foundation.NSAppleEventManager.ObjCInterface<NSAppleEventManager>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public partial record struct NSAppleEventManagerSuspensionID(nint Value)

@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSMetadataQuery(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMetadataQuery.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool startQuery() => throw new NotImplementedException();
@@ -33,9 +33,9 @@ public static unsafe partial class Foundation
         
         public ObjCRuntime.ObjCObject valueOfAttributeForResultAtIndex(Foundation.NSString attrName, ulong idx) => throw new NotImplementedException();
         
-        public Foundation.INSMetadataQueryDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSMetadataQueryDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(Foundation.INSMetadataQueryDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(Foundation.ObjCObject_NSMetadataQueryDelegate @delegate) => throw new NotImplementedException();
         
         public Foundation.NSPredicate predicate() => throw new NotImplementedException();
         
@@ -87,18 +87,27 @@ public static unsafe partial class Foundation
         public Foundation.NSArray<Foundation.NSMetadataQueryResultGroup> groupedResults() => throw new NotImplementedException();
     }
     
-    public interface INSMetadataQueryDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSMetadataQuery(nint Handle) : Foundation.NSMetadataQuery.ObjCInterface<NSMetadataQuery>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        ObjCRuntime.ObjCObject metadataQueryReplacementObjectForResultObject(Foundation.NSMetadataQuery query, Foundation.NSMetadataItem result);
-        
-        ObjCRuntime.ObjCObject metadataQueryReplacementValueForAttributeValue(Foundation.NSMetadataQuery query, Foundation.NSString attrName, ObjCRuntime.ObjCObject attrValue);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSMetadataItem(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct ObjCObject_NSMetadataQueryDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSMetadataQueryDelegate<ObjCObject_NSMetadataQueryDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSMetadataQueryDelegate<TInstanceType>
     {
-        public Foundation.NSMetadataItem initWithURL(Foundation.NSURL url) => throw new NotImplementedException();
+        public ObjCRuntime.ObjCObject metadataQueryReplacementObjectForResultObject(Foundation.NSMetadataQuery query, Foundation.NSMetadataItem result) => throw new NotImplementedException();
+        
+        public ObjCRuntime.ObjCObject metadataQueryReplacementValueForAttributeValue(Foundation.NSMetadataQuery query, Foundation.NSString attrName, ObjCRuntime.ObjCObject attrValue) => throw new NotImplementedException();
+    }
+    
+    public interface INSMetadataQueryDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSMetadataQueryDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMetadataItem.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithURL(Foundation.NSURL url) => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject valueForAttribute(Foundation.NSString key) => throw new NotImplementedException();
         
@@ -107,7 +116,14 @@ public static unsafe partial class Foundation
         public Foundation.NSArray<Foundation.NSString> attributes() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMetadataQueryAttributeValueTuple(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSMetadataItem(nint Handle) : Foundation.NSMetadataItem.ObjCInterface<NSMetadataItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMetadataQueryAttributeValueTuple.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString attribute() => throw new NotImplementedException();
         
@@ -116,7 +132,14 @@ public static unsafe partial class Foundation
         public ulong count() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMetadataQueryResultGroup(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSMetadataQueryAttributeValueTuple(nint Handle) : Foundation.NSMetadataQueryAttributeValueTuple.ObjCInterface<NSMetadataQueryAttributeValueTuple>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMetadataQueryResultGroup.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject resultAtIndex(ulong idx) => throw new NotImplementedException();
         
@@ -129,6 +152,13 @@ public static unsafe partial class Foundation
         public ulong resultCount() => throw new NotImplementedException();
         
         public Foundation.NSArray results() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSMetadataQueryResultGroup(nint Handle) : Foundation.NSMetadataQueryResultGroup.ObjCInterface<NSMetadataQueryResultGroup>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public static Foundation.NSNotificationName NSMetadataQueryDidStartGatheringNotification => throw new NotImplementedException();

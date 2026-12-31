@@ -54,11 +54,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSLineMovementDirection NSLineMovesUp = NSLineMovementDirection.NSLineMovesUp;
     
-    public readonly partial record struct NSTextContainer(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextContainer.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextContainer initWithSize(CoreFoundation.CGSize size) => throw new NotImplementedException();
+        public Darwin.instancetype initWithSize(CoreFoundation.CGSize size) => throw new NotImplementedException();
         
-        public AppKit.NSTextContainer initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public CoreFoundation.CGRect lineFragmentRectForProposedRectAtIndexWritingDirectionRemainingRect(CoreFoundation.CGRect proposedRect, ulong characterIndex, AppKit.NSWritingDirection baseWritingDirection, CoreFoundation.CGRect* remainingRect) => throw new NotImplementedException();
         
@@ -94,7 +94,14 @@ public static unsafe partial class AppKit
         public void setHeightTracksTextView([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool heightTracksTextView) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextContainer : AppKit.INSTextLayoutOrientationProvider
+    public readonly partial record struct NSTextContainer(nint Handle) : AppKit.NSTextContainer.ObjCInterface<NSTextContainer>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, AppKit.INSTextLayoutOrientationProvider<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextContainer.ObjCInterface<TInstanceType>
     {
         public AppKit.NSLayoutManager layoutManager() => throw new NotImplementedException();
         
@@ -111,9 +118,9 @@ public static unsafe partial class AppKit
         public void setTextView(AppKit.NSTextView textView) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTextContainer
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextContainer.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextContainer initWithContainerSize(Foundation.NSSize aContainerSize) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContainerSize(Foundation.NSSize aContainerSize) => throw new NotImplementedException();
         
         public Foundation.NSRect lineFragmentRectForProposedRectSweepDirectionMovementDirectionRemainingRect(Foundation.NSRect proposedRect, AppKit.NSLineSweepDirection sweepDirection, AppKit.NSLineMovementDirection movementDirection, Foundation.NSRectPointer remainingRect) => throw new NotImplementedException();
         

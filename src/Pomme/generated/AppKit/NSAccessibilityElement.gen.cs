@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSAccessibilityElement(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSAccessibility
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSAccessibilityElement.ObjCInterface<TInstanceType>
     {
         public static ObjCRuntime.ObjCObject accessibilityElementWithRoleFrameLabelParent(AppKit.NSAccessibilityRole role, Foundation.NSRect frame, Foundation.NSString label, ObjCRuntime.ObjCObject parent) => throw new NotImplementedException();
         
@@ -21,5 +21,12 @@ public static unsafe partial class AppKit
         public Foundation.NSRect accessibilityFrameInParentSpace() => throw new NotImplementedException();
         
         public void setAccessibilityFrameInParentSpace(Foundation.NSRect accessibilityFrameInParentSpace) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSAccessibilityElement(nint Handle) : AppKit.NSAccessibilityElement.ObjCInterface<NSAccessibilityElement>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, AppKit.INSAccessibility<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

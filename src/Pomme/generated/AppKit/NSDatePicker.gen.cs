@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSDatePicker(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSDatePicker.ObjCInterface<TInstanceType>
     {
         public AppKit.NSDatePickerStyle datePickerStyle() => throw new NotImplementedException();
         
@@ -82,8 +82,15 @@ public static unsafe partial class AppKit
         
         public void setPresentsCalendarOverlay([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool presentsCalendarOverlay) => throw new NotImplementedException();
         
-        public AppKit.INSDatePickerCellDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSDatePickerCellDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSDatePickerCellDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSDatePickerCellDelegate @delegate) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSDatePicker(nint Handle) : AppKit.NSDatePicker.ObjCInterface<NSDatePicker>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSControl.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

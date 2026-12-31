@@ -31,9 +31,9 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSDrawerState NSDrawerClosingState = NSDrawerState.NSDrawerClosingState;
     
-    public readonly partial record struct NSDrawer(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSAccessibilityElement, AppKit.INSAccessibility
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSDrawer.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSDrawer initWithContentSizePreferredEdge(Foundation.NSSize contentSize, Foundation.NSRectEdge edge) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContentSizePreferredEdge(Foundation.NSSize contentSize, Foundation.NSRectEdge edge) => throw new NotImplementedException();
         
         public void open() => throw new NotImplementedException();
         
@@ -59,9 +59,9 @@ public static unsafe partial class AppKit
         
         public void setPreferredEdge(Foundation.NSRectEdge preferredEdge) => throw new NotImplementedException();
         
-        public AppKit.INSDrawerDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSDrawerDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSDrawerDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSDrawerDelegate @delegate) => throw new NotImplementedException();
         
         public long state() => throw new NotImplementedException();
         
@@ -88,28 +88,37 @@ public static unsafe partial class AppKit
         public void setTrailingOffset(double trailingOffset) => throw new NotImplementedException();
     }
     
-    public interface INSDrawerDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSDrawer(nint Handle) : AppKit.NSDrawer.ObjCInterface<NSDrawer>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool drawerShouldOpen(AppKit.NSDrawer sender);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool drawerShouldClose(AppKit.NSDrawer sender);
-        
-        Foundation.NSSize drawerWillResizeContentsToSize(AppKit.NSDrawer sender, Foundation.NSSize contentSize);
-        
-        void drawerWillOpen(Foundation.NSNotification notification);
-        
-        void drawerDidOpen(Foundation.NSNotification notification);
-        
-        void drawerWillClose(Foundation.NSNotification notification);
-        
-        void drawerDidClose(Foundation.NSNotification notification);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSResponder.ObjCInterface<TInstanceType>, AppKit.INSAccessibilityElement<TInstanceType>, AppKit.INSAccessibility<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSWindow
+    public readonly partial record struct ObjCObject_NSDrawerDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSDrawerDelegate<ObjCObject_NSDrawerDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSDrawerDelegate<TInstanceType>
+    {
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool drawerShouldOpen(AppKit.NSDrawer sender) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool drawerShouldClose(AppKit.NSDrawer sender) => throw new NotImplementedException();
+        
+        public Foundation.NSSize drawerWillResizeContentsToSize(AppKit.NSDrawer sender, Foundation.NSSize contentSize) => throw new NotImplementedException();
+        
+        public void drawerWillOpen(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void drawerDidOpen(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void drawerWillClose(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void drawerDidClose(Foundation.NSNotification notification) => throw new NotImplementedException();
+    }
+    
+    public interface INSDrawerDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSDrawerDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWindow.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray<AppKit.NSDrawer> drawers() => throw new NotImplementedException();
     }

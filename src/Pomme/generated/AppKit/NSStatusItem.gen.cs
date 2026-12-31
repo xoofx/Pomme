@@ -24,7 +24,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSStatusItemBehavior NSStatusItemBehaviorTerminationOnRemoval = NSStatusItemBehavior.NSStatusItemBehaviorTerminationOnRemoval;
     
-    public readonly partial record struct NSStatusItem(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSStatusItem.ObjCInterface<TInstanceType>
     {
         public AppKit.NSStatusBar statusBar() => throw new NotImplementedException();
         
@@ -52,7 +52,14 @@ public static unsafe partial class AppKit
         public void setAutosaveName(Foundation.NSString autosaveName) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSStatusItem
+    public readonly partial record struct NSStatusItem(nint Handle) : AppKit.NSStatusItem.ObjCInterface<NSStatusItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSStatusItem.ObjCInterface<TInstanceType>
     {
         public long sendActionOn(AppKit.NSEventMask mask) => throw new NotImplementedException();
         

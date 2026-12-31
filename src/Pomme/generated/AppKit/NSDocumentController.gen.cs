@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSDocumentController(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding, AppKit.INSMenuItemValidation, AppKit.INSUserInterfaceValidations
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSDocumentController.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSDocumentController init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public AppKit.NSDocumentController initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public AppKit.NSDocument documentForURL(Foundation.NSURL url) => throw new NotImplementedException();
         
@@ -80,7 +80,7 @@ public static unsafe partial class AppKit
         public Foundation.NSString displayNameForType(Foundation.NSString typeName) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        public bool validateUserInterfaceItem(AppKit.INSValidatedUserInterfaceItem.ObjCObject item) => throw new NotImplementedException();
+        public bool validateUserInterfaceItem(AppKit.ObjCObject_NSValidatedUserInterfaceItem item) => throw new NotImplementedException();
         
         public static AppKit.NSDocumentController sharedDocumentController() => throw new NotImplementedException();
         
@@ -109,7 +109,14 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<Foundation.NSString> documentClassNames() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDocumentController
+    public readonly partial record struct NSDocumentController(nint Handle) : AppKit.NSDocumentController.ObjCInterface<NSDocumentController>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType>, AppKit.INSMenuItemValidation<TInstanceType>, AppKit.INSUserInterfaceValidations<TInstanceType>, AppKit.INSWindowRestoration<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSDocumentController.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject openDocumentWithContentsOfURLDisplayError(Foundation.NSURL url, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool displayDocument, Foundation.NSError* outError) => throw new NotImplementedException();
         

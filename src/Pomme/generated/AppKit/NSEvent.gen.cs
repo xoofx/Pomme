@@ -440,6 +440,21 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSEventMask NSEventMaskAny = NSEventMask.NSEventMaskAny;
     
+    public enum NSEventGestureAxis : long
+    {
+        NSEventGestureAxisNone = unchecked((long)0),
+        
+        NSEventGestureAxisHorizontal = unchecked((long)1),
+        
+        NSEventGestureAxisVertical = unchecked((long)2),
+    }
+    
+    public const AppKit.NSEventGestureAxis NSEventGestureAxisNone = NSEventGestureAxis.NSEventGestureAxisNone;
+    
+    public const AppKit.NSEventGestureAxis NSEventGestureAxisHorizontal = NSEventGestureAxis.NSEventGestureAxisHorizontal;
+    
+    public const AppKit.NSEventGestureAxis NSEventGestureAxisVertical = NSEventGestureAxis.NSEventGestureAxisVertical;
+    
     public enum NSPressureBehavior : long
     {
         NSPressureBehaviorUnknown = unchecked((long)-1),
@@ -483,22 +498,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSEventSwipeTrackingOptions NSEventSwipeTrackingClampGestureAmount = NSEventSwipeTrackingOptions.NSEventSwipeTrackingClampGestureAmount;
     
-    public enum NSEventGestureAxis : long
-    {
-        NSEventGestureAxisNone = unchecked((long)0),
-        
-        NSEventGestureAxisHorizontal = unchecked((long)1),
-        
-        NSEventGestureAxisVertical = unchecked((long)2),
-    }
-    
-    public const AppKit.NSEventGestureAxis NSEventGestureAxisNone = NSEventGestureAxis.NSEventGestureAxisNone;
-    
-    public const AppKit.NSEventGestureAxis NSEventGestureAxisHorizontal = NSEventGestureAxis.NSEventGestureAxisHorizontal;
-    
-    public const AppKit.NSEventGestureAxis NSEventGestureAxisVertical = NSEventGestureAxis.NSEventGestureAxisVertical;
-    
-    public readonly partial record struct NSEvent(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSEvent.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString charactersByApplyingModifiers(AppKit.NSEventModifierFlags modifiers) => throw new NotImplementedException();
         
@@ -669,5 +669,12 @@ public static unsafe partial class AppKit
         public static Foundation.NSTimeInterval keyRepeatDelay() => throw new NotImplementedException();
         
         public static Foundation.NSTimeInterval keyRepeatInterval() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSEvent(nint Handle) : AppKit.NSEvent.ObjCInterface<NSEvent>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

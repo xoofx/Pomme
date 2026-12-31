@@ -42,7 +42,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSPrintingPageOrder NSUnknownPageOrder = NSPrintingPageOrder.NSUnknownPageOrder;
     
-    public readonly partial record struct NSPrintOperation(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPrintOperation.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSPrintOperation printOperationWithViewPrintInfo(AppKit.NSView view, AppKit.NSPrintInfo printInfo) => throw new NotImplementedException();
         
@@ -127,7 +127,14 @@ public static unsafe partial class AppKit
         public long currentPage() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSPrintOperation
+    public readonly partial record struct NSPrintOperation(nint Handle) : AppKit.NSPrintOperation.ObjCInterface<NSPrintOperation>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPrintOperation.ObjCInterface<TInstanceType>
     {
         public void setAccessoryView(AppKit.NSView view) => throw new NotImplementedException();
         

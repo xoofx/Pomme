@@ -27,13 +27,13 @@ public static unsafe partial class Foundation
         public double tY;
     }
     
-    public readonly partial record struct NSAffineTransform(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSAffineTransform.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSAffineTransform transform() => throw new NotImplementedException();
         
-        public Foundation.NSAffineTransform initWithTransform(Foundation.NSAffineTransform transform) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTransform(Foundation.NSAffineTransform transform) => throw new NotImplementedException();
         
-        public Foundation.NSAffineTransform init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public void translateXByYBy(double deltaX, double deltaY) => throw new NotImplementedException();
         
@@ -58,5 +58,12 @@ public static unsafe partial class Foundation
         public Foundation.NSAffineTransformStruct transformStruct() => throw new NotImplementedException();
         
         public void setTransformStruct(Foundation.NSAffineTransformStruct transformStruct) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSAffineTransform(nint Handle) : Foundation.NSAffineTransform.ObjCInterface<NSAffineTransform>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTreeNode(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTreeNode.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSTreeNode treeNodeWithRepresentedObject(ObjCRuntime.ObjCObject modelObject) => throw new NotImplementedException();
+        public static Darwin.instancetype treeNodeWithRepresentedObject(ObjCRuntime.ObjCObject modelObject) => throw new NotImplementedException();
         
-        public AppKit.NSTreeNode initWithRepresentedObject(ObjCRuntime.ObjCObject modelObject) => throw new NotImplementedException();
+        public Darwin.instancetype initWithRepresentedObject(ObjCRuntime.ObjCObject modelObject) => throw new NotImplementedException();
         
         public AppKit.NSTreeNode descendantNodeAtIndexPath(Foundation.NSIndexPath indexPath) => throw new NotImplementedException();
         
@@ -34,5 +34,12 @@ public static unsafe partial class AppKit
         public Foundation.NSMutableArray<AppKit.NSTreeNode> mutableChildNodes() => throw new NotImplementedException();
         
         public AppKit.NSTreeNode parentNode() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTreeNode(nint Handle) : AppKit.NSTreeNode.ObjCInterface<NSTreeNode>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

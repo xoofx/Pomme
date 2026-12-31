@@ -16,24 +16,26 @@ using System.Runtime.CompilerServices;
 
 public static unsafe partial class AppKit
 {
-    public interface INSEditor : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSEditor(nint Handle) : ObjCRuntime.IObjCObject, INSEditor<ObjCObject_NSEditor>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSEditor<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        void discardEditing();
+        public void discardEditing() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool commitEditing();
+        public bool commitEditing() => throw new NotImplementedException();
         
-        void commitEditingWithDelegateDidCommitSelectorContextInfo(ObjCRuntime.ObjCObject @delegate, ObjCRuntime.ObjCSelector didCommitSelector, void* contextInfo);
+        public void commitEditingWithDelegateDidCommitSelectorContextInfo(ObjCRuntime.ObjCObject @delegate, ObjCRuntime.ObjCSelector didCommitSelector, void* contextInfo) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool commitEditingAndReturnError(Foundation.NSError* error);
+        public bool commitEditingAndReturnError(Foundation.NSError* error) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSBindingSelectionMarker(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    public interface INSEditor<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSEditor<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSBindingSelectionMarker.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSBindingSelectionMarker init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public static void setDefaultPlaceholderForMarkerOnClassWithBinding(ObjCRuntime.ObjCObject placeholder, AppKit.NSBindingSelectionMarker marker, ObjCRuntime.ObjCClass objectClass, AppKit.NSBindingName binding) => throw new NotImplementedException();
         
@@ -46,6 +48,13 @@ public static unsafe partial class AppKit
         public static AppKit.NSBindingSelectionMarker notApplicableSelectionMarker() => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSBindingSelectionMarker(nint Handle) : AppKit.NSBindingSelectionMarker.ObjCInterface<NSBindingSelectionMarker>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public readonly partial record struct NSBindingName(nint Handle) : ObjCRuntime.IObjCObject
     {
         public static implicit operator Foundation.NSString (NSBindingName from) => new(from.Handle);
@@ -53,7 +62,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSBindingName (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public static void exposeBinding(AppKit.NSBindingName binding) => throw new NotImplementedException();
         
@@ -84,23 +93,25 @@ public static unsafe partial class AppKit
         public static implicit operator NSBindingInfoKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public static void setDefaultPlaceholderForMarkerWithBinding(ObjCRuntime.ObjCObject placeholder, ObjCRuntime.ObjCObject marker, AppKit.NSBindingName binding) => throw new NotImplementedException();
         
         public static ObjCRuntime.ObjCObject defaultPlaceholderForMarkerWithBinding(ObjCRuntime.ObjCObject marker, AppKit.NSBindingName binding) => throw new NotImplementedException();
     }
     
-    public interface INSEditorRegistration : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSEditorRegistration(nint Handle) : ObjCRuntime.IObjCObject, INSEditorRegistration<ObjCObject_NSEditorRegistration>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSEditorRegistration<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void objectDidBeginEditing(AppKit.ObjCObject_NSEditor editor) => throw new NotImplementedException();
         
-        void objectDidBeginEditing(AppKit.INSEditor.ObjCObject editor);
-        
-        void objectDidEndEditing(AppKit.INSEditor.ObjCObject editor);
+        public void objectDidEndEditing(AppKit.ObjCObject_NSEditor editor) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    public interface INSEditorRegistration<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSEditorRegistration<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public void discardEditing() => throw new NotImplementedException();
         
@@ -113,14 +124,16 @@ public static unsafe partial class AppKit
         public bool commitEditingAndReturnError(Foundation.NSError* error) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
-        public void objectDidBeginEditing(AppKit.INSEditor.ObjCObject editor) => throw new NotImplementedException();
+        public void objectDidBeginEditing(AppKit.ObjCObject_NSEditor editor) => throw new NotImplementedException();
         
-        public void objectDidEndEditing(AppKit.INSEditor.ObjCObject editor) => throw new NotImplementedException();
+        public void objectDidEndEditing(AppKit.ObjCObject_NSEditor editor) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSManagedObjectContext : AppKit.INSEditor, AppKit.INSEditorRegistration;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreData.NSManagedObjectContext.ObjCInterface<TInstanceType>
+    {
+    }
     
     [global::System.Runtime.InteropServices.LibraryImport(AppKitLibraryName, EntryPoint = "NSIsControllerMarker")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]

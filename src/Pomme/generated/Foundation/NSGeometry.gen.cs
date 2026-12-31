@@ -154,7 +154,7 @@ public static unsafe partial class Foundation
         public double right;
     }
     
-    public readonly partial record struct NSValue
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSValue.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSValue valueWithPoint(Foundation.NSPoint point) => throw new NotImplementedException();
         
@@ -194,7 +194,7 @@ public static unsafe partial class Foundation
         public static implicit operator NSRect (CoreFoundation.CGRect from) => new (from);
     }
     
-    public readonly partial record struct NSCoder
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSCoder.ObjCInterface<TInstanceType>
     {
         public void encodePoint(Foundation.NSPoint point) => throw new NotImplementedException();
         
@@ -209,7 +209,7 @@ public static unsafe partial class Foundation
         public Foundation.NSRect decodeRect() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCoder
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSCoder.ObjCInterface<TInstanceType>
     {
         public void encodePointForKey(Foundation.NSPoint point, Foundation.NSString key) => throw new NotImplementedException();
         

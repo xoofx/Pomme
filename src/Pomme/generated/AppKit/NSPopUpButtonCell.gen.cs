@@ -27,11 +27,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSPopUpArrowPosition NSPopUpArrowAtBottom = NSPopUpArrowPosition.NSPopUpArrowAtBottom;
     
-    public readonly partial record struct NSPopUpButtonCell(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSMenuItemValidation
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPopUpButtonCell.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSPopUpButtonCell initTextCellPullsDown(Foundation.NSString stringValue, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool pullDown) => throw new NotImplementedException();
+        public Darwin.instancetype initTextCellPullsDown(Foundation.NSString stringValue, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool pullDown) => throw new NotImplementedException();
         
-        public AppKit.NSPopUpButtonCell initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void addItemWithTitle(Foundation.NSString title) => throw new NotImplementedException();
         
@@ -125,5 +125,12 @@ public static unsafe partial class AppKit
         public AppKit.NSPopUpArrowPosition arrowPosition() => throw new NotImplementedException();
         
         public void setArrowPosition(AppKit.NSPopUpArrowPosition arrowPosition) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPopUpButtonCell(nint Handle) : AppKit.NSPopUpButtonCell.ObjCInterface<NSPopUpButtonCell>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSMenuItemCell.ObjCInterface<TInstanceType>, AppKit.INSMenuItemValidation<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

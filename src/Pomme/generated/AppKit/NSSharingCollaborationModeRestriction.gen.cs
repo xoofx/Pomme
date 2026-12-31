@@ -23,19 +23,19 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSSharingCollaborationMode NSSharingCollaborationModeCollaborate = NSSharingCollaborationMode.NSSharingCollaborationModeCollaborate;
     
-    public readonly partial record struct NSSharingCollaborationModeRestriction(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSharingCollaborationModeRestriction.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSSharingCollaborationModeRestriction initWithDisabledMode(AppKit.NSSharingCollaborationMode disabledMode) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDisabledMode(AppKit.NSSharingCollaborationMode disabledMode) => throw new NotImplementedException();
         
-        public AppKit.NSSharingCollaborationModeRestriction initWithDisabledModeAlertTitleAlertMessage(AppKit.NSSharingCollaborationMode disabledMode, Foundation.NSString alertTitle, Foundation.NSString alertMessage) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDisabledModeAlertTitleAlertMessage(AppKit.NSSharingCollaborationMode disabledMode, Foundation.NSString alertTitle, Foundation.NSString alertMessage) => throw new NotImplementedException();
         
-        public AppKit.NSSharingCollaborationModeRestriction initWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitle(AppKit.NSSharingCollaborationMode disabledMode, Foundation.NSString alertTitle, Foundation.NSString alertMessage, Foundation.NSString alertDismissButtonTitle) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitle(AppKit.NSSharingCollaborationMode disabledMode, Foundation.NSString alertTitle, Foundation.NSString alertMessage, Foundation.NSString alertDismissButtonTitle) => throw new NotImplementedException();
         
-        public AppKit.NSSharingCollaborationModeRestriction initWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitleAlertRecoverySuggestionButtonTitleAlertRecoverySuggestionButtonLaunchURL(AppKit.NSSharingCollaborationMode disabledMode, Foundation.NSString alertTitle, Foundation.NSString alertMessage, Foundation.NSString alertDismissButtonTitle, Foundation.NSString alertRecoverySuggestionButtonTitle, Foundation.NSURL alertRecoverySuggestionButtonLaunchURL) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitleAlertRecoverySuggestionButtonTitleAlertRecoverySuggestionButtonLaunchURL(AppKit.NSSharingCollaborationMode disabledMode, Foundation.NSString alertTitle, Foundation.NSString alertMessage, Foundation.NSString alertDismissButtonTitle, Foundation.NSString alertRecoverySuggestionButtonTitle, Foundation.NSURL alertRecoverySuggestionButtonLaunchURL) => throw new NotImplementedException();
         
-        public AppKit.NSSharingCollaborationModeRestriction init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public static AppKit.NSSharingCollaborationModeRestriction @new() => throw new NotImplementedException();
+        public static Darwin.instancetype @new() => throw new NotImplementedException();
         
         public AppKit.NSSharingCollaborationMode disabledMode() => throw new NotImplementedException();
         
@@ -48,5 +48,12 @@ public static unsafe partial class AppKit
         public Foundation.NSString alertRecoverySuggestionButtonTitle() => throw new NotImplementedException();
         
         public Foundation.NSURL alertRecoverySuggestionButtonLaunchURL() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSSharingCollaborationModeRestriction(nint Handle) : AppKit.NSSharingCollaborationModeRestriction.ObjCInterface<NSSharingCollaborationModeRestriction>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

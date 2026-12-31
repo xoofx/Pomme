@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSWindowTab(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWindowTab.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString title() => throw new NotImplementedException();
         
@@ -29,5 +29,12 @@ public static unsafe partial class AppKit
         public AppKit.NSView accessoryView() => throw new NotImplementedException();
         
         public void setAccessoryView(AppKit.NSView accessoryView) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSWindowTab(nint Handle) : AppKit.NSWindowTab.ObjCInterface<NSWindowTab>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

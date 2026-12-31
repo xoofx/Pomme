@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSMenuItemCell(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSMenuItemCell.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSMenuItemCell initTextCell(Foundation.NSString @string) => throw new NotImplementedException();
+        public Darwin.instancetype initTextCell(Foundation.NSString @string) => throw new NotImplementedException();
         
-        public AppKit.NSMenuItemCell initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void calcSize() => throw new NotImplementedException();
         
@@ -63,5 +63,12 @@ public static unsafe partial class AppKit
         public long tag() => throw new NotImplementedException();
         
         public void setTag(long tag) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSMenuItemCell(nint Handle) : AppKit.NSMenuItemCell.ObjCInterface<NSMenuItemCell>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSButtonCell.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

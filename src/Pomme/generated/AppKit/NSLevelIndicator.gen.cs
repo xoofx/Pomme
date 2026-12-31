@@ -27,7 +27,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSLevelIndicatorPlaceholderVisibility NSLevelIndicatorPlaceholderVisibilityWhileEditing = NSLevelIndicatorPlaceholderVisibility.NSLevelIndicatorPlaceholderVisibilityWhileEditing;
     
-    public readonly partial record struct NSLevelIndicator(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSLevelIndicator.ObjCInterface<TInstanceType>
     {
         public double tickMarkValueAtIndex(long index) => throw new NotImplementedException();
         
@@ -98,5 +98,12 @@ public static unsafe partial class AppKit
         public AppKit.NSImage ratingPlaceholderImage() => throw new NotImplementedException();
         
         public void setRatingPlaceholderImage(AppKit.NSImage ratingPlaceholderImage) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSLevelIndicator(nint Handle) : AppKit.NSLevelIndicator.ObjCInterface<NSLevelIndicator>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSControl.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

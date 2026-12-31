@@ -69,15 +69,15 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSWhoseSubelementIdentifier NSNoSubelement = NSWhoseSubelementIdentifier.NSNoSubelement;
     
-    public readonly partial record struct NSScriptObjectSpecifier(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSScriptObjectSpecifier.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSScriptObjectSpecifier objectSpecifierWithDescriptor(Foundation.NSAppleEventDescriptor descriptor) => throw new NotImplementedException();
         
-        public Foundation.NSScriptObjectSpecifier initWithContainerSpecifierKey(Foundation.NSScriptObjectSpecifier container, Foundation.NSString property) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContainerSpecifierKey(Foundation.NSScriptObjectSpecifier container, Foundation.NSString property) => throw new NotImplementedException();
         
-        public Foundation.NSScriptObjectSpecifier initWithContainerClassDescriptionContainerSpecifierKey(Foundation.NSScriptClassDescription classDesc, Foundation.NSScriptObjectSpecifier container, Foundation.NSString property) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContainerClassDescriptionContainerSpecifierKey(Foundation.NSScriptClassDescription classDesc, Foundation.NSScriptObjectSpecifier container, Foundation.NSString property) => throw new NotImplementedException();
         
-        public Foundation.NSScriptObjectSpecifier initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
         
         public long* indicesOfObjectsByEvaluatingWithContainerCount(ObjCRuntime.ObjCObject container, long* count) => throw new NotImplementedException();
         
@@ -122,38 +122,68 @@ public static unsafe partial class Foundation
         public Foundation.NSAppleEventDescriptor descriptor() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    public readonly partial record struct NSScriptObjectSpecifier(nint Handle) : Foundation.NSScriptObjectSpecifier.ObjCInterface<NSScriptObjectSpecifier>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray<Foundation.NSNumber> indicesOfObjectsByEvaluatingObjectSpecifier(Foundation.NSScriptObjectSpecifier specifier) => throw new NotImplementedException();
         
         public Foundation.NSScriptObjectSpecifier objectSpecifier() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSIndexSpecifier(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSIndexSpecifier.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSIndexSpecifier initWithContainerClassDescriptionContainerSpecifierKeyIndex(Foundation.NSScriptClassDescription classDesc, Foundation.NSScriptObjectSpecifier container, Foundation.NSString property, long index) => throw new NotImplementedException();
+        public Darwin.instancetype initWithContainerClassDescriptionContainerSpecifierKeyIndex(Foundation.NSScriptClassDescription classDesc, Foundation.NSScriptObjectSpecifier container, Foundation.NSString property, long index) => throw new NotImplementedException();
         
         public long index() => throw new NotImplementedException();
         
         public void setIndex(long index) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMiddleSpecifier(nint Handle) : ObjCRuntime.IObjCObject;
-    
-    public readonly partial record struct NSNameSpecifier(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSIndexSpecifier(nint Handle) : Foundation.NSIndexSpecifier.ObjCInterface<NSIndexSpecifier>
     {
-        public Foundation.NSNameSpecifier initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Foundation.NSNameSpecifier initWithContainerClassDescriptionContainerSpecifierKeyName(Foundation.NSScriptClassDescription classDesc, Foundation.NSScriptObjectSpecifier container, Foundation.NSString property, Foundation.NSString name) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptObjectSpecifier.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSMiddleSpecifier.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSMiddleSpecifier(nint Handle) : Foundation.NSMiddleSpecifier.ObjCInterface<NSMiddleSpecifier>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptObjectSpecifier.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSNameSpecifier.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithContainerClassDescriptionContainerSpecifierKeyName(Foundation.NSScriptClassDescription classDesc, Foundation.NSScriptObjectSpecifier container, Foundation.NSString property, Foundation.NSString name) => throw new NotImplementedException();
         
         public Foundation.NSString name() => throw new NotImplementedException();
         
         public void setName(Foundation.NSString name) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSPositionalSpecifier(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSNameSpecifier(nint Handle) : Foundation.NSNameSpecifier.ObjCInterface<NSNameSpecifier>
     {
-        public Foundation.NSPositionalSpecifier initWithPositionObjectSpecifier(Foundation.NSInsertionPosition position, Foundation.NSScriptObjectSpecifier specifier) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptObjectSpecifier.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSPositionalSpecifier.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithPositionObjectSpecifier(Foundation.NSInsertionPosition position, Foundation.NSScriptObjectSpecifier specifier) => throw new NotImplementedException();
         
         public void setInsertionClassDescription(Foundation.NSScriptClassDescription classDescription) => throw new NotImplementedException();
         
@@ -173,15 +203,40 @@ public static unsafe partial class Foundation
         public bool insertionReplaces() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSPropertySpecifier(nint Handle) : ObjCRuntime.IObjCObject;
-    
-    public readonly partial record struct NSRandomSpecifier(nint Handle) : ObjCRuntime.IObjCObject;
-    
-    public readonly partial record struct NSRangeSpecifier(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSPositionalSpecifier(nint Handle) : Foundation.NSPositionalSpecifier.ObjCInterface<NSPositionalSpecifier>
     {
-        public Foundation.NSRangeSpecifier initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Foundation.NSRangeSpecifier initWithContainerClassDescriptionContainerSpecifierKeyStartSpecifierEndSpecifier(Foundation.NSScriptClassDescription classDesc, Foundation.NSScriptObjectSpecifier container, Foundation.NSString property, Foundation.NSScriptObjectSpecifier startSpec, Foundation.NSScriptObjectSpecifier endSpec) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSPropertySpecifier.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSPropertySpecifier(nint Handle) : Foundation.NSPropertySpecifier.ObjCInterface<NSPropertySpecifier>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptObjectSpecifier.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSRandomSpecifier.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSRandomSpecifier(nint Handle) : Foundation.NSRandomSpecifier.ObjCInterface<NSRandomSpecifier>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptObjectSpecifier.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSRangeSpecifier.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithContainerClassDescriptionContainerSpecifierKeyStartSpecifierEndSpecifier(Foundation.NSScriptClassDescription classDesc, Foundation.NSScriptObjectSpecifier container, Foundation.NSString property, Foundation.NSScriptObjectSpecifier startSpec, Foundation.NSScriptObjectSpecifier endSpec) => throw new NotImplementedException();
         
         public Foundation.NSScriptObjectSpecifier startSpecifier() => throw new NotImplementedException();
         
@@ -192,11 +247,18 @@ public static unsafe partial class Foundation
         public void setEndSpecifier(Foundation.NSScriptObjectSpecifier endSpecifier) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSRelativeSpecifier(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSRangeSpecifier(nint Handle) : Foundation.NSRangeSpecifier.ObjCInterface<NSRangeSpecifier>
     {
-        public Foundation.NSRelativeSpecifier initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Foundation.NSRelativeSpecifier initWithContainerClassDescriptionContainerSpecifierKeyRelativePositionBaseSpecifier(Foundation.NSScriptClassDescription classDesc, Foundation.NSScriptObjectSpecifier container, Foundation.NSString property, Foundation.NSRelativePosition relPos, Foundation.NSScriptObjectSpecifier baseSpecifier) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptObjectSpecifier.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSRelativeSpecifier.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithContainerClassDescriptionContainerSpecifierKeyRelativePositionBaseSpecifier(Foundation.NSScriptClassDescription classDesc, Foundation.NSScriptObjectSpecifier container, Foundation.NSString property, Foundation.NSRelativePosition relPos, Foundation.NSScriptObjectSpecifier baseSpecifier) => throw new NotImplementedException();
         
         public Foundation.NSRelativePosition relativePosition() => throw new NotImplementedException();
         
@@ -207,22 +269,36 @@ public static unsafe partial class Foundation
         public void setBaseSpecifier(Foundation.NSScriptObjectSpecifier baseSpecifier) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUniqueIDSpecifier(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSRelativeSpecifier(nint Handle) : Foundation.NSRelativeSpecifier.ObjCInterface<NSRelativeSpecifier>
     {
-        public Foundation.NSUniqueIDSpecifier initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Foundation.NSUniqueIDSpecifier initWithContainerClassDescriptionContainerSpecifierKeyUniqueID(Foundation.NSScriptClassDescription classDesc, Foundation.NSScriptObjectSpecifier container, Foundation.NSString property, ObjCRuntime.ObjCObject uniqueID) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptObjectSpecifier.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUniqueIDSpecifier.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithContainerClassDescriptionContainerSpecifierKeyUniqueID(Foundation.NSScriptClassDescription classDesc, Foundation.NSScriptObjectSpecifier container, Foundation.NSString property, ObjCRuntime.ObjCObject uniqueID) => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject uniqueID() => throw new NotImplementedException();
         
         public void setUniqueID(ObjCRuntime.ObjCObject uniqueID) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSWhoseSpecifier(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSUniqueIDSpecifier(nint Handle) : Foundation.NSUniqueIDSpecifier.ObjCInterface<NSUniqueIDSpecifier>
     {
-        public Foundation.NSWhoseSpecifier initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Foundation.NSWhoseSpecifier initWithContainerClassDescriptionContainerSpecifierKeyTest(Foundation.NSScriptClassDescription classDesc, Foundation.NSScriptObjectSpecifier container, Foundation.NSString property, Foundation.NSScriptWhoseTest test) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptObjectSpecifier.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSWhoseSpecifier.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithContainerClassDescriptionContainerSpecifierKeyTest(Foundation.NSScriptClassDescription classDesc, Foundation.NSScriptObjectSpecifier container, Foundation.NSString property, Foundation.NSScriptWhoseTest test) => throw new NotImplementedException();
         
         public Foundation.NSScriptWhoseTest test() => throw new NotImplementedException();
         
@@ -243,5 +319,12 @@ public static unsafe partial class Foundation
         public long endSubelementIndex() => throw new NotImplementedException();
         
         public void setEndSubelementIndex(long endSubelementIndex) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSWhoseSpecifier(nint Handle) : Foundation.NSWhoseSpecifier.ObjCInterface<NSWhoseSpecifier>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSScriptObjectSpecifier.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

@@ -12,15 +12,15 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSController(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding, AppKit.INSEditor, AppKit.INSEditorRegistration
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSController.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSController init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public AppKit.NSController initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public void objectDidBeginEditing(AppKit.INSEditor.ObjCObject editor) => throw new NotImplementedException();
+        public void objectDidBeginEditing(AppKit.ObjCObject_NSEditor editor) => throw new NotImplementedException();
         
-        public void objectDidEndEditing(AppKit.INSEditor.ObjCObject editor) => throw new NotImplementedException();
+        public void objectDidEndEditing(AppKit.ObjCObject_NSEditor editor) => throw new NotImplementedException();
         
         public void discardEditing() => throw new NotImplementedException();
         
@@ -31,5 +31,12 @@ public static unsafe partial class AppKit
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isEditing() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSController(nint Handle) : AppKit.NSController.ObjCInterface<NSController>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType>, AppKit.INSEditor<TInstanceType>, AppKit.INSEditorRegistration<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

@@ -12,11 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSScrubberItemView(nint Handle) : ObjCRuntime.IObjCObject;
-    
-    public readonly partial record struct NSScrubberSelectionView(nint Handle) : ObjCRuntime.IObjCObject;
-    
-    public readonly partial record struct NSScrubberArrangedView(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScrubberArrangedView.ObjCInterface<TInstanceType>
     {
         public void applyLayoutAttributes(AppKit.NSScrubberLayoutAttributes layoutAttributes) => throw new NotImplementedException();
         
@@ -31,7 +27,36 @@ public static unsafe partial class AppKit
         public void setHighlighted([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool highlighted) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSScrubberTextItemView(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSScrubberArrangedView(nint Handle) : AppKit.NSScrubberArrangedView.ObjCInterface<NSScrubberArrangedView>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScrubberItemView.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSScrubberItemView(nint Handle) : AppKit.NSScrubberItemView.ObjCInterface<NSScrubberItemView>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSScrubberArrangedView.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScrubberSelectionView.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSScrubberSelectionView(nint Handle) : AppKit.NSScrubberSelectionView.ObjCInterface<NSScrubberSelectionView>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSScrubberArrangedView.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScrubberTextItemView.ObjCInterface<TInstanceType>
     {
         public AppKit.NSTextField textField() => throw new NotImplementedException();
         
@@ -40,7 +65,14 @@ public static unsafe partial class AppKit
         public void setTitle(Foundation.NSString title) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSScrubberImageItemView(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSScrubberTextItemView(nint Handle) : AppKit.NSScrubberTextItemView.ObjCInterface<NSScrubberTextItemView>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSScrubberItemView.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSScrubberImageItemView.ObjCInterface<TInstanceType>
     {
         public AppKit.NSImageView imageView() => throw new NotImplementedException();
         
@@ -51,5 +83,12 @@ public static unsafe partial class AppKit
         public AppKit.NSImageAlignment imageAlignment() => throw new NotImplementedException();
         
         public void setImageAlignment(AppKit.NSImageAlignment imageAlignment) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSScrubberImageItemView(nint Handle) : AppKit.NSScrubberImageItemView.ObjCInterface<NSScrubberImageItemView>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSScrubberItemView.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSScriptCommand(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSScriptCommand.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSScriptCommand initWithCommandDescription(Foundation.NSScriptCommandDescription commandDef) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCommandDescription(Foundation.NSScriptCommandDescription commandDef) => throw new NotImplementedException();
         
-        public Foundation.NSScriptCommand initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder inCoder) => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject performDefaultImplementation() => throw new NotImplementedException();
         
@@ -66,5 +66,12 @@ public static unsafe partial class Foundation
         public void setScriptErrorString(Foundation.NSString scriptErrorString) => throw new NotImplementedException();
         
         public Foundation.NSAppleEventDescriptor appleEvent() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSScriptCommand(nint Handle) : Foundation.NSScriptCommand.ObjCInterface<NSScriptCommand>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

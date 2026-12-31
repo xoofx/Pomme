@@ -12,9 +12,9 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTrackingSeparatorToolbarItem(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTrackingSeparatorToolbarItem.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSTrackingSeparatorToolbarItem trackingSeparatorToolbarItemWithIdentifierSplitViewDividerIndex(AppKit.NSToolbarItemIdentifier identifier, AppKit.NSSplitView splitView, long dividerIndex) => throw new NotImplementedException();
+        public static Darwin.instancetype trackingSeparatorToolbarItemWithIdentifierSplitViewDividerIndex(AppKit.NSToolbarItemIdentifier identifier, AppKit.NSSplitView splitView, long dividerIndex) => throw new NotImplementedException();
         
         public AppKit.NSSplitView splitView() => throw new NotImplementedException();
         
@@ -23,5 +23,12 @@ public static unsafe partial class AppKit
         public long dividerIndex() => throw new NotImplementedException();
         
         public void setDividerIndex(long dividerIndex) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTrackingSeparatorToolbarItem(nint Handle) : AppKit.NSTrackingSeparatorToolbarItem.ObjCInterface<NSTrackingSeparatorToolbarItem>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSToolbarItem.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

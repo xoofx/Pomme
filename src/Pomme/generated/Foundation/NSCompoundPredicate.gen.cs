@@ -27,11 +27,11 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSCompoundPredicateType NSOrPredicateType = NSCompoundPredicateType.NSOrPredicateType;
     
-    public readonly partial record struct NSCompoundPredicate(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSCompoundPredicate.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSCompoundPredicate initWithTypeSubpredicates(Foundation.NSCompoundPredicateType type, Foundation.NSArray<Foundation.NSPredicate> subpredicates) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTypeSubpredicates(Foundation.NSCompoundPredicateType type, Foundation.NSArray<Foundation.NSPredicate> subpredicates) => throw new NotImplementedException();
         
-        public Foundation.NSCompoundPredicate initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public static Foundation.NSCompoundPredicate andPredicateWithSubpredicates(Foundation.NSArray<Foundation.NSPredicate> subpredicates) => throw new NotImplementedException();
         
@@ -42,5 +42,12 @@ public static unsafe partial class Foundation
         public Foundation.NSCompoundPredicateType compoundPredicateType() => throw new NotImplementedException();
         
         public Foundation.NSArray subpredicates() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSCompoundPredicate(nint Handle) : Foundation.NSCompoundPredicate.ObjCInterface<NSCompoundPredicate>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSPredicate.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

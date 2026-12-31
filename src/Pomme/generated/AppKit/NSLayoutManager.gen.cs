@@ -121,11 +121,20 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSGlyphInscription NSGlyphInscribeOverBelow = NSGlyphInscription.NSGlyphInscribeOverBelow;
     
-    public readonly partial record struct NSLayoutManager(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    public readonly partial record struct ObjCObject_NSTextLayoutOrientationProvider(nint Handle) : ObjCRuntime.IObjCObject, INSTextLayoutOrientationProvider<ObjCObject_NSTextLayoutOrientationProvider>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextLayoutOrientationProvider<TInstanceType>
     {
-        public AppKit.NSLayoutManager init() => throw new NotImplementedException();
+        public AppKit.NSTextLayoutOrientation layoutOrientation() => throw new NotImplementedException();
+    }
+    
+    public interface INSTextLayoutOrientationProvider<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSTextLayoutOrientationProvider<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSLayoutManager.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public AppKit.NSLayoutManager initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void replaceTextStorage(AppKit.NSTextStorage newTextStorage) => throw new NotImplementedException();
         
@@ -308,9 +317,9 @@ public static unsafe partial class AppKit
         
         public Foundation.NSArray<AppKit.NSTextContainer> textContainers() => throw new NotImplementedException();
         
-        public AppKit.INSLayoutManagerDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSLayoutManagerDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSLayoutManagerDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSLayoutManagerDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool showsInvisibleCharacters() => throw new NotImplementedException();
@@ -371,48 +380,50 @@ public static unsafe partial class AppKit
         public AppKit.NSTextContainer extraLineFragmentTextContainer() => throw new NotImplementedException();
     }
     
-    public interface INSTextLayoutOrientationProvider : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct NSLayoutManager(nint Handle) : AppKit.NSLayoutManager.ObjCInterface<NSLayoutManager>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        AppKit.NSTextLayoutOrientation layoutOrientation();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, AppKit.INSGlyphStorage<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public interface INSLayoutManagerDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSLayoutManagerDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSLayoutManagerDelegate<ObjCObject_NSLayoutManagerDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSLayoutManagerDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public ulong layoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange(AppKit.NSLayoutManager layoutManager, CoreGraphics.CGGlyph* glyphs, AppKit.NSGlyphProperty* props, ulong* charIndexes, AppKit.NSFont aFont, Foundation.NSRange glyphRange) => throw new NotImplementedException();
         
-        ulong layoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange(AppKit.NSLayoutManager layoutManager, CoreGraphics.CGGlyph* glyphs, AppKit.NSGlyphProperty* props, ulong* charIndexes, AppKit.NSFont aFont, Foundation.NSRange glyphRange);
+        public double layoutManagerLineSpacingAfterGlyphAtIndexWithProposedLineFragmentRect(AppKit.NSLayoutManager layoutManager, ulong glyphIndex, Foundation.NSRect rect) => throw new NotImplementedException();
         
-        double layoutManagerLineSpacingAfterGlyphAtIndexWithProposedLineFragmentRect(AppKit.NSLayoutManager layoutManager, ulong glyphIndex, Foundation.NSRect rect);
+        public double layoutManagerParagraphSpacingBeforeGlyphAtIndexWithProposedLineFragmentRect(AppKit.NSLayoutManager layoutManager, ulong glyphIndex, Foundation.NSRect rect) => throw new NotImplementedException();
         
-        double layoutManagerParagraphSpacingBeforeGlyphAtIndexWithProposedLineFragmentRect(AppKit.NSLayoutManager layoutManager, ulong glyphIndex, Foundation.NSRect rect);
+        public double layoutManagerParagraphSpacingAfterGlyphAtIndexWithProposedLineFragmentRect(AppKit.NSLayoutManager layoutManager, ulong glyphIndex, Foundation.NSRect rect) => throw new NotImplementedException();
         
-        double layoutManagerParagraphSpacingAfterGlyphAtIndexWithProposedLineFragmentRect(AppKit.NSLayoutManager layoutManager, ulong glyphIndex, Foundation.NSRect rect);
-        
-        AppKit.NSControlCharacterAction layoutManagerShouldUseActionForControlCharacterAtIndex(AppKit.NSLayoutManager layoutManager, AppKit.NSControlCharacterAction action, ulong charIndex);
+        public AppKit.NSControlCharacterAction layoutManagerShouldUseActionForControlCharacterAtIndex(AppKit.NSLayoutManager layoutManager, AppKit.NSControlCharacterAction action, ulong charIndex) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool layoutManagerShouldBreakLineByWordBeforeCharacterAtIndex(AppKit.NSLayoutManager layoutManager, ulong charIndex);
+        public bool layoutManagerShouldBreakLineByWordBeforeCharacterAtIndex(AppKit.NSLayoutManager layoutManager, ulong charIndex) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool layoutManagerShouldBreakLineByHyphenatingBeforeCharacterAtIndex(AppKit.NSLayoutManager layoutManager, ulong charIndex);
+        public bool layoutManagerShouldBreakLineByHyphenatingBeforeCharacterAtIndex(AppKit.NSLayoutManager layoutManager, ulong charIndex) => throw new NotImplementedException();
         
-        Foundation.NSRect layoutManagerBoundingBoxForControlGlyphAtIndexForTextContainerProposedLineFragmentGlyphPositionCharacterIndex(AppKit.NSLayoutManager layoutManager, ulong glyphIndex, AppKit.NSTextContainer textContainer, Foundation.NSRect proposedRect, Foundation.NSPoint glyphPosition, ulong charIndex);
+        public Foundation.NSRect layoutManagerBoundingBoxForControlGlyphAtIndexForTextContainerProposedLineFragmentGlyphPositionCharacterIndex(AppKit.NSLayoutManager layoutManager, ulong glyphIndex, AppKit.NSTextContainer textContainer, Foundation.NSRect proposedRect, Foundation.NSPoint glyphPosition, ulong charIndex) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool layoutManagerShouldSetLineFragmentRectLineFragmentUsedRectBaselineOffsetInTextContainerForGlyphRange(AppKit.NSLayoutManager layoutManager, Foundation.NSRect* lineFragmentRect, Foundation.NSRect* lineFragmentUsedRect, double* baselineOffset, AppKit.NSTextContainer textContainer, Foundation.NSRange glyphRange);
+        public bool layoutManagerShouldSetLineFragmentRectLineFragmentUsedRectBaselineOffsetInTextContainerForGlyphRange(AppKit.NSLayoutManager layoutManager, Foundation.NSRect* lineFragmentRect, Foundation.NSRect* lineFragmentUsedRect, double* baselineOffset, AppKit.NSTextContainer textContainer, Foundation.NSRange glyphRange) => throw new NotImplementedException();
         
-        void layoutManagerDidInvalidateLayout(AppKit.NSLayoutManager sender);
+        public void layoutManagerDidInvalidateLayout(AppKit.NSLayoutManager sender) => throw new NotImplementedException();
         
-        void layoutManagerDidCompleteLayoutForTextContainerAtEnd(AppKit.NSLayoutManager layoutManager, AppKit.NSTextContainer textContainer, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool layoutFinishedFlag);
+        public void layoutManagerDidCompleteLayoutForTextContainerAtEnd(AppKit.NSLayoutManager layoutManager, AppKit.NSTextContainer textContainer, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool layoutFinishedFlag) => throw new NotImplementedException();
         
-        void layoutManagerTextContainerDidChangeGeometryFromSize(AppKit.NSLayoutManager layoutManager, AppKit.NSTextContainer textContainer, Foundation.NSSize oldSize);
+        public void layoutManagerTextContainerDidChangeGeometryFromSize(AppKit.NSLayoutManager layoutManager, AppKit.NSTextContainer textContainer, Foundation.NSSize oldSize) => throw new NotImplementedException();
         
-        Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> layoutManagerShouldUseTemporaryAttributesForDrawingToScreenAtCharacterIndexEffectiveRange(AppKit.NSLayoutManager layoutManager, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attrs, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool toScreen, ulong charIndex, Foundation.NSRangePointer effectiveCharRange);
+        public Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> layoutManagerShouldUseTemporaryAttributesForDrawingToScreenAtCharacterIndexEffectiveRange(AppKit.NSLayoutManager layoutManager, Foundation.NSDictionary<Foundation.NSAttributedStringKey, ObjCRuntime.ObjCObject> attrs, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool toScreen, ulong charIndex, Foundation.NSRangePointer effectiveCharRange) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSLayoutManager
+    public interface INSLayoutManagerDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSLayoutManagerDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSLayoutManager.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray<AppKit.NSRulerMarker> rulerMarkersForTextViewParagraphStyleRuler(AppKit.NSTextView view, AppKit.NSParagraphStyle style, AppKit.NSRulerView ruler) => throw new NotImplementedException();
         
@@ -426,7 +437,7 @@ public static unsafe partial class AppKit
         public AppKit.NSTextView textViewForBeginningOfSelection() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSLayoutManager
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSLayoutManager.ObjCInterface<TInstanceType>
     {
         public AppKit.NSGlyph glyphAtIndexIsValidIndex(ulong glyphIndex, bool* isValidIndex) => throw new NotImplementedException();
         
@@ -480,7 +491,7 @@ public static unsafe partial class AppKit
         public void setHyphenationFactor(float hyphenationFactor) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSLayoutManager : AppKit.INSGlyphStorage
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSLayoutManager.ObjCInterface<TInstanceType>
     {
         public AppKit.NSGlyphGenerator glyphGenerator() => throw new NotImplementedException();
         

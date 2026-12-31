@@ -12,13 +12,13 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSFormCell(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSFormCell.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSFormCell initTextCell(Foundation.NSString @string) => throw new NotImplementedException();
+        public Darwin.instancetype initTextCell(Foundation.NSString @string) => throw new NotImplementedException();
         
-        public AppKit.NSFormCell initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public AppKit.NSFormCell initImageCell(AppKit.NSImage image) => throw new NotImplementedException();
+        public Darwin.instancetype initImageCell(AppKit.NSImage image) => throw new NotImplementedException();
         
         public double titleWidth(Foundation.NSSize size) => throw new NotImplementedException();
         
@@ -58,12 +58,19 @@ public static unsafe partial class AppKit
         public void setPreferredTextFieldWidth(double preferredTextFieldWidth) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSFormCell
+    public readonly partial record struct NSFormCell(nint Handle) : AppKit.NSFormCell.ObjCInterface<NSFormCell>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSActionCell.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSFormCell.ObjCInterface<TInstanceType>
     {
         public void setTitleWithMnemonic(Foundation.NSString stringWithAmpersand) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSFormCell
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSFormCell.ObjCInterface<TInstanceType>
     {
         public Foundation.NSAttributedString attributedTitle() => throw new NotImplementedException();
         

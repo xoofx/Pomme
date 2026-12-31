@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSSpellServer(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSSpellServer.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool registerLanguageByVendor(Foundation.NSString language, Foundation.NSString vendor) => throw new NotImplementedException();
@@ -22,31 +22,40 @@ public static unsafe partial class Foundation
         
         public void run() => throw new NotImplementedException();
         
-        public Foundation.INSSpellServerDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSSpellServerDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(Foundation.INSSpellServerDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(Foundation.ObjCObject_NSSpellServerDelegate @delegate) => throw new NotImplementedException();
     }
     
-    public interface INSSpellServerDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSSpellServer(nint Handle) : Foundation.NSSpellServer.ObjCInterface<NSSpellServer>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        Foundation.NSRange spellServerFindMisspelledWordInStringLanguageWordCountCountOnly(Foundation.NSSpellServer sender, Foundation.NSString stringToCheck, Foundation.NSString language, long* wordCount, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool countOnly);
-        
-        Foundation.NSArray<Foundation.NSString> spellServerSuggestGuessesForWordInLanguage(Foundation.NSSpellServer sender, Foundation.NSString word, Foundation.NSString language);
-        
-        void spellServerDidLearnWordInLanguage(Foundation.NSSpellServer sender, Foundation.NSString word, Foundation.NSString language);
-        
-        void spellServerDidForgetWordInLanguage(Foundation.NSSpellServer sender, Foundation.NSString word, Foundation.NSString language);
-        
-        Foundation.NSArray<Foundation.NSString> spellServerSuggestCompletionsForPartialWordRangeInStringLanguage(Foundation.NSSpellServer sender, Foundation.NSRange range, Foundation.NSString @string, Foundation.NSString language);
-        
-        Foundation.NSRange spellServerCheckGrammarInStringLanguageDetails(Foundation.NSSpellServer sender, Foundation.NSString stringToCheck, Foundation.NSString language, Foundation.NSArray<Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject>>* details);
-        
-        Foundation.NSArray<Foundation.NSTextCheckingResult> spellServerCheckStringOffsetTypesOptionsOrthographyWordCount(Foundation.NSSpellServer sender, Foundation.NSString stringToCheck, ulong offset, Foundation.NSTextCheckingTypes checkingTypes, Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> options, Foundation.NSOrthography orthography, long* wordCount);
-        
-        void spellServerRecordResponseToCorrectionForWordLanguage(Foundation.NSSpellServer sender, ulong response, Foundation.NSString correction, Foundation.NSString word, Foundation.NSString language);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSSpellServerDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSSpellServerDelegate<ObjCObject_NSSpellServerDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSSpellServerDelegate<TInstanceType>
+    {
+        public Foundation.NSRange spellServerFindMisspelledWordInStringLanguageWordCountCountOnly(Foundation.NSSpellServer sender, Foundation.NSString stringToCheck, Foundation.NSString language, long* wordCount, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool countOnly) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<Foundation.NSString> spellServerSuggestGuessesForWordInLanguage(Foundation.NSSpellServer sender, Foundation.NSString word, Foundation.NSString language) => throw new NotImplementedException();
+        
+        public void spellServerDidLearnWordInLanguage(Foundation.NSSpellServer sender, Foundation.NSString word, Foundation.NSString language) => throw new NotImplementedException();
+        
+        public void spellServerDidForgetWordInLanguage(Foundation.NSSpellServer sender, Foundation.NSString word, Foundation.NSString language) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<Foundation.NSString> spellServerSuggestCompletionsForPartialWordRangeInStringLanguage(Foundation.NSSpellServer sender, Foundation.NSRange range, Foundation.NSString @string, Foundation.NSString language) => throw new NotImplementedException();
+        
+        public Foundation.NSRange spellServerCheckGrammarInStringLanguageDetails(Foundation.NSSpellServer sender, Foundation.NSString stringToCheck, Foundation.NSString language, Foundation.NSArray<Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject>>* details) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<Foundation.NSTextCheckingResult> spellServerCheckStringOffsetTypesOptionsOrthographyWordCount(Foundation.NSSpellServer sender, Foundation.NSString stringToCheck, ulong offset, Foundation.NSTextCheckingTypes checkingTypes, Foundation.NSDictionary<Foundation.NSString, ObjCRuntime.ObjCObject> options, Foundation.NSOrthography orthography, long* wordCount) => throw new NotImplementedException();
+        
+        public void spellServerRecordResponseToCorrectionForWordLanguage(Foundation.NSSpellServer sender, ulong response, Foundation.NSString correction, Foundation.NSString word, Foundation.NSString language) => throw new NotImplementedException();
+    }
+    
+    public interface INSSpellServerDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSSpellServerDelegate<TInstanceType>;
     
     public static Foundation.NSString NSGrammarRange => throw new NotImplementedException();
     

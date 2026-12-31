@@ -16,38 +16,46 @@ using System.Runtime.CompilerServices;
 
 public static unsafe partial class Foundation
 {
-    public interface INSCopying : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_NSCopying(nint Handle) : ObjCRuntime.IObjCObject, INSCopying<ObjCObject_NSCopying>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSCopying<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        ObjCRuntime.ObjCObject copyWithZone(ObjCRuntime.NSZone zone);
+        public ObjCRuntime.ObjCObject copyWithZone(ObjCRuntime.NSZone zone) => throw new NotImplementedException();
     }
     
-    public interface INSMutableCopying : ObjCRuntime.IObjCProtocol
+    public interface INSCopying<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSCopying<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSMutableCopying(nint Handle) : ObjCRuntime.IObjCObject, INSMutableCopying<ObjCObject_NSMutableCopying>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSMutableCopying<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        ObjCRuntime.ObjCObject mutableCopyWithZone(ObjCRuntime.NSZone zone);
+        public ObjCRuntime.ObjCObject mutableCopyWithZone(ObjCRuntime.NSZone zone) => throw new NotImplementedException();
     }
     
-    public interface INSCoding : ObjCRuntime.IObjCProtocol
-    {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        void encodeWithCoder(Foundation.NSCoder coder);
-        
-        Darwin.instancetype initWithCoder(Foundation.NSCoder coder);
-    }
+    public interface INSMutableCopying<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSMutableCopying<TInstanceType>;
     
-    public interface INSSecureCoding : Foundation.INSCoding
+    public readonly partial record struct ObjCObject_NSSecureCoding(nint Handle) : ObjCRuntime.IObjCObject, INSSecureCoding<ObjCObject_NSSecureCoding>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSSecureCoding<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        static bool supportsSecureCoding();
+        public static bool supportsSecureCoding() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    public interface INSSecureCoding<out TInstanceType> : Foundation.INSCoding<TInstanceType> where TInstanceType : INSSecureCoding<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSCoding(nint Handle) : ObjCRuntime.IObjCObject, INSCoding<ObjCObject_NSCoding>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSCoding<TInstanceType>
+    {
+        public void encodeWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+    }
+    
+    public interface INSCoding<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSCoding<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public static long version() => throw new NotImplementedException();
         
@@ -60,27 +68,29 @@ public static unsafe partial class Foundation
         public ObjCRuntime.ObjCClass classForCoder() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public static void poseAsClass(ObjCRuntime.ObjCClass aClass) => throw new NotImplementedException();
     }
     
-    public interface INSDiscardableContent : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_NSDiscardableContent(nint Handle) : ObjCRuntime.IObjCObject, INSDiscardableContent<ObjCObject_NSDiscardableContent>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSDiscardableContent<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool beginContentAccess() => throw new NotImplementedException();
+        
+        public void endContentAccess() => throw new NotImplementedException();
+        
+        public void discardContentIfPossible() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool beginContentAccess();
-        
-        void endContentAccess();
-        
-        void discardContentIfPossible();
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool isContentDiscarded();
+        public bool isContentDiscarded() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    public interface INSDiscardableContent<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSDiscardableContent<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject autoContentAccessingProxy() => throw new NotImplementedException();
     }

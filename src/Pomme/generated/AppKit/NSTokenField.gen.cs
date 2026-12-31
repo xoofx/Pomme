@@ -12,38 +12,40 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSTokenFieldDelegate : AppKit.INSTextFieldDelegate
+    public readonly partial record struct ObjCObject_NSTokenFieldDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSTokenFieldDelegate<ObjCObject_NSTokenFieldDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTokenFieldDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public Foundation.NSArray tokenFieldCompletionsForSubstringIndexOfTokenIndexOfSelectedItem(AppKit.NSTokenField tokenField, Foundation.NSString substring, long tokenIndex, long* selectedIndex) => throw new NotImplementedException();
         
-        Foundation.NSArray tokenFieldCompletionsForSubstringIndexOfTokenIndexOfSelectedItem(AppKit.NSTokenField tokenField, Foundation.NSString substring, long tokenIndex, long* selectedIndex);
+        public Foundation.NSArray tokenFieldShouldAddObjectsAtIndex(AppKit.NSTokenField tokenField, Foundation.NSArray tokens, ulong index) => throw new NotImplementedException();
         
-        Foundation.NSArray tokenFieldShouldAddObjectsAtIndex(AppKit.NSTokenField tokenField, Foundation.NSArray tokens, ulong index);
+        public Foundation.NSString tokenFieldDisplayStringForRepresentedObject(AppKit.NSTokenField tokenField, ObjCRuntime.ObjCObject representedObject) => throw new NotImplementedException();
         
-        Foundation.NSString tokenFieldDisplayStringForRepresentedObject(AppKit.NSTokenField tokenField, ObjCRuntime.ObjCObject representedObject);
+        public Foundation.NSString tokenFieldEditingStringForRepresentedObject(AppKit.NSTokenField tokenField, ObjCRuntime.ObjCObject representedObject) => throw new NotImplementedException();
         
-        Foundation.NSString tokenFieldEditingStringForRepresentedObject(AppKit.NSTokenField tokenField, ObjCRuntime.ObjCObject representedObject);
-        
-        ObjCRuntime.ObjCObject tokenFieldRepresentedObjectForEditingString(AppKit.NSTokenField tokenField, Foundation.NSString editingString);
+        public ObjCRuntime.ObjCObject tokenFieldRepresentedObjectForEditingString(AppKit.NSTokenField tokenField, Foundation.NSString editingString) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool tokenFieldWriteRepresentedObjectsToPasteboard(AppKit.NSTokenField tokenField, Foundation.NSArray objects, AppKit.NSPasteboard pboard);
+        public bool tokenFieldWriteRepresentedObjectsToPasteboard(AppKit.NSTokenField tokenField, Foundation.NSArray objects, AppKit.NSPasteboard pboard) => throw new NotImplementedException();
         
-        Foundation.NSArray tokenFieldReadFromPasteboard(AppKit.NSTokenField tokenField, AppKit.NSPasteboard pboard);
+        public Foundation.NSArray tokenFieldReadFromPasteboard(AppKit.NSTokenField tokenField, AppKit.NSPasteboard pboard) => throw new NotImplementedException();
         
-        AppKit.NSMenu tokenFieldMenuForRepresentedObject(AppKit.NSTokenField tokenField, ObjCRuntime.ObjCObject representedObject);
+        public AppKit.NSMenu tokenFieldMenuForRepresentedObject(AppKit.NSTokenField tokenField, ObjCRuntime.ObjCObject representedObject) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool tokenFieldHasMenuForRepresentedObject(AppKit.NSTokenField tokenField, ObjCRuntime.ObjCObject representedObject);
+        public bool tokenFieldHasMenuForRepresentedObject(AppKit.NSTokenField tokenField, ObjCRuntime.ObjCObject representedObject) => throw new NotImplementedException();
         
-        AppKit.NSTokenStyle tokenFieldStyleForRepresentedObject(AppKit.NSTokenField tokenField, ObjCRuntime.ObjCObject representedObject);
+        public AppKit.NSTokenStyle tokenFieldStyleForRepresentedObject(AppKit.NSTokenField tokenField, ObjCRuntime.ObjCObject representedObject) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTokenField(nint Handle) : ObjCRuntime.IObjCObject
+    public interface INSTokenFieldDelegate<out TInstanceType> : AppKit.INSTextFieldDelegate<TInstanceType> where TInstanceType : INSTokenFieldDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTokenField.ObjCInterface<TInstanceType>
     {
-        public AppKit.INSTokenFieldDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTokenFieldDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSTokenFieldDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSTokenFieldDelegate @delegate) => throw new NotImplementedException();
         
         public AppKit.NSTokenStyle tokenStyle() => throw new NotImplementedException();
         
@@ -60,5 +62,12 @@ public static unsafe partial class AppKit
         public void setTokenizingCharacterSet(Foundation.NSCharacterSet tokenizingCharacterSet) => throw new NotImplementedException();
         
         public static Foundation.NSCharacterSet defaultTokenizingCharacterSet() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTokenField(nint Handle) : AppKit.NSTokenField.ObjCInterface<NSTokenField>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTextField.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

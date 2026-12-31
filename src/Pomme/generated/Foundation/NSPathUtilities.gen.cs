@@ -150,7 +150,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSSearchPathDomainMask NSAllDomainsMask = NSSearchPathDomainMask.NSAllDomainsMask;
     
-    public readonly partial record struct NSString
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSString.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSString pathWithComponents(Foundation.NSArray<Foundation.NSString> components) => throw new NotImplementedException();
         
@@ -189,7 +189,7 @@ public static unsafe partial class Foundation
         public byte* fileSystemRepresentation() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSArray<ObjectType>
+    extension<ObjectType>(Foundation.NSArray<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public Foundation.NSArray<Foundation.NSString> pathsMatchingExtensions(Foundation.NSArray<Foundation.NSString> filterTypes) => throw new NotImplementedException();
     }

@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSControl(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSControl.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSControl initWithFrame(Foundation.NSRect frameRect) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFrame(Foundation.NSRect frameRect) => throw new NotImplementedException();
         
-        public AppKit.NSControl initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public Foundation.NSSize sizeThatFits(Foundation.NSSize size) => throw new NotImplementedException();
         
@@ -147,7 +147,14 @@ public static unsafe partial class AppKit
         public void setAllowsExpansionToolTips([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool allowsExpansionToolTips) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSControl
+    public readonly partial record struct NSControl(nint Handle) : AppKit.NSControl.ObjCInterface<NSControl>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSControl.ObjCInterface<TInstanceType>
     {
         public AppKit.NSText currentEditor() => throw new NotImplementedException();
         
@@ -163,37 +170,39 @@ public static unsafe partial class AppKit
         public void endEditing(AppKit.NSText textObj) => throw new NotImplementedException();
     }
     
-    public interface INSControlTextEditingDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSControlTextEditingDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSControlTextEditingDelegate<ObjCObject_NSControlTextEditingDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSControlTextEditingDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void controlTextDidBeginEditing(Foundation.NSNotification obj) => throw new NotImplementedException();
         
-        void controlTextDidBeginEditing(Foundation.NSNotification obj);
+        public void controlTextDidEndEditing(Foundation.NSNotification obj) => throw new NotImplementedException();
         
-        void controlTextDidEndEditing(Foundation.NSNotification obj);
-        
-        void controlTextDidChange(Foundation.NSNotification obj);
+        public void controlTextDidChange(Foundation.NSNotification obj) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool controlTextShouldBeginEditing(AppKit.NSControl control, AppKit.NSText fieldEditor);
+        public bool controlTextShouldBeginEditing(AppKit.NSControl control, AppKit.NSText fieldEditor) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool controlTextShouldEndEditing(AppKit.NSControl control, AppKit.NSText fieldEditor);
+        public bool controlTextShouldEndEditing(AppKit.NSControl control, AppKit.NSText fieldEditor) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool controlDidFailToFormatStringErrorDescription(AppKit.NSControl control, Foundation.NSString @string, Foundation.NSString error);
+        public bool controlDidFailToFormatStringErrorDescription(AppKit.NSControl control, Foundation.NSString @string, Foundation.NSString error) => throw new NotImplementedException();
         
-        void controlDidFailToValidatePartialStringErrorDescription(AppKit.NSControl control, Foundation.NSString @string, Foundation.NSString error);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool controlIsValidObject(AppKit.NSControl control, ObjCRuntime.ObjCObject obj);
+        public void controlDidFailToValidatePartialStringErrorDescription(AppKit.NSControl control, Foundation.NSString @string, Foundation.NSString error) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool controlTextViewDoCommandBySelector(AppKit.NSControl control, AppKit.NSTextView textView, ObjCRuntime.ObjCSelector commandSelector);
+        public bool controlIsValidObject(AppKit.NSControl control, ObjCRuntime.ObjCObject obj) => throw new NotImplementedException();
         
-        Foundation.NSArray<Foundation.NSString> controlTextViewCompletionsForPartialWordRangeIndexOfSelectedItem(AppKit.NSControl control, AppKit.NSTextView textView, Foundation.NSArray<Foundation.NSString> words, Foundation.NSRange charRange, long* index);
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool controlTextViewDoCommandBySelector(AppKit.NSControl control, AppKit.NSTextView textView, ObjCRuntime.ObjCSelector commandSelector) => throw new NotImplementedException();
+        
+        public Foundation.NSArray<Foundation.NSString> controlTextViewCompletionsForPartialWordRangeIndexOfSelectedItem(AppKit.NSControl control, AppKit.NSTextView textView, Foundation.NSArray<Foundation.NSString> words, Foundation.NSRange charRange, long* index) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSControl
+    public interface INSControlTextEditingDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSControlTextEditingDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSControl.ObjCInterface<TInstanceType>
     {
         public void setFloatingPointFormatLeftRight([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool autoRange, ulong leftDigits, ulong rightDigits) => throw new NotImplementedException();
         
@@ -224,7 +233,7 @@ public static unsafe partial class AppKit
         public void setCell(AppKit.NSCell cell) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public void controlTextDidBeginEditing(Foundation.NSNotification obj) => throw new NotImplementedException();
         

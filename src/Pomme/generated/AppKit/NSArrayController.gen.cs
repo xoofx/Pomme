@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSArrayController(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSArrayController.ObjCInterface<TInstanceType>
     {
         public void rearrangeObjects() => throw new NotImplementedException();
         
@@ -123,5 +123,12 @@ public static unsafe partial class AppKit
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool canSelectPrevious() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSArrayController(nint Handle) : AppKit.NSArrayController.ObjCInterface<NSArrayController>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSObjectController.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

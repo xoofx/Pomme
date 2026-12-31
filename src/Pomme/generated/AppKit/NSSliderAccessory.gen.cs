@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSSliderAccessory(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSliderAccessory.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSSliderAccessory accessoryWithImage(AppKit.NSImage image) => throw new NotImplementedException();
         
@@ -26,7 +26,14 @@ public static unsafe partial class AppKit
         public void setEnabled([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool enabled) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSliderAccessoryBehavior(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding, Foundation.INSCopying
+    public readonly partial record struct NSSliderAccessory(nint Handle) : AppKit.NSSliderAccessory.ObjCInterface<NSSliderAccessory>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType>, AppKit.INSAccessibility<TInstanceType>, AppKit.INSAccessibilityElement<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSliderAccessoryBehavior.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSSliderAccessoryBehavior behaviorWithTargetAction(ObjCRuntime.ObjCObject target, ObjCRuntime.ObjCSelector action) => throw new NotImplementedException();
         
@@ -41,5 +48,14 @@ public static unsafe partial class AppKit
         public static AppKit.NSSliderAccessoryBehavior valueResetBehavior() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSliderAccessory : AppKit.INSAccessibility, AppKit.INSAccessibilityElement;
+    public readonly partial record struct NSSliderAccessoryBehavior(nint Handle) : AppKit.NSSliderAccessoryBehavior.ObjCInterface<NSSliderAccessoryBehavior>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSliderAccessory.ObjCInterface<TInstanceType>
+    {
+    }
 }

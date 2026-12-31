@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSFilePromiseReceiver(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSPasteboardReading
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSFilePromiseReceiver.ObjCInterface<TInstanceType>
     {
         public void receivePromisedFilesAtDestinationOptionsOperationQueueReader(Foundation.NSURL destinationDir, Foundation.NSDictionary options, Foundation.NSOperationQueue operationQueue, nint reader) => throw new NotImplementedException();
         
@@ -21,5 +21,12 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<Foundation.NSString> fileTypes() => throw new NotImplementedException();
         
         public Foundation.NSArray<Foundation.NSString> fileNames() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSFilePromiseReceiver(nint Handle) : AppKit.NSFilePromiseReceiver.ObjCInterface<NSFilePromiseReceiver>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, AppKit.INSPasteboardReading<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

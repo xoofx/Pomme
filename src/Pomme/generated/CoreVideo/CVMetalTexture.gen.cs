@@ -33,7 +33,7 @@ public static unsafe partial class CoreVideo
     
     [global::System.Runtime.InteropServices.LibraryImport(CoreVideoLibraryName, EntryPoint = "CVMetalTextureGetTexture")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    public static partial CoreImage.IMTLTexture.ObjCObject CVMetalTextureGetTexture(CoreVideo.CVMetalTextureRef image);
+    public static partial CoreImage.ObjCObject_MTLTexture CVMetalTextureGetTexture(CoreVideo.CVMetalTextureRef image);
     
     [global::System.Runtime.InteropServices.LibraryImport(CoreVideoLibraryName, EntryPoint = "CVMetalTextureIsFlipped")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]

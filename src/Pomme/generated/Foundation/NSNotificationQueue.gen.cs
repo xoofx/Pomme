@@ -42,9 +42,9 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSNotificationCoalescing NSNotificationCoalescingOnSender = NSNotificationCoalescing.NSNotificationCoalescingOnSender;
     
-    public readonly partial record struct NSNotificationQueue(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSNotificationQueue.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSNotificationQueue initWithNotificationCenter(Foundation.NSNotificationCenter notificationCenter) => throw new NotImplementedException();
+        public Darwin.instancetype initWithNotificationCenter(Foundation.NSNotificationCenter notificationCenter) => throw new NotImplementedException();
         
         public void enqueueNotificationPostingStyle(Foundation.NSNotification notification, Foundation.NSPostingStyle postingStyle) => throw new NotImplementedException();
         
@@ -53,5 +53,12 @@ public static unsafe partial class Foundation
         public void dequeueNotificationsMatchingCoalesceMask(Foundation.NSNotification notification, ulong coalesceMask) => throw new NotImplementedException();
         
         public static Foundation.NSNotificationQueue defaultQueue() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSNotificationQueue(nint Handle) : Foundation.NSNotificationQueue.ObjCInterface<NSNotificationQueue>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

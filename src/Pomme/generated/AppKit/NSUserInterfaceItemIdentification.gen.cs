@@ -12,14 +12,16 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSUserInterfaceItemIdentification : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_NSUserInterfaceItemIdentification(nint Handle) : ObjCRuntime.IObjCObject, INSUserInterfaceItemIdentification<ObjCObject_NSUserInterfaceItemIdentification>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSUserInterfaceItemIdentification<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public AppKit.NSUserInterfaceItemIdentifier identifier() => throw new NotImplementedException();
         
-        AppKit.NSUserInterfaceItemIdentifier identifier();
-        
-        void setIdentifier(AppKit.NSUserInterfaceItemIdentifier identifier);
+        public void setIdentifier(AppKit.NSUserInterfaceItemIdentifier identifier) => throw new NotImplementedException();
     }
+    
+    public interface INSUserInterfaceItemIdentification<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSUserInterfaceItemIdentification<TInstanceType>;
     
     public readonly partial record struct NSUserInterfaceItemIdentifier(nint Handle) : ObjCRuntime.IObjCObject
     {

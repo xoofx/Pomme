@@ -63,11 +63,11 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSNetServiceOptions NSNetServiceListenForConnections = NSNetServiceOptions.NSNetServiceListenForConnections;
     
-    public readonly partial record struct NSNetService(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSNetService.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSNetService initWithDomainTypeNamePort(Foundation.NSString domain, Foundation.NSString type, Foundation.NSString name, int port) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDomainTypeNamePort(Foundation.NSString domain, Foundation.NSString type, Foundation.NSString name, int port) => throw new NotImplementedException();
         
-        public Foundation.NSNetService initWithDomainTypeName(Foundation.NSString domain, Foundation.NSString type, Foundation.NSString name) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDomainTypeName(Foundation.NSString domain, Foundation.NSString type, Foundation.NSString name) => throw new NotImplementedException();
         
         public void scheduleInRunLoopForMode(Foundation.NSRunLoop aRunLoop, Foundation.NSRunLoopMode mode) => throw new NotImplementedException();
         
@@ -99,9 +99,9 @@ public static unsafe partial class Foundation
         
         public void stopMonitoring() => throw new NotImplementedException();
         
-        public Foundation.INSNetServiceDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSNetServiceDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(Foundation.INSNetServiceDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(Foundation.ObjCObject_NSNetServiceDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool includesPeerToPeer() => throw new NotImplementedException();
@@ -121,32 +121,41 @@ public static unsafe partial class Foundation
         public long port() => throw new NotImplementedException();
     }
     
-    public interface INSNetServiceDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSNetService(nint Handle) : Foundation.NSNetService.ObjCInterface<NSNetService>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void netServiceWillPublish(Foundation.NSNetService sender);
-        
-        void netServiceDidPublish(Foundation.NSNetService sender);
-        
-        void netServiceDidNotPublish(Foundation.NSNetService sender, Foundation.NSDictionary<Foundation.NSString, Foundation.NSNumber> errorDict);
-        
-        void netServiceWillResolve(Foundation.NSNetService sender);
-        
-        void netServiceDidResolveAddress(Foundation.NSNetService sender);
-        
-        void netServiceDidNotResolve(Foundation.NSNetService sender, Foundation.NSDictionary<Foundation.NSString, Foundation.NSNumber> errorDict);
-        
-        void netServiceDidStop(Foundation.NSNetService sender);
-        
-        void netServiceDidUpdateTXTRecordData(Foundation.NSNetService sender, Foundation.NSData data);
-        
-        void netServiceDidAcceptConnectionWithInputStreamOutputStream(Foundation.NSNetService sender, Foundation.NSInputStream inputStream, Foundation.NSOutputStream outputStream);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSNetServiceBrowser(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct ObjCObject_NSNetServiceDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSNetServiceDelegate<ObjCObject_NSNetServiceDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSNetServiceDelegate<TInstanceType>
     {
-        public Foundation.NSNetServiceBrowser init() => throw new NotImplementedException();
+        public void netServiceWillPublish(Foundation.NSNetService sender) => throw new NotImplementedException();
+        
+        public void netServiceDidPublish(Foundation.NSNetService sender) => throw new NotImplementedException();
+        
+        public void netServiceDidNotPublish(Foundation.NSNetService sender, Foundation.NSDictionary<Foundation.NSString, Foundation.NSNumber> errorDict) => throw new NotImplementedException();
+        
+        public void netServiceWillResolve(Foundation.NSNetService sender) => throw new NotImplementedException();
+        
+        public void netServiceDidResolveAddress(Foundation.NSNetService sender) => throw new NotImplementedException();
+        
+        public void netServiceDidNotResolve(Foundation.NSNetService sender, Foundation.NSDictionary<Foundation.NSString, Foundation.NSNumber> errorDict) => throw new NotImplementedException();
+        
+        public void netServiceDidStop(Foundation.NSNetService sender) => throw new NotImplementedException();
+        
+        public void netServiceDidUpdateTXTRecordData(Foundation.NSNetService sender, Foundation.NSData data) => throw new NotImplementedException();
+        
+        public void netServiceDidAcceptConnectionWithInputStreamOutputStream(Foundation.NSNetService sender, Foundation.NSInputStream inputStream, Foundation.NSOutputStream outputStream) => throw new NotImplementedException();
+    }
+    
+    public interface INSNetServiceDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSNetServiceDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSNetServiceBrowser.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public void scheduleInRunLoopForMode(Foundation.NSRunLoop aRunLoop, Foundation.NSRunLoopMode mode) => throw new NotImplementedException();
         
@@ -160,9 +169,9 @@ public static unsafe partial class Foundation
         
         public void stop() => throw new NotImplementedException();
         
-        public Foundation.INSNetServiceBrowserDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSNetServiceBrowserDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(Foundation.INSNetServiceBrowserDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(Foundation.ObjCObject_NSNetServiceBrowserDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool includesPeerToPeer() => throw new NotImplementedException();
@@ -170,24 +179,33 @@ public static unsafe partial class Foundation
         public void setIncludesPeerToPeer([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool includesPeerToPeer) => throw new NotImplementedException();
     }
     
-    public interface INSNetServiceBrowserDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSNetServiceBrowser(nint Handle) : Foundation.NSNetServiceBrowser.ObjCInterface<NSNetServiceBrowser>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void netServiceBrowserWillSearch(Foundation.NSNetServiceBrowser browser);
-        
-        void netServiceBrowserDidStopSearch(Foundation.NSNetServiceBrowser browser);
-        
-        void netServiceBrowserDidNotSearch(Foundation.NSNetServiceBrowser browser, Foundation.NSDictionary<Foundation.NSString, Foundation.NSNumber> errorDict);
-        
-        void netServiceBrowserDidFindDomainMoreComing(Foundation.NSNetServiceBrowser browser, Foundation.NSString domainString, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool moreComing);
-        
-        void netServiceBrowserDidFindServiceMoreComing(Foundation.NSNetServiceBrowser browser, Foundation.NSNetService service, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool moreComing);
-        
-        void netServiceBrowserDidRemoveDomainMoreComing(Foundation.NSNetServiceBrowser browser, Foundation.NSString domainString, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool moreComing);
-        
-        void netServiceBrowserDidRemoveServiceMoreComing(Foundation.NSNetServiceBrowser browser, Foundation.NSNetService service, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool moreComing);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSNetServiceBrowserDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSNetServiceBrowserDelegate<ObjCObject_NSNetServiceBrowserDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSNetServiceBrowserDelegate<TInstanceType>
+    {
+        public void netServiceBrowserWillSearch(Foundation.NSNetServiceBrowser browser) => throw new NotImplementedException();
+        
+        public void netServiceBrowserDidStopSearch(Foundation.NSNetServiceBrowser browser) => throw new NotImplementedException();
+        
+        public void netServiceBrowserDidNotSearch(Foundation.NSNetServiceBrowser browser, Foundation.NSDictionary<Foundation.NSString, Foundation.NSNumber> errorDict) => throw new NotImplementedException();
+        
+        public void netServiceBrowserDidFindDomainMoreComing(Foundation.NSNetServiceBrowser browser, Foundation.NSString domainString, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool moreComing) => throw new NotImplementedException();
+        
+        public void netServiceBrowserDidFindServiceMoreComing(Foundation.NSNetServiceBrowser browser, Foundation.NSNetService service, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool moreComing) => throw new NotImplementedException();
+        
+        public void netServiceBrowserDidRemoveDomainMoreComing(Foundation.NSNetServiceBrowser browser, Foundation.NSString domainString, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool moreComing) => throw new NotImplementedException();
+        
+        public void netServiceBrowserDidRemoveServiceMoreComing(Foundation.NSNetServiceBrowser browser, Foundation.NSNetService service, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool moreComing) => throw new NotImplementedException();
+    }
+    
+    public interface INSNetServiceBrowserDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSNetServiceBrowserDelegate<TInstanceType>;
     
     public static Foundation.NSString NSNetServicesErrorCode => throw new NotImplementedException();
     

@@ -27,9 +27,9 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSPathStyle NSPathStyleNavigationBar = NSPathStyle.NSPathStyleNavigationBar;
     
-    public readonly partial record struct NSPathCell(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSMenuItemValidation, AppKit.INSOpenSavePanelDelegate
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPathCell.ObjCInterface<TInstanceType>
     {
-        public void setObjectValue(Foundation.INSCopying.ObjCObject obj) => throw new NotImplementedException();
+        public void setObjectValue(Foundation.ObjCObject_NSCopying obj) => throw new NotImplementedException();
         
         public Foundation.NSRect rectOfPathComponentCellWithFrameInView(AppKit.NSPathComponentCell cell, Foundation.NSRect frame, AppKit.NSView view) => throw new NotImplementedException();
         
@@ -51,9 +51,9 @@ public static unsafe partial class AppKit
         
         public void setAllowedTypes(Foundation.NSArray<Foundation.NSString> allowedTypes) => throw new NotImplementedException();
         
-        public AppKit.INSPathCellDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSPathCellDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSPathCellDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSPathCellDelegate @delegate) => throw new NotImplementedException();
         
         public static ObjCRuntime.ObjCClass pathComponentCellClass() => throw new NotImplementedException();
         
@@ -80,12 +80,21 @@ public static unsafe partial class AppKit
         public void setPlaceholderAttributedString(Foundation.NSAttributedString placeholderAttributedString) => throw new NotImplementedException();
     }
     
-    public interface INSPathCellDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSPathCell(nint Handle) : AppKit.NSPathCell.ObjCInterface<NSPathCell>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void pathCellWillDisplayOpenPanel(AppKit.NSPathCell pathCell, AppKit.NSOpenPanel openPanel);
-        
-        void pathCellWillPopUpMenu(AppKit.NSPathCell pathCell, AppKit.NSMenu menu);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSActionCell.ObjCInterface<TInstanceType>, AppKit.INSMenuItemValidation<TInstanceType>, AppKit.INSOpenSavePanelDelegate<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSPathCellDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSPathCellDelegate<ObjCObject_NSPathCellDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSPathCellDelegate<TInstanceType>
+    {
+        public void pathCellWillDisplayOpenPanel(AppKit.NSPathCell pathCell, AppKit.NSOpenPanel openPanel) => throw new NotImplementedException();
+        
+        public void pathCellWillPopUpMenu(AppKit.NSPathCell pathCell, AppKit.NSMenu menu) => throw new NotImplementedException();
+    }
+    
+    public interface INSPathCellDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSPathCellDelegate<TInstanceType>;
 }

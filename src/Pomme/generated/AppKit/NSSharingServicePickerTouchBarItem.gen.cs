@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSSharingServicePickerTouchBarItem(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSharingServicePickerTouchBarItem.ObjCInterface<TInstanceType>
     {
-        public AppKit.INSSharingServicePickerTouchBarItemDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSSharingServicePickerTouchBarItemDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSSharingServicePickerTouchBarItemDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSSharingServicePickerTouchBarItemDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isEnabled() => throw new NotImplementedException();
@@ -32,10 +32,19 @@ public static unsafe partial class AppKit
         public void setButtonImage(AppKit.NSImage buttonImage) => throw new NotImplementedException();
     }
     
-    public interface INSSharingServicePickerTouchBarItemDelegate : AppKit.INSSharingServicePickerDelegate
+    public readonly partial record struct NSSharingServicePickerTouchBarItem(nint Handle) : AppKit.NSSharingServicePickerTouchBarItem.ObjCInterface<NSSharingServicePickerTouchBarItem>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        Foundation.NSArray itemsForSharingServicePickerTouchBarItem(AppKit.NSSharingServicePickerTouchBarItem pickerTouchBarItem);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSTouchBarItem.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSSharingServicePickerTouchBarItemDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSSharingServicePickerTouchBarItemDelegate<ObjCObject_NSSharingServicePickerTouchBarItemDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSSharingServicePickerTouchBarItemDelegate<TInstanceType>
+    {
+        public Foundation.NSArray itemsForSharingServicePickerTouchBarItem(AppKit.NSSharingServicePickerTouchBarItem pickerTouchBarItem) => throw new NotImplementedException();
+    }
+    
+    public interface INSSharingServicePickerTouchBarItemDelegate<out TInstanceType> : AppKit.INSSharingServicePickerDelegate<TInstanceType> where TInstanceType : INSSharingServicePickerTouchBarItemDelegate<TInstanceType>;
 }

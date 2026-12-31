@@ -80,7 +80,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSBezierPathElement NSBezierPathElementCurveTo = NSBezierPathElement.NSBezierPathElementCurveTo;
     
-    public readonly partial record struct NSBezierPath(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSBezierPath.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSBezierPath bezierPath() => throw new NotImplementedException();
         
@@ -233,7 +233,14 @@ public static unsafe partial class AppKit
         public long elementCount() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSBezierPath
+    public readonly partial record struct NSBezierPath(nint Handle) : AppKit.NSBezierPath.ObjCInterface<NSBezierPath>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSBezierPath.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool cachesBezierPath() => throw new NotImplementedException();

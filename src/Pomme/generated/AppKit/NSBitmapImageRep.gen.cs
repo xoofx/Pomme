@@ -133,23 +133,23 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSImageRepLoadStatus NSImageRepLoadStatusCompleted = NSImageRepLoadStatus.NSImageRepLoadStatusCompleted;
     
-    public readonly partial record struct NSBitmapImageRep(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSBitmapImageRep.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSBitmapImageRep initWithFocusedViewRect(Foundation.NSRect rect) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFocusedViewRect(Foundation.NSRect rect) => throw new NotImplementedException();
         
-        public AppKit.NSBitmapImageRep initWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(byte** planes, long width, long height, long bps, long spp, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool alpha, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isPlanar, Foundation.NSString colorSpaceName, long rBytes, long pBits) => throw new NotImplementedException();
+        public Darwin.instancetype initWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(byte** planes, long width, long height, long bps, long spp, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool alpha, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isPlanar, Foundation.NSString colorSpaceName, long rBytes, long pBits) => throw new NotImplementedException();
         
-        public AppKit.NSBitmapImageRep initWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBitmapFormatBytesPerRowBitsPerPixel(byte** planes, long width, long height, long bps, long spp, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool alpha, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isPlanar, Foundation.NSString colorSpaceName, AppKit.NSBitmapFormat bitmapFormat, long rBytes, long pBits) => throw new NotImplementedException();
+        public Darwin.instancetype initWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBitmapFormatBytesPerRowBitsPerPixel(byte** planes, long width, long height, long bps, long spp, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool alpha, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool isPlanar, Foundation.NSString colorSpaceName, AppKit.NSBitmapFormat bitmapFormat, long rBytes, long pBits) => throw new NotImplementedException();
         
-        public AppKit.NSBitmapImageRep initWithCGImage(CoreGraphics.CGImage cgImage) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCGImage(CoreGraphics.CGImage cgImage) => throw new NotImplementedException();
         
-        public AppKit.NSBitmapImageRep initWithCIImage(CoreImage.CIImage ciImage) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCIImage(CoreImage.CIImage ciImage) => throw new NotImplementedException();
         
         public static Foundation.NSArray<AppKit.NSImageRep> imageRepsWithData(Foundation.NSData data) => throw new NotImplementedException();
         
-        public static AppKit.NSBitmapImageRep imageRepWithData(Foundation.NSData data) => throw new NotImplementedException();
+        public static Darwin.instancetype imageRepWithData(Foundation.NSData data) => throw new NotImplementedException();
         
-        public AppKit.NSBitmapImageRep initWithData(Foundation.NSData data) => throw new NotImplementedException();
+        public Darwin.instancetype initWithData(Foundation.NSData data) => throw new NotImplementedException();
         
         public void getBitmapDataPlanes(byte** data) => throw new NotImplementedException();
         
@@ -172,7 +172,7 @@ public static unsafe partial class AppKit
         
         public void colorizeByMappingGrayToColorBlackMappingWhiteMapping(double midPoint, AppKit.NSColor midPointColor, AppKit.NSColor shadowColor, AppKit.NSColor lightColor) => throw new NotImplementedException();
         
-        public AppKit.NSBitmapImageRep initForIncrementalLoad() => throw new NotImplementedException();
+        public Darwin.instancetype initForIncrementalLoad() => throw new NotImplementedException();
         
         public long incrementalLoadFromDataComplete(Foundation.NSData data, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool complete) => throw new NotImplementedException();
         
@@ -212,7 +212,14 @@ public static unsafe partial class AppKit
         public AppKit.NSColorSpace colorSpace() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSBitmapImageRep
+    public readonly partial record struct NSBitmapImageRep(nint Handle) : AppKit.NSBitmapImageRep.ObjCInterface<NSBitmapImageRep>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSImageRep.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSBitmapImageRep.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSData representationOfImageRepsInArrayUsingTypeProperties(Foundation.NSArray<AppKit.NSImageRep> imageReps, AppKit.NSBitmapImageFileType storageType, Foundation.NSDictionary<AppKit.NSBitmapImageRepPropertyKey, ObjCRuntime.ObjCObject> properties) => throw new NotImplementedException();
         

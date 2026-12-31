@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSError(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSError.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSError initWithDomainCodeUserInfo(Foundation.NSString domain, long code, Foundation.NSDictionary<Foundation.NSErrorUserInfoKey, ObjCRuntime.ObjCObject> dict) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDomainCodeUserInfo(Foundation.NSString domain, long code, Foundation.NSDictionary<Foundation.NSErrorUserInfoKey, ObjCRuntime.ObjCObject> dict) => throw new NotImplementedException();
         
-        public static Foundation.NSError errorWithDomainCodeUserInfo(Foundation.NSString domain, long code, Foundation.NSDictionary<Foundation.NSErrorUserInfoKey, ObjCRuntime.ObjCObject> dict) => throw new NotImplementedException();
+        public static Darwin.instancetype errorWithDomainCodeUserInfo(Foundation.NSString domain, long code, Foundation.NSDictionary<Foundation.NSErrorUserInfoKey, ObjCRuntime.ObjCObject> dict) => throw new NotImplementedException();
         
         public static void setUserInfoValueProviderForDomainProvider(Foundation.NSString errorDomain, nint provider) => throw new NotImplementedException();
         
@@ -43,6 +43,13 @@ public static unsafe partial class Foundation
         public Foundation.NSArray<Foundation.NSError> underlyingErrors() => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSError(nint Handle) : Foundation.NSError.ObjCInterface<NSError>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public readonly partial record struct NSErrorUserInfoKey(nint Handle) : ObjCRuntime.IObjCObject
     {
         public static implicit operator Foundation.NSString (NSErrorUserInfoKey from) => new(from.Handle);
@@ -50,7 +57,7 @@ public static unsafe partial class Foundation
         public static implicit operator NSErrorUserInfoKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public void attemptRecoveryFromErrorOptionIndexDelegateDidRecoverSelectorContextInfo(Foundation.NSError error, ulong recoveryOptionIndex, ObjCRuntime.ObjCObject @delegate, ObjCRuntime.ObjCSelector didRecoverSelector, void* contextInfo) => throw new NotImplementedException();
         

@@ -69,7 +69,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSKeyValueSetMutationKind NSKeyValueSetSetMutation = NSKeyValueSetMutationKind.NSKeyValueSetSetMutation;
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public void observeValueForKeyPathOfObjectChangeContext(Foundation.NSString keyPath, ObjCRuntime.ObjCObject @object, Foundation.NSDictionary<Foundation.NSKeyValueChangeKey, ObjCRuntime.ObjCObject> change, void* context) => throw new NotImplementedException();
     }
@@ -81,7 +81,7 @@ public static unsafe partial class Foundation
         public static implicit operator NSKeyValueChangeKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public void addObserverForKeyPathOptionsContext(ObjCRuntime.NSObject observer, Foundation.NSString keyPath, Foundation.NSKeyValueObservingOptions options, void* context) => throw new NotImplementedException();
         
@@ -90,7 +90,7 @@ public static unsafe partial class Foundation
         public void removeObserverForKeyPath(ObjCRuntime.NSObject observer, Foundation.NSString keyPath) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSArray<ObjectType>
+    extension<ObjectType>(Foundation.NSArray<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public void addObserverToObjectsAtIndexesForKeyPathOptionsContext(ObjCRuntime.NSObject observer, Foundation.NSIndexSet indexes, Foundation.NSString keyPath, Foundation.NSKeyValueObservingOptions options, void* context) => throw new NotImplementedException();
         
@@ -105,7 +105,7 @@ public static unsafe partial class Foundation
         public void removeObserverForKeyPath(ObjCRuntime.NSObject observer, Foundation.NSString keyPath) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSOrderedSet<ObjectType>
+    extension<ObjectType>(Foundation.NSOrderedSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public void addObserverForKeyPathOptionsContext(ObjCRuntime.NSObject observer, Foundation.NSString keyPath, Foundation.NSKeyValueObservingOptions options, void* context) => throw new NotImplementedException();
         
@@ -114,7 +114,7 @@ public static unsafe partial class Foundation
         public void removeObserverForKeyPath(ObjCRuntime.NSObject observer, Foundation.NSString keyPath) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSSet<ObjectType>
+    extension<ObjectType>(Foundation.NSSet<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public void addObserverForKeyPathOptionsContext(ObjCRuntime.NSObject observer, Foundation.NSString keyPath, Foundation.NSKeyValueObservingOptions options, void* context) => throw new NotImplementedException();
         
@@ -123,7 +123,7 @@ public static unsafe partial class Foundation
         public void removeObserverForKeyPath(ObjCRuntime.NSObject observer, Foundation.NSString keyPath) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public void willChangeValueForKey(Foundation.NSString key) => throw new NotImplementedException();
         
@@ -138,7 +138,7 @@ public static unsafe partial class Foundation
         public void didChangeValueForKeyWithSetMutationUsingObjects(Foundation.NSString key, Foundation.NSKeyValueSetMutationKind mutationKind, Foundation.NSSet objects) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSSet<Foundation.NSString> keyPathsForValuesAffectingValueForKey(Foundation.NSString key) => throw new NotImplementedException();
         
@@ -150,7 +150,7 @@ public static unsafe partial class Foundation
         public void setObservationInfo(void* observationInfo) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public static void setKeysTriggerChangeNotificationsForDependentKey(Foundation.NSArray keys, Foundation.NSString dependentKey) => throw new NotImplementedException();
     }

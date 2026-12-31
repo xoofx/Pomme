@@ -12,60 +12,71 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSInputServiceProvider : ObjCRuntime.IObjCProtocol
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSInputServer.ObjCInterface<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
-        
-        void insertTextClient(ObjCRuntime.ObjCObject @string, ObjCRuntime.ObjCObject sender);
-        
-        void doCommandBySelectorClient(ObjCRuntime.ObjCSelector selector, ObjCRuntime.ObjCObject sender);
-        
-        void markedTextAbandoned(ObjCRuntime.ObjCObject sender);
-        
-        void markedTextSelectionChangedClient(Foundation.NSRange newSel, ObjCRuntime.ObjCObject sender);
-        
-        void terminate(ObjCRuntime.ObjCObject sender);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool canBeDisabled();
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool wantsToInterpretAllKeystrokes();
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool wantsToHandleMouseEvents();
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool wantsToDelayTextChangeNotifications();
-        
-        void inputClientBecomeActive(ObjCRuntime.ObjCObject sender);
-        
-        void inputClientResignActive(ObjCRuntime.ObjCObject sender);
-        
-        void inputClientEnabled(ObjCRuntime.ObjCObject sender);
-        
-        void inputClientDisabled(ObjCRuntime.ObjCObject sender);
-        
-        void activeConversationWillChangeFromOldConversation(ObjCRuntime.ObjCObject sender, long oldConversation);
-        
-        void activeConversationChangedToNewConversation(ObjCRuntime.ObjCObject sender, long newConversation);
+        public Darwin.instancetype initWithDelegateName(ObjCRuntime.ObjCObject @delegate, Foundation.NSString name) => throw new NotImplementedException();
     }
     
-    public interface INSInputServerMouseTracker : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct NSInputServer(nint Handle) : AppKit.NSInputServer.ObjCInterface<NSInputServer>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool mouseDownOnCharacterIndexAtCoordinateWithModifierClient(ulong index, Foundation.NSPoint point, ulong flags, ObjCRuntime.ObjCObject sender);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool mouseDraggedOnCharacterIndexAtCoordinateWithModifierClient(ulong index, Foundation.NSPoint point, ulong flags, ObjCRuntime.ObjCObject sender);
-        
-        void mouseUpOnCharacterIndexAtCoordinateWithModifierClient(ulong index, Foundation.NSPoint point, ulong flags, ObjCRuntime.ObjCObject sender);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, AppKit.INSInputServiceProvider<TInstanceType>, AppKit.INSInputServerMouseTracker<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSInputServer(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSInputServiceProvider, AppKit.INSInputServerMouseTracker
+    public readonly partial record struct ObjCObject_NSInputServiceProvider(nint Handle) : ObjCRuntime.IObjCObject, INSInputServiceProvider<ObjCObject_NSInputServiceProvider>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSInputServiceProvider<TInstanceType>
     {
-        public AppKit.NSInputServer initWithDelegateName(ObjCRuntime.ObjCObject @delegate, Foundation.NSString name) => throw new NotImplementedException();
+        public void insertTextClient(ObjCRuntime.ObjCObject @string, ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void doCommandBySelectorClient(ObjCRuntime.ObjCSelector selector, ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void markedTextAbandoned(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void markedTextSelectionChangedClient(Foundation.NSRange newSel, ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void terminate(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool canBeDisabled() => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool wantsToInterpretAllKeystrokes() => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool wantsToHandleMouseEvents() => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool wantsToDelayTextChangeNotifications() => throw new NotImplementedException();
+        
+        public void inputClientBecomeActive(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void inputClientResignActive(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void inputClientEnabled(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void inputClientDisabled(ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void activeConversationWillChangeFromOldConversation(ObjCRuntime.ObjCObject sender, long oldConversation) => throw new NotImplementedException();
+        
+        public void activeConversationChangedToNewConversation(ObjCRuntime.ObjCObject sender, long newConversation) => throw new NotImplementedException();
     }
+    
+    public interface INSInputServiceProvider<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSInputServiceProvider<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSInputServerMouseTracker(nint Handle) : ObjCRuntime.IObjCObject, INSInputServerMouseTracker<ObjCObject_NSInputServerMouseTracker>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSInputServerMouseTracker<TInstanceType>
+    {
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool mouseDownOnCharacterIndexAtCoordinateWithModifierClient(ulong index, Foundation.NSPoint point, ulong flags, ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool mouseDraggedOnCharacterIndexAtCoordinateWithModifierClient(ulong index, Foundation.NSPoint point, ulong flags, ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+        
+        public void mouseUpOnCharacterIndexAtCoordinateWithModifierClient(ulong index, Foundation.NSPoint point, ulong flags, ObjCRuntime.ObjCObject sender) => throw new NotImplementedException();
+    }
+    
+    public interface INSInputServerMouseTracker<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSInputServerMouseTracker<TInstanceType>;
 }

@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSURLConnection(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLConnection.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSURLConnection initWithRequestDelegateStartImmediately(Foundation.NSURLRequest request, ObjCRuntime.ObjCObject @delegate, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool startImmediately) => throw new NotImplementedException();
+        public Darwin.instancetype initWithRequestDelegateStartImmediately(Foundation.NSURLRequest request, ObjCRuntime.ObjCObject @delegate, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool startImmediately) => throw new NotImplementedException();
         
-        public Foundation.NSURLConnection initWithRequestDelegate(Foundation.NSURLRequest request, ObjCRuntime.ObjCObject @delegate) => throw new NotImplementedException();
+        public Darwin.instancetype initWithRequestDelegate(Foundation.NSURLRequest request, ObjCRuntime.ObjCObject @delegate) => throw new NotImplementedException();
         
         public static Foundation.NSURLConnection connectionWithRequestDelegate(Foundation.NSURLRequest request, ObjCRuntime.ObjCObject @delegate) => throw new NotImplementedException();
         
@@ -38,61 +38,74 @@ public static unsafe partial class Foundation
         public Foundation.NSURLRequest currentRequest() => throw new NotImplementedException();
     }
     
-    public interface INSURLConnectionDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSURLConnection(nint Handle) : Foundation.NSURLConnection.ObjCInterface<NSURLConnection>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void connectionDidFailWithError(Foundation.NSURLConnection connection, Foundation.NSError error);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    public readonly partial record struct ObjCObject_NSURLConnectionDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSURLConnectionDelegate<ObjCObject_NSURLConnectionDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSURLConnectionDelegate<TInstanceType>
+    {
+        public void connectionDidFailWithError(Foundation.NSURLConnection connection, Foundation.NSError error) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool connectionShouldUseCredentialStorage(Foundation.NSURLConnection connection);
+        public bool connectionShouldUseCredentialStorage(Foundation.NSURLConnection connection) => throw new NotImplementedException();
         
-        void connectionWillSendRequestForAuthenticationChallenge(Foundation.NSURLConnection connection, Foundation.NSURLAuthenticationChallenge challenge);
+        public void connectionWillSendRequestForAuthenticationChallenge(Foundation.NSURLConnection connection, Foundation.NSURLAuthenticationChallenge challenge) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool connectionCanAuthenticateAgainstProtectionSpace(Foundation.NSURLConnection connection, Foundation.NSURLProtectionSpace protectionSpace);
+        public bool connectionCanAuthenticateAgainstProtectionSpace(Foundation.NSURLConnection connection, Foundation.NSURLProtectionSpace protectionSpace) => throw new NotImplementedException();
         
-        void connectionDidReceiveAuthenticationChallenge(Foundation.NSURLConnection connection, Foundation.NSURLAuthenticationChallenge challenge);
+        public void connectionDidReceiveAuthenticationChallenge(Foundation.NSURLConnection connection, Foundation.NSURLAuthenticationChallenge challenge) => throw new NotImplementedException();
         
-        void connectionDidCancelAuthenticationChallenge(Foundation.NSURLConnection connection, Foundation.NSURLAuthenticationChallenge challenge);
+        public void connectionDidCancelAuthenticationChallenge(Foundation.NSURLConnection connection, Foundation.NSURLAuthenticationChallenge challenge) => throw new NotImplementedException();
     }
     
-    public interface INSURLConnectionDataDelegate : Foundation.INSURLConnectionDelegate
+    public interface INSURLConnectionDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSURLConnectionDelegate<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSURLConnectionDataDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSURLConnectionDataDelegate<ObjCObject_NSURLConnectionDataDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSURLConnectionDataDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public Foundation.NSURLRequest connectionWillSendRequestRedirectResponse(Foundation.NSURLConnection connection, Foundation.NSURLRequest request, Foundation.NSURLResponse response) => throw new NotImplementedException();
         
-        Foundation.NSURLRequest connectionWillSendRequestRedirectResponse(Foundation.NSURLConnection connection, Foundation.NSURLRequest request, Foundation.NSURLResponse response);
+        public void connectionDidReceiveResponse(Foundation.NSURLConnection connection, Foundation.NSURLResponse response) => throw new NotImplementedException();
         
-        void connectionDidReceiveResponse(Foundation.NSURLConnection connection, Foundation.NSURLResponse response);
+        public void connectionDidReceiveData(Foundation.NSURLConnection connection, Foundation.NSData data) => throw new NotImplementedException();
         
-        void connectionDidReceiveData(Foundation.NSURLConnection connection, Foundation.NSData data);
+        public Foundation.NSInputStream connectionNeedNewBodyStream(Foundation.NSURLConnection connection, Foundation.NSURLRequest request) => throw new NotImplementedException();
         
-        Foundation.NSInputStream connectionNeedNewBodyStream(Foundation.NSURLConnection connection, Foundation.NSURLRequest request);
+        public void connectionDidSendBodyDataTotalBytesWrittenTotalBytesExpectedToWrite(Foundation.NSURLConnection connection, long bytesWritten, long totalBytesWritten, long totalBytesExpectedToWrite) => throw new NotImplementedException();
         
-        void connectionDidSendBodyDataTotalBytesWrittenTotalBytesExpectedToWrite(Foundation.NSURLConnection connection, long bytesWritten, long totalBytesWritten, long totalBytesExpectedToWrite);
+        public Foundation.NSCachedURLResponse connectionWillCacheResponse(Foundation.NSURLConnection connection, Foundation.NSCachedURLResponse cachedResponse) => throw new NotImplementedException();
         
-        Foundation.NSCachedURLResponse connectionWillCacheResponse(Foundation.NSURLConnection connection, Foundation.NSCachedURLResponse cachedResponse);
-        
-        void connectionDidFinishLoading(Foundation.NSURLConnection connection);
+        public void connectionDidFinishLoading(Foundation.NSURLConnection connection) => throw new NotImplementedException();
     }
     
-    public interface INSURLConnectionDownloadDelegate : Foundation.INSURLConnectionDelegate
+    public interface INSURLConnectionDataDelegate<out TInstanceType> : Foundation.INSURLConnectionDelegate<TInstanceType> where TInstanceType : INSURLConnectionDataDelegate<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSURLConnectionDownloadDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSURLConnectionDownloadDelegate<ObjCObject_NSURLConnectionDownloadDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSURLConnectionDownloadDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void connectionDidWriteDataTotalBytesWrittenExpectedTotalBytes(Foundation.NSURLConnection connection, long bytesWritten, long totalBytesWritten, long expectedTotalBytes) => throw new NotImplementedException();
         
-        void connectionDidWriteDataTotalBytesWrittenExpectedTotalBytes(Foundation.NSURLConnection connection, long bytesWritten, long totalBytesWritten, long expectedTotalBytes);
+        public void connectionDidResumeDownloadingTotalBytesWrittenExpectedTotalBytes(Foundation.NSURLConnection connection, long totalBytesWritten, long expectedTotalBytes) => throw new NotImplementedException();
         
-        void connectionDidResumeDownloadingTotalBytesWrittenExpectedTotalBytes(Foundation.NSURLConnection connection, long totalBytesWritten, long expectedTotalBytes);
-        
-        void connectionDidFinishDownloadingDestinationURL(Foundation.NSURLConnection connection, Foundation.NSURL destinationURL);
+        public void connectionDidFinishDownloadingDestinationURL(Foundation.NSURLConnection connection, Foundation.NSURL destinationURL) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLConnection
+    public interface INSURLConnectionDownloadDelegate<out TInstanceType> : Foundation.INSURLConnectionDelegate<TInstanceType> where TInstanceType : INSURLConnectionDownloadDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLConnection.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSData sendSynchronousRequestReturningResponseError(Foundation.NSURLRequest request, Foundation.NSURLResponse* response, Foundation.NSError* error) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLConnection
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLConnection.ObjCInterface<TInstanceType>
     {
         public static void sendAsynchronousRequestQueueCompletionHandler(Foundation.NSURLRequest request, Foundation.NSOperationQueue queue, nint handler) => throw new NotImplementedException();
     }

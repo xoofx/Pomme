@@ -38,11 +38,11 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSPopoverBehavior NSPopoverBehaviorSemitransient = NSPopoverBehavior.NSPopoverBehaviorSemitransient;
     
-    public readonly partial record struct NSPopover(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSAppearanceCustomization, AppKit.INSAccessibilityElement, AppKit.INSAccessibility
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPopover.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSPopover init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public AppKit.NSPopover initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void showRelativeToRectOfViewPreferredEdge(Foundation.NSRect positioningRect, AppKit.NSView positioningView, Foundation.NSRectEdge preferredEdge) => throw new NotImplementedException();
         
@@ -52,9 +52,9 @@ public static unsafe partial class AppKit
         
         public void close() => throw new NotImplementedException();
         
-        public AppKit.INSPopoverDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSPopoverDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSPopoverDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSPopoverDelegate @delegate) => throw new NotImplementedException();
         
         public AppKit.NSAppearance appearance() => throw new NotImplementedException();
         
@@ -95,28 +95,37 @@ public static unsafe partial class AppKit
         public void setHasFullSizeContent([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool hasFullSizeContent) => throw new NotImplementedException();
     }
     
-    public interface INSPopoverDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSPopover(nint Handle) : AppKit.NSPopover.ObjCInterface<NSPopover>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool popoverShouldClose(AppKit.NSPopover popover);
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool popoverShouldDetach(AppKit.NSPopover popover);
-        
-        void popoverDidDetach(AppKit.NSPopover popover);
-        
-        AppKit.NSWindow detachableWindowForPopover(AppKit.NSPopover popover);
-        
-        void popoverWillShow(Foundation.NSNotification notification);
-        
-        void popoverDidShow(Foundation.NSNotification notification);
-        
-        void popoverWillClose(Foundation.NSNotification notification);
-        
-        void popoverDidClose(Foundation.NSNotification notification);
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSResponder.ObjCInterface<TInstanceType>, AppKit.INSAppearanceCustomization<TInstanceType>, AppKit.INSAccessibilityElement<TInstanceType>, AppKit.INSAccessibility<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
+    
+    public readonly partial record struct ObjCObject_NSPopoverDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSPopoverDelegate<ObjCObject_NSPopoverDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSPopoverDelegate<TInstanceType>
+    {
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool popoverShouldClose(AppKit.NSPopover popover) => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool popoverShouldDetach(AppKit.NSPopover popover) => throw new NotImplementedException();
+        
+        public void popoverDidDetach(AppKit.NSPopover popover) => throw new NotImplementedException();
+        
+        public AppKit.NSWindow detachableWindowForPopover(AppKit.NSPopover popover) => throw new NotImplementedException();
+        
+        public void popoverWillShow(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void popoverDidShow(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void popoverWillClose(Foundation.NSNotification notification) => throw new NotImplementedException();
+        
+        public void popoverDidClose(Foundation.NSNotification notification) => throw new NotImplementedException();
+    }
+    
+    public interface INSPopoverDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSPopoverDelegate<TInstanceType>;
     
     public readonly partial record struct NSPopoverCloseReasonValue(nint Handle) : ObjCRuntime.IObjCObject
     {

@@ -24,17 +24,17 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSGradientDrawingOptions NSGradientDrawsAfterEndingLocation = NSGradientDrawingOptions.NSGradientDrawsAfterEndingLocation;
     
-    public readonly partial record struct NSGradient(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSGradient.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSGradient initWithStartingColorEndingColor(AppKit.NSColor startingColor, AppKit.NSColor endingColor) => throw new NotImplementedException();
+        public Darwin.instancetype initWithStartingColorEndingColor(AppKit.NSColor startingColor, AppKit.NSColor endingColor) => throw new NotImplementedException();
         
-        public AppKit.NSGradient initWithColors(Foundation.NSArray<AppKit.NSColor> colorArray) => throw new NotImplementedException();
+        public Darwin.instancetype initWithColors(Foundation.NSArray<AppKit.NSColor> colorArray) => throw new NotImplementedException();
         
-        public AppKit.NSGradient initWithColorsAndLocations(AppKit.NSColor firstColor) => throw new NotImplementedException();
+        public Darwin.instancetype initWithColorsAndLocations(AppKit.NSColor firstColor) => throw new NotImplementedException();
         
-        public AppKit.NSGradient initWithColorsAtLocationsColorSpace(Foundation.NSArray<AppKit.NSColor> colorArray, double* locations, AppKit.NSColorSpace colorSpace) => throw new NotImplementedException();
+        public Darwin.instancetype initWithColorsAtLocationsColorSpace(Foundation.NSArray<AppKit.NSColor> colorArray, double* locations, AppKit.NSColorSpace colorSpace) => throw new NotImplementedException();
         
-        public AppKit.NSGradient initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void drawFromPointToPointOptions(Foundation.NSPoint startingPoint, Foundation.NSPoint endingPoint, AppKit.NSGradientDrawingOptions options) => throw new NotImplementedException();
         
@@ -55,5 +55,12 @@ public static unsafe partial class AppKit
         public AppKit.NSColorSpace colorSpace() => throw new NotImplementedException();
         
         public long numberOfColorStops() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSGradient(nint Handle) : AppKit.NSGradient.ObjCInterface<NSGradient>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

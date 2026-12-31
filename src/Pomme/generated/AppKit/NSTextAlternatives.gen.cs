@@ -12,14 +12,21 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTextAlternatives(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextAlternatives.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextAlternatives initWithPrimaryStringAlternativeStrings(Foundation.NSString primaryString, Foundation.NSArray<Foundation.NSString> alternativeStrings) => throw new NotImplementedException();
+        public Darwin.instancetype initWithPrimaryStringAlternativeStrings(Foundation.NSString primaryString, Foundation.NSArray<Foundation.NSString> alternativeStrings) => throw new NotImplementedException();
         
         public void noteSelectedAlternativeString(Foundation.NSString alternativeString) => throw new NotImplementedException();
         
         public Foundation.NSString primaryString() => throw new NotImplementedException();
         
         public Foundation.NSArray<Foundation.NSString> alternativeStrings() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTextAlternatives(nint Handle) : AppKit.NSTextAlternatives.ObjCInterface<NSTextAlternatives>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

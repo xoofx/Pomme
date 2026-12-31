@@ -12,14 +12,16 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSTextContent : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_NSTextContent(nint Handle) : ObjCRuntime.IObjCObject, INSTextContent<ObjCObject_NSTextContent>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextContent<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public Foundation.NSString contentType() => throw new NotImplementedException();
         
-        Foundation.NSString contentType();
-        
-        void setContentType(Foundation.NSString contentType);
+        public void setContentType(Foundation.NSString contentType) => throw new NotImplementedException();
     }
+    
+    public interface INSTextContent<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSTextContent<TInstanceType>;
     
     public readonly partial record struct NSTextContentType(nint Handle) : ObjCRuntime.IObjCObject
     {

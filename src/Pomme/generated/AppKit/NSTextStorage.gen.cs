@@ -24,7 +24,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTextStorageEditActions NSTextStorageEditedCharacters = NSTextStorageEditActions.NSTextStorageEditedCharacters;
     
-    public readonly partial record struct NSTextStorage(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextStorage.ObjCInterface<TInstanceType>
     {
         public void addLayoutManager(AppKit.NSLayoutManager aLayoutManager) => throw new NotImplementedException();
         
@@ -46,41 +46,52 @@ public static unsafe partial class AppKit
         
         public long changeInLength() => throw new NotImplementedException();
         
-        public AppKit.INSTextStorageDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextStorageDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSTextStorageDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSTextStorageDelegate @delegate) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool fixesAttributesLazily() => throw new NotImplementedException();
         
-        public AppKit.INSTextStorageObserving.ObjCObject textStorageObserver() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextStorageObserving textStorageObserver() => throw new NotImplementedException();
         
-        public void setTextStorageObserver(AppKit.INSTextStorageObserving.ObjCObject textStorageObserver) => throw new NotImplementedException();
+        public void setTextStorageObserver(AppKit.ObjCObject_NSTextStorageObserving textStorageObserver) => throw new NotImplementedException();
     }
     
-    public interface INSTextStorageDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSTextStorage(nint Handle) : AppKit.NSTextStorage.ObjCInterface<NSTextStorage>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void textStorageWillProcessEditingRangeChangeInLength(AppKit.NSTextStorage textStorage, AppKit.NSTextStorageEditActions editedMask, Foundation.NSRange editedRange, long delta);
-        
-        void textStorageDidProcessEditingRangeChangeInLength(AppKit.NSTextStorage textStorage, AppKit.NSTextStorageEditActions editedMask, Foundation.NSRange editedRange, long delta);
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSMutableAttributedString.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public interface INSTextStorageObserving : ObjCRuntime.INSObject
+    public readonly partial record struct ObjCObject_NSTextStorageDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSTextStorageDelegate<ObjCObject_NSTextStorageDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextStorageDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void textStorageWillProcessEditingRangeChangeInLength(AppKit.NSTextStorage textStorage, AppKit.NSTextStorageEditActions editedMask, Foundation.NSRange editedRange, long delta) => throw new NotImplementedException();
         
-        void processEditingForTextStorageEditedRangeChangeInLengthInvalidatedRange(AppKit.NSTextStorage textStorage, AppKit.NSTextStorageEditActions editMask, Foundation.NSRange newCharRange, long delta, Foundation.NSRange invalidatedCharRange);
-        
-        void performEditingTransactionForTextStorageUsingBlock(AppKit.NSTextStorage textStorage, nint transaction);
-        
-        AppKit.NSTextStorage textStorage();
-        
-        void setTextStorage(AppKit.NSTextStorage textStorage);
+        public void textStorageDidProcessEditingRangeChangeInLength(AppKit.NSTextStorage textStorage, AppKit.NSTextStorageEditActions editedMask, Foundation.NSRange editedRange, long delta) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    public interface INSTextStorageDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTextStorageDelegate<TInstanceType>;
+    
+    public readonly partial record struct ObjCObject_NSTextStorageObserving(nint Handle) : ObjCRuntime.IObjCObject, INSTextStorageObserving<ObjCObject_NSTextStorageObserving>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextStorageObserving<TInstanceType>
+    {
+        public void processEditingForTextStorageEditedRangeChangeInLengthInvalidatedRange(AppKit.NSTextStorage textStorage, AppKit.NSTextStorageEditActions editMask, Foundation.NSRange newCharRange, long delta, Foundation.NSRange invalidatedCharRange) => throw new NotImplementedException();
+        
+        public void performEditingTransactionForTextStorageUsingBlock(AppKit.NSTextStorage textStorage, nint transaction) => throw new NotImplementedException();
+        
+        public AppKit.NSTextStorage textStorage() => throw new NotImplementedException();
+        
+        public void setTextStorage(AppKit.NSTextStorage textStorage) => throw new NotImplementedException();
+    }
+    
+    public interface INSTextStorageObserving<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSTextStorageObserving<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public void textStorageWillProcessEditing(Foundation.NSNotification notification) => throw new NotImplementedException();
         

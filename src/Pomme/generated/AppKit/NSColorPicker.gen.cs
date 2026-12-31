@@ -12,9 +12,9 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSColorPicker(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSColorPickingDefault
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSColorPicker.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSColorPicker initWithPickerMaskColorPanel(ulong mask, AppKit.NSColorPanel owningColorPanel) => throw new NotImplementedException();
+        public Darwin.instancetype initWithPickerMaskColorPanel(ulong mask, AppKit.NSColorPanel owningColorPanel) => throw new NotImplementedException();
         
         public void insertNewButtonImageIn(AppKit.NSImage newButtonImage, AppKit.NSButtonCell buttonCell) => throw new NotImplementedException();
         
@@ -33,5 +33,12 @@ public static unsafe partial class AppKit
         public Foundation.NSString buttonToolTip() => throw new NotImplementedException();
         
         public Foundation.NSSize minContentSize() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSColorPicker(nint Handle) : AppKit.NSColorPicker.ObjCInterface<NSColorPicker>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, AppKit.INSColorPickingDefault<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

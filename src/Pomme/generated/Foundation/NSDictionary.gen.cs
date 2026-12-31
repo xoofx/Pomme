@@ -12,29 +12,29 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSDictionary(nint Handle) : ObjCRuntime.IObjCObject
+    extension<KeyType, ObjectType>(Foundation.NSDictionary<KeyType, ObjectType> @this) where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public Foundation.NSDictionary<KeyType, ObjectType> As<KeyType, ObjectType>() where KeyType : unmanaged where ObjectType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSDictionary<KeyType, ObjectType>(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSMutableCopying, Foundation.INSSecureCoding, Foundation.INSFastEnumeration where KeyType : unmanaged where ObjectType : unmanaged
-    {
-        public static implicit operator Foundation.NSDictionary (Foundation.NSDictionary<KeyType, ObjectType> from) => new (from.Handle);
-        
         public ObjectType objectForKey(KeyType aKey) => throw new NotImplementedException();
         
         public Foundation.NSEnumerator<KeyType> keyEnumerator() => throw new NotImplementedException();
         
-        public Foundation.NSDictionary<KeyType, ObjectType> init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSDictionary<KeyType, ObjectType> initWithObjectsForKeysCount(ObjectType* objects, KeyType* keys, ulong cnt) => throw new NotImplementedException();
+        public Darwin.instancetype initWithObjectsForKeysCount(ObjectType* objects, KeyType* keys, ulong cnt) => throw new NotImplementedException();
         
-        public Foundation.NSDictionary<KeyType, ObjectType> initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public ulong count() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDictionary<KeyType, ObjectType>
+    public readonly partial record struct NSDictionary<KeyType, ObjectType>(nint Handle) : Foundation.NSDictionary.ObjCInterface<NSDictionary> where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSMutableCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSFastEnumeration<TInstanceType>, Foundation.INSFastEnumeration<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<KeyType, ObjectType>(Foundation.NSDictionary<KeyType, ObjectType> @this) where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public Foundation.NSArray<KeyType> allKeysForObject(ObjectType anObject) => throw new NotImplementedException();
         
@@ -79,7 +79,7 @@ public static unsafe partial class Foundation
         public Foundation.NSString descriptionInStringsFileFormat() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDictionary<KeyType, ObjectType>
+    extension<KeyType, ObjectType>(Foundation.NSDictionary<KeyType, ObjectType> @this) where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public void getObjectsAndKeys(ObjectType* objects, KeyType* keys) => throw new NotImplementedException();
         
@@ -98,54 +98,54 @@ public static unsafe partial class Foundation
         public bool writeToURLAtomically(Foundation.NSURL url, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool atomically) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDictionary<KeyType, ObjectType>
+    extension<KeyType, ObjectType>(Foundation.NSDictionary<KeyType, ObjectType> @this) where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public static Foundation.NSDictionary<KeyType, ObjectType> dictionary() => throw new NotImplementedException();
+        public static Darwin.instancetype dictionary() => throw new NotImplementedException();
         
-        public static Foundation.NSDictionary<KeyType, ObjectType> dictionaryWithObjectForKey(ObjectType @object, KeyType key) => throw new NotImplementedException();
+        public static Darwin.instancetype dictionaryWithObjectForKey(ObjectType @object, KeyType key) => throw new NotImplementedException();
         
-        public static Foundation.NSDictionary<KeyType, ObjectType> dictionaryWithObjectsForKeysCount(ObjectType* objects, KeyType* keys, ulong cnt) => throw new NotImplementedException();
+        public static Darwin.instancetype dictionaryWithObjectsForKeysCount(ObjectType* objects, KeyType* keys, ulong cnt) => throw new NotImplementedException();
         
-        public static Foundation.NSDictionary<KeyType, ObjectType> dictionaryWithObjectsAndKeys(ObjCRuntime.ObjCObject firstObject) => throw new NotImplementedException();
+        public static Darwin.instancetype dictionaryWithObjectsAndKeys(ObjCRuntime.ObjCObject firstObject) => throw new NotImplementedException();
         
-        public static Foundation.NSDictionary<KeyType, ObjectType> dictionaryWithDictionary(Foundation.NSDictionary<KeyType, ObjectType> dict) => throw new NotImplementedException();
+        public static Darwin.instancetype dictionaryWithDictionary(Foundation.NSDictionary<KeyType, ObjectType> dict) => throw new NotImplementedException();
         
-        public static Foundation.NSDictionary<KeyType, ObjectType> dictionaryWithObjectsForKeys(Foundation.NSArray<ObjectType> objects, Foundation.NSArray<KeyType> keys) => throw new NotImplementedException();
+        public static Darwin.instancetype dictionaryWithObjectsForKeys(Foundation.NSArray<ObjectType> objects, Foundation.NSArray<KeyType> keys) => throw new NotImplementedException();
         
-        public Foundation.NSDictionary<KeyType, ObjectType> initWithObjectsAndKeys(ObjCRuntime.ObjCObject firstObject) => throw new NotImplementedException();
+        public Darwin.instancetype initWithObjectsAndKeys(ObjCRuntime.ObjCObject firstObject) => throw new NotImplementedException();
         
-        public Foundation.NSDictionary<KeyType, ObjectType> initWithDictionary(Foundation.NSDictionary<KeyType, ObjectType> otherDictionary) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDictionary(Foundation.NSDictionary<KeyType, ObjectType> otherDictionary) => throw new NotImplementedException();
         
-        public Foundation.NSDictionary<KeyType, ObjectType> initWithDictionaryCopyItems(Foundation.NSDictionary<KeyType, ObjectType> otherDictionary, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDictionaryCopyItems(Foundation.NSDictionary<KeyType, ObjectType> otherDictionary, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         
-        public Foundation.NSDictionary<KeyType, ObjectType> initWithObjectsForKeys(Foundation.NSArray<ObjectType> objects, Foundation.NSArray<KeyType> keys) => throw new NotImplementedException();
+        public Darwin.instancetype initWithObjectsForKeys(Foundation.NSArray<ObjectType> objects, Foundation.NSArray<KeyType> keys) => throw new NotImplementedException();
         
         public Foundation.NSDictionary<Foundation.NSString, ObjectType> initWithContentsOfURLError(Foundation.NSURL url, Foundation.NSError* error) => throw new NotImplementedException();
         
         public static Foundation.NSDictionary<Foundation.NSString, ObjectType> dictionaryWithContentsOfURLError(Foundation.NSURL url, Foundation.NSError* error) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableDictionary(nint Handle) : ObjCRuntime.IObjCObject
+    extension<KeyType, ObjectType>(Foundation.NSMutableDictionary<KeyType, ObjectType> @this) where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public Foundation.NSMutableDictionary<KeyType, ObjectType> As<KeyType, ObjectType>() where KeyType : unmanaged where ObjectType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSMutableDictionary<KeyType, ObjectType>(nint Handle) : ObjCRuntime.IObjCObject where KeyType : unmanaged where ObjectType : unmanaged
-    {
-        public static implicit operator Foundation.NSMutableDictionary (Foundation.NSMutableDictionary<KeyType, ObjectType> from) => new (from.Handle);
-        
         public void removeObjectForKey(KeyType aKey) => throw new NotImplementedException();
         
         public void setObjectForKey(ObjectType anObject, KeyType aKey) => throw new NotImplementedException();
         
-        public Foundation.NSMutableDictionary<KeyType, ObjectType> init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
-        public Foundation.NSMutableDictionary<KeyType, ObjectType> initWithCapacity(ulong numItems) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCapacity(ulong numItems) => throw new NotImplementedException();
         
-        public Foundation.NSMutableDictionary<KeyType, ObjectType> initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableDictionary<KeyType, ObjectType>
+    public readonly partial record struct NSMutableDictionary<KeyType, ObjectType>(nint Handle) : Foundation.NSMutableDictionary.ObjCInterface<NSMutableDictionary> where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSDictionary.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<KeyType, ObjectType>(Foundation.NSMutableDictionary<KeyType, ObjectType> @this) where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public void addEntriesFromDictionary(Foundation.NSDictionary<KeyType, ObjectType> otherDictionary) => throw new NotImplementedException();
         
@@ -158,9 +158,9 @@ public static unsafe partial class Foundation
         public void setObjectForKeyedSubscript(ObjectType obj, KeyType key) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableDictionary<KeyType, ObjectType>
+    extension<KeyType, ObjectType>(Foundation.NSMutableDictionary<KeyType, ObjectType> @this) where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public static Foundation.NSMutableDictionary<KeyType, ObjectType> dictionaryWithCapacity(ulong numItems) => throw new NotImplementedException();
+        public static Darwin.instancetype dictionaryWithCapacity(ulong numItems) => throw new NotImplementedException();
         
         public static Foundation.NSMutableDictionary<KeyType, ObjectType> dictionaryWithContentsOfFile(Foundation.NSString path) => throw new NotImplementedException();
         
@@ -171,17 +171,17 @@ public static unsafe partial class Foundation
         public Foundation.NSMutableDictionary<KeyType, ObjectType> initWithContentsOfURL(Foundation.NSURL url) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDictionary<KeyType, ObjectType>
+    extension<KeyType, ObjectType>(Foundation.NSDictionary<KeyType, ObjectType> @this) where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public static ObjCRuntime.ObjCObject sharedKeySetForKeys(Foundation.NSArray<KeyType> keys) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSMutableDictionary<KeyType, ObjectType>
+    extension<KeyType, ObjectType>(Foundation.NSMutableDictionary<KeyType, ObjectType> @this) where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public static Foundation.NSMutableDictionary<KeyType, ObjectType> dictionaryWithSharedKeySet(ObjCRuntime.ObjCObject keyset) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDictionary<KeyType, ObjectType> : Foundation.INSFastEnumeration
+    extension<KeyType, ObjectType>(Foundation.NSDictionary<KeyType, ObjectType> @this) where KeyType : unmanaged, ObjCRuntime.IObjCObject where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
         public ulong countByEnumeratingWithStateObjectsCount(Foundation.NSFastEnumerationState* state, K* buffer, ulong len) => throw new NotImplementedException();
     }

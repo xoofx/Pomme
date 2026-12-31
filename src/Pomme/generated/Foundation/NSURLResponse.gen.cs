@@ -12,9 +12,9 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSURLResponse(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLResponse.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSURLResponse initWithURLMIMETypeExpectedContentLengthTextEncodingName(Foundation.NSURL URL, Foundation.NSString MIMEType, long length, Foundation.NSString name) => throw new NotImplementedException();
+        public Darwin.instancetype initWithURLMIMETypeExpectedContentLengthTextEncodingName(Foundation.NSURL URL, Foundation.NSString MIMEType, long length, Foundation.NSString name) => throw new NotImplementedException();
         
         public Foundation.NSURL URL() => throw new NotImplementedException();
         
@@ -27,9 +27,16 @@ public static unsafe partial class Foundation
         public Foundation.NSString suggestedFilename() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSHTTPURLResponse(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSURLResponse(nint Handle) : Foundation.NSURLResponse.ObjCInterface<NSURLResponse>
     {
-        public Foundation.NSHTTPURLResponse initWithURLStatusCodeHTTPVersionHeaderFields(Foundation.NSURL url, long statusCode, Foundation.NSString HTTPVersion, Foundation.NSDictionary<Foundation.NSString, Foundation.NSString> headerFields) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSHTTPURLResponse.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithURLStatusCodeHTTPVersionHeaderFields(Foundation.NSURL url, long statusCode, Foundation.NSString HTTPVersion, Foundation.NSDictionary<Foundation.NSString, Foundation.NSString> headerFields) => throw new NotImplementedException();
         
         public Foundation.NSString valueForHTTPHeaderField(Foundation.NSString field) => throw new NotImplementedException();
         
@@ -38,5 +45,12 @@ public static unsafe partial class Foundation
         public long statusCode() => throw new NotImplementedException();
         
         public Foundation.NSDictionary allHeaderFields() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSHTTPURLResponse(nint Handle) : Foundation.NSHTTPURLResponse.ObjCInterface<NSHTTPURLResponse>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSURLResponse.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

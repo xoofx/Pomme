@@ -31,26 +31,33 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSMenuItemBadgeType NSMenuItemBadgeTypeAlerts = NSMenuItemBadgeType.NSMenuItemBadgeTypeAlerts;
     
-    public readonly partial record struct NSMenuItemBadge(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSMenuItemBadge.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSMenuItemBadge updatesWithCount(long itemCount) => throw new NotImplementedException();
+        public static Darwin.instancetype updatesWithCount(long itemCount) => throw new NotImplementedException();
         
-        public static AppKit.NSMenuItemBadge newItemsWithCount(long itemCount) => throw new NotImplementedException();
+        public static Darwin.instancetype newItemsWithCount(long itemCount) => throw new NotImplementedException();
         
-        public static AppKit.NSMenuItemBadge alertsWithCount(long itemCount) => throw new NotImplementedException();
+        public static Darwin.instancetype alertsWithCount(long itemCount) => throw new NotImplementedException();
         
-        public AppKit.NSMenuItemBadge initWithCountType(long itemCount, AppKit.NSMenuItemBadgeType type) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCountType(long itemCount, AppKit.NSMenuItemBadgeType type) => throw new NotImplementedException();
         
-        public AppKit.NSMenuItemBadge initWithCount(long itemCount) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCount(long itemCount) => throw new NotImplementedException();
         
-        public AppKit.NSMenuItemBadge initWithString(Foundation.NSString @string) => throw new NotImplementedException();
+        public Darwin.instancetype initWithString(Foundation.NSString @string) => throw new NotImplementedException();
         
-        public AppKit.NSMenuItemBadge init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public long itemCount() => throw new NotImplementedException();
         
         public AppKit.NSMenuItemBadgeType type() => throw new NotImplementedException();
         
         public Foundation.NSString stringValue() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSMenuItemBadge(nint Handle) : AppKit.NSMenuItemBadge.ObjCInterface<NSMenuItemBadge>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

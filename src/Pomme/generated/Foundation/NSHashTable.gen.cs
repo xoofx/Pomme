@@ -16,18 +16,11 @@ using System.Runtime.CompilerServices;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSHashTable(nint Handle) : ObjCRuntime.IObjCObject
+    extension<ObjectType>(Foundation.NSHashTable<ObjectType> @this) where ObjectType : unmanaged, ObjCRuntime.IObjCObject
     {
-        public Foundation.NSHashTable<ObjectType> As<ObjectType>() where ObjectType : unmanaged => new (this.Handle);
-    }
-    
-    public readonly partial record struct NSHashTable<ObjectType>(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding, Foundation.INSFastEnumeration where ObjectType : unmanaged
-    {
-        public static implicit operator Foundation.NSHashTable (Foundation.NSHashTable<ObjectType> from) => new (from.Handle);
+        public Darwin.instancetype initWithOptionsCapacity(Foundation.NSPointerFunctionsOptions options, ulong initialCapacity) => throw new NotImplementedException();
         
-        public Foundation.NSHashTable<ObjectType> initWithOptionsCapacity(Foundation.NSPointerFunctionsOptions options, ulong initialCapacity) => throw new NotImplementedException();
-        
-        public Foundation.NSHashTable<ObjectType> initWithPointerFunctionsCapacity(Foundation.NSPointerFunctions functions, ulong initialCapacity) => throw new NotImplementedException();
+        public Darwin.instancetype initWithPointerFunctionsCapacity(Foundation.NSPointerFunctions functions, ulong initialCapacity) => throw new NotImplementedException();
         
         public static Foundation.NSHashTable<ObjectType> hashTableWithOptions(Foundation.NSPointerFunctionsOptions options) => throw new NotImplementedException();
         
@@ -72,6 +65,13 @@ public static unsafe partial class Foundation
         public ObjectType anyObject() => throw new NotImplementedException();
         
         public Foundation.NSSet<ObjectType> setRepresentation() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSHashTable<ObjectType>(nint Handle) : Foundation.NSHashTable.ObjCInterface<NSHashTable> where ObjectType : unmanaged, ObjCRuntime.IObjCObject
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSFastEnumeration<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public partial struct NSHashEnumerator

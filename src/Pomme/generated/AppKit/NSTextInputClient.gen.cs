@@ -51,53 +51,55 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTextCursorAccessoryPlacement NSTextCursorAccessoryPlacementOffscreenBottom = NSTextCursorAccessoryPlacement.NSTextCursorAccessoryPlacementOffscreenBottom;
     
-    public interface INSTextInputClient : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_NSTextInputClient(nint Handle) : ObjCRuntime.IObjCObject, INSTextInputClient<ObjCObject_NSTextInputClient>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextInputClient<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void insertTextReplacementRange(ObjCRuntime.ObjCObject @string, Foundation.NSRange replacementRange) => throw new NotImplementedException();
         
-        void insertTextReplacementRange(ObjCRuntime.ObjCObject @string, Foundation.NSRange replacementRange);
+        public void doCommandBySelector(ObjCRuntime.ObjCSelector selector) => throw new NotImplementedException();
         
-        void doCommandBySelector(ObjCRuntime.ObjCSelector selector);
+        public void setMarkedTextSelectedRangeReplacementRange(ObjCRuntime.ObjCObject @string, Foundation.NSRange selectedRange, Foundation.NSRange replacementRange) => throw new NotImplementedException();
         
-        void setMarkedTextSelectedRangeReplacementRange(ObjCRuntime.ObjCObject @string, Foundation.NSRange selectedRange, Foundation.NSRange replacementRange);
+        public void unmarkText() => throw new NotImplementedException();
         
-        void unmarkText();
+        public Foundation.NSRange selectedRange() => throw new NotImplementedException();
         
-        Foundation.NSRange selectedRange();
-        
-        Foundation.NSRange markedRange();
+        public Foundation.NSRange markedRange() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool hasMarkedText();
+        public bool hasMarkedText() => throw new NotImplementedException();
         
-        Foundation.NSAttributedString attributedSubstringForProposedRangeActualRange(Foundation.NSRange range, Foundation.NSRangePointer actualRange);
+        public Foundation.NSAttributedString attributedSubstringForProposedRangeActualRange(Foundation.NSRange range, Foundation.NSRangePointer actualRange) => throw new NotImplementedException();
         
-        Foundation.NSArray<Foundation.NSAttributedStringKey> validAttributesForMarkedText();
+        public Foundation.NSArray<Foundation.NSAttributedStringKey> validAttributesForMarkedText() => throw new NotImplementedException();
         
-        Foundation.NSRect firstRectForCharacterRangeActualRange(Foundation.NSRange range, Foundation.NSRangePointer actualRange);
+        public Foundation.NSRect firstRectForCharacterRangeActualRange(Foundation.NSRange range, Foundation.NSRangePointer actualRange) => throw new NotImplementedException();
         
-        ulong characterIndexForPoint(Foundation.NSPoint point);
+        public ulong characterIndexForPoint(Foundation.NSPoint point) => throw new NotImplementedException();
         
-        Foundation.NSAttributedString attributedString();
+        public Foundation.NSAttributedString attributedString() => throw new NotImplementedException();
         
-        double fractionOfDistanceThroughGlyphForPoint(Foundation.NSPoint point);
+        public double fractionOfDistanceThroughGlyphForPoint(Foundation.NSPoint point) => throw new NotImplementedException();
         
-        double baselineDeltaForCharacterAtIndex(ulong anIndex);
+        public double baselineDeltaForCharacterAtIndex(ulong anIndex) => throw new NotImplementedException();
         
-        long windowLevel();
-        
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool drawsVerticallyForCharacterAtIndex(ulong charIndex);
-        
-        AppKit.NSTextCursorAccessoryPlacement preferredTextAccessoryPlacement();
-        
-        void insertAdaptiveImageGlyphReplacementRange(AppKit.NSAdaptiveImageGlyph adaptiveImageGlyph, Foundation.NSRange replacementRange);
-        
-        Foundation.NSRect unionRectInVisibleSelectedRange();
-        
-        Foundation.NSRect documentVisibleRect();
+        public long windowLevel() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool supportsAdaptiveImageGlyph();
+        public bool drawsVerticallyForCharacterAtIndex(ulong charIndex) => throw new NotImplementedException();
+        
+        public AppKit.NSTextCursorAccessoryPlacement preferredTextAccessoryPlacement() => throw new NotImplementedException();
+        
+        public void insertAdaptiveImageGlyphReplacementRange(AppKit.NSAdaptiveImageGlyph adaptiveImageGlyph, Foundation.NSRange replacementRange) => throw new NotImplementedException();
+        
+        public Foundation.NSRect unionRectInVisibleSelectedRange() => throw new NotImplementedException();
+        
+        public Foundation.NSRect documentVisibleRect() => throw new NotImplementedException();
+        
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public bool supportsAdaptiveImageGlyph() => throw new NotImplementedException();
     }
+    
+    public interface INSTextInputClient<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSTextInputClient<TInstanceType>;
 }

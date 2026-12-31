@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class CoreData
 {
-    public readonly partial record struct NSPropertyDescription(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCoding, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreData.NSPropertyDescription.ObjCInterface<TInstanceType>
     {
         public void setValidationPredicatesWithValidationWarnings(Foundation.NSArray<Foundation.NSPredicate> validationPredicates, Foundation.NSArray<Foundation.NSString> validationWarnings) => throw new NotImplementedException();
         
@@ -66,5 +66,21 @@ public static unsafe partial class CoreData
         public void setRenamingIdentifier(Foundation.NSString renamingIdentifier) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSEntityDescription(nint Handle) : ObjCRuntime.IObjCObject;
+    public readonly partial record struct NSPropertyDescription(nint Handle) : CoreData.NSPropertyDescription.ObjCInterface<NSPropertyDescription>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCoding<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : CoreData.NSEntityDescription.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct NSEntityDescription(nint Handle) : CoreData.NSEntityDescription.ObjCInterface<NSEntityDescription>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
 }

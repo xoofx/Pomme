@@ -104,7 +104,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSFontDescriptorSymbolicTraits NSFontDescriptorClassSymbolic = NSFontDescriptorSymbolicTraits.NSFontDescriptorClassSymbolic;
     
-    public readonly partial record struct NSFontDescriptor(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSFontDescriptor.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject objectForKey(Foundation.NSString attribute) => throw new NotImplementedException();
         
@@ -114,7 +114,7 @@ public static unsafe partial class AppKit
         
         public static AppKit.NSFontDescriptor fontDescriptorWithNameMatrix(Foundation.NSString fontName, Foundation.NSAffineTransform matrix) => throw new NotImplementedException();
         
-        public AppKit.NSFontDescriptor initWithFontAttributes(Foundation.NSDictionary<AppKit.NSFontDescriptorAttributeName, ObjCRuntime.ObjCObject> attributes) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFontAttributes(Foundation.NSDictionary<AppKit.NSFontDescriptorAttributeName, ObjCRuntime.ObjCObject> attributes) => throw new NotImplementedException();
         
         public Foundation.NSArray<AppKit.NSFontDescriptor> matchingFontDescriptorsWithMandatoryKeys(Foundation.NSSet<AppKit.NSFontDescriptorAttributeName> mandatoryKeys) => throw new NotImplementedException();
         
@@ -132,7 +132,7 @@ public static unsafe partial class AppKit
         
         public AppKit.NSFontDescriptor fontDescriptorWithFamily(Foundation.NSString newFamily) => throw new NotImplementedException();
         
-        public AppKit.NSFontDescriptor fontDescriptorWithDesign(Foundation.NSString design) => throw new NotImplementedException();
+        public Darwin.instancetype fontDescriptorWithDesign(Foundation.NSString design) => throw new NotImplementedException();
         
         public Foundation.NSString postscriptName() => throw new NotImplementedException();
         
@@ -148,6 +148,13 @@ public static unsafe partial class AppKit
         public Foundation.NSDictionary<AppKit.NSFontDescriptorAttributeName, ObjCRuntime.ObjCObject> fontAttributes() => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSFontDescriptor(nint Handle) : AppKit.NSFontDescriptor.ObjCInterface<NSFontDescriptor>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public readonly partial record struct NSFontDescriptorAttributeName(nint Handle) : ObjCRuntime.IObjCObject
     {
         public static implicit operator Foundation.NSString (NSFontDescriptorAttributeName from) => new(from.Handle);
@@ -155,7 +162,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSFontDescriptorAttributeName (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSFontDescriptor
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSFontDescriptor.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSFontDescriptor preferredFontDescriptorForTextStyleOptions(AppKit.NSFontTextStyle style, Foundation.NSDictionary<AppKit.NSFontTextStyleOptionKey, ObjCRuntime.ObjCObject> options) => throw new NotImplementedException();
     }

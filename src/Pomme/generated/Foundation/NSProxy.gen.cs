@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSProxy(nint Handle) : ObjCRuntime.IObjCObject, ObjCRuntime.INSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSProxy.ObjCInterface<TInstanceType>
     {
         public static ObjCRuntime.ObjCObject alloc() => throw new NotImplementedException();
         
@@ -40,5 +40,12 @@ public static unsafe partial class Foundation
         public Foundation.NSString description() => throw new NotImplementedException();
         
         public Foundation.NSString debugDescription() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSProxy(nint Handle) : Foundation.NSProxy.ObjCInterface<NSProxy>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface, ObjCRuntime.INSObject<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

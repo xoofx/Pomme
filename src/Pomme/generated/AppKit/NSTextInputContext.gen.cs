@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTextInputContext(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextInputContext.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextInputContext initWithClient(AppKit.INSTextInputClient.ObjCObject client) => throw new NotImplementedException();
+        public Darwin.instancetype initWithClient(AppKit.ObjCObject_NSTextInputClient client) => throw new NotImplementedException();
         
-        public AppKit.NSTextInputContext init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public void activate() => throw new NotImplementedException();
         
@@ -41,7 +41,7 @@ public static unsafe partial class AppKit
         
         public static AppKit.NSTextInputContext currentInputContext() => throw new NotImplementedException();
         
-        public AppKit.INSTextInputClient.ObjCObject client() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextInputClient client() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool acceptsGlyphInfo() => throw new NotImplementedException();
@@ -57,6 +57,13 @@ public static unsafe partial class AppKit
         public AppKit.NSTextInputSourceIdentifier selectedKeyboardInputSource() => throw new NotImplementedException();
         
         public void setSelectedKeyboardInputSource(AppKit.NSTextInputSourceIdentifier selectedKeyboardInputSource) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTextInputContext(nint Handle) : AppKit.NSTextInputContext.ObjCInterface<NSTextInputContext>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSTextInputSourceIdentifier(nint Handle) : ObjCRuntime.IObjCObject

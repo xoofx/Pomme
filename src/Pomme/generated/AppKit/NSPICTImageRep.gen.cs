@@ -12,14 +12,21 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSPICTImageRep(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPICTImageRep.ObjCInterface<TInstanceType>
     {
-        public static AppKit.NSPICTImageRep imageRepWithData(Foundation.NSData pictData) => throw new NotImplementedException();
+        public static Darwin.instancetype imageRepWithData(Foundation.NSData pictData) => throw new NotImplementedException();
         
-        public AppKit.NSPICTImageRep initWithData(Foundation.NSData pictData) => throw new NotImplementedException();
+        public Darwin.instancetype initWithData(Foundation.NSData pictData) => throw new NotImplementedException();
         
         public Foundation.NSData PICTRepresentation() => throw new NotImplementedException();
         
         public Foundation.NSRect boundingBox() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSPICTImageRep(nint Handle) : AppKit.NSPICTImageRep.ObjCInterface<NSPICTImageRep>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSImageRep.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

@@ -50,7 +50,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSDateFormatterBehavior NSDateFormatterBehavior10_4 = NSDateFormatterBehavior.NSDateFormatterBehavior10_4;
     
-    public readonly partial record struct NSDateFormatter(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDateFormatter.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool getObjectValueForStringRangeError(ObjCRuntime.ObjCObject obj, Foundation.NSString @string, Foundation.NSRange* rangep, Foundation.NSError* error) => throw new NotImplementedException();
@@ -209,7 +209,14 @@ public static unsafe partial class Foundation
         public void setDoesRelativeDateFormatting([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool doesRelativeDateFormatting) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSDateFormatter
+    public readonly partial record struct NSDateFormatter(nint Handle) : Foundation.NSDateFormatter.ObjCInterface<NSDateFormatter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSFormatter.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDateFormatter.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject initWithDateFormatAllowNaturalLanguage(Foundation.NSString format, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool flag) => throw new NotImplementedException();
         

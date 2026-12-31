@@ -49,13 +49,13 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSPrintingOrientation NSLandscapeOrientation = NSPrintingOrientation.NSLandscapeOrientation;
     
-    public readonly partial record struct NSPrintInfo(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPrintInfo.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSPrintInfo initWithDictionary(Foundation.NSDictionary<AppKit.NSPrintInfoAttributeKey, ObjCRuntime.ObjCObject> attributes) => throw new NotImplementedException();
+        public Darwin.instancetype initWithDictionary(Foundation.NSDictionary<AppKit.NSPrintInfoAttributeKey, ObjCRuntime.ObjCObject> attributes) => throw new NotImplementedException();
         
-        public AppKit.NSPrintInfo initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
-        public AppKit.NSPrintInfo init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public Foundation.NSMutableDictionary<AppKit.NSPrintInfoAttributeKey, ObjCRuntime.ObjCObject> dictionary() => throw new NotImplementedException();
         
@@ -149,6 +149,13 @@ public static unsafe partial class AppKit
         public void setSelectionOnly([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool selectionOnly) => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSPrintInfo(nint Handle) : AppKit.NSPrintInfo.ObjCInterface<NSPrintInfo>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public readonly partial record struct NSPrintInfoAttributeKey(nint Handle) : ObjCRuntime.IObjCObject
     {
         public static implicit operator Foundation.NSString (NSPrintInfoAttributeKey from) => new(from.Handle);
@@ -163,7 +170,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSPrintJobDispositionValue (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSPrintInfo
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPrintInfo.ObjCInterface<TInstanceType>
     {
         public static void setDefaultPrinter(AppKit.NSPrinter printer) => throw new NotImplementedException();
         

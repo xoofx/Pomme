@@ -39,7 +39,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTextInsertionIndicatorAutomaticModeOptions NSTextInsertionIndicatorAutomaticModeOptionsShowWhileTracking = NSTextInsertionIndicatorAutomaticModeOptions.NSTextInsertionIndicatorAutomaticModeOptionsShowWhileTracking;
     
-    public readonly partial record struct NSTextInsertionIndicator(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextInsertionIndicator.ObjCInterface<TInstanceType>
     {
         public AppKit.NSTextInsertionIndicatorDisplayMode displayMode() => throw new NotImplementedException();
         
@@ -56,5 +56,12 @@ public static unsafe partial class AppKit
         public nint effectsViewInserter() => throw new NotImplementedException();
         
         public void setEffectsViewInserter(nint effectsViewInserter) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTextInsertionIndicator(nint Handle) : AppKit.NSTextInsertionIndicator.ObjCInterface<NSTextInsertionIndicator>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSView.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

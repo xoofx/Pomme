@@ -12,14 +12,21 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSKeyValueSharedObserversSnapshot(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSKeyValueSharedObserversSnapshot.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject init() => throw new NotImplementedException();
         
         public static ObjCRuntime.ObjCObject @new() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSKeyValueSharedObservers(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSKeyValueSharedObserversSnapshot(nint Handle) : Foundation.NSKeyValueSharedObserversSnapshot.ObjCInterface<NSKeyValueSharedObserversSnapshot>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSKeyValueSharedObservers.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject initWithObservableClass(ObjCRuntime.ObjCClass observableClass) => throw new NotImplementedException();
         
@@ -34,7 +41,14 @@ public static unsafe partial class Foundation
         public Foundation.NSKeyValueSharedObserversSnapshot snapshot() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    public readonly partial record struct NSKeyValueSharedObservers(nint Handle) : Foundation.NSKeyValueSharedObservers.ObjCInterface<NSKeyValueSharedObservers>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public void setSharedObservers(Foundation.NSKeyValueSharedObserversSnapshot sharedObservers) => throw new NotImplementedException();
     }

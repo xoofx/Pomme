@@ -27,11 +27,11 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSURLCacheStoragePolicy NSURLCacheStorageNotAllowed = NSURLCacheStoragePolicy.NSURLCacheStorageNotAllowed;
     
-    public readonly partial record struct NSURLCache(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLCache.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSURLCache initWithMemoryCapacityDiskCapacityDiskPath(ulong memoryCapacity, ulong diskCapacity, Foundation.NSString path) => throw new NotImplementedException();
+        public Darwin.instancetype initWithMemoryCapacityDiskCapacityDiskPath(ulong memoryCapacity, ulong diskCapacity, Foundation.NSString path) => throw new NotImplementedException();
         
-        public Foundation.NSURLCache initWithMemoryCapacityDiskCapacityDirectoryURL(ulong memoryCapacity, ulong diskCapacity, Foundation.NSURL directoryURL) => throw new NotImplementedException();
+        public Darwin.instancetype initWithMemoryCapacityDiskCapacityDirectoryURL(ulong memoryCapacity, ulong diskCapacity, Foundation.NSURL directoryURL) => throw new NotImplementedException();
         
         public Foundation.NSCachedURLResponse cachedResponseForRequest(Foundation.NSURLRequest request) => throw new NotImplementedException();
         
@@ -60,11 +60,18 @@ public static unsafe partial class Foundation
         public ulong currentDiskUsage() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSCachedURLResponse(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSSecureCoding, Foundation.INSCopying
+    public readonly partial record struct NSURLCache(nint Handle) : Foundation.NSURLCache.ObjCInterface<NSURLCache>
     {
-        public Foundation.NSCachedURLResponse initWithResponseData(Foundation.NSURLResponse response, Foundation.NSData data) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        public Foundation.NSCachedURLResponse initWithResponseDataUserInfoStoragePolicy(Foundation.NSURLResponse response, Foundation.NSData data, Foundation.NSDictionary userInfo, Foundation.NSURLCacheStoragePolicy storagePolicy) => throw new NotImplementedException();
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSCachedURLResponse.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithResponseData(Foundation.NSURLResponse response, Foundation.NSData data) => throw new NotImplementedException();
+        
+        public Darwin.instancetype initWithResponseDataUserInfoStoragePolicy(Foundation.NSURLResponse response, Foundation.NSData data, Foundation.NSDictionary userInfo, Foundation.NSURLCacheStoragePolicy storagePolicy) => throw new NotImplementedException();
         
         public Foundation.NSURLResponse response() => throw new NotImplementedException();
         
@@ -75,7 +82,14 @@ public static unsafe partial class Foundation
         public Foundation.NSURLCacheStoragePolicy storagePolicy() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSURLCache
+    public readonly partial record struct NSCachedURLResponse(nint Handle) : Foundation.NSCachedURLResponse.ObjCInterface<NSCachedURLResponse>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSURLCache.ObjCInterface<TInstanceType>
     {
         public void storeCachedResponseForDataTask(Foundation.NSCachedURLResponse cachedResponse, Foundation.NSURLSessionDataTask dataTask) => throw new NotImplementedException();
         

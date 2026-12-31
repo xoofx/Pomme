@@ -51,24 +51,24 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSCloudKitSharingServiceOptions NSCloudKitSharingServiceAllowReadWrite = NSCloudKitSharingServiceOptions.NSCloudKitSharingServiceAllowReadWrite;
     
-    public readonly partial record struct NSSharingService(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSharingService.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSArray<AppKit.NSSharingService> sharingServicesForItems(Foundation.NSArray items) => throw new NotImplementedException();
         
         public static AppKit.NSSharingService sharingServiceNamed(Foundation.NSString serviceName) => throw new NotImplementedException();
         
-        public AppKit.NSSharingService initWithTitleImageAlternateImageHandler(Foundation.NSString title, AppKit.NSImage image, AppKit.NSImage alternateImage, nint block) => throw new NotImplementedException();
+        public Darwin.instancetype initWithTitleImageAlternateImageHandler(Foundation.NSString title, AppKit.NSImage image, AppKit.NSImage alternateImage, nint block) => throw new NotImplementedException();
         
-        public AppKit.NSSharingService init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool canPerformWithItems(Foundation.NSArray items) => throw new NotImplementedException();
         
         public void performWithItems(Foundation.NSArray items) => throw new NotImplementedException();
         
-        public AppKit.INSSharingServiceDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSSharingServiceDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSSharingServiceDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSSharingServiceDelegate @delegate) => throw new NotImplementedException();
         
         public Foundation.NSString title() => throw new NotImplementedException();
         
@@ -97,78 +97,116 @@ public static unsafe partial class AppKit
         public Foundation.NSArray<Foundation.NSURL> attachmentFileURLs() => throw new NotImplementedException();
     }
     
-    public interface INSSharingServiceDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSSharingService(nint Handle) : AppKit.NSSharingService.ObjCInterface<NSSharingService>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void sharingServiceWillShareItems(AppKit.NSSharingService sharingService, Foundation.NSArray items);
-        
-        void sharingServiceDidFailToShareItemsError(AppKit.NSSharingService sharingService, Foundation.NSArray items, Foundation.NSError error);
-        
-        void sharingServiceDidShareItems(AppKit.NSSharingService sharingService, Foundation.NSArray items);
-        
-        Foundation.NSRect sharingServiceSourceFrameOnScreenForShareItem(AppKit.NSSharingService sharingService, ObjCRuntime.ObjCObject item);
-        
-        AppKit.NSImage sharingServiceTransitionImageForShareItemContentRect(AppKit.NSSharingService sharingService, ObjCRuntime.ObjCObject item, Foundation.NSRect* contentRect);
-        
-        AppKit.NSWindow sharingServiceSourceWindowForShareItemsSharingContentScope(AppKit.NSSharingService sharingService, Foundation.NSArray items, AppKit.NSSharingContentScope* sharingContentScope);
-        
-        AppKit.NSView anchoringViewForSharingServiceShowRelativeToRectPreferredEdge(AppKit.NSSharingService sharingService, Foundation.NSRect* positioningRect, Foundation.NSRectEdge* preferredEdge);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public readonly partial record struct NSSharingServicePicker(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct ObjCObject_NSSharingServiceDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSSharingServiceDelegate<ObjCObject_NSSharingServiceDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSSharingServiceDelegate<TInstanceType>
     {
-        public AppKit.NSSharingServicePicker initWithItems(Foundation.NSArray items) => throw new NotImplementedException();
+        public void sharingServiceWillShareItems(AppKit.NSSharingService sharingService, Foundation.NSArray items) => throw new NotImplementedException();
         
-        public AppKit.NSSharingServicePicker init() => throw new NotImplementedException();
+        public void sharingServiceDidFailToShareItemsError(AppKit.NSSharingService sharingService, Foundation.NSArray items, Foundation.NSError error) => throw new NotImplementedException();
+        
+        public void sharingServiceDidShareItems(AppKit.NSSharingService sharingService, Foundation.NSArray items) => throw new NotImplementedException();
+        
+        public Foundation.NSRect sharingServiceSourceFrameOnScreenForShareItem(AppKit.NSSharingService sharingService, ObjCRuntime.ObjCObject item) => throw new NotImplementedException();
+        
+        public AppKit.NSImage sharingServiceTransitionImageForShareItemContentRect(AppKit.NSSharingService sharingService, ObjCRuntime.ObjCObject item, Foundation.NSRect* contentRect) => throw new NotImplementedException();
+        
+        public AppKit.NSWindow sharingServiceSourceWindowForShareItemsSharingContentScope(AppKit.NSSharingService sharingService, Foundation.NSArray items, AppKit.NSSharingContentScope* sharingContentScope) => throw new NotImplementedException();
+        
+        public AppKit.NSView anchoringViewForSharingServiceShowRelativeToRectPreferredEdge(AppKit.NSSharingService sharingService, Foundation.NSRect* positioningRect, Foundation.NSRectEdge* preferredEdge) => throw new NotImplementedException();
+    }
+    
+    public interface INSSharingServiceDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSSharingServiceDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSharingServicePicker.ObjCInterface<TInstanceType>
+    {
+        public Darwin.instancetype initWithItems(Foundation.NSArray items) => throw new NotImplementedException();
+        
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public void showRelativeToRectOfViewPreferredEdge(Foundation.NSRect rect, AppKit.NSView view, Foundation.NSRectEdge preferredEdge) => throw new NotImplementedException();
         
         public void close() => throw new NotImplementedException();
         
-        public AppKit.INSSharingServicePickerDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSSharingServicePickerDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(AppKit.INSSharingServicePickerDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(AppKit.ObjCObject_NSSharingServicePickerDelegate @delegate) => throw new NotImplementedException();
         
         public AppKit.NSMenuItem standardShareMenuItem() => throw new NotImplementedException();
     }
     
-    public interface INSSharingServicePickerDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSSharingServicePicker(nint Handle) : AppKit.NSSharingServicePicker.ObjCInterface<NSSharingServicePicker>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        Foundation.NSArray<AppKit.NSSharingService> sharingServicePickerSharingServicesForItemsProposedSharingServices(AppKit.NSSharingServicePicker sharingServicePicker, Foundation.NSArray items, Foundation.NSArray<AppKit.NSSharingService> proposedServices);
-        
-        AppKit.INSSharingServiceDelegate.ObjCObject sharingServicePickerDelegateForSharingService(AppKit.NSSharingServicePicker sharingServicePicker, AppKit.NSSharingService sharingService);
-        
-        void sharingServicePickerDidChooseSharingService(AppKit.NSSharingServicePicker sharingServicePicker, AppKit.NSSharingService service);
-        
-        Foundation.NSArray<AppKit.NSSharingCollaborationModeRestriction> sharingServicePickerCollaborationModeRestrictions(AppKit.NSSharingServicePicker sharingServicePicker);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
-    public interface INSCloudSharingServiceDelegate : AppKit.INSSharingServiceDelegate
+    public readonly partial record struct ObjCObject_NSSharingServicePickerDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSSharingServicePickerDelegate<ObjCObject_NSSharingServicePickerDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSSharingServicePickerDelegate<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public Foundation.NSArray<AppKit.NSSharingService> sharingServicePickerSharingServicesForItemsProposedSharingServices(AppKit.NSSharingServicePicker sharingServicePicker, Foundation.NSArray items, Foundation.NSArray<AppKit.NSSharingService> proposedServices) => throw new NotImplementedException();
         
-        void sharingServiceDidCompleteForItemsError(AppKit.NSSharingService sharingService, Foundation.NSArray items, Foundation.NSError error);
+        public AppKit.ObjCObject_NSSharingServiceDelegate sharingServicePickerDelegateForSharingService(AppKit.NSSharingServicePicker sharingServicePicker, AppKit.NSSharingService sharingService) => throw new NotImplementedException();
         
-        AppKit.NSCloudKitSharingServiceOptions optionsForSharingServiceShareProvider(AppKit.NSSharingService cloudKitSharingService, Foundation.NSItemProvider provider);
+        public void sharingServicePickerDidChooseSharingService(AppKit.NSSharingServicePicker sharingServicePicker, AppKit.NSSharingService service) => throw new NotImplementedException();
         
-        void sharingServiceDidSaveShare(AppKit.NSSharingService sharingService, AppKit.CKShare share);
-        
-        void sharingServiceDidStopSharing(AppKit.NSSharingService sharingService, AppKit.CKShare share);
+        public Foundation.NSArray<AppKit.NSSharingCollaborationModeRestriction> sharingServicePickerCollaborationModeRestrictions(AppKit.NSSharingServicePicker sharingServicePicker) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct CKShare(nint Handle) : ObjCRuntime.IObjCObject;
+    public interface INSSharingServicePickerDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSSharingServicePickerDelegate<TInstanceType>;
     
-    public readonly partial record struct NSItemProvider
+    public readonly partial record struct ObjCObject_NSCloudSharingServiceDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSCloudSharingServiceDelegate<ObjCObject_NSCloudSharingServiceDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSCloudSharingServiceDelegate<TInstanceType>
+    {
+        public void sharingServiceDidCompleteForItemsError(AppKit.NSSharingService sharingService, Foundation.NSArray items, Foundation.NSError error) => throw new NotImplementedException();
+        
+        public AppKit.NSCloudKitSharingServiceOptions optionsForSharingServiceShareProvider(AppKit.NSSharingService cloudKitSharingService, Foundation.NSItemProvider provider) => throw new NotImplementedException();
+        
+        public void sharingServiceDidSaveShare(AppKit.NSSharingService sharingService, AppKit.CKShare share) => throw new NotImplementedException();
+        
+        public void sharingServiceDidStopSharing(AppKit.NSSharingService sharingService, AppKit.CKShare share) => throw new NotImplementedException();
+    }
+    
+    public interface INSCloudSharingServiceDelegate<out TInstanceType> : AppKit.INSSharingServiceDelegate<TInstanceType> where TInstanceType : INSCloudSharingServiceDelegate<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.CKShare.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct CKShare(nint Handle) : AppKit.CKShare.ObjCInterface<CKShare>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSItemProvider.ObjCInterface<TInstanceType>
     {
         public void registerCloudKitShareWithPreparationHandler(nint preparationHandler) => throw new NotImplementedException();
         
         public void registerCloudKitShareContainer(AppKit.CKShare share, AppKit.CKContainer container) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct CKContainer(nint Handle) : ObjCRuntime.IObjCObject;
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.CKContainer.ObjCInterface<TInstanceType>
+    {
+    }
+    
+    public readonly partial record struct CKContainer(nint Handle) : AppKit.CKContainer.ObjCInterface<CKContainer>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.IObjCInterface where TInstanceType : ObjCInterface<TInstanceType>;
+    }
     
     public readonly partial record struct NSSharingServiceName(nint Handle) : ObjCRuntime.IObjCObject
     {

@@ -12,8 +12,15 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSNull(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSNull.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSNull @null() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSNull(nint Handle) : Foundation.NSNull.ObjCInterface<NSNull>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType>, QuartzCore.ICAAction<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

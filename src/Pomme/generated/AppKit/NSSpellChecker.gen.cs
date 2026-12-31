@@ -54,7 +54,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSCorrectionIndicatorType NSCorrectionIndicatorTypeGuesses = NSCorrectionIndicatorType.NSCorrectionIndicatorTypeGuesses;
     
-    public readonly partial record struct NSSpellChecker(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSpellChecker.ObjCInterface<TInstanceType>
     {
         public static long uniqueSpellDocumentTag() => throw new NotImplementedException();
         
@@ -104,7 +104,7 @@ public static unsafe partial class AppKit
         
         public void dismissCorrectionIndicatorForView(AppKit.NSView view) => throw new NotImplementedException();
         
-        public void showInlinePredictionForCandidatesClient(Foundation.NSArray<Foundation.NSTextCheckingResult> candidates, AppKit.INSTextInputClient.ObjCObject client) => throw new NotImplementedException();
+        public void showInlinePredictionForCandidatesClient(Foundation.NSArray<Foundation.NSTextCheckingResult> candidates, AppKit.ObjCObject_NSTextInputClient client) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool preventsAutocorrectionBeforeStringLanguage(Foundation.NSString @string, Foundation.NSString language) => throw new NotImplementedException();
@@ -179,6 +179,13 @@ public static unsafe partial class AppKit
         public static bool isAutomaticInlinePredictionEnabled() => throw new NotImplementedException();
     }
     
+    public readonly partial record struct NSSpellChecker(nint Handle) : AppKit.NSSpellChecker.ObjCInterface<NSSpellChecker>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
     public readonly partial record struct NSTextCheckingOptionKey(nint Handle) : ObjCRuntime.IObjCObject
     {
         public static implicit operator Foundation.NSString (NSTextCheckingOptionKey from) => new(from.Handle);
@@ -186,7 +193,7 @@ public static unsafe partial class AppKit
         public static implicit operator NSTextCheckingOptionKey (Foundation.NSString from) => new (from.Handle);
     }
     
-    public readonly partial record struct NSSpellChecker
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSSpellChecker.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray guessesForWord(Foundation.NSString word) => throw new NotImplementedException();
         

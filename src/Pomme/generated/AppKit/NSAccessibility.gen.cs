@@ -16,7 +16,7 @@ using System.Runtime.CompilerServices;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray<AppKit.NSAccessibilityAttributeName> accessibilityAttributeNames() => throw new NotImplementedException();
         
@@ -54,7 +54,7 @@ public static unsafe partial class AppKit
         public bool accessibilityNotifiesWhenDestroyed() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSWorkspace
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWorkspace.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool accessibilityDisplayShouldIncreaseContrast() => throw new NotImplementedException();
@@ -72,7 +72,7 @@ public static unsafe partial class AppKit
         public bool accessibilityDisplayShouldInvertColors() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSWorkspace
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSWorkspace.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool isVoiceOverEnabled() => throw new NotImplementedException();
@@ -81,7 +81,7 @@ public static unsafe partial class AppKit
         public bool isSwitchControlEnabled() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool accessibilitySetOverrideValueForAttribute(ObjCRuntime.ObjCObject value, AppKit.NSAccessibilityAttributeName attribute) => throw new NotImplementedException();

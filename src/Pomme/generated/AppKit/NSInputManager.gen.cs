@@ -12,37 +12,39 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public interface INSTextInput : ObjCRuntime.IObjCProtocol
+    public readonly partial record struct ObjCObject_NSTextInput(nint Handle) : ObjCRuntime.IObjCObject, INSTextInput<ObjCObject_NSTextInput>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.INSTextInput<TInstanceType>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public void insertText(ObjCRuntime.ObjCObject @string) => throw new NotImplementedException();
         
-        void insertText(ObjCRuntime.ObjCObject @string);
+        public void doCommandBySelector(ObjCRuntime.ObjCSelector selector) => throw new NotImplementedException();
         
-        void doCommandBySelector(ObjCRuntime.ObjCSelector selector);
+        public void setMarkedTextSelectedRange(ObjCRuntime.ObjCObject @string, Foundation.NSRange selRange) => throw new NotImplementedException();
         
-        void setMarkedTextSelectedRange(ObjCRuntime.ObjCObject @string, Foundation.NSRange selRange);
-        
-        void unmarkText();
+        public void unmarkText() => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool hasMarkedText();
+        public bool hasMarkedText() => throw new NotImplementedException();
         
-        long conversationIdentifier();
+        public long conversationIdentifier() => throw new NotImplementedException();
         
-        Foundation.NSAttributedString attributedSubstringFromRange(Foundation.NSRange range);
+        public Foundation.NSAttributedString attributedSubstringFromRange(Foundation.NSRange range) => throw new NotImplementedException();
         
-        Foundation.NSRange markedRange();
+        public Foundation.NSRange markedRange() => throw new NotImplementedException();
         
-        Foundation.NSRange selectedRange();
+        public Foundation.NSRange selectedRange() => throw new NotImplementedException();
         
-        Foundation.NSRect firstRectForCharacterRange(Foundation.NSRange range);
+        public Foundation.NSRect firstRectForCharacterRange(Foundation.NSRange range) => throw new NotImplementedException();
         
-        ulong characterIndexForPoint(Foundation.NSPoint point);
+        public ulong characterIndexForPoint(Foundation.NSPoint point) => throw new NotImplementedException();
         
-        Foundation.NSArray validAttributesForMarkedText();
+        public Foundation.NSArray validAttributesForMarkedText() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSInputManager(nint Handle) : ObjCRuntime.IObjCObject, AppKit.INSTextInput
+    public interface INSTextInput<out TInstanceType> : ObjCRuntime.IObjCProtocol where TInstanceType : INSTextInput<TInstanceType>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSInputManager.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSInputManager currentInputManager() => throw new NotImplementedException();
         
@@ -75,5 +77,12 @@ public static unsafe partial class AppKit
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool wantsToDelayTextChangeNotifications() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSInputManager(nint Handle) : AppKit.NSInputManager.ObjCInterface<NSInputManager>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, AppKit.INSTextInput<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

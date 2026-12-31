@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSOpenPanel(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSOpenPanel.ObjCInterface<TInstanceType>
     {
         public static AppKit.NSOpenPanel openPanel() => throw new NotImplementedException();
         
@@ -54,7 +54,14 @@ public static unsafe partial class AppKit
         public void setAccessoryViewDisclosed([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool accessoryViewDisclosed) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSOpenPanel
+    public readonly partial record struct NSOpenPanel(nint Handle) : AppKit.NSOpenPanel.ObjCInterface<NSOpenPanel>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSSavePanel.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSOpenPanel.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool showsContentTypes() => throw new NotImplementedException();
@@ -62,7 +69,7 @@ public static unsafe partial class AppKit
         public void setShowsContentTypes([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool showsContentTypes) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSOpenPanel
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSOpenPanel.ObjCInterface<TInstanceType>
     {
         public Foundation.NSArray filenames() => throw new NotImplementedException();
         

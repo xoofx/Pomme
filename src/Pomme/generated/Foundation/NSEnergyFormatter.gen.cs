@@ -32,7 +32,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSEnergyFormatterUnit NSEnergyFormatterUnitKilocalorie = NSEnergyFormatterUnit.NSEnergyFormatterUnitKilocalorie;
     
-    public readonly partial record struct NSEnergyFormatter(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSEnergyFormatter.ObjCInterface<TInstanceType>
     {
         public Foundation.NSString stringFromValueUnit(double value, Foundation.NSEnergyFormatterUnit unit) => throw new NotImplementedException();
         
@@ -57,5 +57,12 @@ public static unsafe partial class Foundation
         public bool isForFoodEnergyUse() => throw new NotImplementedException();
         
         public void setForFoodEnergyUse([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool forFoodEnergyUse) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSEnergyFormatter(nint Handle) : Foundation.NSEnergyFormatter.ObjCInterface<NSEnergyFormatter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSFormatter.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

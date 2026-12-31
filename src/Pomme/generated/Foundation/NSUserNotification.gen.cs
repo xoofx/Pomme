@@ -35,9 +35,9 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSUserNotificationActivationType NSUserNotificationActivationTypeAdditionalActionClicked = NSUserNotificationActivationType.NSUserNotificationActivationTypeAdditionalActionClicked;
     
-    public readonly partial record struct NSUserNotification(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUserNotification.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSUserNotification init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public Foundation.NSString title() => throw new NotImplementedException();
         
@@ -120,16 +120,30 @@ public static unsafe partial class Foundation
         public Foundation.NSUserNotificationAction additionalActivationAction() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUserNotificationAction(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    public readonly partial record struct NSUserNotification(nint Handle) : Foundation.NSUserNotification.ObjCInterface<NSUserNotification>
     {
-        public static Foundation.NSUserNotificationAction actionWithIdentifierTitle(Foundation.NSString identifier, Foundation.NSString title) => throw new NotImplementedException();
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUserNotificationAction.ObjCInterface<TInstanceType>
+    {
+        public static Darwin.instancetype actionWithIdentifierTitle(Foundation.NSString identifier, Foundation.NSString title) => throw new NotImplementedException();
         
         public Foundation.NSString identifier() => throw new NotImplementedException();
         
         public Foundation.NSString title() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSUserNotificationCenter(nint Handle) : ObjCRuntime.IObjCObject
+    public readonly partial record struct NSUserNotificationAction(nint Handle) : Foundation.NSUserNotificationAction.ObjCInterface<NSUserNotificationAction>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSUserNotificationCenter.ObjCInterface<TInstanceType>
     {
         public void scheduleNotification(Foundation.NSUserNotification notification) => throw new NotImplementedException();
         
@@ -143,9 +157,9 @@ public static unsafe partial class Foundation
         
         public static Foundation.NSUserNotificationCenter defaultUserNotificationCenter() => throw new NotImplementedException();
         
-        public Foundation.INSUserNotificationCenterDelegate.ObjCObject @delegate() => throw new NotImplementedException();
+        public Foundation.ObjCObject_NSUserNotificationCenterDelegate @delegate() => throw new NotImplementedException();
         
-        public void setDelegate(Foundation.INSUserNotificationCenterDelegate.ObjCObject @delegate) => throw new NotImplementedException();
+        public void setDelegate(Foundation.ObjCObject_NSUserNotificationCenterDelegate @delegate) => throw new NotImplementedException();
         
         public Foundation.NSArray<Foundation.NSUserNotification> scheduledNotifications() => throw new NotImplementedException();
         
@@ -154,17 +168,26 @@ public static unsafe partial class Foundation
         public Foundation.NSArray<Foundation.NSUserNotification> deliveredNotifications() => throw new NotImplementedException();
     }
     
-    public interface INSUserNotificationCenterDelegate : ObjCRuntime.INSObject
+    public readonly partial record struct NSUserNotificationCenter(nint Handle) : Foundation.NSUserNotificationCenter.ObjCInterface<NSUserNotificationCenter>
     {
-        public readonly partial record struct ObjCObject(nint Handle) : ObjCRuntime.IObjCObject;
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
         
-        void userNotificationCenterDidDeliverNotification(Foundation.NSUserNotificationCenter center, Foundation.NSUserNotification notification);
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    public readonly partial record struct ObjCObject_NSUserNotificationCenterDelegate(nint Handle) : ObjCRuntime.IObjCObject, INSUserNotificationCenterDelegate<ObjCObject_NSUserNotificationCenterDelegate>;
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.INSUserNotificationCenterDelegate<TInstanceType>
+    {
+        public void userNotificationCenterDidDeliverNotification(Foundation.NSUserNotificationCenter center, Foundation.NSUserNotification notification) => throw new NotImplementedException();
         
-        void userNotificationCenterDidActivateNotification(Foundation.NSUserNotificationCenter center, Foundation.NSUserNotification notification);
+        public void userNotificationCenterDidActivateNotification(Foundation.NSUserNotificationCenter center, Foundation.NSUserNotification notification) => throw new NotImplementedException();
         
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        bool userNotificationCenterShouldPresentNotification(Foundation.NSUserNotificationCenter center, Foundation.NSUserNotification notification);
+        public bool userNotificationCenterShouldPresentNotification(Foundation.NSUserNotificationCenter center, Foundation.NSUserNotification notification) => throw new NotImplementedException();
     }
+    
+    public interface INSUserNotificationCenterDelegate<out TInstanceType> : ObjCRuntime.INSObject<TInstanceType> where TInstanceType : INSUserNotificationCenterDelegate<TInstanceType>;
     
     public static Foundation.NSString NSUserNotificationDefaultSoundName => throw new NotImplementedException();
 }

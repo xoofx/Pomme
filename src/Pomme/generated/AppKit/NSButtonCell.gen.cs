@@ -165,13 +165,13 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSGradientType NSGradientConvexStrong = NSGradientType.NSGradientConvexStrong;
     
-    public readonly partial record struct NSButtonCell(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSButtonCell.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSButtonCell initTextCell(Foundation.NSString @string) => throw new NotImplementedException();
+        public Darwin.instancetype initTextCell(Foundation.NSString @string) => throw new NotImplementedException();
         
-        public AppKit.NSButtonCell initImageCell(AppKit.NSImage image) => throw new NotImplementedException();
+        public Darwin.instancetype initImageCell(AppKit.NSImage image) => throw new NotImplementedException();
         
-        public AppKit.NSButtonCell initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public void setButtonType(AppKit.NSButtonType type) => throw new NotImplementedException();
         
@@ -266,7 +266,14 @@ public static unsafe partial class AppKit
         public void setBackgroundColor(AppKit.NSColor backgroundColor) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSButtonCell
+    public readonly partial record struct NSButtonCell(nint Handle) : AppKit.NSButtonCell.ObjCInterface<NSButtonCell>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : AppKit.NSActionCell.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSButtonCell.ObjCInterface<TInstanceType>
     {
         public void setTitleWithMnemonic(Foundation.NSString stringWithAmpersand) => throw new NotImplementedException();
         

@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSTimer(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSTimer.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSTimer timerWithTimeIntervalInvocationRepeats(Foundation.NSTimeInterval ti, Foundation.NSInvocation invocation, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool yesOrNo) => throw new NotImplementedException();
         
@@ -26,9 +26,9 @@ public static unsafe partial class Foundation
         
         public static Foundation.NSTimer scheduledTimerWithTimeIntervalRepeatsBlock(Foundation.NSTimeInterval interval, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool repeats, nint block) => throw new NotImplementedException();
         
-        public Foundation.NSTimer initWithFireDateIntervalRepeatsBlock(Foundation.NSDate date, Foundation.NSTimeInterval interval, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool repeats, nint block) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFireDateIntervalRepeatsBlock(Foundation.NSDate date, Foundation.NSTimeInterval interval, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool repeats, nint block) => throw new NotImplementedException();
         
-        public Foundation.NSTimer initWithFireDateIntervalTargetSelectorUserInfoRepeats(Foundation.NSDate date, Foundation.NSTimeInterval ti, ObjCRuntime.ObjCObject t, ObjCRuntime.ObjCSelector s, ObjCRuntime.ObjCObject ui, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool rep) => throw new NotImplementedException();
+        public Darwin.instancetype initWithFireDateIntervalTargetSelectorUserInfoRepeats(Foundation.NSDate date, Foundation.NSTimeInterval ti, ObjCRuntime.ObjCObject t, ObjCRuntime.ObjCSelector s, ObjCRuntime.ObjCObject ui, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool rep) => throw new NotImplementedException();
         
         public void fire() => throw new NotImplementedException();
         
@@ -48,5 +48,12 @@ public static unsafe partial class Foundation
         public bool isValid() => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject userInfo() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTimer(nint Handle) : Foundation.NSTimer.ObjCInterface<NSTimer>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

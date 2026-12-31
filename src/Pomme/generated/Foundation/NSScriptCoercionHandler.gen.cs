@@ -12,12 +12,19 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSScriptCoercionHandler(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSScriptCoercionHandler.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSScriptCoercionHandler sharedCoercionHandler() => throw new NotImplementedException();
         
         public ObjCRuntime.ObjCObject coerceValueToClass(ObjCRuntime.ObjCObject value, ObjCRuntime.ObjCClass toClass) => throw new NotImplementedException();
         
         public void registerCoercerSelectorToConvertFromClassToClass(ObjCRuntime.ObjCObject coercer, ObjCRuntime.ObjCSelector selector, ObjCRuntime.ObjCClass fromClass, ObjCRuntime.ObjCClass toClass) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSScriptCoercionHandler(nint Handle) : Foundation.NSScriptCoercionHandler.ObjCInterface<NSScriptCoercionHandler>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

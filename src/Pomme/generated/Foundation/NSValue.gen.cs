@@ -12,25 +12,32 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSValue(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSSecureCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSValue.ObjCInterface<TInstanceType>
     {
         public void getValueSize(void* value, ulong size) => throw new NotImplementedException();
         
-        public Foundation.NSValue initWithBytesObjCType(void* value, byte* type) => throw new NotImplementedException();
+        public Darwin.instancetype initWithBytesObjCType(void* value, byte* type) => throw new NotImplementedException();
         
-        public Foundation.NSValue initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public byte* objCType() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSValue
+    public readonly partial record struct NSValue(nint Handle) : Foundation.NSValue.ObjCInterface<NSValue>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSSecureCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSValue.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSValue valueWithBytesObjCType(void* value, byte* type) => throw new NotImplementedException();
         
         public static Foundation.NSValue valueWithObjCType(void* value, byte* type) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSValue
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSValue.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSValue valueWithNonretainedObject(ObjCRuntime.ObjCObject anObject) => throw new NotImplementedException();
         
@@ -44,9 +51,9 @@ public static unsafe partial class Foundation
         public void* pointerValue() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSNumber(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSNumber.ObjCInterface<TInstanceType>
     {
-        public Foundation.NSNumber initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
+        public Darwin.instancetype initWithCoder(Foundation.NSCoder coder) => throw new NotImplementedException();
         
         public Foundation.NSNumber initWithChar(byte value) => throw new NotImplementedException();
         
@@ -119,7 +126,14 @@ public static unsafe partial class Foundation
         public Foundation.NSString stringValue() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSNumber
+    public readonly partial record struct NSNumber(nint Handle) : Foundation.NSNumber.ObjCInterface<NSNumber>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSValue.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSNumber.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSNumber numberWithChar(byte value) => throw new NotImplementedException();
         
@@ -152,7 +166,7 @@ public static unsafe partial class Foundation
         public static Foundation.NSNumber numberWithUnsignedInteger(ulong value) => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSValue
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSValue.ObjCInterface<TInstanceType>
     {
         public void getValue(void* value) => throw new NotImplementedException();
     }

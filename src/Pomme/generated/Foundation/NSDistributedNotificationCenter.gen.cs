@@ -43,7 +43,7 @@ public static unsafe partial class Foundation
     
     public const Foundation.NSDistributedNotificationOptions NSDistributedNotificationPostToAllSessions = NSDistributedNotificationOptions.NSDistributedNotificationPostToAllSessions;
     
-    public readonly partial record struct NSDistributedNotificationCenter(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSDistributedNotificationCenter.ObjCInterface<TInstanceType>
     {
         public static Foundation.NSDistributedNotificationCenter notificationCenterForType(Foundation.NSDistributedNotificationCenterType notificationCenterType) => throw new NotImplementedException();
         
@@ -67,6 +67,13 @@ public static unsafe partial class Foundation
         public bool suspended() => throw new NotImplementedException();
         
         public void setSuspended([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool suspended) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSDistributedNotificationCenter(nint Handle) : Foundation.NSDistributedNotificationCenter.ObjCInterface<NSDistributedNotificationCenter>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : Foundation.NSNotificationCenter.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct NSDistributedNotificationCenterType(nint Handle) : ObjCRuntime.IObjCObject

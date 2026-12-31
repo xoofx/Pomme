@@ -67,7 +67,7 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTouchTypeMask NSTouchTypeMaskIndirect = NSTouchTypeMask.NSTouchTypeMaskIndirect;
     
-    public readonly partial record struct NSTouch(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTouch.ObjCInterface<TInstanceType>
     {
         public ObjCRuntime.ObjCObject identity() => throw new NotImplementedException();
         
@@ -83,7 +83,14 @@ public static unsafe partial class AppKit
         public Foundation.NSSize deviceSize() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSTouch
+    public readonly partial record struct NSTouch(nint Handle) : AppKit.NSTouch.ObjCInterface<NSTouch>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTouch.ObjCInterface<TInstanceType>
     {
         public Foundation.NSPoint locationInView(AppKit.NSView view) => throw new NotImplementedException();
         

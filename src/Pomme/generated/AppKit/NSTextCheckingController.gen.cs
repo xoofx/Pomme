@@ -12,11 +12,11 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSTextCheckingController(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTextCheckingController.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTextCheckingController initWithClient(AppKit.INSTextCheckingClient.ObjCObject client) => throw new NotImplementedException();
+        public Darwin.instancetype initWithClient(AppKit.ObjCObject_NSTextCheckingClient client) => throw new NotImplementedException();
         
-        public AppKit.NSTextCheckingController init() => throw new NotImplementedException();
+        public Darwin.instancetype init() => throw new NotImplementedException();
         
         public void invalidate() => throw new NotImplementedException();
         
@@ -50,10 +50,17 @@ public static unsafe partial class AppKit
         
         public AppKit.NSMenu menuAtIndexClickedOnSelectionEffectiveRange(ulong location, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool clickedOnSelection, Foundation.NSRangePointer effectiveRange) => throw new NotImplementedException();
         
-        public AppKit.INSTextCheckingClient.ObjCObject client() => throw new NotImplementedException();
+        public AppKit.ObjCObject_NSTextCheckingClient client() => throw new NotImplementedException();
         
         public long spellCheckerDocumentTag() => throw new NotImplementedException();
         
         public void setSpellCheckerDocumentTag(long spellCheckerDocumentTag) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTextCheckingController(nint Handle) : AppKit.NSTextCheckingController.ObjCInterface<NSTextCheckingController>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }

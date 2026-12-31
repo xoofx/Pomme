@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class Foundation
 {
-    public readonly partial record struct NSExtensionContext(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : Foundation.NSExtensionContext.ObjCInterface<TInstanceType>
     {
         public void completeRequestReturningItemsCompletionHandler(Foundation.NSArray items, nint completionHandler) => throw new NotImplementedException();
         
@@ -21,6 +21,13 @@ public static unsafe partial class Foundation
         public void openURLCompletionHandler(Foundation.NSURL URL, nint completionHandler) => throw new NotImplementedException();
         
         public Foundation.NSArray inputItems() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSExtensionContext(nint Handle) : Foundation.NSExtensionContext.ObjCInterface<NSExtensionContext>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public static Foundation.NSString NSExtensionItemsAndErrorsKey => throw new NotImplementedException();

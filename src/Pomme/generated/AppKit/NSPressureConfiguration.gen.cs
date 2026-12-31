@@ -12,16 +12,23 @@ namespace Pomme;
 
 public static unsafe partial class AppKit
 {
-    public readonly partial record struct NSPressureConfiguration(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSPressureConfiguration.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSPressureConfiguration initWithPressureBehavior(AppKit.NSPressureBehavior pressureBehavior) => throw new NotImplementedException();
+        public Darwin.instancetype initWithPressureBehavior(AppKit.NSPressureBehavior pressureBehavior) => throw new NotImplementedException();
         
         public void set() => throw new NotImplementedException();
         
         public AppKit.NSPressureBehavior pressureBehavior() => throw new NotImplementedException();
     }
     
-    public readonly partial record struct NSView
+    public readonly partial record struct NSPressureConfiguration(nint Handle) : AppKit.NSPressureConfiguration.ObjCInterface<NSPressureConfiguration>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
+    }
+    
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSView.ObjCInterface<TInstanceType>
     {
         public AppKit.NSPressureConfiguration pressureConfiguration() => throw new NotImplementedException();
         

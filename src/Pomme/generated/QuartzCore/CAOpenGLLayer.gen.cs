@@ -12,7 +12,7 @@ namespace Pomme;
 
 public static unsafe partial class QuartzCore
 {
-    public readonly partial record struct CAOpenGLLayer(nint Handle) : ObjCRuntime.IObjCObject
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : QuartzCore.CAOpenGLLayer.ObjCInterface<TInstanceType>
     {
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public bool canDrawInCGLContextPixelFormatForLayerTimeDisplayTime(OpenGL.CGLContextObj ctx, OpenGL.CGLPixelFormatObj pf, CoreFoundation.CFTimeInterval t, CoreVideo.CVTimeStamp* ts) => throw new NotImplementedException();
@@ -40,6 +40,13 @@ public static unsafe partial class QuartzCore
         public bool wantsExtendedDynamicRangeContent() => throw new NotImplementedException();
         
         public void setWantsExtendedDynamicRangeContent([global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool wantsExtendedDynamicRangeContent) => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct CAOpenGLLayer(nint Handle) : QuartzCore.CAOpenGLLayer.ObjCInterface<CAOpenGLLayer>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : QuartzCore.CALayer.ObjCInterface<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
     
     public readonly partial record struct CAOpenGLLayerPrivate(nint Handle)

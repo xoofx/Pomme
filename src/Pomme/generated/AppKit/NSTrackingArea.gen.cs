@@ -55,9 +55,9 @@ public static unsafe partial class AppKit
     
     public const AppKit.NSTrackingAreaOptions NSTrackingEnabledDuringMouseDrag = NSTrackingAreaOptions.NSTrackingEnabledDuringMouseDrag;
     
-    public readonly partial record struct NSTrackingArea(nint Handle) : ObjCRuntime.IObjCObject, Foundation.INSCopying, Foundation.INSCoding
+    extension<TInstanceType>(TInstanceType @this) where TInstanceType : AppKit.NSTrackingArea.ObjCInterface<TInstanceType>
     {
-        public AppKit.NSTrackingArea initWithRectOptionsOwnerUserInfo(Foundation.NSRect rect, AppKit.NSTrackingAreaOptions options, ObjCRuntime.ObjCObject owner, Foundation.NSDictionary<ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject> userInfo) => throw new NotImplementedException();
+        public Darwin.instancetype initWithRectOptionsOwnerUserInfo(Foundation.NSRect rect, AppKit.NSTrackingAreaOptions options, ObjCRuntime.ObjCObject owner, Foundation.NSDictionary<ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject> userInfo) => throw new NotImplementedException();
         
         public Foundation.NSRect rect() => throw new NotImplementedException();
         
@@ -66,5 +66,12 @@ public static unsafe partial class AppKit
         public ObjCRuntime.ObjCObject owner() => throw new NotImplementedException();
         
         public Foundation.NSDictionary<ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject> userInfo() => throw new NotImplementedException();
+    }
+    
+    public readonly partial record struct NSTrackingArea(nint Handle) : AppKit.NSTrackingArea.ObjCInterface<NSTrackingArea>
+    {
+        public static ObjCRuntime.ObjCClass ClassStatic => throw new NotImplementedException();
+        
+        public partial interface ObjCInterface<out TInstanceType> : ObjCRuntime.NSObject.ObjCInterface<TInstanceType>, Foundation.INSCopying<TInstanceType>, Foundation.INSCoding<TInstanceType> where TInstanceType : ObjCInterface<TInstanceType>;
     }
 }
