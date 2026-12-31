@@ -1,0 +1,272 @@
+// Copyright (c) Alexandre Mutel. All rights reserved.
+// Licensed under the BSD-Clause 2 license.
+// See license.txt file in the project root for full license information.
+
+using System;
+using static Pomme.ObjCRuntime;
+
+namespace Pomme;
+
+public static unsafe partial class Metal
+{
+    /// <summary>Returns an owned default device, or a null handle when no Metal device is available.</summary>
+    /// <remarks>
+    /// Available on macOS. Dispose each owned handle exactly once. Copying a handle does not retain
+    /// its object; never dispose both copies or use any copy after disposal. Use an
+    /// <see cref="AutoreleasePool"/> around Metal work. All interacting resources must belong to the same device.
+    /// </remarks>
+    public static MTLDevice CreateSystemDefaultDevice()
+    {
+        // Command-line applications must load CoreGraphics before requesting the GPU.
+        _ = CoreGraphics.Native.Library;
+        return new MTLDevice(MTLCreateSystemDefaultDevice().Handle);
+    }
+
+    /// <summary>An owned Metal device. Copies alias the same ownership; dispose only once.</summary>
+    public readonly record struct MTLDevice(nint Handle) : IDisposable
+    {
+        public bool IsNull => Handle == 0;
+
+        /// <summary>
+        /// Compiles UTF-8 MSL synchronously using the system Metal compiler, without invoking Xcode tools.
+        /// Returns an owned library and any diagnostics supplied by Metal.
+        /// </summary>
+        /// <exception cref="InvalidOperationException">Compilation failed; the message contains compiler diagnostics.</exception>
+        public MTLLibrary CreateLibrary(ReadOnlySpan<byte> source, out string? diagnostics)
+        {
+            RequireHandle(Handle);
+            using var pool = new AutoreleasePool();
+            var text = Foundation.NSString.FromUtf8(source);
+            if (text.Handle == 0) throw new ArgumentException("Expected valid UTF-8.", nameof(source));
+            Foundation.NSError error = default;
+            var library = new MTLDeviceProtocol(Handle).NewLibraryWithSourceOptionsError(text, default, &error);
+            diagnostics = DescribeError(error);
+            if (library.Handle == 0)
+                throw new InvalidOperationException(diagnostics ?? "Metal shader compilation failed without diagnostics.");
+            return new MTLLibrary(library.Handle);
+        }
+
+        /// <summary>Creates an owned compute pipeline, reporting native pipeline errors in the exception message.</summary>
+        public MTLComputePipelineState CreateComputePipelineState(MTLFunction function)
+        {
+            RequireHandle(Handle);
+            RequireHandle(function.Handle);
+            using var pool = new AutoreleasePool();
+            Foundation.NSError error = default;
+            var pipeline = new MTLDeviceProtocol(Handle).NewComputePipelineStateWithFunctionError(new(function.Handle), &error);
+            if (pipeline.Handle == 0)
+                throw new InvalidOperationException(DescribeError(error) ?? "Metal compute pipeline creation failed.");
+            return new MTLComputePipelineState(pipeline.Handle);
+        }
+
+        /// <summary>Allocates an owned CPU/GPU shared buffer of the given byte length.</summary>
+        public MTLBuffer CreateSharedBuffer(nuint length)
+        {
+            RequireHandle(Handle);
+            if (length == 0)
+                throw new ArgumentOutOfRangeException(nameof(length));
+            // MTLResourceStorageModeShared and MTLCPUCacheModeDefaultCache both have value zero.
+            var buffer = new MTLDeviceProtocol(Handle).NewBufferWithLengthOptions(length, 0);
+            return new MTLBuffer(RequireCreated(buffer.Handle, "shared buffer"));
+        }
+
+        /// <summary>Creates an owned command queue.</summary>
+        public MTLCommandQueue CreateCommandQueue() =>
+            new(RequireCreated(new MTLDeviceProtocol(Handle).NewCommandQueue().Handle, "command queue"));
+
+        public void Dispose() => Release(Handle);
+    }
+
+    /// <summary>An owned compiled library. Copies alias the same ownership; dispose only once.</summary>
+    public readonly record struct MTLLibrary(nint Handle) : IDisposable
+    {
+        public bool IsNull => Handle == 0;
+
+        /// <summary>Returns an owned function with the given UTF-8 name; throws if it is absent.</summary>
+        public MTLFunction CreateFunction(ReadOnlySpan<byte> name)
+        {
+            RequireHandle(Handle);
+            using var pool = new AutoreleasePool();
+            var text = Foundation.NSString.FromUtf8(name);
+            if (text.Handle == 0) throw new ArgumentException("Expected valid UTF-8.", nameof(name));
+            var function = new MTLLibraryProtocol(Handle).NewFunctionWithName(text);
+            return new MTLFunction(RequireCreated(function.Handle, "function (check the entry-point name)"));
+        }
+
+        public void Dispose() => Release(Handle);
+    }
+
+    /// <summary>An owned shader function. Copies alias the same ownership; dispose only once.</summary>
+    public readonly record struct MTLFunction(nint Handle) : IDisposable
+    {
+        public bool IsNull => Handle == 0;
+        public void Dispose() => Release(Handle);
+    }
+
+    /// <summary>An owned compute pipeline. Copies alias the same ownership; dispose only once.</summary>
+    public readonly record struct MTLComputePipelineState(nint Handle) : IDisposable
+    {
+        public bool IsNull => Handle == 0;
+        public nuint MaxTotalThreadsPerThreadgroup => new MTLComputePipelineStateProtocol(Handle).MaxTotalThreadsPerThreadgroup();
+        public nuint ThreadExecutionWidth => new MTLComputePipelineStateProtocol(Handle).ThreadExecutionWidth();
+        public void Dispose() => Release(Handle);
+    }
+
+    /// <summary>An owned buffer. Copies alias the same ownership; dispose only once.</summary>
+    public readonly record struct MTLBuffer(nint Handle) : IDisposable
+    {
+        public bool IsNull => Handle == 0;
+        public nuint Length => new MTLBufferProtocol(Handle).Length();
+
+        /// <summary>Returns a borrowed CPU view of the entire buffer, measured in elements of T.</summary>
+        /// <remarks>
+        /// Use only with shared buffers. The byte length must be a multiple of sizeof(T).
+        /// The view is invalid after buffer disposal. Finish CPU writes before committing GPU work;
+        /// wait for successful GPU completion before reading or writing this view again.
+        /// </remarks>
+        public Span<T> AsSpan<T>() where T : unmanaged
+        {
+            var length = Length;
+            if (length % (nuint)sizeof(T) != 0)
+                throw new ArgumentException("The buffer byte length is not a multiple of the element size.");
+            var count = checked((int)(length / (nuint)sizeof(T)));
+            var contents = new MTLBufferProtocol(Handle).Contents();
+            if (contents == null)
+                throw new InvalidOperationException("The Metal buffer is not CPU-accessible.");
+            return new Span<T>(contents, count);
+        }
+
+        public void Dispose() => Release(Handle);
+    }
+
+    /// <summary>An owned command queue. Copies alias the same ownership; dispose only once.</summary>
+    public readonly record struct MTLCommandQueue(nint Handle) : IDisposable
+    {
+        public bool IsNull => Handle == 0;
+
+        /// <summary>Creates an owned command buffer, retaining the native autoreleased result.</summary>
+        public MTLCommandBuffer CreateCommandBuffer()
+        {
+            using var pool = new AutoreleasePool();
+            var value = new MTLCommandQueueProtocol(Handle).CommandBuffer();
+            return new(objc_retain(new ObjCObject(RequireCreated(value.Handle, "command buffer"))).Handle);
+        }
+
+        public void Dispose() => Release(Handle);
+    }
+
+    /// <summary>An owned command buffer. Copies alias the same ownership; dispose only once.</summary>
+    /// <remarks>End all encoders before committing, commit once, and wait before reading shared output.</remarks>
+    public readonly record struct MTLCommandBuffer(nint Handle) : IDisposable
+    {
+        public bool IsNull => Handle == 0;
+        public MTLCommandBufferStatus Status => new MTLCommandBufferProtocol(Handle).Status();
+
+        /// <summary>The native error description, or null when no error is present.</summary>
+        public string? Error
+        {
+            get
+            {
+                using var pool = new AutoreleasePool();
+                return DescribeError(new MTLCommandBufferProtocol(Handle).Error());
+            }
+        }
+
+        /// <summary>Creates an owned encoder, retaining the native autoreleased result.</summary>
+        public MTLComputeCommandEncoder CreateComputeCommandEncoder()
+        {
+            using var pool = new AutoreleasePool();
+            var value = new MTLCommandBufferProtocol(Handle).ComputeCommandEncoder();
+            return new(objc_retain(new ObjCObject(RequireCreated(value.Handle, "compute command encoder"))).Handle);
+        }
+
+        public void Commit() => new MTLCommandBufferProtocol(Handle).Commit();
+
+        /// <summary>Blocks until previously committed work finishes; throws on GPU execution failure.</summary>
+        public void WaitUntilCompleted()
+        {
+            if (Status < MTLCommandBufferStatus.MTLCommandBufferStatusCommitted)
+                throw new InvalidOperationException("Commit the command buffer before waiting for completion.");
+            new MTLCommandBufferProtocol(Handle).WaitUntilCompleted();
+            if (Status != MTLCommandBufferStatus.MTLCommandBufferStatusCompleted)
+                throw new InvalidOperationException(Error ?? "Metal command execution failed.");
+        }
+
+        public void Dispose() => Release(Handle);
+    }
+
+    /// <summary>An owned compute encoder. Copies alias the same ownership; dispose only once.</summary>
+    /// <remarks>Call EndEncoding exactly once before committing. Dispose releases ownership; it does not end encoding.</remarks>
+    public readonly record struct MTLComputeCommandEncoder(nint Handle) : IDisposable
+    {
+        public bool IsNull => Handle == 0;
+
+        public void SetComputePipelineState(MTLComputePipelineState pipeline)
+        {
+            RequireHandle(Handle);
+            RequireHandle(pipeline.Handle);
+            new MTLComputeCommandEncoderProtocol(Handle).SetComputePipelineState(new(pipeline.Handle));
+        }
+
+        /// <summary>Binds a buffer at an argument index. Offset is in bytes and must meet the shader's alignment requirements.</summary>
+        public void SetBuffer(MTLBuffer buffer, nuint offset, nuint index)
+        {
+            RequireHandle(Handle);
+            if (offset >= buffer.Length)
+                throw new ArgumentOutOfRangeException(nameof(offset));
+            new MTLComputeCommandEncoderProtocol(Handle).SetBufferOffsetAtIndex(new(buffer.Handle), offset, index);
+        }
+
+        /// <summary>Dispatches a uniform grid. The kernel must bounds-check any padded threads.</summary>
+        /// <remarks>
+        /// Bind a pipeline first. Threadgroup dimensions must satisfy both device limits and
+        /// the pipeline's MaxTotalThreadsPerThreadgroup; argument layouts must match the shader.
+        /// </remarks>
+        public void DispatchThreadgroups(MTLSize threadgroupsPerGrid, MTLSize threadsPerThreadgroup)
+        {
+            RequireHandle(Handle);
+            ValidateSize(threadgroupsPerGrid, nameof(threadgroupsPerGrid));
+            ValidateSize(threadsPerThreadgroup, nameof(threadsPerThreadgroup));
+            new MTLComputeCommandEncoderProtocol(Handle).DispatchThreadgroupsThreadsPerThreadgroup(threadgroupsPerGrid, threadsPerThreadgroup);
+        }
+
+        public void EndEncoding() => new MTLComputeCommandEncoderProtocol(Handle).AsMTLCommandEncoderProtocol.EndEncoding();
+        public void Dispose() => Release(Handle);
+    }
+
+    /// <summary>Native Metal grid dimensions, each represented by NSUInteger.</summary>
+    public partial struct MTLSize
+    {
+        /// <summary>Create grid or threadgroup dimensions.</summary>
+        public MTLSize(nuint width, nuint height, nuint depth) =>
+            (this.width, this.height, this.depth) = (width, height, depth);
+    }
+
+    private static void ValidateSize(MTLSize size, string name)
+    {
+        if (size.width == 0 || size.height == 0 || size.depth == 0)
+            throw new ArgumentOutOfRangeException(name, "All grid dimensions must be positive.");
+    }
+
+    private static void RequireHandle(nint handle)
+    {
+        if (handle == 0)
+            throw new InvalidOperationException("The Metal handle is null.");
+    }
+
+    private static nint RequireCreated(nint handle, string kind)
+    {
+        if (handle == 0)
+            throw new InvalidOperationException($"Metal could not create the {kind}.");
+        return handle;
+    }
+
+    private static string? DescribeError(Foundation.NSError error) =>
+        error.Handle == 0 ? null : error.LocalizedDescription().ToString();
+
+    private static void Release(nint handle)
+    {
+        if (handle != 0)
+            objc_release(new ObjCObject(handle));
+    }
+}
