@@ -33,6 +33,7 @@ public sealed unsafe class BlockTests
             {
                 // Independent checks of the documented 64-bit ABI offsets.
                 var flags = Marshal.ReadInt32(pointer, 8);
+                Assert.AreNotEqual(0, flags & (1 << 24), "The leased block must be a heap copy.");
                 Assert.AreNotEqual(0, flags & (1 << 25));
                 Assert.AreNotEqual(0, flags & (1 << 30));
                 var descriptor = Marshal.ReadIntPtr(pointer, 24);
@@ -181,6 +182,7 @@ public sealed unsafe class BlockTests
             block.WithHandle(pointer =>
             {
                 block.Dispose();
+                Assert.Throws<ObjectDisposedException>(() => block.WithHandle(static _ => { }));
                 Collect();
                 DispatchSync(queue, pointer);
             });
@@ -226,6 +228,7 @@ public sealed unsafe class BlockTests
             block.WithHandle(pointer =>
             {
                 Task.Run(block.Dispose).GetAwaiter().GetResult();
+                Assert.Throws<ObjectDisposedException>(() => block.WithHandle(static _ => { }));
                 Parallel.For(0, 128, _ =>
                 {
                     var copy = BlockCopy(pointer);
@@ -265,23 +268,22 @@ public sealed unsafe class BlockTests
         Assert.Throws<ArgumentNullException>(() => new ObjCBlock(null!));
         using var block = new ObjCBlock(static () => { });
         Assert.Throws<ArgumentNullException>(() => block.WithHandle(null!));
-        Assert.Throws<ArgumentNullException>(() => block.WithHandle(0, null!));
     }
 
     [TestMethod]
-    public void WarmedWithHandleStateAndDispatchAllocateNoManagedMemory()
+    public void WarmedWithHandleAndDispatchAllocateNoManagedMemory()
     {
         var calls = new StrongBox<int>();
         using var block = new ObjCBlock(new Capture(calls).Invoke);
         var queue = CreateQueue();
         try
         {
-            Action<nint, nint> dispatch = static (pointer, q) => DispatchSync(q, pointer);
-            block.WithHandle(queue, dispatch);
+            Action<nint> dispatch = pointer => DispatchSync(queue, pointer);
+            block.WithHandle(dispatch);
             var before = GC.GetAllocatedBytesForCurrentThread();
             for (var i = 0; i < 1_000; i++)
             {
-                block.WithHandle(queue, dispatch);
+                block.WithHandle(dispatch);
             }
             var bytes = GC.GetAllocatedBytesForCurrentThread() - before;
             Assert.AreEqual(1_001, calls.Value);

@@ -24,7 +24,7 @@ namespace Pomme;
 public sealed unsafe partial class ObjCBlock : IDisposable
 {
     private const string SystemLibrary = "/usr/lib/libSystem.B.dylib";
-    private readonly BlockHandle _handle;
+    private BlockHandle? _handle;
     private readonly State _state;
 
     /// <summary>Creates a native-owned block. Even synchronous use has a native allocation.</summary>
@@ -92,40 +92,37 @@ public sealed unsafe partial class ObjCBlock : IDisposable
     /// Block_release it. Do not pass an async delegate: the lease ends at its first suspension.
     /// Exceptions from <paramref name="use"/> propagate normally on the managed caller's stack.
     /// </remarks>
+    /// <exception cref="ObjectDisposedException">This owner has already been disposed.</exception>
     public void WithHandle(Action<nint> use)
     {
         ArgumentNullException.ThrowIfNull(use);
         WithHandle(use, static (pointer, action) => action(pointer));
     }
 
-    /// <summary>Calls <paramref name="use"/> with a borrowed native block pointer and caller state without closure allocations.</summary>
-    /// <remarks>
-    /// The pointer remains valid until <paramref name="use"/> returns, even if this owner is
-    /// concurrently or reentrantly disposed. Do not release it or retain the raw pointer.
-    /// A native API that uses it after returning must make its own Block_copy and eventually
-    /// Block_release it. Do not pass an async delegate: the lease ends at its first suspension.
-    /// Exceptions from <paramref name="use"/> propagate normally on the managed caller's stack.
-    /// </remarks>
-    public void WithHandle<TState>(TState state, Action<nint, TState> use)
+    // Metal uses explicit state to avoid allocating a closure for each registration.
+    internal void WithHandle<TState>(TState state, Action<nint, TState> use)
     {
         ArgumentNullException.ThrowIfNull(use);
+        // SafeHandle can still accept AddRef after Dispose while another lease is active.
+        // Detach the owner on disposal; each existing lease keeps its own reference.
+        var handle = Volatile.Read(ref _handle) ?? throw new ObjectDisposedException(nameof(ObjCBlock));
         var added = false;
         try
         {
-            _handle.DangerousAddRef(ref added);
-            use(_handle.DangerousGetHandle(), state);
+            handle.DangerousAddRef(ref added);
+            use(handle.DangerousGetHandle(), state);
         }
         finally
         {
             if (added)
             {
-                _handle.DangerousRelease();
+                handle.DangerousRelease();
             }
         }
     }
 
     /// <summary>Releases this owner's reference; existing leases and native copies remain valid.</summary>
-    public void Dispose() => _handle.Dispose();
+    public void Dispose() => Interlocked.Exchange(ref _handle, null)?.Dispose();
 
     // Clang's Apple Blocks ABI, "High Level" and "Imported const copy of Block reference":
     // https://clang.llvm.org/docs/Block-ABI-Apple.html
