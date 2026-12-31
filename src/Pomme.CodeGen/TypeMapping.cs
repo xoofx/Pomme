@@ -97,7 +97,9 @@ internal sealed partial class GeneratorApp
         // Anonymous overlapping x/y/z and elements[3] views, not a 16-byte SIMD vector.
         if (PackedFloat3(s)) return;
         _writer.WriteLine($"[StructLayout(LayoutKind.Explicit, Size = {s.SizeOf}, Pack = {s.AlignOf})]");
-        _writer.WriteLine($"public partial struct {name}");
+        var valueKind = name is "CGPoint" or "CGSize" or "CGRect" or "CGVector" or "CGAffineTransform" or "NSRange" or "CFRange" or "MTLSize" or "MTLRegion" or "MTLOrigin"
+            ? "record struct" : "struct";
+        _writer.WriteLine($"public partial {valueKind} {name}");
         _writer.OpenBraceBlock();
         foreach (var field in s.Fields)
         {

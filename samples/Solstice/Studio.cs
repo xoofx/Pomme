@@ -29,8 +29,8 @@ internal static class Studio
         app.FinishLaunching();
 
         const NSWindowStyleMask style = NSWindowStyleMaskTitled | NSWindowStyleMaskClosable;
-        var allocated = new NSWindow(objc_alloc(NSWindow.ClassStatic).Handle);
-        var window = allocated.InitWithContentRectStyleMaskBackingDefer(Rect(0, 0, 816, 548),
+        var allocated = NSWindow.Alloc();
+        var window = allocated.InitWithContentRectStyleMaskBackingDefer(new CGRect(0, 0, 816, 548),
             style, NSBackingStoreType.NSBackingStoreBuffered, false);
         if (window.Handle == 0) throw new InvalidOperationException("Window initialization failed.");
         // We release the owned window ourselves, even when the user clicks its close button.
@@ -71,31 +71,31 @@ internal static class Studio
         window.SetBackgroundColor(backdrop);
         content.SetWantsLayer(true);
         unsafe { content.Layer().SetBackgroundColor(backdrop.CGColor()); }
-        Label(content, "Solstice"u8, Rect(24, 495, 250, 40), NSFont.BoldSystemFontOfSize(30), NSColor.LabelColor());
-        Label(content, "PROCEDURAL LANDSCAPES    /    METAL"u8, Rect(27, 473, 380, 19),
+        Label(content, "Solstice"u8, new CGRect(24, 495, 250, 40), NSFont.BoldSystemFontOfSize(30), NSColor.LabelColor());
+        Label(content, "PROCEDURAL LANDSCAPES    /    METAL"u8, new CGRect(27, 473, 380, 19),
             NSFont.MonospacedSystemFontOfSizeWeight(11, 0.2), NSColor.SecondaryLabelColor());
-        var mode = Label(content, "Golden hour"u8, Rect(560, 485, 230, 28),
+        var mode = Label(content, "Golden hour"u8, new CGRect(560, 485, 230, 28),
             NSFont.SystemFontOfSizeWeight(17, 0.25), NSColor.LabelColor());
         mode.SetAlignment(NSTextAlignment.NSTextAlignmentRight);
 
         var picture = NSImageView.ImageViewWithImage(scene.Preview());
         var view = picture.AsNSControl.AsNSView;
-        view.SetFrame(Rect(24, 75, 768, 384));
+        view.SetFrame(new CGRect(24, 75, 768, 384));
         view.SetWantsLayer(true);
         view.Layer().SetCornerRadius(15);
         view.Layer().SetMasksToBounds(true);
         content.AddSubview(view);
 
-        Label(content, "Sun position"u8, Rect(27, 26, 110, 22), NSFont.SystemFontOfSize(14), NSColor.LabelColor());
+        Label(content, "Sun position"u8, new CGRect(27, 26, 110, 22), NSFont.SystemFontOfSize(14), NSColor.LabelColor());
         var slider = NSSlider.SliderWithValueMinValueMaxValueTargetAction(0.66, 0.12, 0.88, target, action).AsNSControl;
         slider.SetContinuous(true);
-        slider.AsNSView.SetFrame(Rect(128, 24, 365, 26));
+        slider.AsNSView.SetFrame(new CGRect(128, 24, 365, 26));
         content.AddSubview(slider.AsNSView);
         var reset = NSButton.ButtonWithTitleTargetAction(NSString.FromUtf8("Reset"u8), target, action);
-        reset.AsNSControl.AsNSView.SetFrame(Rect(526, 18, 106, 38));
+        reset.AsNSControl.AsNSView.SetFrame(new CGRect(526, 18, 106, 38));
         content.AddSubview(reset.AsNSControl.AsNSView);
         var toggle = NSButton.ButtonWithTitleTargetAction(NSString.FromUtf8("Switch to dusk"u8), target, action);
-        toggle.AsNSControl.AsNSView.SetFrame(Rect(633, 18, 164, 38));
+        toggle.AsNSControl.AsNSView.SetFrame(new CGRect(633, 18, 164, 38));
         toggle.SetBezelColor(NSColor.ColorWithSRGBRedGreenBlueAlpha(0.35, 0.33, 0.8, 1));
         toggle.SetKeyEquivalent(NSString.FromUtf8("\r"u8));
         content.AddSubview(toggle.AsNSControl.AsNSView);
@@ -197,7 +197,7 @@ internal static class Studio
 
     private static NSMenu Menu(ReadOnlySpan<byte> title)
     {
-        var menu = new NSMenu(objc_alloc(NSMenu.ClassStatic).Handle).InitWithTitle(NSString.FromUtf8(title));
+        var menu = NSMenu.Alloc().InitWithTitle(NSString.FromUtf8(title));
         objc_autorelease(menu);
         return menu;
     }
@@ -212,9 +212,6 @@ internal static class Studio
         parent.AddSubview(control.AsNSView);
         return control;
     }
-
-    private static CGRect Rect(double x, double y, double width, double height) =>
-        new() { origin = new() { x = x, y = y }, size = new() { width = width, height = height } };
 
     private static unsafe NSObject CreateTarget(ObjCSelector action)
     {

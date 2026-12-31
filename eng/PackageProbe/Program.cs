@@ -20,7 +20,10 @@ if (args is ["missing"])
 }
 
 using var pool = new AutoreleasePool();
-var text = Foundation.NSString.FromUtf8("Pomme"u8);
+var text = Foundation.NSString.FromString("Pomme");
+Span<char> buffer = stackalloc char[5];
+if (text.IsNull || !text.TryCopyTo(buffer, out var written) || written != 5 || !buffer.SequenceEqual("Pomme"))
+    throw new Exception("UTF-16 conversion failed.");
 if (text.Length() != 5 || AppKit.NSPasteboardTypeString.Length() == 0 ||
     JavaScriptCore.JSValue.ClassStatic.Handle == 0 || Matter.MTRDevice.ClassStatic.Handle == 0 ||
     CoreGraphics.CGRectZero.size.width != 0)

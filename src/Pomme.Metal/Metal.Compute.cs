@@ -355,8 +355,22 @@ public static unsafe partial class Metal
         public void Dispose() => Release(Handle);
     }
 
+    /// <summary>Native Metal texture or grid origin.</summary>
+    public partial record struct MTLOrigin
+    {
+        /// <summary>Create an origin in texels or grid coordinates.</summary>
+        public MTLOrigin(nuint x, nuint y, nuint z) => (this.x, this.y, this.z) = (x, y, z);
+    }
+
+    /// <summary>A Metal origin and extent.</summary>
+    public partial record struct MTLRegion
+    {
+        /// <summary>Create a region with an explicit origin and extent.</summary>
+        public MTLRegion(MTLOrigin origin, MTLSize size) => (this.origin, this.size) = (origin, size);
+    }
+
     /// <summary>Native Metal grid dimensions, each represented by NSUInteger.</summary>
-    public partial struct MTLSize
+    public partial record struct MTLSize
     {
         /// <summary>Create grid or threadgroup dimensions.</summary>
         public MTLSize(nuint width, nuint height, nuint depth) =>

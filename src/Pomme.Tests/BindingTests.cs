@@ -31,6 +31,82 @@ public sealed unsafe class BindingTests
     }
 
     [TestMethod]
+    public void Utf16SpanPreservesNullsAndDoesNotPartiallyWrite()
+    {
+        using var pool = new AutoreleasePool();
+        const string input = "⌘\0Pomme 🍏";
+        var value = NSString.FromUtf16(input.AsSpan());
+        Assert.IsTrue(NSString.FromString(null).IsNull);
+        Assert.IsFalse(NSString.FromString("").IsNull);
+        Assert.AreEqual(input, value.ToString());
+        Span<char> destination = stackalloc char[input.Length];
+        destination.Fill('x');
+        Assert.IsFalse(value.TryCopyTo(destination[..^1], out var written));
+        Assert.AreEqual(0, written);
+        Assert.IsFalse(destination.ContainsAnyExcept('x'));
+        Assert.IsTrue(value.TryCopyTo(destination, out written));
+        Assert.AreEqual(input.Length, written);
+        Assert.IsTrue(destination.SequenceEqual(input));
+        Assert.IsTrue(default(NSString).TryCopyTo([], out written));
+        Assert.AreEqual(0, written);
+    }
+
+    [TestMethod]
+    public void TypedConstructionAndEqualityUsePointerIdentity()
+    {
+        using var pool = new AutoreleasePool();
+        var queue = NSOperationQueue.New();
+        var second = NSOperationQueue.Alloc().Init();
+        try
+        {
+            Assert.IsFalse(queue.IsNull);
+            Assert.IsFalse(second.IsNull);
+            Assert.IsTrue(queue != second);
+            Assert.IsTrue(queue == new NSOperationQueue(queue.Handle));
+            Assert.IsTrue(queue.AsNSObject.Equals(new NSObject(queue.Handle)));
+            Assert.IsTrue(default(NSCopyingProtocol).IsNull);
+            Assert.IsNull(typeof(Metal.MTLCaptureManager).GetMethod("New"));
+            Assert.IsNull(typeof(Metal.MTLCaptureManager).GetMethod("Init"));
+            Assert.IsNull(typeof(NSCopyingProtocol).GetMethod("Alloc"));
+        }
+        finally
+        {
+            objc_release(second);
+            objc_release(queue);
+        }
+    }
+
+    [TestMethod]
+    public void SpanCopyAndIdentityDoNotAllocateAfterWarmup()
+    {
+        using var pool = new AutoreleasePool();
+        var original = NSString.FromString("sample");
+        var alias = new NSString(original.Handle);
+        Span<char> buffer = stackalloc char[6];
+        original.TryCopyTo(buffer, out _);
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        var sum = 0;
+        for (int i = 0; i < 10_000; i++)
+            if (alias == original && original.Equals(alias) && !alias.IsNull && alias.TryCopyTo(buffer, out var length))
+                sum += length;
+        var bytes = GC.GetAllocatedBytesForCurrentThread() - before;
+        Assert.AreEqual(60_000, sum);
+        Assert.AreEqual(0L, bytes);
+    }
+
+    [TestMethod]
+    public void RectanglesRoundTripThroughNativeNSValue()
+    {
+        using var pool = new AutoreleasePool();
+        var rect = new CoreFoundation.CGRect(2, 4, 8, 16);
+        Assert.AreEqual(rect, NSValue.ValueWithRect(rect).RectValue());
+        Assert.AreEqual(new CoreFoundation.CGPoint(2, 4), rect.origin);
+        Assert.AreEqual(new CoreFoundation.CGSize(8, 16), rect.size);
+        var range = new NSRange(3, 5);
+        Assert.AreEqual(range, NSValue.ValueWithRange(range).RangeValue());
+    }
+
+    [TestMethod]
     public void CategoryMessagesPassAndReturnRanges()
     {
         using var pool = new AutoreleasePool();

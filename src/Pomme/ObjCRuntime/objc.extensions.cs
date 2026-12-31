@@ -11,16 +11,32 @@ namespace Pomme;
 public static unsafe partial class ObjCRuntime
 {
     /// <summary>A registered selector, not an implementation pointer.</summary>
-    public readonly record struct ObjCSelector(nint Handle);
+    public readonly record struct ObjCSelector(nint Handle)
+    {
+        /// <summary>True when the native pointer is zero.</summary>
+        public bool IsNull => Handle == 0;
+    }
 
     /// <summary>An Objective-C object pointer. Copying it does not retain the object.</summary>
-    public readonly record struct ObjCObject(nint Handle) : IObjCObject;
+    public readonly record struct ObjCObject(nint Handle) : IObjCObject
+    {
+        /// <summary>True when the native pointer is zero.</summary>
+        public bool IsNull => Handle == 0;
+    }
 
     /// <summary>A class object.</summary>
-    public readonly record struct ObjCClass(nint Handle) : IObjCObject;
+    public readonly record struct ObjCClass(nint Handle) : IObjCObject
+    {
+        /// <summary>True when the native pointer is zero.</summary>
+        public bool IsNull => Handle == 0;
+    }
 
     /// <summary>A protocol descriptor, distinct from an object conforming to that protocol.</summary>
-    public readonly record struct ObjCProtocol(nint Handle) : IObjCObject;
+    public readonly record struct ObjCProtocol(nint Handle) : IObjCObject
+    {
+        /// <summary>True when the native pointer is zero.</summary>
+        public bool IsNull => Handle == 0;
+    }
 
     /// <summary>Common contract for constrained generic code. Avoid boxing handles into this interface.</summary>
     public interface IObjCObject

@@ -7,10 +7,8 @@ using static Pomme.Foundation;
 using static Pomme.ObjCRuntime;
 
 using var pool = new AutoreleasePool();
-// The default initializer is inherited from NSObject. Keep its result, not the allocation.
-var allocated = new NSObject(objc_alloc(NSOperationQueue.ClassStatic).Handle);
-var queue = new NSOperationQueue(allocated.Init().Handle);
-if (queue.Handle == 0) throw new InvalidOperationException("Could not create an operation queue.");
+var queue = NSOperationQueue.New();
+if (queue.IsNull) throw new InvalidOperationException("Could not create an operation queue.");
 try
 {
     string? version = null;

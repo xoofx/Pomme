@@ -8,7 +8,7 @@ using static Pomme.JavaScriptCore;
 using static Pomme.ObjCRuntime;
 
 using var pool = new AutoreleasePool();
-var context = new JSContext(objc_alloc(JSContext.ClassStatic).Handle).Init();
+var context = JSContext.Alloc().Init();
 if (context.Handle == 0) throw new InvalidOperationException("Could not initialize JavaScriptCore.");
 
 try

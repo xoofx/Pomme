@@ -98,8 +98,7 @@ internal sealed unsafe class Landscape : IDisposable
         var image = CopyImage();
         try
         {
-            var allocated = new AppKit.NSImage(ObjCRuntime.objc_alloc(AppKit.NSImage.ClassStatic).Handle);
-            var preview = allocated.InitWithCGImageSize(image, new CGSize { width = Width / 2, height = Height / 2 });
+            var preview = AppKit.NSImage.Alloc().InitWithCGImageSize(image, new CGSize(Width / 2, Height / 2));
             if (preview.Handle == 0) throw new InvalidOperationException("NSImage initialization failed.");
             ObjCRuntime.objc_autorelease(preview);
             return preview;

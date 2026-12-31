@@ -16,7 +16,7 @@ verify the exposed surface independently. Push reviewed increments to main.
 ## Phases
 - [x] 1. Package XML, version coupling, README and badge (`7db9`)
 - [x] 2. SDK and live export checks; repair unresolved bindings (`j3t5`)
-- [ ] 3. Typed construction, handles, geometry, strings and reproducible generation
+- [x] 3. Typed construction, handles, geometry, strings and reproducible generation
 - [ ] 4. Metal ownership, protocol views and typed callbacks
 - [ ] 5. Continuous Metal presentation, delegates, accessibility and windows
 - [ ] 6. Publish dependencies; switch Pomme and XenoAtom.Interop to NuGet
