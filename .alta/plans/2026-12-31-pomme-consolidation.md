@@ -24,6 +24,6 @@ verify the exposed surface independently. Push reviewed increments to main.
 - [x] Typed opaque C references and Core Foundation spans
 - [x] Foundation callback checks
 - [x] Inherited factories and hosted export verification
-- [ ] Metal lifetime and release review findings
+- [x] Metal lifetime and release review findings
 - [ ] 7. User guide, reviews, CI, consumer checks and reconciliation
 - [ ] 8. Release Pomme 0.1.0 and verify the tag workflow

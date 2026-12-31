@@ -102,28 +102,28 @@ internal sealed unsafe class Renderer : IDisposable
 
     // Acquire a drawable directly from CAMetalLayer, encode a render pass and present it
     // asynchronously. Never blocks on GPU completion or reads pixels back to the CPU.
-    internal bool TryPresentFrame(
+    internal void PresentFrame(
         CAMetalLayer layer,
         FrameUniforms uniforms,
         MTLCommandBufferHandler completedHandler,
         MTLDrawablePresentedHandler presentedHandler,
-        out PresentedFrameInfo info)
+        out PresentedFrameInfo? submission)
     {
-        info = default;
+        submission = null;
         using var framePool = new AutoreleasePool();
 
         var drawable = layer.NextDrawable();
         if (drawable.Handle == 0)
-            return false;
+            return;
 
         var texture = drawable.Texture();
         if (texture.Handle == 0)
-            return false;
+            return;
 
         var width = texture.Width();
         var height = texture.Height();
         if (width == 0 || height == 0)
-            return false;
+            return;
 
         var framebufferOnly = texture.IsFramebufferOnly();
         var drawableProtocol = drawable.AsMTLDrawableProtocol;
@@ -143,27 +143,25 @@ internal sealed unsafe class Renderer : IDisposable
         if (encoder.Handle == 0)
             throw new InvalidOperationException("Metal could not create a render command encoder.");
 
-        encoder.SetRenderPipelineState(_pipeline);
-        encoder.SetViewport(new MTLViewport
+        try
         {
-            originX = 0,
-            originY = 0,
-            width = width,
-            height = height,
-            znear = 0,
-            zfar = 1,
-        });
-        encoder.SetFragmentBytesLengthAtIndex(&uniforms, (nuint)sizeof(FrameUniforms), 0);
-        encoder.DrawPrimitivesVertexStartVertexCount(MTLPrimitiveType.MTLPrimitiveTypeTriangle, 0, 3);
-        encoder.AsMTLCommandEncoderProtocol.EndEncoding();
+            encoder.SetRenderPipelineState(_pipeline);
+            encoder.SetViewport(new MTLViewport { width = width, height = height, zfar = 1 });
+            encoder.SetFragmentBytesLengthAtIndex(&uniforms, (nuint)sizeof(FrameUniforms), 0);
+            encoder.DrawPrimitivesVertexStartVertexCount(MTLPrimitiveType.MTLPrimitiveTypeTriangle, 0, 3);
+        }
+        finally
+        {
+            encoder.AsMTLCommandEncoderProtocol.EndEncoding();
+        }
 
         command.AddCompletedHandler(completedHandler);
         drawableProtocol.AddPresentedHandler(presentedHandler);
         commandProtocol.PresentDrawable(drawableProtocol);
         command.Commit();
-
-        info = new PresentedFrameInfo(width, height, drawableId, framebufferOnly);
-        return true;
+        // Transfer the permit to the GPU callback before disposing the command and
+        // frame pool. Their cleanup can throw even though submission succeeded.
+        submission = new PresentedFrameInfo(width, height, drawableId, framebufferOnly);
     }
 
     public void Dispose()

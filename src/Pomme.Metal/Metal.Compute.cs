@@ -45,7 +45,7 @@ public static unsafe partial class Metal
         /// <exception cref="InvalidOperationException">Compilation failed; the message contains compiler diagnostics.</exception>
         public MTLLibrary CreateLibrary(ReadOnlySpan<byte> source, out string? diagnostics)
         {
-            RequireHandle(Handle);
+            _ownership.RequireLive();
             using var pool = new AutoreleasePool();
             var text = Foundation.NSString.FromUtf8(source);
             if (text.Handle == 0) throw new ArgumentException("Expected valid UTF-8.", nameof(source));
@@ -68,7 +68,7 @@ public static unsafe partial class Metal
         /// <summary>Creates an owned compute pipeline, reporting native pipeline errors in the exception message.</summary>
         public MTLComputePipelineState CreateComputePipelineState(MTLFunction function)
         {
-            RequireHandle(Handle);
+            _ownership.RequireLive();
             RequireHandle(function.Handle);
             using var pool = new AutoreleasePool();
             Foundation.NSError error = default;
@@ -81,7 +81,7 @@ public static unsafe partial class Metal
         /// <summary>Allocates an owned CPU/GPU shared buffer of the given byte length.</summary>
         public MTLBuffer CreateSharedBuffer(nuint length)
         {
-            RequireHandle(Handle);
+            _ownership.RequireLive();
             if (length == 0)
                 throw new ArgumentOutOfRangeException(nameof(length));
             // MTLResourceStorageModeShared and MTLCPUCacheModeDefaultCache both have value zero.
@@ -92,7 +92,7 @@ public static unsafe partial class Metal
         /// <summary>Creates an owned command queue.</summary>
         public MTLCommandQueue CreateCommandQueue()
         {
-            RequireHandle(Handle);
+            _ownership.RequireLive();
             return new(RequireCreated(AsProtocol.NewCommandQueue().Handle, "command queue"));
         }
 
@@ -119,7 +119,7 @@ public static unsafe partial class Metal
         /// <summary>Returns an owned function with the given UTF-8 name; throws if it is absent.</summary>
         public MTLFunction CreateFunction(ReadOnlySpan<byte> name)
         {
-            RequireHandle(Handle);
+            _ownership.RequireLive();
             using var pool = new AutoreleasePool();
             var text = Foundation.NSString.FromUtf8(name);
             if (text.Handle == 0) throw new ArgumentException("Expected valid UTF-8.", nameof(name));
@@ -170,7 +170,7 @@ public static unsafe partial class Metal
         {
             get
             {
-                RequireHandle(Handle);
+                _ownership.RequireLive();
                 return AsProtocol.MaxTotalThreadsPerThreadgroup();
             }
         }
@@ -180,7 +180,7 @@ public static unsafe partial class Metal
         {
             get
             {
-                RequireHandle(Handle);
+                _ownership.RequireLive();
                 return AsProtocol.ThreadExecutionWidth();
             }
         }
@@ -209,7 +209,7 @@ public static unsafe partial class Metal
         {
             get
             {
-                RequireHandle(Handle);
+                _ownership.RequireLive();
                 return AsProtocol.Length();
             }
         }
@@ -255,7 +255,7 @@ public static unsafe partial class Metal
         /// <summary>Creates an owned command buffer, retaining the native autoreleased result.</summary>
         public MTLCommandBuffer CreateCommandBuffer()
         {
-            RequireHandle(Handle);
+            _ownership.RequireLive();
             using var pool = new AutoreleasePool();
             var value = AsProtocol.CommandBuffer();
             return new(_ownership.RetainChild(RequireCreated(value.Handle, "command buffer")));
@@ -310,7 +310,7 @@ public static unsafe partial class Metal
         {
             get
             {
-                RequireHandle(Handle);
+                _ownership.RequireLive();
                 return AsProtocol.Status();
             }
         }
@@ -320,7 +320,7 @@ public static unsafe partial class Metal
         {
             get
             {
-                RequireHandle(Handle);
+                _ownership.RequireLive();
                 using var pool = new AutoreleasePool();
                 return DescribeError(AsProtocol.Error());
             }
@@ -379,7 +379,8 @@ public static unsafe partial class Metal
     }
 
     /// <summary>An owned compute encoder. Copies share one lifetime; disposal invalidates all copies.</summary>
-    /// <remarks>Call EndEncoding exactly once before committing. Dispose releases ownership; it does not end encoding.</remarks>
+    /// <remarks>End encoding before committing. EndEncoding and Dispose both consume this owner.
+    /// Use the borrowed view for encoding only; do not end encoding through the view.</remarks>
     public readonly record struct MTLComputeCommandEncoder : IDisposable
     {
         private readonly Ownership _ownership;
@@ -398,7 +399,7 @@ public static unsafe partial class Metal
         /// <summary>Select the pipeline for subsequent dispatches. Use a pipeline from the same device.</summary>
         public void SetComputePipelineState(MTLComputePipelineState pipeline)
         {
-            RequireHandle(Handle);
+            _ownership.RequireLive();
             RequireHandle(pipeline.Handle);
             AsProtocol.SetComputePipelineState(pipeline.AsProtocol);
         }
@@ -406,7 +407,7 @@ public static unsafe partial class Metal
         /// <summary>Binds a buffer at an argument index. Offset is in bytes and must meet the shader's alignment requirements.</summary>
         public void SetBuffer(MTLBuffer buffer, nuint offset, nuint index)
         {
-            RequireHandle(Handle);
+            _ownership.RequireLive();
             if (offset >= buffer.Length)
                 throw new ArgumentOutOfRangeException(nameof(offset));
             AsProtocol.SetBufferOffsetAtIndex(buffer.AsProtocol, offset, index);
@@ -419,21 +420,34 @@ public static unsafe partial class Metal
         /// </remarks>
         public void DispatchThreadgroups(MTLSize threadgroupsPerGrid, MTLSize threadsPerThreadgroup)
         {
-            RequireHandle(Handle);
+            _ownership.RequireLive();
             ValidateSize(threadgroupsPerGrid, nameof(threadgroupsPerGrid));
             ValidateSize(threadsPerThreadgroup, nameof(threadsPerThreadgroup));
             AsProtocol.DispatchThreadgroupsThreadsPerThreadgroup(threadgroupsPerGrid, threadsPerThreadgroup);
         }
 
-        /// <summary>Finish encoding once, before committing the command buffer.</summary>
+        /// <summary>Finish encoding and invalidate all copies before committing the command buffer.</summary>
+        /// <exception cref="ObjectDisposedException">This encoder has already ended.</exception>
         public void EndEncoding()
         {
-            RequireHandle(Handle);
-            AsProtocol.AsMTLCommandEncoderProtocol.EndEncoding();
+            _ownership.RequireLive();
+            Dispose();
         }
 
-        /// <summary>Release the shared reference once, even if another copy is disposed.</summary>
-        public void Dispose() => _ownership.Dispose();
+        /// <summary>End encoding if necessary, then release the encoder exactly once.</summary>
+        public void Dispose()
+        {
+            var handle = _ownership.Detach();
+            if (handle == 0) return;
+            try
+            {
+                new MTLCommandEncoderProtocol(handle).EndEncoding();
+            }
+            finally
+            {
+                Release(handle);
+            }
+        }
     }
 
     /// <summary>Native Metal texture or grid origin.</summary>

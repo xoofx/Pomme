@@ -55,7 +55,7 @@ The diagnostic strings remain valid after the autorelease pool drains. `Operatio
 
 ## Protocols, categories and callbacks
 
-Concrete value types expose direct superclass and protocol views, not a boxed interface hierarchy. Use `text.AsNSObject.AsNSObjectProtocol` for NSObject protocol messages. A category from another framework lives with that framework: `text.AsAppKit().AsNSPasteboardWritingProtocol` needs Pomme.AppKit. The view conversion is not a runtime conformance check.
+Concrete value types expose direct superclass and protocol views, not a boxed interface hierarchy. `NSObject` subclasses also expose `AsNSObject` and `AsNSObjectProtocol` directly. A category from another framework lives with that framework: `text.AsAppKit().AsNSPasteboardWritingProtocol` needs Pomme.AppKit. The view conversion is not a runtime conformance check.
 
 ```csharp
 using Pomme;
@@ -63,7 +63,7 @@ using Pomme;
 if (!OperatingSystem.IsMacOSVersionAtLeast(26)) return;
 using var pool = new AutoreleasePool();
 var text = Foundation.NSString.FromUtf8("pomme"u8);
-var receiver = text.AsNSObject.AsNSObjectProtocol;
+var receiver = text.AsNSObjectProtocol;
 if (receiver.CanInvoke_DebugDescription())
     Console.WriteLine(receiver.DebugDescription().ToString());
 ```
@@ -126,8 +126,7 @@ using (var encoder = command.CreateComputeCommandEncoder())
     encoder.SetComputePipelineState(pipeline);
     encoder.SetBuffer(buffer, 0, 0);
     encoder.DispatchThreadgroups(new(1, 1, 1), new(32, 1, 1));
-    encoder.EndEncoding();
-}
+} // Dispose ends encoding. Do not separately end the raw protocol view.
 command.Commit();
 command.WaitUntilCompleted();
 Console.WriteLine(buffer.AsSpan<uint>()[31]); // 32

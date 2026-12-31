@@ -15,13 +15,13 @@ public static partial class Metal
         private readonly Slot? _slot;
         private readonly long _generation;
 
-        internal Ownership(nint handle) : this(new Slot(), handle) { }
+        internal Ownership(nint handle) => this = handle == 0 ? default : new Ownership(new Slot(), handle);
 
         private Ownership(Slot slot, nint handle)
         {
             _slot = slot;
             _generation = slot.Generation;
-            slot.Handle = handle;
+            Volatile.Write(ref slot.Handle, handle);
         }
 
         internal nint Handle
@@ -45,18 +45,31 @@ public static partial class Metal
             return new Ownership(slot, objc_retain(new ObjCObject(borrowed)).Handle);
         }
 
-        internal void Dispose()
+        internal void RequireLive()
         {
-            if (_slot is null) return;
-            var next = unchecked(_generation + 1);
-            if (Interlocked.CompareExchange(ref _slot.Generation, next, _generation) != _generation) return;
+            if (_slot is null) throw new InvalidOperationException("The Metal handle is null.");
+            if (Handle == 0) throw new ObjectDisposedException("Metal owner");
+        }
 
-            var handle = _slot.Handle;
-            _slot.Handle = 0;
+        internal void Dispose() => Release(Detach());
+
+        // Atomically consume the single release obligation. Caller owns the returned
+        // pointer even if the slot has already been reused by another command.
+        internal nint Detach()
+        {
+            if (_slot is null) return 0;
+            var next = unchecked(_generation + 1);
+            if (Interlocked.CompareExchange(ref _slot.Generation, next, _generation) != _generation) return 0;
+
+            var handle = Volatile.Read(ref _slot.Handle);
+            Volatile.Write(ref _slot.Handle, 0);
             var parent = _slot.Parent;
             _slot.Parent = null;
-            Release(handle);
-            if (parent != null && next > 0) Interlocked.CompareExchange(ref parent.Spare, _slot, null);
+            if (parent is null)
+                Volatile.Write(ref _slot.Spare, null);
+            else if (next > 0 && Volatile.Read(ref parent.Handle) != 0)
+                Interlocked.CompareExchange(ref parent.Spare, _slot, null);
+            return handle;
         }
 
         private sealed class Slot

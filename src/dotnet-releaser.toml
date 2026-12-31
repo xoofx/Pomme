@@ -6,6 +6,10 @@ project = "Pomme.slnx"
 user = "xoofx"
 repo = "Pomme"
 
+[test]
+# The prerequisite CI job runs the allocation tests without coverage instrumentation.
+enable = false
+
 [nuget]
 user = "xoofx"
 trusted_publishing = true

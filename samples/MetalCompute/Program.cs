@@ -41,25 +41,34 @@ size.AsSpan<uint>()[0] = count;
 output.AsSpan<float>().Fill(float.NaN);
 
 using var queue = device.CreateCommandQueue();
-using var command = queue.CreateCommandBuffer();
-using (var encoder = command.CreateComputeCommandEncoder())
-{
-    encoder.SetComputePipelineState(pipeline);
-    encoder.SetBuffer(input, 0, 0);
-    encoder.SetBuffer(output, 0, 1);
-    encoder.SetBuffer(size, 0, 2);
-    var width = pipeline.ThreadExecutionWidth;
-    encoder.DispatchThreadgroups(new((count + width - 1) / width, 1, 1), new(width, 1, 1));
-    encoder.EndEncoding();
-}
-
 nint completed = 0;
 using var handler = new MTLCommandBufferHandler(buffer => Interlocked.Exchange(ref completed, buffer.Handle));
-command.AddCompletedHandler(handler);
-command.Commit();
-command.WaitUntilCompleted();
-if (handler.Exception != null || Volatile.Read(ref completed) != command.Handle)
-    throw new InvalidOperationException("Metal completion notification failed.", handler.Exception);
+Dispatch();
+var before = GC.GetAllocatedBytesForCurrentThread();
+for (var i = 0; i < 8; i++) Dispatch();
+var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+if (allocated != 0) throw new InvalidOperationException($"Warmed dispatch allocated {allocated} managed bytes.");
+
+void Dispatch()
+{
+    using var command = queue.CreateCommandBuffer();
+    using (var encoder = command.CreateComputeCommandEncoder())
+    {
+        encoder.SetComputePipelineState(pipeline);
+        encoder.SetBuffer(input, 0, 0);
+        encoder.SetBuffer(output, 0, 1);
+        encoder.SetBuffer(size, 0, 2);
+        var width = pipeline.ThreadExecutionWidth;
+        encoder.DispatchThreadgroups(new((count + width - 1) / width, 1, 1), new(width, 1, 1));
+    } // Dispose ends encoding, including on an early exit.
+
+    Interlocked.Exchange(ref completed, 0);
+    command.AddCompletedHandler(handler);
+    command.Commit();
+    command.WaitUntilCompleted();
+    if (handler.Exception != null || Volatile.Read(ref completed) != command.Handle)
+        throw new InvalidOperationException("Metal completion notification failed.", handler.Exception);
+}
 
 var results = output.AsSpan<float>();
 for (int i = 0; i < count; i++)

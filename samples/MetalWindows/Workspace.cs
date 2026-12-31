@@ -36,12 +36,14 @@ internal static class Workspace
 
         app.SetAppearance(NSAppearance.AppearanceNamed(NSAppearanceNameDarkAqua));
 
-        var appDelegate = NativeBridge.CreateAppDelegate();
-        var target = NativeBridge.CreateTarget();
-        app.SetDelegate(new NSApplicationDelegateProtocol(appDelegate.Handle));
+        NSObject appDelegate = default;
+        NSObject target = default;
         NSMenuItem quitItem = default;
         try
         {
+            appDelegate = NativeBridge.CreateAppDelegate();
+            target = NativeBridge.CreateTarget();
+            app.SetDelegate(new NSApplicationDelegateProtocol(appDelegate.Handle));
             quitItem = ConfigureMenu(app, target);
             app.FinishLaunching();
 
@@ -82,9 +84,9 @@ internal static class Workspace
         finally
         {
             if (quitItem.Handle != 0) quitItem.SetTarget(default);
-            app.SetDelegate(default);
-            objc_release(target);
-            objc_release(appDelegate);
+            if (!appDelegate.IsNull) app.SetDelegate(default);
+            if (!target.IsNull) objc_release(target);
+            if (!appDelegate.IsNull) objc_release(appDelegate);
         }
     }
 
@@ -277,8 +279,16 @@ internal static class Workspace
         }
 
         // 5. Phase 3: close secondary window independently while primary keeps presenting.
+        // A control action can be queued in the same event batch as the close.
+        var lastPalette = secondary.Palette;
+        var control = secondary.PaletteButton.AsNSControl;
+        if (!control.SendActionTo(NativeBridge.ControlActionSelector, control.Target()))
+            throw new InvalidOperationException("Could not queue the final palette action.");
         secondary.Window.PerformClose(default);
         PumpEvents(app, waitSeconds: 0.01, directTargetWindow: null);
+        NativeBridge.DrainPendingActions();
+        if (secondary.Palette != lastPalette)
+            throw new InvalidOperationException("A queued action changed a closed window.");
         if (secondary.ShouldCloseCount != 1 || secondary.WillCloseCount != 1 || secondary.IsOpen)
             throw new InvalidOperationException("Secondary window did not close cleanly through NSWindowDelegate.");
         if (!primary.IsOpen)

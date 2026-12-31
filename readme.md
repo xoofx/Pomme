@@ -39,7 +39,7 @@ dotnet run -c Release --project samples/Solstice -- --render landscape.png
 
 ## 🚀 Quick start
 
-From the repository root, run `dotnet run -c Release --project samples/HelloPomme`. To use Foundation in your own console application, add a project reference to `src/Pomme/Pomme.csproj` and try this:
+Run `dotnet run -c Release --project samples/HelloPomme` from the repository root. In your own .NET 11 console project, reference `Pomme` for Foundation:
 
 ```csharp
 using Pomme;
@@ -55,7 +55,7 @@ Console.WriteLine(fruit.ToString()); // Pomme 🍏
 
 ## 📦 Packages
 
-Use project references while the first release is being validated. After publication, add the package you need with, for example, `dotnet add package Pomme.Metal`. The matching dependencies come with it.
+Choose one package for the frameworks you need. For example, `dotnet add package Pomme.Metal` also brings in `Pomme`. Keep all Pomme packages at the same version. The samples use project references so you can also build from source.
 
 | Package | What it provides |
 | :--- | :--- |

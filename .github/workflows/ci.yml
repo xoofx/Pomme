@@ -51,6 +51,16 @@ jobs:
       contents: write
     runs-on: macos-26
     steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # dotnet-releaser needs a local branch at the tested commit, even if main
+      # advanced while the tag's tests were running. Never release an unrelated tag.
+      - name: Verify the tag belongs to main
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          git checkout -B main
       - uses: xoofx/.github/.github/actions/dotnet-releaser-action@main
         with:
+          checkout-repo: 'false'
           dotnet-version: '11.0.x'

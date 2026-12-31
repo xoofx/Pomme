@@ -111,15 +111,15 @@ internal sealed class MetalWindow : IDisposable
         _param = spec.InitialParam;
         _palette = spec.InitialPalette;
 
-        _completedHandler = new MTLCommandBufferHandler(OnCommandBufferCompleted);
-        _presentedHandler = new MTLDrawablePresentedHandler(drawable =>
-        {
-            if (drawable.IsNull) throw new InvalidOperationException("Metal reported a nil drawable.");
-            Interlocked.Increment(ref _presentationCallbacks);
-        });
-
         try
         {
+            _completedHandler = new MTLCommandBufferHandler(OnCommandBufferCompleted);
+            _presentedHandler = new MTLDrawablePresentedHandler(drawable =>
+            {
+                if (drawable.IsNull) throw new InvalidOperationException("Metal reported a nil drawable.");
+                Interlocked.Increment(ref _presentationCallbacks);
+            });
+
             const NSWindowStyleMask style = NSWindowStyleMaskTitled
                 | NSWindowStyleMaskClosable
                 | NSWindowStyleMaskMiniaturizable
@@ -329,7 +329,7 @@ internal sealed class MetalWindow : IDisposable
             return false;
 
         Interlocked.Increment(ref _inFlightCount);
-        var committed = false;
+        PresentedFrameInfo? submission = null;
         try
         {
             if (!_paused)
@@ -349,25 +349,27 @@ internal sealed class MetalWindow : IDisposable
                 Palette = _palette,
             };
 
-            if (!renderer.TryPresentFrame(_metalLayer, uniforms, _completedHandler, _presentedHandler, out var info))
-                return false;
+            renderer.PresentFrame(_metalLayer, uniforms, _completedHandler, _presentedHandler, out submission);
+            if (submission is not { } info) return false;
 
-            committed = true;
-            Interlocked.Increment(ref _submittedFrames);
             LastTextureWidth = info.TextureWidth;
             LastTextureHeight = info.TextureHeight;
             LastDrawableId = info.DrawableId;
             LastTextureFramebufferOnly = info.FramebufferOnly;
             if (_seenDrawableIds.Count < MaxInFlightFrames) _seenDrawableIds.Add(info.DrawableId);
 
-            if ((SubmittedFrames % 10) == 1)
+            if (SubmittedFrames % 10 == 0)
                 UpdateStatusLabel();
 
             return true;
         }
         finally
         {
-            if (!committed)
+            if (submission.HasValue)
+            {
+                Interlocked.Increment(ref _submittedFrames);
+            }
+            else
             {
                 Interlocked.Decrement(ref _inFlightCount);
                 _inFlight.Release();
@@ -479,6 +481,7 @@ internal sealed class MetalWindow : IDisposable
 
     private void OnSliderChanged()
     {
+        if (_closed || _disposed) return;
         ControlActionCount++;
         _param = Math.Clamp(_slider.DoubleValue(), 0.0, 1.0);
         UpdateStatusAndAccessibility(postNotification: true);
@@ -486,6 +489,7 @@ internal sealed class MetalWindow : IDisposable
 
     private void TogglePause()
     {
+        if (_closed || _disposed) return;
         ControlActionCount++;
         _paused = !_paused;
         _pauseButton.SetTitle(NSString.FromUtf8(_paused ? "Resume"u8 : "Pause"u8));
@@ -494,6 +498,7 @@ internal sealed class MetalWindow : IDisposable
 
     private void CyclePalette()
     {
+        if (_closed || _disposed) return;
         ControlActionCount++;
         _palette = (_palette + 1u) % (uint)s_paletteNames.Length;
         _paletteButton.SetTitle(NSString.FromString($"Palette: {s_paletteNames[_palette]}"));
@@ -502,6 +507,7 @@ internal sealed class MetalWindow : IDisposable
 
     private void ResetState()
     {
+        if (_closed || _disposed) return;
         _paused = false;
         _param = _spec.InitialParam;
         _palette = _spec.InitialPalette;
@@ -600,8 +606,8 @@ internal sealed class MetalWindow : IDisposable
                 NativeBridge.RecordException(ex);
             }
 
-            _completedHandler.Dispose();
-            _presentedHandler.Dispose();
+            _completedHandler?.Dispose();
+            _presentedHandler?.Dispose();
             if (drained) _inFlight.Dispose();
 
             if (_canvasView.Handle != 0) objc_release(_canvasView);
