@@ -4,18 +4,18 @@
 
 [Solstice](../samples/Solstice) shows that the bindings compose into a working native application: AppKit handles a real window and controls, a managed action receives user input, Metal generates the image, Quartz Core clips the preview, and Core Graphics and ImageIO export it. The [smaller samples](../samples/readme.md) exercise other parts independently. These are native calls, not proof that all declarations work.
 
-The sample exposed an object construction gap. The low-level `ObjCRuntime.objc_alloc` entry point is now public. For `NSWindow`, allocate and immediately call its designated initializer. For `NSOperationQueue`, `init` is inherited: initialize the allocated receiver through `NSObject`, then use the returned handle as a queue. Always release the **initialized** object. This works but is less convenient than generated, ownership-aware factories.
+[MetalWindows](../samples/MetalWindows) renders into independent `CAMetalLayer` drawables without copying pixels back to the CPU. The sample uses native application and window delegates, a custom responder view, menus, accessibility properties and separate notifications for command completion and drawable presentation.
 
 ### Measured on this checkout
 
-On an Apple M4 running macOS 27.3 with .NET SDK 11.0.101, all six sample executables ran on CoreCLR and as published arm64 NativeAOT binaries. The window check sent control actions and verified the image changed, reset and closed. Both runs decoded a 1536 × 768 PNG and matched all 1,003 moving-average outputs against the CPU. These checks do not substitute for manual usability, accessibility or macOS 26 runtime testing.
+On an Apple M4 running macOS 27.3 with .NET SDK 11.0.101, all seven sample executables ran on CoreCLR and as published arm64 NativeAOT binaries. The window check sent control actions and verified the image changed, reset and closed. Both runs decoded a 1536 × 768 PNG and matched all 1,003 moving-average outputs against the CPU. On each runtime, MetalWindows submitted 26 and 20 frames in two windows, received 46 presentation callbacks, resized both layers and closed the windows independently. These checks do not substitute for manual usability, VoiceOver or macOS 26 runtime testing.
 
 The NativeAOT bridge already uses [direct P/Invoke](../src/native/Pomme.targets#L12). A local A/B test of the same protected `NSString.Length()` code with and without that import measured 5.62 ns versus 6.84 ns respectively (median of five process medians, nine batches of one million calls each). Both measured zero managed bytes after warmup. This compares the complete static and dynamic binding paths, not just one instruction, and does not predict application frame rates. Image snapshots, JSON conversion and constructing callbacks are not allocation-free.
 
 ### What still matters for rich applications
 
-- **UI lifecycle.** Test native delegates, multiwindow lifetimes, menus and commands, text editing, accessibility, resizing, high-DPI changes and application bundles. Solstice uses a single main-thread target and an explicit event pump, not a reusable app framework.
-- **Rendering.** Test a MetalKit or CAMetalLayer presentation path, drawable lifetimes, resize, frame pacing, pipeline compilation and synchronization under sustained load. A compute shader and an image view do not validate presentation.
+- **UI lifecycle.** Test text editing, assistive technologies, changes between display scales and application bundles. The samples use an explicit event pump, not a reusable app framework.
+- **Rendering.** Measure frame pacing, memory use and synchronization over long runs. The bounded window test checks for real callbacks, not deadlines or every frame reaching the display.
 - **API safety.** Raw C pointers, erased generic arguments and untyped block parameters put lifetime and signature decisions on callers. Disposing an owned Metal wrapper invalidates all copies, but callers must stop using borrowed protocol views and spans themselves. The protected bridge cannot repair an invalid pointer.
 - **Coverage and distribution.** The [export audit](coverage.md#c-and-data-exports) checks all generated C symbols. It does not validate Objective-C selector availability or ownership. Reproduce generation from released CppAst packages and test an independent application before publishing. See [SDK audit](coverage.md).
 

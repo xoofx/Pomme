@@ -29,6 +29,19 @@ dotnet run -c Release --project samples/Solstice -- --render landscape.png
 
 Both filenames are optional. Existing files are never overwritten. Both modes require a GPU; only the window needs a logged-in GUI session.
 
+## MetalWindows
+
+```sh
+dotnet run -c Release --project samples/MetalWindows
+dotnet run -c Release --project samples/MetalWindows -- --check
+```
+
+Open two independent, resizable windows. Click a viewport to send a pulse. Press **Space** to pause animation, **P** to change palette or **R** to reset. Close either window to keep the other running, or press Command-Q to quit.
+
+- [Renderer.cs](MetalWindows/Renderer.cs) renders an embedded [shader](MetalWindows/Viewport.metal) directly into each layer's drawable. GPU completion returns an in-flight slot; presentation has its own callback. Neither needs pixel readback.
+- [NativeBridge.cs](MetalWindows/NativeBridge.cs) connects AppKit delegates, controls and responder events to their windows. The event loop drains managed actions after the native callbacks return.
+- [MetalWindow.cs](MetalWindows/MetalWindow.cs) updates backing-pixel sizes and accessibility values. `--check` exercises both windows, input, resizing, callbacks and independent close. It checks accessibility properties, not a VoiceOver session or a display-scale transition.
+
 ## Smaller examples
 
 Each executable checks its native results and exits nonzero on failure.
@@ -51,9 +64,9 @@ dotnet run -c Release --project samples/MetalCompute
 ## Verification
 
 ```sh
-sh eng/check-samples.sh cpu   # CPU samples on both runtimes; only build the two GPU samples
+sh eng/check-samples.sh cpu   # CPU samples on both runtimes; only build the three GPU samples
 sh eng/check-samples.sh gpu   # Add GPU compute and offscreen PNG round trip
-sh eng/check-samples.sh all   # Also open, exercise and close the AppKit window twice
+sh eng/check-samples.sh all   # Also exercise both window samples on both runtimes
 ```
 
 The runner publishes each executed sample as a native arm64 executable and runs it separately from CoreCLR. A missing Metal device exits 77 in a requested GPU run, not success. Hosted CI uses CPU mode. Use the full check on a Mac with a GPU and a desktop before release.

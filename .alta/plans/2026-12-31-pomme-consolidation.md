@@ -18,7 +18,7 @@ verify the exposed surface independently. Push reviewed increments to main.
 - [x] 2. SDK and live export checks; repair unresolved bindings (`j3t5`)
 - [x] 3. Typed construction, handles, geometry, strings and reproducible generation
 - [x] 4. Metal ownership, protocol views and typed callbacks
-- [ ] 5. Continuous Metal presentation, delegates, accessibility and windows
+- [x] 5. Continuous Metal presentation, delegates, accessibility and windows
 - [ ] 6. Publish dependencies; switch Pomme and XenoAtom.Interop to NuGet
 - [ ] 7. User guide, reviews, CI, consumer checks and reconciliation
 - [ ] 8. Release Pomme 0.1.0 and verify the tag workflow

@@ -26,9 +26,10 @@ for sample in HelloPomme FoundationJson OperationQueue ScriptHost; do
     run_sample "$sample"
 done
 if [ "$mode" = cpu ]; then
-    echo "CPU only: building MetalCompute and Solstice without running GPU or window checks."
+    echo "CPU only: building MetalCompute, Solstice and MetalWindows without running GPU or window checks."
     dotnet build -c Release samples/MetalCompute
     dotnet build -c Release samples/Solstice
+    dotnet build -c Release samples/MetalWindows
     exit 0
 fi
 run_sample MetalCompute
@@ -36,6 +37,7 @@ run_sample Solstice --render
 if [ "$mode" = all ]; then
     dotnet run -c Release --no-build --project samples/Solstice -- --check
     tmp/samples/Solstice/Solstice --check
+    run_sample MetalWindows --check
 else
     echo "GPU mode: no window check requested."
 fi

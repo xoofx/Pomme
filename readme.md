@@ -12,6 +12,7 @@ Work directly with native value types, pointers and Objective-C handles. You dec
 
 - **[AppKit](https://github.com/xoofx/Pomme/blob/main/samples/Solstice/Studio.cs)** — windows, menus, sliders and buttons with native actions that call back into C#.
 - **[Metal](https://github.com/xoofx/Pomme/blob/main/samples/MetalCompute/Program.cs)** — compile Metal Shading Language source, build compute pipelines, share buffers through `Span<T>` and receive completion notifications.
+- **[Metal presentation](https://github.com/xoofx/Pomme/tree/main/samples/MetalWindows)** — draw directly into two resizable AppKit windows with independent input, accessibility and presentation callbacks.
 - **[Core Graphics and ImageIO](https://github.com/xoofx/Pomme/blob/main/samples/Solstice/Landscape.cs)** — turn GPU output into an AppKit image or encode it as a PNG.
 - **[Foundation](https://github.com/xoofx/Pomme/blob/main/samples/FoundationJson/Program.cs)** — work with Unicode strings, native collections, JSON and `NSError` results.
 - **[JavaScriptCore](https://github.com/xoofx/Pomme/blob/main/samples/ScriptHost/Program.cs)** — pass Foundation objects to a script and read its results in C#.
@@ -23,7 +24,7 @@ Work directly with native value types, pointers and Objective-C handles. You dec
 
 [![Solstice, an AppKit landscape editor with a sun-position slider and palette controls](https://raw.githubusercontent.com/xoofx/Pomme/main/img/Solstice.jpg)](https://github.com/xoofx/Pomme/tree/main/samples/Solstice)
 
-Drag the slider to move the sun. Press Return to switch between dawn and dusk. The same shader can render an image without opening a window:
+For continuous rendering, run `dotnet run -c Release --project samples/MetalWindows`. In Solstice, drag the slider to move the sun. Press Return to switch between dawn and dusk. The same shader can render an image without opening a window:
 
 ```sh
 dotnet run -c Release --project samples/Solstice
@@ -68,7 +69,7 @@ Use project references while the first release is being validated. After publica
 
 - [User guide](https://github.com/xoofx/Pomme/blob/main/doc/readme.md) — object ownership, callbacks, native errors and Metal compute.
 - [Runnable examples](https://github.com/xoofx/Pomme/blob/main/samples/readme.md) — each sample checks its results against real macOS APIs.
-- [SDK audit](https://github.com/xoofx/Pomme/blob/main/doc/coverage.md) — coverage and known limits. Check OS availability before using a selector. A native exception boundary cannot recover from memory faults or an explicit abort.
+- [SDK audit](https://github.com/xoofx/Pomme/blob/main/doc/coverage.md) — coverage and known limits. Not every SDK declaration is bound. Swift-only APIs are outside this surface. Check OS availability before using a selector. Do not retry on a failed receiver: exception containment cannot repair native state or catch a memory fault or abort.
 
 ## 🪪 License
 
