@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Library.props" />
+  <PropertyGroup>
+    <Description>Quartz Core, Core Video and IOSurface bindings for .NET on macOS, without AppKit.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Pomme.Metal/Pomme.Metal.csproj" />
+  </ItemGroup>
+</Project>

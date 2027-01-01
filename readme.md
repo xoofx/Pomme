@@ -61,9 +61,12 @@ Choose one package for the frameworks you need. For example, `dotnet add package
 | :--- | :--- |
 | `Pomme` | Objective-C runtime, Foundation, Core Foundation, Core Services and Security |
 | `Pomme.Metal` | Metal, Core Graphics and compute helpers |
-| `Pomme.AppKit` | AppKit, Quartz Core, ImageIO and related media frameworks |
+| `Pomme.QuartzCore` | Quartz Core, Core Video and IOSurface for Metal presentation without AppKit |
+| `Pomme.AppKit` | AppKit, ImageIO and related media frameworks, including `Pomme.QuartzCore` transitively |
 | `Pomme.Frameworks` | Additional frameworks including WebKit and JavaScriptCore |
 | `Pomme.Matter` | Matter without the UI and graphics dependencies |
+
+In version 0.2.0, the presentation bindings are part of `Pomme.AppKit`. To use them separately from source, reference [Pomme.QuartzCore.csproj](https://github.com/xoofx/Pomme/blob/main/src/Pomme.QuartzCore/Pomme.QuartzCore.csproj). The existing type names are unchanged.
 
 ## 📖 Documentation
 

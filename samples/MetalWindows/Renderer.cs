@@ -155,7 +155,7 @@ internal sealed unsafe class Renderer : IDisposable
             encoder.AsMTLCommandEncoderProtocol.EndEncoding();
         }
 
-        command.AddCompletedHandler(completedHandler);
+        commandProtocol.AddCompletedHandler(completedHandler);
         drawableProtocol.AddPresentedHandler(presentedHandler);
         commandProtocol.PresentDrawable(drawableProtocol);
         command.Commit();

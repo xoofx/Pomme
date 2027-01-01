@@ -4,6 +4,6 @@
     <Description>AppKit and related media frameworks bindings for .NET on macOS.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../Pomme.Metal/Pomme.Metal.csproj" />
+    <ProjectReference Include="../Pomme.QuartzCore/Pomme.QuartzCore.csproj" />
   </ItemGroup>
 </Project>

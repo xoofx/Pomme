@@ -2,6 +2,12 @@
 
 Start with the [runnable samples](../samples/readme.md), including the Solstice AppKit and Metal application. See [application readiness and iOS requirements](applications.md) for what is and is not validated.
 
+## Choosing a package
+
+Use `Pomme.Metal` for Metal and Core Graphics alone. Add `Pomme.QuartzCore` for `QuartzCore.CAMetalLayer`, `QuartzCore.CAMetalDrawableProtocol`, Core Video and IOSurface without AppKit. It brings in only `Pomme.Metal` and `Pomme`. The handle `CoreGraphics.IOSurfaceRef` stays in `Pomme.Metal`; the functions and property keys are on `IOSurface`.
+
+For windows or controls, use `Pomme.AppKit`. It brings in `Pomme.QuartzCore` transitively and forwards the three framework types and their nested types for binaries built against 0.2.0. Update the packages together. No namespace or type name changes are needed.
+
 ## Calling conventions and ownership
 
 Pomme targets plain `net11.0` with disabled runtime marshalling. Frameworks are static classes in the `Pomme` namespace. C names are retained; Objective-C selector components become PascalCase method names. For example, `substringWithRange:` becomes `SubstringWithRange`. Properties are represented by their native accessor methods. Class methods are static. A class method on a protocol receives the implementing class explicitly.
@@ -94,8 +100,10 @@ Use the exact native signature. Creating a handler allocates managed and native 
 | `void (^)(void)` | `ObjCBlock.WithHandle` lends a pointer for one call. The receiver must copy it if it escapes. |
 | [Array enumeration](../samples/FoundationJson/Program.cs) | `NSArrayEnumerationHandler` receives the object, index and `ref bool stop`. Set it to true to stop. Concurrent enumeration may already have other callbacks in flight. |
 | Notification delivery | `NSNotificationHandler` receives a notification. A nil queue runs on the posting thread. Posting to another queue can block; don't suspend it or hold a lock the callback needs. |
-| Command scheduling or completion | Register `MTLCommandBufferHandler` before committing. The argument is a borrowed command buffer protocol view. |
+| Command scheduling or completion | Both `MTLCommandBufferProtocol` and `MTLCommandBuffer` accept `MTLCommandBufferHandler` in `AddScheduledHandler` and `AddCompletedHandler`. The callback receives a borrowed protocol view on a Metal thread. |
 | [Drawable presentation](../samples/MetalWindows/Renderer.cs) | Register `MTLDrawablePresentedHandler` before presenting. GPU completion is not a presentation notification. |
+
+Create one handler per renderer and reuse it across frames. Register it before `Commit()`; Metal holds a copy even if you dispose the handler before committing. Reusing the handler and invoking its block allocate no managed memory after warm-up, apart from work your callback does. Synchronize shared state and keep it valid through the last callback. See [MetalCompute](../samples/MetalCompute/Program.cs).
 
 Disposal releases the caller's block, not the receiver's native copies. Remove observers explicitly:
 

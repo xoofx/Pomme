@@ -17,7 +17,7 @@ fi
 echo "Linked protected entry points: $(grep -c '^_pomme_v1_' tmp/aot/native-symbols.txt)"
 map="$artifacts/obj/HelloPomme/release_osx-arm64/native/HelloPomme.map.xml"
 grep -q 'Pomme_Pomme_Foundation_NSString' "$map"
-if grep -E 'Pomme_Pomme_(Metal|AppKit|Foundation_(NSURL|NSCalendar|NSString_Cache_Substring))' "$map"; then
+if grep -E 'Pomme_Pomme_(Metal|QuartzCore|CoreVideo|IOSurface|AppKit|Foundation_(NSURL|NSCalendar|NSString_Cache_Substring))' "$map"; then
     echo "Unexpected bindings in the NativeAOT map" >&2
     exit 1
 fi

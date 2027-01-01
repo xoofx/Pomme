@@ -4,7 +4,7 @@ This is a development snapshot, **not a release certification**. The target is `
 
 ## What was measured
 
-The generator imported 214 framework umbrella headers and the Objective-C runtime. It emitted 69,739 message methods, 14,710 C function bindings and 13,331 data symbol accessors into five assemblies. That is a count of **code emitted**, not methods tested. The [skip log](../src/generated/unsupported.tsv) records 8,184 target-unavailable entries and 3,222 other skips. Those include 324 export exclusions, 1,318 declarations without an external entry point, 728 record layouts, 636 signatures, 120 variadic or invalid names and 96 globals. Rows may repeat for redeclarations.
+The generator imported 214 framework umbrella headers and the Objective-C runtime. It emitted 69,739 message methods, 14,710 C function bindings and 13,331 data symbol accessors into six assemblies. That is a count of **code emitted**, not methods tested. The [skip log](../src/generated/unsupported.tsv) records 8,184 target-unavailable entries and 3,222 other skips. Those include 324 export exclusions, 1,318 declarations without an external entry point, 728 record layouts, 636 signatures, 120 variadic or invalid names and 96 globals. Rows may repeat for redeclarations.
 
 The generator also projects 309 public `Ref` typedefs pointing at incomplete C structs as pointer-sized handles, without guessing the layout of their pointees. Some cross-package signatures still use `void*` to avoid a dependency cycle. An opaque handle is not an implementation of the underlying struct.
 

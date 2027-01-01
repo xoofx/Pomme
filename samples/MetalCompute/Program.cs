@@ -41,8 +41,9 @@ size.AsSpan<uint>()[0] = count;
 output.AsSpan<float>().Fill(float.NaN);
 
 using var queue = device.CreateCommandQueue();
-nint completed = 0;
-using var handler = new MTLCommandBufferHandler(buffer => Interlocked.Exchange(ref completed, buffer.Handle));
+nint scheduled = 0, completed = 0;
+using var onSchedule = new MTLCommandBufferHandler(buffer => Interlocked.Exchange(ref scheduled, buffer.Handle));
+using var onComplete = new MTLCommandBufferHandler(buffer => Interlocked.Exchange(ref completed, buffer.Handle));
 Dispatch();
 var before = GC.GetAllocatedBytesForCurrentThread();
 for (var i = 0; i < 8; i++) Dispatch();
@@ -62,12 +63,16 @@ void Dispatch()
         encoder.DispatchThreadgroups(new((count + width - 1) / width, 1, 1), new(width, 1, 1));
     } // Dispose ends encoding, including on an early exit.
 
+    Interlocked.Exchange(ref scheduled, 0);
     Interlocked.Exchange(ref completed, 0);
-    command.AddCompletedHandler(handler);
+    var protocol = command.AsProtocol;
+    protocol.AddScheduledHandler(onSchedule);
+    protocol.AddCompletedHandler(onComplete);
     command.Commit();
     command.WaitUntilCompleted();
-    if (handler.Exception != null || Volatile.Read(ref completed) != command.Handle)
-        throw new InvalidOperationException("Metal completion notification failed.", handler.Exception);
+    var error = onSchedule.Exception ?? onComplete.Exception;
+    if (error != null || Volatile.Read(ref scheduled) != command.Handle || Volatile.Read(ref completed) != command.Handle)
+        throw new InvalidOperationException("Metal command notification failed.", error);
 }
 
 var results = output.AsSpan<float>();

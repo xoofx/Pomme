@@ -31,505 +31,505 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CAMediaTimingProtocol AsCAMediaTimingProtocol => new(Handle);
         private static class Cache_Layer { internal static nint Value; }
         public static CALayer Layer() =>
-            new CALayer(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Layer.Value, Native.Library, "layer"u8)));
+            new CALayer(PommeQuartzCoreDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Layer.Value, Native.Library, "layer"u8)));
         private static class Cache_Init { internal static nint Value; }
         public CALayer Init() =>
-            new CALayer(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
+            new CALayer(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithLayer { internal static nint Value; }
         public CALayer InitWithLayer(ObjCRuntime.ObjCObject layer) =>
-            new CALayer(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLayer.Value, Native.Library, "initWithLayer:"u8), layer.Handle));
+            new CALayer(PommeQuartzCoreDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLayer.Value, Native.Library, "initWithLayer:"u8), layer.Handle));
         private static class Cache_PresentationLayer { internal static nint Value; }
         public CALayer PresentationLayer() =>
-            new CALayer(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PresentationLayer.Value, Native.Library, "presentationLayer"u8)));
+            new CALayer(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PresentationLayer.Value, Native.Library, "presentationLayer"u8)));
         private static class Cache_ModelLayer { internal static nint Value; }
         public CALayer ModelLayer() =>
-            new CALayer(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ModelLayer.Value, Native.Library, "modelLayer"u8)));
+            new CALayer(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ModelLayer.Value, Native.Library, "modelLayer"u8)));
         private static class Cache_DefaultValueForKey { internal static nint Value; }
         public static ObjCRuntime.ObjCObject DefaultValueForKey(Foundation.NSString key) =>
-            new ObjCRuntime.ObjCObject(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultValueForKey.Value, Native.Library, "defaultValueForKey:"u8), key.Handle));
+            new ObjCRuntime.ObjCObject(PommeQuartzCoreDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultValueForKey.Value, Native.Library, "defaultValueForKey:"u8), key.Handle));
         private static class Cache_NeedsDisplayForKey { internal static nint Value; }
         public static bool NeedsDisplayForKey(Foundation.NSString key) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NeedsDisplayForKey.Value, Native.Library, "needsDisplayForKey:"u8), key.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NeedsDisplayForKey.Value, Native.Library, "needsDisplayForKey:"u8), key.Handle);
         private static class Cache_ShouldArchiveValueForKey { internal static nint Value; }
         public bool ShouldArchiveValueForKey(Foundation.NSString key) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldArchiveValueForKey.Value, Native.Library, "shouldArchiveValueForKey:"u8), key.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldArchiveValueForKey.Value, Native.Library, "shouldArchiveValueForKey:"u8), key.Handle);
         private static class Cache_AffineTransform { internal static nint Value; }
         public CoreFoundation.CGAffineTransform AffineTransform() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGAffineTransform(Handle, ObjCRuntime.Selector(ref Cache_AffineTransform.Value, Native.Library, "affineTransform"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGAffineTransform(Handle, ObjCRuntime.Selector(ref Cache_AffineTransform.Value, Native.Library, "affineTransform"u8));
         private static class Cache_SetAffineTransform { internal static nint Value; }
         public void SetAffineTransform(CoreFoundation.CGAffineTransform m) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGAffineTransform_void(Handle, ObjCRuntime.Selector(ref Cache_SetAffineTransform.Value, Native.Library, "setAffineTransform:"u8), m);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGAffineTransform_void(Handle, ObjCRuntime.Selector(ref Cache_SetAffineTransform.Value, Native.Library, "setAffineTransform:"u8), m);
         private static class Cache_ContentsAreFlipped { internal static nint Value; }
         public bool ContentsAreFlipped() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ContentsAreFlipped.Value, Native.Library, "contentsAreFlipped"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ContentsAreFlipped.Value, Native.Library, "contentsAreFlipped"u8));
         private static class Cache_RemoveFromSuperlayer { internal static nint Value; }
         public void RemoveFromSuperlayer() =>
-            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromSuperlayer.Value, Native.Library, "removeFromSuperlayer"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromSuperlayer.Value, Native.Library, "removeFromSuperlayer"u8));
         private static class Cache_AddSublayer { internal static nint Value; }
         public void AddSublayer(QuartzCore.CALayer layer) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddSublayer.Value, Native.Library, "addSublayer:"u8), layer.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddSublayer.Value, Native.Library, "addSublayer:"u8), layer.Handle);
         private static class Cache_InsertSublayerAtIndex { internal static nint Value; }
         public void InsertSublayerAtIndex(QuartzCore.CALayer layer, uint idx) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_InsertSublayerAtIndex.Value, Native.Library, "insertSublayer:atIndex:"u8), layer.Handle, idx);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_InsertSublayerAtIndex.Value, Native.Library, "insertSublayer:atIndex:"u8), layer.Handle, idx);
         private static class Cache_InsertSublayerBelow { internal static nint Value; }
         public void InsertSublayerBelow(QuartzCore.CALayer layer, QuartzCore.CALayer sibling) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InsertSublayerBelow.Value, Native.Library, "insertSublayer:below:"u8), layer.Handle, sibling.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InsertSublayerBelow.Value, Native.Library, "insertSublayer:below:"u8), layer.Handle, sibling.Handle);
         private static class Cache_InsertSublayerAbove { internal static nint Value; }
         public void InsertSublayerAbove(QuartzCore.CALayer layer, QuartzCore.CALayer sibling) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InsertSublayerAbove.Value, Native.Library, "insertSublayer:above:"u8), layer.Handle, sibling.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InsertSublayerAbove.Value, Native.Library, "insertSublayer:above:"u8), layer.Handle, sibling.Handle);
         private static class Cache_ReplaceSublayerWith { internal static nint Value; }
         public void ReplaceSublayerWith(QuartzCore.CALayer oldLayer, QuartzCore.CALayer newLayer) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReplaceSublayerWith.Value, Native.Library, "replaceSublayer:with:"u8), oldLayer.Handle, newLayer.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReplaceSublayerWith.Value, Native.Library, "replaceSublayer:with:"u8), oldLayer.Handle, newLayer.Handle);
         private static class Cache_ConvertPointFromLayer { internal static nint Value; }
         public CoreFoundation.CGPoint ConvertPointFromLayer(CoreFoundation.CGPoint p, QuartzCore.CALayer l) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_ConvertPointFromLayer.Value, Native.Library, "convertPoint:fromLayer:"u8), p, l.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_ConvertPointFromLayer.Value, Native.Library, "convertPoint:fromLayer:"u8), p, l.Handle);
         private static class Cache_ConvertPointToLayer { internal static nint Value; }
         public CoreFoundation.CGPoint ConvertPointToLayer(CoreFoundation.CGPoint p, QuartzCore.CALayer l) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_ConvertPointToLayer.Value, Native.Library, "convertPoint:toLayer:"u8), p, l.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_ConvertPointToLayer.Value, Native.Library, "convertPoint:toLayer:"u8), p, l.Handle);
         private static class Cache_ConvertRectFromLayer { internal static nint Value; }
         public CoreFoundation.CGRect ConvertRectFromLayer(CoreFoundation.CGRect r, QuartzCore.CALayer l) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ConvertRectFromLayer.Value, Native.Library, "convertRect:fromLayer:"u8), r, l.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ConvertRectFromLayer.Value, Native.Library, "convertRect:fromLayer:"u8), r, l.Handle);
         private static class Cache_ConvertRectToLayer { internal static nint Value; }
         public CoreFoundation.CGRect ConvertRectToLayer(CoreFoundation.CGRect r, QuartzCore.CALayer l) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ConvertRectToLayer.Value, Native.Library, "convertRect:toLayer:"u8), r, l.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ConvertRectToLayer.Value, Native.Library, "convertRect:toLayer:"u8), r, l.Handle);
         private static class Cache_ConvertTimeFromLayer { internal static nint Value; }
         public double ConvertTimeFromLayer(double t, QuartzCore.CALayer l) =>
-            PommeAppKitDispatch.msg_nint_nint_double_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ConvertTimeFromLayer.Value, Native.Library, "convertTime:fromLayer:"u8), t, l.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ConvertTimeFromLayer.Value, Native.Library, "convertTime:fromLayer:"u8), t, l.Handle);
         private static class Cache_ConvertTimeToLayer { internal static nint Value; }
         public double ConvertTimeToLayer(double t, QuartzCore.CALayer l) =>
-            PommeAppKitDispatch.msg_nint_nint_double_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ConvertTimeToLayer.Value, Native.Library, "convertTime:toLayer:"u8), t, l.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ConvertTimeToLayer.Value, Native.Library, "convertTime:toLayer:"u8), t, l.Handle);
         private static class Cache_HitTest { internal static nint Value; }
         public QuartzCore.CALayer HitTest(CoreFoundation.CGPoint p) =>
-            new QuartzCore.CALayer(PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint(Handle, ObjCRuntime.Selector(ref Cache_HitTest.Value, Native.Library, "hitTest:"u8), p));
+            new QuartzCore.CALayer(PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint(Handle, ObjCRuntime.Selector(ref Cache_HitTest.Value, Native.Library, "hitTest:"u8), p));
         private static class Cache_ContainsPoint { internal static nint Value; }
         public bool ContainsPoint(CoreFoundation.CGPoint p) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint_bool(Handle, ObjCRuntime.Selector(ref Cache_ContainsPoint.Value, Native.Library, "containsPoint:"u8), p);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGPoint_bool(Handle, ObjCRuntime.Selector(ref Cache_ContainsPoint.Value, Native.Library, "containsPoint:"u8), p);
         private static class Cache_Display { internal static nint Value; }
         public void Display() =>
-            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Display.Value, Native.Library, "display"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Display.Value, Native.Library, "display"u8));
         private static class Cache_SetNeedsDisplay { internal static nint Value; }
         public void SetNeedsDisplay() =>
-            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNeedsDisplay.Value, Native.Library, "setNeedsDisplay"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNeedsDisplay.Value, Native.Library, "setNeedsDisplay"u8));
         private static class Cache_SetNeedsDisplayInRect { internal static nint Value; }
         public void SetNeedsDisplayInRect(CoreFoundation.CGRect r) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetNeedsDisplayInRect.Value, Native.Library, "setNeedsDisplayInRect:"u8), r);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetNeedsDisplayInRect.Value, Native.Library, "setNeedsDisplayInRect:"u8), r);
         private static class Cache_NeedsDisplay { internal static nint Value; }
         public bool NeedsDisplay() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_NeedsDisplay.Value, Native.Library, "needsDisplay"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_NeedsDisplay.Value, Native.Library, "needsDisplay"u8));
         private static class Cache_DisplayIfNeeded { internal static nint Value; }
         public void DisplayIfNeeded() =>
-            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisplayIfNeeded.Value, Native.Library, "displayIfNeeded"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisplayIfNeeded.Value, Native.Library, "displayIfNeeded"u8));
         private static class Cache_DrawInContext { internal static nint Value; }
         public void DrawInContext(CoreGraphics.CGContextRef ctx) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_DrawInContext.Value, Native.Library, "drawInContext:"u8), ctx);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_DrawInContext.Value, Native.Library, "drawInContext:"u8), ctx);
         private static class Cache_RenderInContext { internal static nint Value; }
         public void RenderInContext(CoreGraphics.CGContextRef ctx) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_RenderInContext.Value, Native.Library, "renderInContext:"u8), ctx);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_RenderInContext.Value, Native.Library, "renderInContext:"u8), ctx);
         private static class Cache_CornerCurveExpansionFactor { internal static nint Value; }
         public static double CornerCurveExpansionFactor(Foundation.NSString curve) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_double(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CornerCurveExpansionFactor.Value, Native.Library, "cornerCurveExpansionFactor:"u8), curve.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_double(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CornerCurveExpansionFactor.Value, Native.Library, "cornerCurveExpansionFactor:"u8), curve.Handle);
         private static class Cache_PreferredFrameSize { internal static nint Value; }
         public CoreFoundation.CGSize PreferredFrameSize() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_PreferredFrameSize.Value, Native.Library, "preferredFrameSize"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_PreferredFrameSize.Value, Native.Library, "preferredFrameSize"u8));
         private static class Cache_SetNeedsLayout { internal static nint Value; }
         public void SetNeedsLayout() =>
-            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNeedsLayout.Value, Native.Library, "setNeedsLayout"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetNeedsLayout.Value, Native.Library, "setNeedsLayout"u8));
         private static class Cache_NeedsLayout { internal static nint Value; }
         public bool NeedsLayout() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_NeedsLayout.Value, Native.Library, "needsLayout"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_NeedsLayout.Value, Native.Library, "needsLayout"u8));
         private static class Cache_LayoutIfNeeded { internal static nint Value; }
         public void LayoutIfNeeded() =>
-            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LayoutIfNeeded.Value, Native.Library, "layoutIfNeeded"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LayoutIfNeeded.Value, Native.Library, "layoutIfNeeded"u8));
         private static class Cache_LayoutSublayers { internal static nint Value; }
         public void LayoutSublayers() =>
-            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LayoutSublayers.Value, Native.Library, "layoutSublayers"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LayoutSublayers.Value, Native.Library, "layoutSublayers"u8));
         private static class Cache_ResizeSublayersWithOldSize { internal static nint Value; }
         public void ResizeSublayersWithOldSize(CoreFoundation.CGSize size) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_ResizeSublayersWithOldSize.Value, Native.Library, "resizeSublayersWithOldSize:"u8), size);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_ResizeSublayersWithOldSize.Value, Native.Library, "resizeSublayersWithOldSize:"u8), size);
         private static class Cache_ResizeWithOldSuperlayerSize { internal static nint Value; }
         public void ResizeWithOldSuperlayerSize(CoreFoundation.CGSize size) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_ResizeWithOldSuperlayerSize.Value, Native.Library, "resizeWithOldSuperlayerSize:"u8), size);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_ResizeWithOldSuperlayerSize.Value, Native.Library, "resizeWithOldSuperlayerSize:"u8), size);
         private static class Cache_DefaultActionForKey { internal static nint Value; }
         public static QuartzCore.CAActionProtocol DefaultActionForKey(Foundation.NSString @event) =>
-            new QuartzCore.CAActionProtocol(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultActionForKey.Value, Native.Library, "defaultActionForKey:"u8), @event.Handle));
+            new QuartzCore.CAActionProtocol(PommeQuartzCoreDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultActionForKey.Value, Native.Library, "defaultActionForKey:"u8), @event.Handle));
         private static class Cache_ActionForKey { internal static nint Value; }
         public QuartzCore.CAActionProtocol ActionForKey(Foundation.NSString @event) =>
-            new QuartzCore.CAActionProtocol(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ActionForKey.Value, Native.Library, "actionForKey:"u8), @event.Handle));
+            new QuartzCore.CAActionProtocol(PommeQuartzCoreDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ActionForKey.Value, Native.Library, "actionForKey:"u8), @event.Handle));
         private static class Cache_AddAnimationForKey { internal static nint Value; }
         public void AddAnimationForKey(QuartzCore.CAAnimation anim, Foundation.NSString key) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddAnimationForKey.Value, Native.Library, "addAnimation:forKey:"u8), anim.Handle, key.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddAnimationForKey.Value, Native.Library, "addAnimation:forKey:"u8), anim.Handle, key.Handle);
         private static class Cache_RemoveAllAnimations { internal static nint Value; }
         public void RemoveAllAnimations() =>
-            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllAnimations.Value, Native.Library, "removeAllAnimations"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllAnimations.Value, Native.Library, "removeAllAnimations"u8));
         private static class Cache_RemoveAnimationForKey { internal static nint Value; }
         public void RemoveAnimationForKey(Foundation.NSString key) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAnimationForKey.Value, Native.Library, "removeAnimationForKey:"u8), key.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveAnimationForKey.Value, Native.Library, "removeAnimationForKey:"u8), key.Handle);
         private static class Cache_AnimationKeys { internal static nint Value; }
         public Foundation.NSArray AnimationKeys() =>
-            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AnimationKeys.Value, Native.Library, "animationKeys"u8)));
+            new Foundation.NSArray(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AnimationKeys.Value, Native.Library, "animationKeys"u8)));
         private static class Cache_AnimationForKey { internal static nint Value; }
         public QuartzCore.CAAnimation AnimationForKey(Foundation.NSString key) =>
-            new QuartzCore.CAAnimation(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AnimationForKey.Value, Native.Library, "animationForKey:"u8), key.Handle));
+            new QuartzCore.CAAnimation(PommeQuartzCoreDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AnimationForKey.Value, Native.Library, "animationForKey:"u8), key.Handle));
         private static class Cache_Bounds { internal static nint Value; }
         public CoreFoundation.CGRect Bounds() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_Bounds.Value, Native.Library, "bounds"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_Bounds.Value, Native.Library, "bounds"u8));
         private static class Cache_SetBounds { internal static nint Value; }
         public void SetBounds(CoreFoundation.CGRect bounds) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetBounds.Value, Native.Library, "setBounds:"u8), bounds);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetBounds.Value, Native.Library, "setBounds:"u8), bounds);
         private static class Cache_Position { internal static nint Value; }
         public CoreFoundation.CGPoint Position() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_Position.Value, Native.Library, "position"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_Position.Value, Native.Library, "position"u8));
         private static class Cache_SetPosition { internal static nint Value; }
         public void SetPosition(CoreFoundation.CGPoint position) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPosition.Value, Native.Library, "setPosition:"u8), position);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPosition.Value, Native.Library, "setPosition:"u8), position);
         private static class Cache_ZPosition { internal static nint Value; }
         public double ZPosition() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ZPosition.Value, Native.Library, "zPosition"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ZPosition.Value, Native.Library, "zPosition"u8));
         private static class Cache_SetZPosition { internal static nint Value; }
         public void SetZPosition(double zPosition) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetZPosition.Value, Native.Library, "setZPosition:"u8), zPosition);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetZPosition.Value, Native.Library, "setZPosition:"u8), zPosition);
         private static class Cache_AnchorPoint { internal static nint Value; }
         public CoreFoundation.CGPoint AnchorPoint() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_AnchorPoint.Value, Native.Library, "anchorPoint"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_AnchorPoint.Value, Native.Library, "anchorPoint"u8));
         private static class Cache_SetAnchorPoint { internal static nint Value; }
         public void SetAnchorPoint(CoreFoundation.CGPoint anchorPoint) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAnchorPoint.Value, Native.Library, "setAnchorPoint:"u8), anchorPoint);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAnchorPoint.Value, Native.Library, "setAnchorPoint:"u8), anchorPoint);
         private static class Cache_AnchorPointZ { internal static nint Value; }
         public double AnchorPointZ() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_AnchorPointZ.Value, Native.Library, "anchorPointZ"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_AnchorPointZ.Value, Native.Library, "anchorPointZ"u8));
         private static class Cache_SetAnchorPointZ { internal static nint Value; }
         public void SetAnchorPointZ(double anchorPointZ) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetAnchorPointZ.Value, Native.Library, "setAnchorPointZ:"u8), anchorPointZ);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetAnchorPointZ.Value, Native.Library, "setAnchorPointZ:"u8), anchorPointZ);
         private static class Cache_Transform { internal static nint Value; }
         public QuartzCore.CATransform3D Transform() =>
-            PommeAppKitDispatch.msg_nint_nint_QuartzCore_CATransform3D(Handle, ObjCRuntime.Selector(ref Cache_Transform.Value, Native.Library, "transform"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_QuartzCore_CATransform3D(Handle, ObjCRuntime.Selector(ref Cache_Transform.Value, Native.Library, "transform"u8));
         private static class Cache_SetTransform { internal static nint Value; }
         public void SetTransform(QuartzCore.CATransform3D transform) =>
-            PommeAppKitDispatch.msg_nint_nint_QuartzCore_CATransform3D_void(Handle, ObjCRuntime.Selector(ref Cache_SetTransform.Value, Native.Library, "setTransform:"u8), transform);
+            PommeQuartzCoreDispatch.msg_nint_nint_QuartzCore_CATransform3D_void(Handle, ObjCRuntime.Selector(ref Cache_SetTransform.Value, Native.Library, "setTransform:"u8), transform);
         private static class Cache_Frame { internal static nint Value; }
         public CoreFoundation.CGRect Frame() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_Frame.Value, Native.Library, "frame"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_Frame.Value, Native.Library, "frame"u8));
         private static class Cache_SetFrame { internal static nint Value; }
         public void SetFrame(CoreFoundation.CGRect frame) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetFrame.Value, Native.Library, "setFrame:"u8), frame);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetFrame.Value, Native.Library, "setFrame:"u8), frame);
         private static class Cache_IsHidden { internal static nint Value; }
         public bool IsHidden() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsHidden.Value, Native.Library, "isHidden"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsHidden.Value, Native.Library, "isHidden"u8));
         private static class Cache_SetHidden { internal static nint Value; }
         public void SetHidden(bool hidden) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetHidden.Value, Native.Library, "setHidden:"u8), hidden);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetHidden.Value, Native.Library, "setHidden:"u8), hidden);
         private static class Cache_IsDoubleSided { internal static nint Value; }
         public bool IsDoubleSided() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDoubleSided.Value, Native.Library, "isDoubleSided"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDoubleSided.Value, Native.Library, "isDoubleSided"u8));
         private static class Cache_SetDoubleSided { internal static nint Value; }
         public void SetDoubleSided(bool doubleSided) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDoubleSided.Value, Native.Library, "setDoubleSided:"u8), doubleSided);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDoubleSided.Value, Native.Library, "setDoubleSided:"u8), doubleSided);
         private static class Cache_IsGeometryFlipped { internal static nint Value; }
         public bool IsGeometryFlipped() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsGeometryFlipped.Value, Native.Library, "isGeometryFlipped"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsGeometryFlipped.Value, Native.Library, "isGeometryFlipped"u8));
         private static class Cache_SetGeometryFlipped { internal static nint Value; }
         public void SetGeometryFlipped(bool geometryFlipped) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetGeometryFlipped.Value, Native.Library, "setGeometryFlipped:"u8), geometryFlipped);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetGeometryFlipped.Value, Native.Library, "setGeometryFlipped:"u8), geometryFlipped);
         private static class Cache_Superlayer { internal static nint Value; }
         public QuartzCore.CALayer Superlayer() =>
-            new QuartzCore.CALayer(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Superlayer.Value, Native.Library, "superlayer"u8)));
+            new QuartzCore.CALayer(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Superlayer.Value, Native.Library, "superlayer"u8)));
         private static class Cache_Sublayers { internal static nint Value; }
         public Foundation.NSArray Sublayers() =>
-            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sublayers.Value, Native.Library, "sublayers"u8)));
+            new Foundation.NSArray(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Sublayers.Value, Native.Library, "sublayers"u8)));
         private static class Cache_SetSublayers { internal static nint Value; }
         public void SetSublayers(Foundation.NSArray sublayers) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSublayers.Value, Native.Library, "setSublayers:"u8), sublayers.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSublayers.Value, Native.Library, "setSublayers:"u8), sublayers.Handle);
         private static class Cache_SublayerTransform { internal static nint Value; }
         public QuartzCore.CATransform3D SublayerTransform() =>
-            PommeAppKitDispatch.msg_nint_nint_QuartzCore_CATransform3D(Handle, ObjCRuntime.Selector(ref Cache_SublayerTransform.Value, Native.Library, "sublayerTransform"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_QuartzCore_CATransform3D(Handle, ObjCRuntime.Selector(ref Cache_SublayerTransform.Value, Native.Library, "sublayerTransform"u8));
         private static class Cache_SetSublayerTransform { internal static nint Value; }
         public void SetSublayerTransform(QuartzCore.CATransform3D sublayerTransform) =>
-            PommeAppKitDispatch.msg_nint_nint_QuartzCore_CATransform3D_void(Handle, ObjCRuntime.Selector(ref Cache_SetSublayerTransform.Value, Native.Library, "setSublayerTransform:"u8), sublayerTransform);
+            PommeQuartzCoreDispatch.msg_nint_nint_QuartzCore_CATransform3D_void(Handle, ObjCRuntime.Selector(ref Cache_SetSublayerTransform.Value, Native.Library, "setSublayerTransform:"u8), sublayerTransform);
         private static class Cache_Mask { internal static nint Value; }
         public QuartzCore.CALayer Mask() =>
-            new QuartzCore.CALayer(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Mask.Value, Native.Library, "mask"u8)));
+            new QuartzCore.CALayer(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Mask.Value, Native.Library, "mask"u8)));
         private static class Cache_SetMask { internal static nint Value; }
         public void SetMask(QuartzCore.CALayer mask) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMask.Value, Native.Library, "setMask:"u8), mask.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMask.Value, Native.Library, "setMask:"u8), mask.Handle);
         private static class Cache_MasksToBounds { internal static nint Value; }
         public bool MasksToBounds() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_MasksToBounds.Value, Native.Library, "masksToBounds"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_MasksToBounds.Value, Native.Library, "masksToBounds"u8));
         private static class Cache_SetMasksToBounds { internal static nint Value; }
         public void SetMasksToBounds(bool masksToBounds) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetMasksToBounds.Value, Native.Library, "setMasksToBounds:"u8), masksToBounds);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetMasksToBounds.Value, Native.Library, "setMasksToBounds:"u8), masksToBounds);
         private static class Cache_Contents { internal static nint Value; }
         public ObjCRuntime.ObjCObject Contents() =>
-            new ObjCRuntime.ObjCObject(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Contents.Value, Native.Library, "contents"u8)));
+            new ObjCRuntime.ObjCObject(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Contents.Value, Native.Library, "contents"u8)));
         private static class Cache_SetContents { internal static nint Value; }
         public void SetContents(ObjCRuntime.ObjCObject contents) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContents.Value, Native.Library, "setContents:"u8), contents.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContents.Value, Native.Library, "setContents:"u8), contents.Handle);
         private static class Cache_ContentsRect { internal static nint Value; }
         public CoreFoundation.CGRect ContentsRect() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ContentsRect.Value, Native.Library, "contentsRect"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ContentsRect.Value, Native.Library, "contentsRect"u8));
         private static class Cache_SetContentsRect { internal static nint Value; }
         public void SetContentsRect(CoreFoundation.CGRect contentsRect) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentsRect.Value, Native.Library, "setContentsRect:"u8), contentsRect);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentsRect.Value, Native.Library, "setContentsRect:"u8), contentsRect);
         private static class Cache_ContentsGravity { internal static nint Value; }
         public Foundation.NSString ContentsGravity() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContentsGravity.Value, Native.Library, "contentsGravity"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContentsGravity.Value, Native.Library, "contentsGravity"u8)));
         private static class Cache_SetContentsGravity { internal static nint Value; }
         public void SetContentsGravity(Foundation.NSString contentsGravity) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentsGravity.Value, Native.Library, "setContentsGravity:"u8), contentsGravity.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentsGravity.Value, Native.Library, "setContentsGravity:"u8), contentsGravity.Handle);
         private static class Cache_ContentsScale { internal static nint Value; }
         public double ContentsScale() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ContentsScale.Value, Native.Library, "contentsScale"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ContentsScale.Value, Native.Library, "contentsScale"u8));
         private static class Cache_SetContentsScale { internal static nint Value; }
         public void SetContentsScale(double contentsScale) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentsScale.Value, Native.Library, "setContentsScale:"u8), contentsScale);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentsScale.Value, Native.Library, "setContentsScale:"u8), contentsScale);
         private static class Cache_ContentsCenter { internal static nint Value; }
         public CoreFoundation.CGRect ContentsCenter() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ContentsCenter.Value, Native.Library, "contentsCenter"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ContentsCenter.Value, Native.Library, "contentsCenter"u8));
         private static class Cache_SetContentsCenter { internal static nint Value; }
         public void SetContentsCenter(CoreFoundation.CGRect contentsCenter) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentsCenter.Value, Native.Library, "setContentsCenter:"u8), contentsCenter);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentsCenter.Value, Native.Library, "setContentsCenter:"u8), contentsCenter);
         private static class Cache_ContentsFormat { internal static nint Value; }
         public Foundation.NSString ContentsFormat() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContentsFormat.Value, Native.Library, "contentsFormat"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContentsFormat.Value, Native.Library, "contentsFormat"u8)));
         private static class Cache_SetContentsFormat { internal static nint Value; }
         public void SetContentsFormat(Foundation.NSString contentsFormat) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentsFormat.Value, Native.Library, "setContentsFormat:"u8), contentsFormat.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentsFormat.Value, Native.Library, "setContentsFormat:"u8), contentsFormat.Handle);
         private static class Cache_WantsExtendedDynamicRangeContent { internal static nint Value; }
         public bool WantsExtendedDynamicRangeContent() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_WantsExtendedDynamicRangeContent.Value, Native.Library, "wantsExtendedDynamicRangeContent"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_WantsExtendedDynamicRangeContent.Value, Native.Library, "wantsExtendedDynamicRangeContent"u8));
         private static class Cache_SetWantsExtendedDynamicRangeContent { internal static nint Value; }
         public void SetWantsExtendedDynamicRangeContent(bool wantsExtendedDynamicRangeContent) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetWantsExtendedDynamicRangeContent.Value, Native.Library, "setWantsExtendedDynamicRangeContent:"u8), wantsExtendedDynamicRangeContent);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetWantsExtendedDynamicRangeContent.Value, Native.Library, "setWantsExtendedDynamicRangeContent:"u8), wantsExtendedDynamicRangeContent);
         private static class Cache_ToneMapMode { internal static nint Value; }
         public Foundation.NSString ToneMapMode() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ToneMapMode.Value, Native.Library, "toneMapMode"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ToneMapMode.Value, Native.Library, "toneMapMode"u8)));
         private static class Cache_SetToneMapMode { internal static nint Value; }
         public void SetToneMapMode(Foundation.NSString toneMapMode) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetToneMapMode.Value, Native.Library, "setToneMapMode:"u8), toneMapMode.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetToneMapMode.Value, Native.Library, "setToneMapMode:"u8), toneMapMode.Handle);
         private static class Cache_PreferredDynamicRange { internal static nint Value; }
         public Foundation.NSString PreferredDynamicRange() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreferredDynamicRange.Value, Native.Library, "preferredDynamicRange"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreferredDynamicRange.Value, Native.Library, "preferredDynamicRange"u8)));
         private static class Cache_SetPreferredDynamicRange { internal static nint Value; }
         public void SetPreferredDynamicRange(Foundation.NSString preferredDynamicRange) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredDynamicRange.Value, Native.Library, "setPreferredDynamicRange:"u8), preferredDynamicRange.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredDynamicRange.Value, Native.Library, "setPreferredDynamicRange:"u8), preferredDynamicRange.Handle);
         private static class Cache_ContentsHeadroom { internal static nint Value; }
         public double ContentsHeadroom() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ContentsHeadroom.Value, Native.Library, "contentsHeadroom"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ContentsHeadroom.Value, Native.Library, "contentsHeadroom"u8));
         private static class Cache_SetContentsHeadroom { internal static nint Value; }
         public void SetContentsHeadroom(double contentsHeadroom) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentsHeadroom.Value, Native.Library, "setContentsHeadroom:"u8), contentsHeadroom);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentsHeadroom.Value, Native.Library, "setContentsHeadroom:"u8), contentsHeadroom);
         private static class Cache_MinificationFilter { internal static nint Value; }
         public Foundation.NSString MinificationFilter() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MinificationFilter.Value, Native.Library, "minificationFilter"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MinificationFilter.Value, Native.Library, "minificationFilter"u8)));
         private static class Cache_SetMinificationFilter { internal static nint Value; }
         public void SetMinificationFilter(Foundation.NSString minificationFilter) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMinificationFilter.Value, Native.Library, "setMinificationFilter:"u8), minificationFilter.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMinificationFilter.Value, Native.Library, "setMinificationFilter:"u8), minificationFilter.Handle);
         private static class Cache_MagnificationFilter { internal static nint Value; }
         public Foundation.NSString MagnificationFilter() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MagnificationFilter.Value, Native.Library, "magnificationFilter"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MagnificationFilter.Value, Native.Library, "magnificationFilter"u8)));
         private static class Cache_SetMagnificationFilter { internal static nint Value; }
         public void SetMagnificationFilter(Foundation.NSString magnificationFilter) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMagnificationFilter.Value, Native.Library, "setMagnificationFilter:"u8), magnificationFilter.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMagnificationFilter.Value, Native.Library, "setMagnificationFilter:"u8), magnificationFilter.Handle);
         private static class Cache_MinificationFilterBias { internal static nint Value; }
         public float MinificationFilterBias() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_MinificationFilterBias.Value, Native.Library, "minificationFilterBias"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_MinificationFilterBias.Value, Native.Library, "minificationFilterBias"u8));
         private static class Cache_SetMinificationFilterBias { internal static nint Value; }
         public void SetMinificationFilterBias(float minificationFilterBias) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetMinificationFilterBias.Value, Native.Library, "setMinificationFilterBias:"u8), minificationFilterBias);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetMinificationFilterBias.Value, Native.Library, "setMinificationFilterBias:"u8), minificationFilterBias);
         private static class Cache_IsOpaque { internal static nint Value; }
         public bool IsOpaque() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsOpaque.Value, Native.Library, "isOpaque"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsOpaque.Value, Native.Library, "isOpaque"u8));
         private static class Cache_SetOpaque { internal static nint Value; }
         public void SetOpaque(bool opaque) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetOpaque.Value, Native.Library, "setOpaque:"u8), opaque);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetOpaque.Value, Native.Library, "setOpaque:"u8), opaque);
         private static class Cache_NeedsDisplayOnBoundsChange { internal static nint Value; }
         public bool NeedsDisplayOnBoundsChange() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_NeedsDisplayOnBoundsChange.Value, Native.Library, "needsDisplayOnBoundsChange"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_NeedsDisplayOnBoundsChange.Value, Native.Library, "needsDisplayOnBoundsChange"u8));
         private static class Cache_SetNeedsDisplayOnBoundsChange { internal static nint Value; }
         public void SetNeedsDisplayOnBoundsChange(bool needsDisplayOnBoundsChange) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetNeedsDisplayOnBoundsChange.Value, Native.Library, "setNeedsDisplayOnBoundsChange:"u8), needsDisplayOnBoundsChange);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetNeedsDisplayOnBoundsChange.Value, Native.Library, "setNeedsDisplayOnBoundsChange:"u8), needsDisplayOnBoundsChange);
         private static class Cache_DrawsAsynchronously { internal static nint Value; }
         public bool DrawsAsynchronously() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DrawsAsynchronously.Value, Native.Library, "drawsAsynchronously"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DrawsAsynchronously.Value, Native.Library, "drawsAsynchronously"u8));
         private static class Cache_SetDrawsAsynchronously { internal static nint Value; }
         public void SetDrawsAsynchronously(bool drawsAsynchronously) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDrawsAsynchronously.Value, Native.Library, "setDrawsAsynchronously:"u8), drawsAsynchronously);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDrawsAsynchronously.Value, Native.Library, "setDrawsAsynchronously:"u8), drawsAsynchronously);
         private static class Cache_EdgeAntialiasingMask { internal static nint Value; }
         public QuartzCore.CAEdgeAntialiasingMask EdgeAntialiasingMask() =>
-            (QuartzCore.CAEdgeAntialiasingMask)PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_EdgeAntialiasingMask.Value, Native.Library, "edgeAntialiasingMask"u8));
+            (QuartzCore.CAEdgeAntialiasingMask)PommeQuartzCoreDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_EdgeAntialiasingMask.Value, Native.Library, "edgeAntialiasingMask"u8));
         private static class Cache_SetEdgeAntialiasingMask { internal static nint Value; }
         public void SetEdgeAntialiasingMask(QuartzCore.CAEdgeAntialiasingMask edgeAntialiasingMask) =>
-            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEdgeAntialiasingMask.Value, Native.Library, "setEdgeAntialiasingMask:"u8), (uint)edgeAntialiasingMask);
+            PommeQuartzCoreDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEdgeAntialiasingMask.Value, Native.Library, "setEdgeAntialiasingMask:"u8), (uint)edgeAntialiasingMask);
         private static class Cache_AllowsEdgeAntialiasing { internal static nint Value; }
         public bool AllowsEdgeAntialiasing() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsEdgeAntialiasing.Value, Native.Library, "allowsEdgeAntialiasing"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsEdgeAntialiasing.Value, Native.Library, "allowsEdgeAntialiasing"u8));
         private static class Cache_SetAllowsEdgeAntialiasing { internal static nint Value; }
         public void SetAllowsEdgeAntialiasing(bool allowsEdgeAntialiasing) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsEdgeAntialiasing.Value, Native.Library, "setAllowsEdgeAntialiasing:"u8), allowsEdgeAntialiasing);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsEdgeAntialiasing.Value, Native.Library, "setAllowsEdgeAntialiasing:"u8), allowsEdgeAntialiasing);
         private static class Cache_BackgroundColor { internal static nint Value; }
         public CoreGraphics.CGColorRef BackgroundColor() =>
-            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BackgroundColor.Value, Native.Library, "backgroundColor"u8));
+            (CoreGraphics.CGColorRef)PommeQuartzCoreDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BackgroundColor.Value, Native.Library, "backgroundColor"u8));
         private static class Cache_SetBackgroundColor { internal static nint Value; }
         public void SetBackgroundColor(CoreGraphics.CGColorRef backgroundColor) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundColor.Value, Native.Library, "setBackgroundColor:"u8), backgroundColor);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundColor.Value, Native.Library, "setBackgroundColor:"u8), backgroundColor);
         private static class Cache_CornerRadius { internal static nint Value; }
         public double CornerRadius() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_CornerRadius.Value, Native.Library, "cornerRadius"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_CornerRadius.Value, Native.Library, "cornerRadius"u8));
         private static class Cache_SetCornerRadius { internal static nint Value; }
         public void SetCornerRadius(double cornerRadius) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetCornerRadius.Value, Native.Library, "setCornerRadius:"u8), cornerRadius);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetCornerRadius.Value, Native.Library, "setCornerRadius:"u8), cornerRadius);
         private static class Cache_MaskedCorners { internal static nint Value; }
         public QuartzCore.CACornerMask MaskedCorners() =>
-            (QuartzCore.CACornerMask)PommeAppKitDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_MaskedCorners.Value, Native.Library, "maskedCorners"u8));
+            (QuartzCore.CACornerMask)PommeQuartzCoreDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_MaskedCorners.Value, Native.Library, "maskedCorners"u8));
         private static class Cache_SetMaskedCorners { internal static nint Value; }
         public void SetMaskedCorners(QuartzCore.CACornerMask maskedCorners) =>
-            PommeAppKitDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaskedCorners.Value, Native.Library, "setMaskedCorners:"u8), (ulong)maskedCorners);
+            PommeQuartzCoreDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaskedCorners.Value, Native.Library, "setMaskedCorners:"u8), (ulong)maskedCorners);
         private static class Cache_CornerCurve { internal static nint Value; }
         public Foundation.NSString CornerCurve() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CornerCurve.Value, Native.Library, "cornerCurve"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CornerCurve.Value, Native.Library, "cornerCurve"u8)));
         private static class Cache_SetCornerCurve { internal static nint Value; }
         public void SetCornerCurve(Foundation.NSString cornerCurve) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCornerCurve.Value, Native.Library, "setCornerCurve:"u8), cornerCurve.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCornerCurve.Value, Native.Library, "setCornerCurve:"u8), cornerCurve.Handle);
         private static class Cache_BorderWidth { internal static nint Value; }
         public double BorderWidth() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_BorderWidth.Value, Native.Library, "borderWidth"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_BorderWidth.Value, Native.Library, "borderWidth"u8));
         private static class Cache_SetBorderWidth { internal static nint Value; }
         public void SetBorderWidth(double borderWidth) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetBorderWidth.Value, Native.Library, "setBorderWidth:"u8), borderWidth);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetBorderWidth.Value, Native.Library, "setBorderWidth:"u8), borderWidth);
         private static class Cache_BorderColor { internal static nint Value; }
         public CoreGraphics.CGColorRef BorderColor() =>
-            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BorderColor.Value, Native.Library, "borderColor"u8));
+            (CoreGraphics.CGColorRef)PommeQuartzCoreDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BorderColor.Value, Native.Library, "borderColor"u8));
         private static class Cache_SetBorderColor { internal static nint Value; }
         public void SetBorderColor(CoreGraphics.CGColorRef borderColor) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetBorderColor.Value, Native.Library, "setBorderColor:"u8), borderColor);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetBorderColor.Value, Native.Library, "setBorderColor:"u8), borderColor);
         private static class Cache_Opacity { internal static nint Value; }
         public float Opacity() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Opacity.Value, Native.Library, "opacity"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Opacity.Value, Native.Library, "opacity"u8));
         private static class Cache_SetOpacity { internal static nint Value; }
         public void SetOpacity(float opacity) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetOpacity.Value, Native.Library, "setOpacity:"u8), opacity);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetOpacity.Value, Native.Library, "setOpacity:"u8), opacity);
         private static class Cache_AllowsGroupOpacity { internal static nint Value; }
         public bool AllowsGroupOpacity() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsGroupOpacity.Value, Native.Library, "allowsGroupOpacity"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsGroupOpacity.Value, Native.Library, "allowsGroupOpacity"u8));
         private static class Cache_SetAllowsGroupOpacity { internal static nint Value; }
         public void SetAllowsGroupOpacity(bool allowsGroupOpacity) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsGroupOpacity.Value, Native.Library, "setAllowsGroupOpacity:"u8), allowsGroupOpacity);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsGroupOpacity.Value, Native.Library, "setAllowsGroupOpacity:"u8), allowsGroupOpacity);
         private static class Cache_CompositingFilter { internal static nint Value; }
         public ObjCRuntime.ObjCObject CompositingFilter() =>
-            new ObjCRuntime.ObjCObject(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CompositingFilter.Value, Native.Library, "compositingFilter"u8)));
+            new ObjCRuntime.ObjCObject(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CompositingFilter.Value, Native.Library, "compositingFilter"u8)));
         private static class Cache_SetCompositingFilter { internal static nint Value; }
         public void SetCompositingFilter(ObjCRuntime.ObjCObject compositingFilter) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCompositingFilter.Value, Native.Library, "setCompositingFilter:"u8), compositingFilter.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCompositingFilter.Value, Native.Library, "setCompositingFilter:"u8), compositingFilter.Handle);
         private static class Cache_Filters { internal static nint Value; }
         public Foundation.NSArray Filters() =>
-            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Filters.Value, Native.Library, "filters"u8)));
+            new Foundation.NSArray(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Filters.Value, Native.Library, "filters"u8)));
         private static class Cache_SetFilters { internal static nint Value; }
         public void SetFilters(Foundation.NSArray filters) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFilters.Value, Native.Library, "setFilters:"u8), filters.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFilters.Value, Native.Library, "setFilters:"u8), filters.Handle);
         private static class Cache_BackgroundFilters { internal static nint Value; }
         public Foundation.NSArray BackgroundFilters() =>
-            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BackgroundFilters.Value, Native.Library, "backgroundFilters"u8)));
+            new Foundation.NSArray(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BackgroundFilters.Value, Native.Library, "backgroundFilters"u8)));
         private static class Cache_SetBackgroundFilters { internal static nint Value; }
         public void SetBackgroundFilters(Foundation.NSArray backgroundFilters) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundFilters.Value, Native.Library, "setBackgroundFilters:"u8), backgroundFilters.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundFilters.Value, Native.Library, "setBackgroundFilters:"u8), backgroundFilters.Handle);
         private static class Cache_ShouldRasterize { internal static nint Value; }
         public bool ShouldRasterize() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldRasterize.Value, Native.Library, "shouldRasterize"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldRasterize.Value, Native.Library, "shouldRasterize"u8));
         private static class Cache_SetShouldRasterize { internal static nint Value; }
         public void SetShouldRasterize(bool shouldRasterize) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldRasterize.Value, Native.Library, "setShouldRasterize:"u8), shouldRasterize);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldRasterize.Value, Native.Library, "setShouldRasterize:"u8), shouldRasterize);
         private static class Cache_RasterizationScale { internal static nint Value; }
         public double RasterizationScale() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_RasterizationScale.Value, Native.Library, "rasterizationScale"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_RasterizationScale.Value, Native.Library, "rasterizationScale"u8));
         private static class Cache_SetRasterizationScale { internal static nint Value; }
         public void SetRasterizationScale(double rasterizationScale) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetRasterizationScale.Value, Native.Library, "setRasterizationScale:"u8), rasterizationScale);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetRasterizationScale.Value, Native.Library, "setRasterizationScale:"u8), rasterizationScale);
         private static class Cache_ShadowColor { internal static nint Value; }
         public CoreGraphics.CGColorRef ShadowColor() =>
-            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ShadowColor.Value, Native.Library, "shadowColor"u8));
+            (CoreGraphics.CGColorRef)PommeQuartzCoreDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ShadowColor.Value, Native.Library, "shadowColor"u8));
         private static class Cache_SetShadowColor { internal static nint Value; }
         public void SetShadowColor(CoreGraphics.CGColorRef shadowColor) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetShadowColor.Value, Native.Library, "setShadowColor:"u8), shadowColor);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetShadowColor.Value, Native.Library, "setShadowColor:"u8), shadowColor);
         private static class Cache_ShadowOpacity { internal static nint Value; }
         public float ShadowOpacity() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_ShadowOpacity.Value, Native.Library, "shadowOpacity"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_ShadowOpacity.Value, Native.Library, "shadowOpacity"u8));
         private static class Cache_SetShadowOpacity { internal static nint Value; }
         public void SetShadowOpacity(float shadowOpacity) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetShadowOpacity.Value, Native.Library, "setShadowOpacity:"u8), shadowOpacity);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetShadowOpacity.Value, Native.Library, "setShadowOpacity:"u8), shadowOpacity);
         private static class Cache_ShadowOffset { internal static nint Value; }
         public CoreFoundation.CGSize ShadowOffset() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_ShadowOffset.Value, Native.Library, "shadowOffset"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_ShadowOffset.Value, Native.Library, "shadowOffset"u8));
         private static class Cache_SetShadowOffset { internal static nint Value; }
         public void SetShadowOffset(CoreFoundation.CGSize shadowOffset) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetShadowOffset.Value, Native.Library, "setShadowOffset:"u8), shadowOffset);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetShadowOffset.Value, Native.Library, "setShadowOffset:"u8), shadowOffset);
         private static class Cache_ShadowRadius { internal static nint Value; }
         public double ShadowRadius() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ShadowRadius.Value, Native.Library, "shadowRadius"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ShadowRadius.Value, Native.Library, "shadowRadius"u8));
         private static class Cache_SetShadowRadius { internal static nint Value; }
         public void SetShadowRadius(double shadowRadius) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetShadowRadius.Value, Native.Library, "setShadowRadius:"u8), shadowRadius);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetShadowRadius.Value, Native.Library, "setShadowRadius:"u8), shadowRadius);
         private static class Cache_ShadowPath { internal static nint Value; }
         public CoreGraphics.CGPathRef ShadowPath() =>
-            (CoreGraphics.CGPathRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ShadowPath.Value, Native.Library, "shadowPath"u8));
+            (CoreGraphics.CGPathRef)PommeQuartzCoreDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ShadowPath.Value, Native.Library, "shadowPath"u8));
         private static class Cache_SetShadowPath { internal static nint Value; }
         public void SetShadowPath(CoreGraphics.CGPathRef shadowPath) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetShadowPath.Value, Native.Library, "setShadowPath:"u8), shadowPath);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetShadowPath.Value, Native.Library, "setShadowPath:"u8), shadowPath);
         private static class Cache_AutoresizingMask { internal static nint Value; }
         public QuartzCore.CAAutoresizingMask AutoresizingMask() =>
-            (QuartzCore.CAAutoresizingMask)PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_AutoresizingMask.Value, Native.Library, "autoresizingMask"u8));
+            (QuartzCore.CAAutoresizingMask)PommeQuartzCoreDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_AutoresizingMask.Value, Native.Library, "autoresizingMask"u8));
         private static class Cache_SetAutoresizingMask { internal static nint Value; }
         public void SetAutoresizingMask(QuartzCore.CAAutoresizingMask autoresizingMask) =>
-            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutoresizingMask.Value, Native.Library, "setAutoresizingMask:"u8), (uint)autoresizingMask);
+            PommeQuartzCoreDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutoresizingMask.Value, Native.Library, "setAutoresizingMask:"u8), (uint)autoresizingMask);
         private static class Cache_LayoutManager { internal static nint Value; }
         public QuartzCore.CALayoutManagerProtocol LayoutManager() =>
-            new QuartzCore.CALayoutManagerProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LayoutManager.Value, Native.Library, "layoutManager"u8)));
+            new QuartzCore.CALayoutManagerProtocol(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LayoutManager.Value, Native.Library, "layoutManager"u8)));
         private static class Cache_SetLayoutManager { internal static nint Value; }
         public void SetLayoutManager(QuartzCore.CALayoutManagerProtocol layoutManager) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLayoutManager.Value, Native.Library, "setLayoutManager:"u8), layoutManager.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLayoutManager.Value, Native.Library, "setLayoutManager:"u8), layoutManager.Handle);
         private static class Cache_Actions { internal static nint Value; }
         public Foundation.NSDictionary Actions() =>
-            new Foundation.NSDictionary(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Actions.Value, Native.Library, "actions"u8)));
+            new Foundation.NSDictionary(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Actions.Value, Native.Library, "actions"u8)));
         private static class Cache_SetActions { internal static nint Value; }
         public void SetActions(Foundation.NSDictionary actions) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetActions.Value, Native.Library, "setActions:"u8), actions.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetActions.Value, Native.Library, "setActions:"u8), actions.Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_SetName { internal static nint Value; }
         public void SetName(Foundation.NSString name) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), name.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), name.Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public QuartzCore.CALayerDelegateProtocol Delegate() =>
-            new QuartzCore.CALayerDelegateProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
+            new QuartzCore.CALayerDelegateProtocol(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(QuartzCore.CALayerDelegateProtocol @delegate) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), @delegate.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), @delegate.Handle);
         private static class Cache_Style { internal static nint Value; }
         public Foundation.NSDictionary Style() =>
-            new Foundation.NSDictionary(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Style.Value, Native.Library, "style"u8)));
+            new Foundation.NSDictionary(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Style.Value, Native.Library, "style"u8)));
         private static class Cache_SetStyle { internal static nint Value; }
         public void SetStyle(Foundation.NSDictionary style) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStyle.Value, Native.Library, "setStyle:"u8), style.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStyle.Value, Native.Library, "setStyle:"u8), style.Handle);
         private static class Cache_AddConstraint { internal static nint Value; }
         public void AddConstraint(QuartzCore.CAConstraint c) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddConstraint.Value, Native.Library, "addConstraint:"u8), c.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddConstraint.Value, Native.Library, "addConstraint:"u8), c.Handle);
         private static class Cache_Constraints { internal static nint Value; }
         public Foundation.NSArray Constraints() =>
-            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Constraints.Value, Native.Library, "constraints"u8)));
+            new Foundation.NSArray(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Constraints.Value, Native.Library, "constraints"u8)));
         private static class Cache_SetConstraints { internal static nint Value; }
         public void SetConstraints(Foundation.NSArray constraints) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetConstraints.Value, Native.Library, "setConstraints:"u8), constraints.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetConstraints.Value, Native.Library, "setConstraints:"u8), constraints.Handle);
         private static class Cache_LayerWithRemoteClientId { internal static nint Value; }
         public static QuartzCore.CALayer LayerWithRemoteClientId(uint client_id) =>
-            new QuartzCore.CALayer(PommeAppKitDispatch.msg_nint_nint_uint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LayerWithRemoteClientId.Value, Native.Library, "layerWithRemoteClientId:"u8), client_id));
+            new QuartzCore.CALayer(PommeQuartzCoreDispatch.msg_nint_nint_uint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LayerWithRemoteClientId.Value, Native.Library, "layerWithRemoteClientId:"u8), client_id));
         private static class Cache_ScrollPoint { internal static nint Value; }
         public void ScrollPoint(CoreFoundation.CGPoint p) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_ScrollPoint.Value, Native.Library, "scrollPoint:"u8), p);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_ScrollPoint.Value, Native.Library, "scrollPoint:"u8), p);
         private static class Cache_ScrollRectToVisible { internal static nint Value; }
         public void ScrollRectToVisible(CoreFoundation.CGRect r) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_ScrollRectToVisible.Value, Native.Library, "scrollRectToVisible:"u8), r);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_ScrollRectToVisible.Value, Native.Library, "scrollRectToVisible:"u8), r);
         private static class Cache_VisibleRect { internal static nint Value; }
         public CoreFoundation.CGRect VisibleRect() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_VisibleRect.Value, Native.Library, "visibleRect"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_VisibleRect.Value, Native.Library, "visibleRect"u8));
     }
     public readonly partial struct CAMediaTimingProtocol(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAMediaTimingProtocol>
     {
@@ -546,52 +546,52 @@ public static unsafe partial class QuartzCore
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CAMediaTiming"u8);
         private static class Cache_BeginTime { internal static nint Value; }
         public double BeginTime() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_BeginTime.Value, Native.Library, "beginTime"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_BeginTime.Value, Native.Library, "beginTime"u8));
         private static class Cache_SetBeginTime { internal static nint Value; }
         public void SetBeginTime(double beginTime) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetBeginTime.Value, Native.Library, "setBeginTime:"u8), beginTime);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetBeginTime.Value, Native.Library, "setBeginTime:"u8), beginTime);
         private static class Cache_Duration { internal static nint Value; }
         public double Duration() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
         private static class Cache_SetDuration { internal static nint Value; }
         public void SetDuration(double duration) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetDuration.Value, Native.Library, "setDuration:"u8), duration);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetDuration.Value, Native.Library, "setDuration:"u8), duration);
         private static class Cache_Speed { internal static nint Value; }
         public float Speed() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Speed.Value, Native.Library, "speed"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Speed.Value, Native.Library, "speed"u8));
         private static class Cache_SetSpeed { internal static nint Value; }
         public void SetSpeed(float speed) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpeed.Value, Native.Library, "setSpeed:"u8), speed);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpeed.Value, Native.Library, "setSpeed:"u8), speed);
         private static class Cache_TimeOffset { internal static nint Value; }
         public double TimeOffset() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TimeOffset.Value, Native.Library, "timeOffset"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TimeOffset.Value, Native.Library, "timeOffset"u8));
         private static class Cache_SetTimeOffset { internal static nint Value; }
         public void SetTimeOffset(double timeOffset) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetTimeOffset.Value, Native.Library, "setTimeOffset:"u8), timeOffset);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetTimeOffset.Value, Native.Library, "setTimeOffset:"u8), timeOffset);
         private static class Cache_RepeatCount { internal static nint Value; }
         public float RepeatCount() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_RepeatCount.Value, Native.Library, "repeatCount"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_RepeatCount.Value, Native.Library, "repeatCount"u8));
         private static class Cache_SetRepeatCount { internal static nint Value; }
         public void SetRepeatCount(float repeatCount) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetRepeatCount.Value, Native.Library, "setRepeatCount:"u8), repeatCount);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetRepeatCount.Value, Native.Library, "setRepeatCount:"u8), repeatCount);
         private static class Cache_RepeatDuration { internal static nint Value; }
         public double RepeatDuration() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_RepeatDuration.Value, Native.Library, "repeatDuration"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_RepeatDuration.Value, Native.Library, "repeatDuration"u8));
         private static class Cache_SetRepeatDuration { internal static nint Value; }
         public void SetRepeatDuration(double repeatDuration) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetRepeatDuration.Value, Native.Library, "setRepeatDuration:"u8), repeatDuration);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetRepeatDuration.Value, Native.Library, "setRepeatDuration:"u8), repeatDuration);
         private static class Cache_Autoreverses { internal static nint Value; }
         public bool Autoreverses() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Autoreverses.Value, Native.Library, "autoreverses"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_Autoreverses.Value, Native.Library, "autoreverses"u8));
         private static class Cache_SetAutoreverses { internal static nint Value; }
         public void SetAutoreverses(bool autoreverses) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutoreverses.Value, Native.Library, "setAutoreverses:"u8), autoreverses);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAutoreverses.Value, Native.Library, "setAutoreverses:"u8), autoreverses);
         private static class Cache_FillMode { internal static nint Value; }
         public Foundation.NSString FillMode() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FillMode.Value, Native.Library, "fillMode"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FillMode.Value, Native.Library, "fillMode"u8)));
         private static class Cache_SetFillMode { internal static nint Value; }
         public void SetFillMode(Foundation.NSString fillMode) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFillMode.Value, Native.Library, "setFillMode:"u8), fillMode.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFillMode.Value, Native.Library, "setFillMode:"u8), fillMode.Handle);
     }
     [StructLayout(LayoutKind.Explicit, Size = 128, Pack = 8)]
     public partial struct CATransform3D
@@ -631,17 +631,17 @@ public static unsafe partial class QuartzCore
         public bool CanInvoke_PreferredSizeOfLayer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PreferredSizeOfLayer.Value, Native.Library, "preferredSizeOfLayer:"u8)));
         public CoreFoundation.CGSize PreferredSizeOfLayer(QuartzCore.CALayer layer) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_PreferredSizeOfLayer.Value, Native.Library, "preferredSizeOfLayer:"u8), layer.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_PreferredSizeOfLayer.Value, Native.Library, "preferredSizeOfLayer:"u8), layer.Handle);
         private static class Cache_InvalidateLayoutOfLayer { internal static nint Value; }
         public bool CanInvoke_InvalidateLayoutOfLayer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_InvalidateLayoutOfLayer.Value, Native.Library, "invalidateLayoutOfLayer:"u8)));
         public void InvalidateLayoutOfLayer(QuartzCore.CALayer layer) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InvalidateLayoutOfLayer.Value, Native.Library, "invalidateLayoutOfLayer:"u8), layer.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InvalidateLayoutOfLayer.Value, Native.Library, "invalidateLayoutOfLayer:"u8), layer.Handle);
         private static class Cache_LayoutSublayersOfLayer { internal static nint Value; }
         public bool CanInvoke_LayoutSublayersOfLayer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LayoutSublayersOfLayer.Value, Native.Library, "layoutSublayersOfLayer:"u8)));
         public void LayoutSublayersOfLayer(QuartzCore.CALayer layer) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LayoutSublayersOfLayer.Value, Native.Library, "layoutSublayersOfLayer:"u8), layer.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LayoutSublayersOfLayer.Value, Native.Library, "layoutSublayersOfLayer:"u8), layer.Handle);
     }
     public readonly partial struct CAActionProtocol(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAActionProtocol>
     {
@@ -658,7 +658,7 @@ public static unsafe partial class QuartzCore
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CAAction"u8);
         private static class Cache_RunActionForKeyObjectArguments { internal static nint Value; }
         public void RunActionForKeyObjectArguments(Foundation.NSString @event, ObjCRuntime.ObjCObject anObject, Foundation.NSDictionary dict) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RunActionForKeyObjectArguments.Value, Native.Library, "runActionForKey:object:arguments:"u8), @event.Handle, anObject.Handle, dict.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RunActionForKeyObjectArguments.Value, Native.Library, "runActionForKey:object:arguments:"u8), @event.Handle, anObject.Handle, dict.Handle);
     }
     public readonly partial struct CAAnimation(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAAnimation>
     {
@@ -687,37 +687,37 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CAActionProtocol AsCAActionProtocol => new(Handle);
         private static class Cache_Animation { internal static nint Value; }
         public static CAAnimation Animation() =>
-            new CAAnimation(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Animation.Value, Native.Library, "animation"u8)));
+            new CAAnimation(PommeQuartzCoreDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Animation.Value, Native.Library, "animation"u8)));
         private static class Cache_DefaultValueForKey { internal static nint Value; }
         public static ObjCRuntime.ObjCObject DefaultValueForKey(Foundation.NSString key) =>
-            new ObjCRuntime.ObjCObject(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultValueForKey.Value, Native.Library, "defaultValueForKey:"u8), key.Handle));
+            new ObjCRuntime.ObjCObject(PommeQuartzCoreDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultValueForKey.Value, Native.Library, "defaultValueForKey:"u8), key.Handle));
         private static class Cache_ShouldArchiveValueForKey { internal static nint Value; }
         public bool ShouldArchiveValueForKey(Foundation.NSString key) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldArchiveValueForKey.Value, Native.Library, "shouldArchiveValueForKey:"u8), key.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldArchiveValueForKey.Value, Native.Library, "shouldArchiveValueForKey:"u8), key.Handle);
         private static class Cache_TimingFunction { internal static nint Value; }
         public QuartzCore.CAMediaTimingFunction TimingFunction() =>
-            new QuartzCore.CAMediaTimingFunction(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TimingFunction.Value, Native.Library, "timingFunction"u8)));
+            new QuartzCore.CAMediaTimingFunction(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TimingFunction.Value, Native.Library, "timingFunction"u8)));
         private static class Cache_SetTimingFunction { internal static nint Value; }
         public void SetTimingFunction(QuartzCore.CAMediaTimingFunction timingFunction) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTimingFunction.Value, Native.Library, "setTimingFunction:"u8), timingFunction.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTimingFunction.Value, Native.Library, "setTimingFunction:"u8), timingFunction.Handle);
         private static class Cache_Delegate { internal static nint Value; }
         public QuartzCore.CAAnimationDelegateProtocol Delegate() =>
-            new QuartzCore.CAAnimationDelegateProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
+            new QuartzCore.CAAnimationDelegateProtocol(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(QuartzCore.CAAnimationDelegateProtocol @delegate) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), @delegate.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), @delegate.Handle);
         private static class Cache_IsRemovedOnCompletion { internal static nint Value; }
         public bool IsRemovedOnCompletion() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsRemovedOnCompletion.Value, Native.Library, "isRemovedOnCompletion"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsRemovedOnCompletion.Value, Native.Library, "isRemovedOnCompletion"u8));
         private static class Cache_SetRemovedOnCompletion { internal static nint Value; }
         public void SetRemovedOnCompletion(bool removedOnCompletion) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetRemovedOnCompletion.Value, Native.Library, "setRemovedOnCompletion:"u8), removedOnCompletion);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetRemovedOnCompletion.Value, Native.Library, "setRemovedOnCompletion:"u8), removedOnCompletion);
         private static class Cache_PreferredFrameRateRange { internal static nint Value; }
         public QuartzCore.CAFrameRateRange PreferredFrameRateRange() =>
-            PommeAppKitDispatch.msg_nint_nint_QuartzCore_CAFrameRateRange(Handle, ObjCRuntime.Selector(ref Cache_PreferredFrameRateRange.Value, Native.Library, "preferredFrameRateRange"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_QuartzCore_CAFrameRateRange(Handle, ObjCRuntime.Selector(ref Cache_PreferredFrameRateRange.Value, Native.Library, "preferredFrameRateRange"u8));
         private static class Cache_SetPreferredFrameRateRange { internal static nint Value; }
         public void SetPreferredFrameRateRange(QuartzCore.CAFrameRateRange preferredFrameRateRange) =>
-            PommeAppKitDispatch.msg_nint_nint_QuartzCore_CAFrameRateRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredFrameRateRange.Value, Native.Library, "setPreferredFrameRateRange:"u8), preferredFrameRateRange);
+            PommeQuartzCoreDispatch.msg_nint_nint_QuartzCore_CAFrameRateRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredFrameRateRange.Value, Native.Library, "setPreferredFrameRateRange:"u8), preferredFrameRateRange);
     }
     public readonly partial struct CAMediaTimingFunction(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAMediaTimingFunction>
     {
@@ -743,16 +743,16 @@ public static unsafe partial class QuartzCore
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_FunctionWithName { internal static nint Value; }
         public static CAMediaTimingFunction FunctionWithName(Foundation.NSString name) =>
-            new CAMediaTimingFunction(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FunctionWithName.Value, Native.Library, "functionWithName:"u8), name.Handle));
+            new CAMediaTimingFunction(PommeQuartzCoreDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FunctionWithName.Value, Native.Library, "functionWithName:"u8), name.Handle));
         private static class Cache_FunctionWithControlPoints { internal static nint Value; }
         public static CAMediaTimingFunction FunctionWithControlPoints(float c1x, float c1y, float c2x, float c2y) =>
-            new CAMediaTimingFunction(PommeAppKitDispatch.msg_nint_nint_float_float_float_float_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FunctionWithControlPoints.Value, Native.Library, "functionWithControlPoints::::"u8), c1x, c1y, c2x, c2y));
+            new CAMediaTimingFunction(PommeQuartzCoreDispatch.msg_nint_nint_float_float_float_float_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FunctionWithControlPoints.Value, Native.Library, "functionWithControlPoints::::"u8), c1x, c1y, c2x, c2y));
         private static class Cache_InitWithControlPoints { internal static nint Value; }
         public CAMediaTimingFunction InitWithControlPoints(float c1x, float c1y, float c2x, float c2y) =>
-            new CAMediaTimingFunction(PommeAppKitDispatch.msg_nint_nint_float_float_float_float_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithControlPoints.Value, Native.Library, "initWithControlPoints::::"u8), c1x, c1y, c2x, c2y));
+            new CAMediaTimingFunction(PommeQuartzCoreDispatch.msg_nint_nint_float_float_float_float_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithControlPoints.Value, Native.Library, "initWithControlPoints::::"u8), c1x, c1y, c2x, c2y));
         private static class Cache_GetControlPointAtIndexValues { internal static nint Value; }
         public void GetControlPointAtIndexValues(nuint idx, float* ptr) =>
-            PommeAppKitDispatch.msg_nint_nint_nuint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_GetControlPointAtIndexValues.Value, Native.Library, "getControlPointAtIndex:values:"u8), idx, ptr);
+            PommeQuartzCoreDispatch.msg_nint_nint_nuint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_GetControlPointAtIndexValues.Value, Native.Library, "getControlPointAtIndex:values:"u8), idx, ptr);
     }
     public readonly partial struct CAAnimationDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAAnimationDelegateProtocol>
     {
@@ -772,12 +772,12 @@ public static unsafe partial class QuartzCore
         public bool CanInvoke_AnimationDidStart() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AnimationDidStart.Value, Native.Library, "animationDidStart:"u8)));
         public void AnimationDidStart(QuartzCore.CAAnimation anim) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AnimationDidStart.Value, Native.Library, "animationDidStart:"u8), anim.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AnimationDidStart.Value, Native.Library, "animationDidStart:"u8), anim.Handle);
         private static class Cache_AnimationDidStopFinished { internal static nint Value; }
         public bool CanInvoke_AnimationDidStopFinished() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AnimationDidStopFinished.Value, Native.Library, "animationDidStop:finished:"u8)));
         public void AnimationDidStopFinished(QuartzCore.CAAnimation anim, bool flag) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_AnimationDidStopFinished.Value, Native.Library, "animationDidStop:finished:"u8), anim.Handle, flag);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_AnimationDidStopFinished.Value, Native.Library, "animationDidStop:finished:"u8), anim.Handle, flag);
     }
     [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 4)]
     public partial struct CAFrameRateRange
@@ -804,27 +804,27 @@ public static unsafe partial class QuartzCore
         public bool CanInvoke_DisplayLayer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DisplayLayer.Value, Native.Library, "displayLayer:"u8)));
         public void DisplayLayer(QuartzCore.CALayer layer) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisplayLayer.Value, Native.Library, "displayLayer:"u8), layer.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisplayLayer.Value, Native.Library, "displayLayer:"u8), layer.Handle);
         private static class Cache_DrawLayerInContext { internal static nint Value; }
         public bool CanInvoke_DrawLayerInContext() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DrawLayerInContext.Value, Native.Library, "drawLayer:inContext:"u8)));
         public void DrawLayerInContext(QuartzCore.CALayer layer, CoreGraphics.CGContextRef ctx) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_DrawLayerInContext.Value, Native.Library, "drawLayer:inContext:"u8), layer.Handle, ctx);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_DrawLayerInContext.Value, Native.Library, "drawLayer:inContext:"u8), layer.Handle, ctx);
         private static class Cache_LayerWillDraw { internal static nint Value; }
         public bool CanInvoke_LayerWillDraw() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LayerWillDraw.Value, Native.Library, "layerWillDraw:"u8)));
         public void LayerWillDraw(QuartzCore.CALayer layer) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LayerWillDraw.Value, Native.Library, "layerWillDraw:"u8), layer.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LayerWillDraw.Value, Native.Library, "layerWillDraw:"u8), layer.Handle);
         private static class Cache_LayoutSublayersOfLayer { internal static nint Value; }
         public bool CanInvoke_LayoutSublayersOfLayer() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LayoutSublayersOfLayer.Value, Native.Library, "layoutSublayersOfLayer:"u8)));
         public void LayoutSublayersOfLayer(QuartzCore.CALayer layer) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LayoutSublayersOfLayer.Value, Native.Library, "layoutSublayersOfLayer:"u8), layer.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_LayoutSublayersOfLayer.Value, Native.Library, "layoutSublayersOfLayer:"u8), layer.Handle);
         private static class Cache_ActionForLayerForKey { internal static nint Value; }
         public bool CanInvoke_ActionForLayerForKey() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ActionForLayerForKey.Value, Native.Library, "actionForLayer:forKey:"u8)));
         public QuartzCore.CAActionProtocol ActionForLayerForKey(QuartzCore.CALayer layer, Foundation.NSString @event) =>
-            new QuartzCore.CAActionProtocol(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ActionForLayerForKey.Value, Native.Library, "actionForLayer:forKey:"u8), layer.Handle, @event.Handle));
+            new QuartzCore.CAActionProtocol(PommeQuartzCoreDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ActionForLayerForKey.Value, Native.Library, "actionForLayer:forKey:"u8), layer.Handle, @event.Handle));
     }
     public readonly partial struct CAPropertyAnimation(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAPropertyAnimation>
     {
@@ -850,31 +850,31 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CAAnimation AsCAAnimation => new(Handle);
         private static class Cache_AnimationWithKeyPath { internal static nint Value; }
         public static CAPropertyAnimation AnimationWithKeyPath(Foundation.NSString path) =>
-            new CAPropertyAnimation(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnimationWithKeyPath.Value, Native.Library, "animationWithKeyPath:"u8), path.Handle));
+            new CAPropertyAnimation(PommeQuartzCoreDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnimationWithKeyPath.Value, Native.Library, "animationWithKeyPath:"u8), path.Handle));
         private static class Cache_KeyPath { internal static nint Value; }
         public Foundation.NSString KeyPath() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_KeyPath.Value, Native.Library, "keyPath"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_KeyPath.Value, Native.Library, "keyPath"u8)));
         private static class Cache_SetKeyPath { internal static nint Value; }
         public void SetKeyPath(Foundation.NSString keyPath) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetKeyPath.Value, Native.Library, "setKeyPath:"u8), keyPath.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetKeyPath.Value, Native.Library, "setKeyPath:"u8), keyPath.Handle);
         private static class Cache_IsAdditive { internal static nint Value; }
         public bool IsAdditive() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAdditive.Value, Native.Library, "isAdditive"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAdditive.Value, Native.Library, "isAdditive"u8));
         private static class Cache_SetAdditive { internal static nint Value; }
         public void SetAdditive(bool additive) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAdditive.Value, Native.Library, "setAdditive:"u8), additive);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAdditive.Value, Native.Library, "setAdditive:"u8), additive);
         private static class Cache_IsCumulative { internal static nint Value; }
         public bool IsCumulative() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsCumulative.Value, Native.Library, "isCumulative"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsCumulative.Value, Native.Library, "isCumulative"u8));
         private static class Cache_SetCumulative { internal static nint Value; }
         public void SetCumulative(bool cumulative) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetCumulative.Value, Native.Library, "setCumulative:"u8), cumulative);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetCumulative.Value, Native.Library, "setCumulative:"u8), cumulative);
         private static class Cache_ValueFunction { internal static nint Value; }
         public QuartzCore.CAValueFunction ValueFunction() =>
-            new QuartzCore.CAValueFunction(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueFunction.Value, Native.Library, "valueFunction"u8)));
+            new QuartzCore.CAValueFunction(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ValueFunction.Value, Native.Library, "valueFunction"u8)));
         private static class Cache_SetValueFunction { internal static nint Value; }
         public void SetValueFunction(QuartzCore.CAValueFunction valueFunction) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueFunction.Value, Native.Library, "setValueFunction:"u8), valueFunction.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueFunction.Value, Native.Library, "setValueFunction:"u8), valueFunction.Handle);
     }
     public readonly partial struct CAValueFunction(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAValueFunction>
     {
@@ -900,10 +900,10 @@ public static unsafe partial class QuartzCore
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_FunctionWithName { internal static nint Value; }
         public static CAValueFunction FunctionWithName(Foundation.NSString name) =>
-            new CAValueFunction(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FunctionWithName.Value, Native.Library, "functionWithName:"u8), name.Handle));
+            new CAValueFunction(PommeQuartzCoreDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FunctionWithName.Value, Native.Library, "functionWithName:"u8), name.Handle));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
     }
     public readonly partial struct CABasicAnimation(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CABasicAnimation>
     {
@@ -929,22 +929,22 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CAPropertyAnimation AsCAPropertyAnimation => new(Handle);
         private static class Cache_FromValue { internal static nint Value; }
         public ObjCRuntime.ObjCObject FromValue() =>
-            new ObjCRuntime.ObjCObject(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FromValue.Value, Native.Library, "fromValue"u8)));
+            new ObjCRuntime.ObjCObject(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FromValue.Value, Native.Library, "fromValue"u8)));
         private static class Cache_SetFromValue { internal static nint Value; }
         public void SetFromValue(ObjCRuntime.ObjCObject fromValue) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFromValue.Value, Native.Library, "setFromValue:"u8), fromValue.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFromValue.Value, Native.Library, "setFromValue:"u8), fromValue.Handle);
         private static class Cache_ToValue { internal static nint Value; }
         public ObjCRuntime.ObjCObject ToValue() =>
-            new ObjCRuntime.ObjCObject(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ToValue.Value, Native.Library, "toValue"u8)));
+            new ObjCRuntime.ObjCObject(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ToValue.Value, Native.Library, "toValue"u8)));
         private static class Cache_SetToValue { internal static nint Value; }
         public void SetToValue(ObjCRuntime.ObjCObject toValue) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetToValue.Value, Native.Library, "setToValue:"u8), toValue.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetToValue.Value, Native.Library, "setToValue:"u8), toValue.Handle);
         private static class Cache_ByValue { internal static nint Value; }
         public ObjCRuntime.ObjCObject ByValue() =>
-            new ObjCRuntime.ObjCObject(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ByValue.Value, Native.Library, "byValue"u8)));
+            new ObjCRuntime.ObjCObject(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ByValue.Value, Native.Library, "byValue"u8)));
         private static class Cache_SetByValue { internal static nint Value; }
         public void SetByValue(ObjCRuntime.ObjCObject byValue) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetByValue.Value, Native.Library, "setByValue:"u8), byValue.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetByValue.Value, Native.Library, "setByValue:"u8), byValue.Handle);
     }
     public readonly partial struct CAKeyframeAnimation(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAKeyframeAnimation>
     {
@@ -970,58 +970,58 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CAPropertyAnimation AsCAPropertyAnimation => new(Handle);
         private static class Cache_Values { internal static nint Value; }
         public Foundation.NSArray Values() =>
-            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Values.Value, Native.Library, "values"u8)));
+            new Foundation.NSArray(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Values.Value, Native.Library, "values"u8)));
         private static class Cache_SetValues { internal static nint Value; }
         public void SetValues(Foundation.NSArray values) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValues.Value, Native.Library, "setValues:"u8), values.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValues.Value, Native.Library, "setValues:"u8), values.Handle);
         private static class Cache_Path { internal static nint Value; }
         public CoreGraphics.CGPathRef Path() =>
-            (CoreGraphics.CGPathRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
+            (CoreGraphics.CGPathRef)PommeQuartzCoreDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
         private static class Cache_SetPath { internal static nint Value; }
         public void SetPath(CoreGraphics.CGPathRef path) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetPath.Value, Native.Library, "setPath:"u8), path);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetPath.Value, Native.Library, "setPath:"u8), path);
         private static class Cache_KeyTimes { internal static nint Value; }
         public Foundation.NSArray KeyTimes() =>
-            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_KeyTimes.Value, Native.Library, "keyTimes"u8)));
+            new Foundation.NSArray(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_KeyTimes.Value, Native.Library, "keyTimes"u8)));
         private static class Cache_SetKeyTimes { internal static nint Value; }
         public void SetKeyTimes(Foundation.NSArray keyTimes) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetKeyTimes.Value, Native.Library, "setKeyTimes:"u8), keyTimes.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetKeyTimes.Value, Native.Library, "setKeyTimes:"u8), keyTimes.Handle);
         private static class Cache_TimingFunctions { internal static nint Value; }
         public Foundation.NSArray TimingFunctions() =>
-            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TimingFunctions.Value, Native.Library, "timingFunctions"u8)));
+            new Foundation.NSArray(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TimingFunctions.Value, Native.Library, "timingFunctions"u8)));
         private static class Cache_SetTimingFunctions { internal static nint Value; }
         public void SetTimingFunctions(Foundation.NSArray timingFunctions) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTimingFunctions.Value, Native.Library, "setTimingFunctions:"u8), timingFunctions.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTimingFunctions.Value, Native.Library, "setTimingFunctions:"u8), timingFunctions.Handle);
         private static class Cache_CalculationMode { internal static nint Value; }
         public Foundation.NSString CalculationMode() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CalculationMode.Value, Native.Library, "calculationMode"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CalculationMode.Value, Native.Library, "calculationMode"u8)));
         private static class Cache_SetCalculationMode { internal static nint Value; }
         public void SetCalculationMode(Foundation.NSString calculationMode) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCalculationMode.Value, Native.Library, "setCalculationMode:"u8), calculationMode.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCalculationMode.Value, Native.Library, "setCalculationMode:"u8), calculationMode.Handle);
         private static class Cache_TensionValues { internal static nint Value; }
         public Foundation.NSArray TensionValues() =>
-            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TensionValues.Value, Native.Library, "tensionValues"u8)));
+            new Foundation.NSArray(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TensionValues.Value, Native.Library, "tensionValues"u8)));
         private static class Cache_SetTensionValues { internal static nint Value; }
         public void SetTensionValues(Foundation.NSArray tensionValues) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTensionValues.Value, Native.Library, "setTensionValues:"u8), tensionValues.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTensionValues.Value, Native.Library, "setTensionValues:"u8), tensionValues.Handle);
         private static class Cache_ContinuityValues { internal static nint Value; }
         public Foundation.NSArray ContinuityValues() =>
-            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContinuityValues.Value, Native.Library, "continuityValues"u8)));
+            new Foundation.NSArray(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContinuityValues.Value, Native.Library, "continuityValues"u8)));
         private static class Cache_SetContinuityValues { internal static nint Value; }
         public void SetContinuityValues(Foundation.NSArray continuityValues) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContinuityValues.Value, Native.Library, "setContinuityValues:"u8), continuityValues.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContinuityValues.Value, Native.Library, "setContinuityValues:"u8), continuityValues.Handle);
         private static class Cache_BiasValues { internal static nint Value; }
         public Foundation.NSArray BiasValues() =>
-            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BiasValues.Value, Native.Library, "biasValues"u8)));
+            new Foundation.NSArray(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BiasValues.Value, Native.Library, "biasValues"u8)));
         private static class Cache_SetBiasValues { internal static nint Value; }
         public void SetBiasValues(Foundation.NSArray biasValues) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBiasValues.Value, Native.Library, "setBiasValues:"u8), biasValues.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBiasValues.Value, Native.Library, "setBiasValues:"u8), biasValues.Handle);
         private static class Cache_RotationMode { internal static nint Value; }
         public Foundation.NSString RotationMode() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RotationMode.Value, Native.Library, "rotationMode"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RotationMode.Value, Native.Library, "rotationMode"u8)));
         private static class Cache_SetRotationMode { internal static nint Value; }
         public void SetRotationMode(Foundation.NSString rotationMode) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRotationMode.Value, Native.Library, "setRotationMode:"u8), rotationMode.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRotationMode.Value, Native.Library, "setRotationMode:"u8), rotationMode.Handle);
     }
     public readonly partial struct CASpringAnimation(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CASpringAnimation>
     {
@@ -1047,46 +1047,46 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CABasicAnimation AsCABasicAnimation => new(Handle);
         private static class Cache_InitWithPerceptualDurationBounce { internal static nint Value; }
         public CASpringAnimation InitWithPerceptualDurationBounce(double perceptualDuration, double bounce) =>
-            new CASpringAnimation(PommeAppKitDispatch.msg_nint_nint_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPerceptualDurationBounce.Value, Native.Library, "initWithPerceptualDuration:bounce:"u8), perceptualDuration, bounce));
+            new CASpringAnimation(PommeQuartzCoreDispatch.msg_nint_nint_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPerceptualDurationBounce.Value, Native.Library, "initWithPerceptualDuration:bounce:"u8), perceptualDuration, bounce));
         private static class Cache_Mass { internal static nint Value; }
         public double Mass() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Mass.Value, Native.Library, "mass"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Mass.Value, Native.Library, "mass"u8));
         private static class Cache_SetMass { internal static nint Value; }
         public void SetMass(double mass) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetMass.Value, Native.Library, "setMass:"u8), mass);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetMass.Value, Native.Library, "setMass:"u8), mass);
         private static class Cache_Stiffness { internal static nint Value; }
         public double Stiffness() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Stiffness.Value, Native.Library, "stiffness"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Stiffness.Value, Native.Library, "stiffness"u8));
         private static class Cache_SetStiffness { internal static nint Value; }
         public void SetStiffness(double stiffness) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetStiffness.Value, Native.Library, "setStiffness:"u8), stiffness);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetStiffness.Value, Native.Library, "setStiffness:"u8), stiffness);
         private static class Cache_Damping { internal static nint Value; }
         public double Damping() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Damping.Value, Native.Library, "damping"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Damping.Value, Native.Library, "damping"u8));
         private static class Cache_SetDamping { internal static nint Value; }
         public void SetDamping(double damping) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetDamping.Value, Native.Library, "setDamping:"u8), damping);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetDamping.Value, Native.Library, "setDamping:"u8), damping);
         private static class Cache_InitialVelocity { internal static nint Value; }
         public double InitialVelocity() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_InitialVelocity.Value, Native.Library, "initialVelocity"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_InitialVelocity.Value, Native.Library, "initialVelocity"u8));
         private static class Cache_SetInitialVelocity { internal static nint Value; }
         public void SetInitialVelocity(double initialVelocity) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetInitialVelocity.Value, Native.Library, "setInitialVelocity:"u8), initialVelocity);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetInitialVelocity.Value, Native.Library, "setInitialVelocity:"u8), initialVelocity);
         private static class Cache_AllowsOverdamping { internal static nint Value; }
         public bool AllowsOverdamping() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsOverdamping.Value, Native.Library, "allowsOverdamping"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsOverdamping.Value, Native.Library, "allowsOverdamping"u8));
         private static class Cache_SetAllowsOverdamping { internal static nint Value; }
         public void SetAllowsOverdamping(bool allowsOverdamping) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsOverdamping.Value, Native.Library, "setAllowsOverdamping:"u8), allowsOverdamping);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsOverdamping.Value, Native.Library, "setAllowsOverdamping:"u8), allowsOverdamping);
         private static class Cache_SettlingDuration { internal static nint Value; }
         public double SettlingDuration() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SettlingDuration.Value, Native.Library, "settlingDuration"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SettlingDuration.Value, Native.Library, "settlingDuration"u8));
         private static class Cache_PerceptualDuration { internal static nint Value; }
         public double PerceptualDuration() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_PerceptualDuration.Value, Native.Library, "perceptualDuration"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_PerceptualDuration.Value, Native.Library, "perceptualDuration"u8));
         private static class Cache_Bounce { internal static nint Value; }
         public double Bounce() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Bounce.Value, Native.Library, "bounce"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Bounce.Value, Native.Library, "bounce"u8));
     }
     public readonly partial struct CATransition(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CATransition>
     {
@@ -1112,34 +1112,34 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CAAnimation AsCAAnimation => new(Handle);
         private static class Cache_Type { internal static nint Value; }
         public Foundation.NSString Type() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8)));
         private static class Cache_SetType { internal static nint Value; }
         public void SetType(Foundation.NSString type) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetType.Value, Native.Library, "setType:"u8), type.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetType.Value, Native.Library, "setType:"u8), type.Handle);
         private static class Cache_Subtype { internal static nint Value; }
         public Foundation.NSString Subtype() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Subtype.Value, Native.Library, "subtype"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Subtype.Value, Native.Library, "subtype"u8)));
         private static class Cache_SetSubtype { internal static nint Value; }
         public void SetSubtype(Foundation.NSString subtype) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSubtype.Value, Native.Library, "setSubtype:"u8), subtype.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSubtype.Value, Native.Library, "setSubtype:"u8), subtype.Handle);
         private static class Cache_StartProgress { internal static nint Value; }
         public float StartProgress() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_StartProgress.Value, Native.Library, "startProgress"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_StartProgress.Value, Native.Library, "startProgress"u8));
         private static class Cache_SetStartProgress { internal static nint Value; }
         public void SetStartProgress(float startProgress) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetStartProgress.Value, Native.Library, "setStartProgress:"u8), startProgress);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetStartProgress.Value, Native.Library, "setStartProgress:"u8), startProgress);
         private static class Cache_EndProgress { internal static nint Value; }
         public float EndProgress() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_EndProgress.Value, Native.Library, "endProgress"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_EndProgress.Value, Native.Library, "endProgress"u8));
         private static class Cache_SetEndProgress { internal static nint Value; }
         public void SetEndProgress(float endProgress) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetEndProgress.Value, Native.Library, "setEndProgress:"u8), endProgress);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetEndProgress.Value, Native.Library, "setEndProgress:"u8), endProgress);
         private static class Cache_Filter { internal static nint Value; }
         public ObjCRuntime.ObjCObject Filter() =>
-            new ObjCRuntime.ObjCObject(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Filter.Value, Native.Library, "filter"u8)));
+            new ObjCRuntime.ObjCObject(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Filter.Value, Native.Library, "filter"u8)));
         private static class Cache_SetFilter { internal static nint Value; }
         public void SetFilter(ObjCRuntime.ObjCObject filter) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFilter.Value, Native.Library, "setFilter:"u8), filter.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFilter.Value, Native.Library, "setFilter:"u8), filter.Handle);
     }
     public readonly partial struct CAAnimationGroup(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAAnimationGroup>
     {
@@ -1165,10 +1165,10 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CAAnimation AsCAAnimation => new(Handle);
         private static class Cache_Animations { internal static nint Value; }
         public Foundation.NSArray Animations() =>
-            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Animations.Value, Native.Library, "animations"u8)));
+            new Foundation.NSArray(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Animations.Value, Native.Library, "animations"u8)));
         private static class Cache_SetAnimations { internal static nint Value; }
         public void SetAnimations(Foundation.NSArray animations) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAnimations.Value, Native.Library, "setAnimations:"u8), animations.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAnimations.Value, Native.Library, "setAnimations:"u8), animations.Handle);
     }
     public readonly partial struct CAConstraint(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAConstraint>
     {
@@ -1194,31 +1194,31 @@ public static unsafe partial class QuartzCore
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ConstraintWithAttributeRelativeToAttributeScaleOffset { internal static nint Value; }
         public static CAConstraint ConstraintWithAttributeRelativeToAttributeScaleOffset(QuartzCore.CAConstraintAttribute attr, Foundation.NSString srcId, QuartzCore.CAConstraintAttribute srcAttr, double m, double c) =>
-            new CAConstraint(PommeAppKitDispatch.msg_nint_nint_int_nint_int_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConstraintWithAttributeRelativeToAttributeScaleOffset.Value, Native.Library, "constraintWithAttribute:relativeTo:attribute:scale:offset:"u8), (int)attr, srcId.Handle, (int)srcAttr, m, c));
+            new CAConstraint(PommeQuartzCoreDispatch.msg_nint_nint_int_nint_int_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConstraintWithAttributeRelativeToAttributeScaleOffset.Value, Native.Library, "constraintWithAttribute:relativeTo:attribute:scale:offset:"u8), (int)attr, srcId.Handle, (int)srcAttr, m, c));
         private static class Cache_ConstraintWithAttributeRelativeToAttributeOffset { internal static nint Value; }
         public static CAConstraint ConstraintWithAttributeRelativeToAttributeOffset(QuartzCore.CAConstraintAttribute attr, Foundation.NSString srcId, QuartzCore.CAConstraintAttribute srcAttr, double c) =>
-            new CAConstraint(PommeAppKitDispatch.msg_nint_nint_int_nint_int_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConstraintWithAttributeRelativeToAttributeOffset.Value, Native.Library, "constraintWithAttribute:relativeTo:attribute:offset:"u8), (int)attr, srcId.Handle, (int)srcAttr, c));
+            new CAConstraint(PommeQuartzCoreDispatch.msg_nint_nint_int_nint_int_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConstraintWithAttributeRelativeToAttributeOffset.Value, Native.Library, "constraintWithAttribute:relativeTo:attribute:offset:"u8), (int)attr, srcId.Handle, (int)srcAttr, c));
         private static class Cache_ConstraintWithAttributeRelativeToAttribute { internal static nint Value; }
         public static CAConstraint ConstraintWithAttributeRelativeToAttribute(QuartzCore.CAConstraintAttribute attr, Foundation.NSString srcId, QuartzCore.CAConstraintAttribute srcAttr) =>
-            new CAConstraint(PommeAppKitDispatch.msg_nint_nint_int_nint_int_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConstraintWithAttributeRelativeToAttribute.Value, Native.Library, "constraintWithAttribute:relativeTo:attribute:"u8), (int)attr, srcId.Handle, (int)srcAttr));
+            new CAConstraint(PommeQuartzCoreDispatch.msg_nint_nint_int_nint_int_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConstraintWithAttributeRelativeToAttribute.Value, Native.Library, "constraintWithAttribute:relativeTo:attribute:"u8), (int)attr, srcId.Handle, (int)srcAttr));
         private static class Cache_InitWithAttributeRelativeToAttributeScaleOffset { internal static nint Value; }
         public CAConstraint InitWithAttributeRelativeToAttributeScaleOffset(QuartzCore.CAConstraintAttribute attr, Foundation.NSString srcId, QuartzCore.CAConstraintAttribute srcAttr, double m, double c) =>
-            new CAConstraint(PommeAppKitDispatch.msg_nint_nint_int_nint_int_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributeRelativeToAttributeScaleOffset.Value, Native.Library, "initWithAttribute:relativeTo:attribute:scale:offset:"u8), (int)attr, srcId.Handle, (int)srcAttr, m, c));
+            new CAConstraint(PommeQuartzCoreDispatch.msg_nint_nint_int_nint_int_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributeRelativeToAttributeScaleOffset.Value, Native.Library, "initWithAttribute:relativeTo:attribute:scale:offset:"u8), (int)attr, srcId.Handle, (int)srcAttr, m, c));
         private static class Cache_Attribute { internal static nint Value; }
         public QuartzCore.CAConstraintAttribute Attribute() =>
-            (QuartzCore.CAConstraintAttribute)PommeAppKitDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_Attribute.Value, Native.Library, "attribute"u8));
+            (QuartzCore.CAConstraintAttribute)PommeQuartzCoreDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_Attribute.Value, Native.Library, "attribute"u8));
         private static class Cache_SourceName { internal static nint Value; }
         public Foundation.NSString SourceName() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceName.Value, Native.Library, "sourceName"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SourceName.Value, Native.Library, "sourceName"u8)));
         private static class Cache_SourceAttribute { internal static nint Value; }
         public QuartzCore.CAConstraintAttribute SourceAttribute() =>
-            (QuartzCore.CAConstraintAttribute)PommeAppKitDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_SourceAttribute.Value, Native.Library, "sourceAttribute"u8));
+            (QuartzCore.CAConstraintAttribute)PommeQuartzCoreDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_SourceAttribute.Value, Native.Library, "sourceAttribute"u8));
         private static class Cache_Scale { internal static nint Value; }
         public double Scale() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Scale.Value, Native.Library, "scale"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Scale.Value, Native.Library, "scale"u8));
         private static class Cache_Offset { internal static nint Value; }
         public double Offset() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Offset.Value, Native.Library, "offset"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Offset.Value, Native.Library, "offset"u8));
     }
     public readonly partial struct CAConstraintLayoutManager(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAConstraintLayoutManager>
     {
@@ -1244,7 +1244,7 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CALayoutManagerProtocol AsCALayoutManagerProtocol => new(Handle);
         private static class Cache_LayoutManager { internal static nint Value; }
         public static CAConstraintLayoutManager LayoutManager() =>
-            new CAConstraintLayoutManager(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LayoutManager.Value, Native.Library, "layoutManager"u8)));
+            new CAConstraintLayoutManager(PommeQuartzCoreDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LayoutManager.Value, Native.Library, "layoutManager"u8)));
     }
     public readonly partial struct CADisplayLink(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CADisplayLink>
     {
@@ -1269,34 +1269,34 @@ public static unsafe partial class QuartzCore
         public static CADisplayLink New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_AddToRunLoopForMode { internal static nint Value; }
         public void AddToRunLoopForMode(Foundation.NSRunLoop runloop, Foundation.NSString mode) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddToRunLoopForMode.Value, Native.Library, "addToRunLoop:forMode:"u8), runloop.Handle, mode.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddToRunLoopForMode.Value, Native.Library, "addToRunLoop:forMode:"u8), runloop.Handle, mode.Handle);
         private static class Cache_RemoveFromRunLoopForMode { internal static nint Value; }
         public void RemoveFromRunLoopForMode(Foundation.NSRunLoop runloop, Foundation.NSString mode) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromRunLoopForMode.Value, Native.Library, "removeFromRunLoop:forMode:"u8), runloop.Handle, mode.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromRunLoopForMode.Value, Native.Library, "removeFromRunLoop:forMode:"u8), runloop.Handle, mode.Handle);
         private static class Cache_Invalidate { internal static nint Value; }
         public void Invalidate() =>
-            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
         private static class Cache_Timestamp { internal static nint Value; }
         public double Timestamp() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8));
         private static class Cache_Duration { internal static nint Value; }
         public double Duration() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
         private static class Cache_TargetTimestamp { internal static nint Value; }
         public double TargetTimestamp() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TargetTimestamp.Value, Native.Library, "targetTimestamp"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TargetTimestamp.Value, Native.Library, "targetTimestamp"u8));
         private static class Cache_IsPaused { internal static nint Value; }
         public bool IsPaused() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPaused.Value, Native.Library, "isPaused"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPaused.Value, Native.Library, "isPaused"u8));
         private static class Cache_SetPaused { internal static nint Value; }
         public void SetPaused(bool paused) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPaused.Value, Native.Library, "setPaused:"u8), paused);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPaused.Value, Native.Library, "setPaused:"u8), paused);
         private static class Cache_PreferredFrameRateRange { internal static nint Value; }
         public QuartzCore.CAFrameRateRange PreferredFrameRateRange() =>
-            PommeAppKitDispatch.msg_nint_nint_QuartzCore_CAFrameRateRange(Handle, ObjCRuntime.Selector(ref Cache_PreferredFrameRateRange.Value, Native.Library, "preferredFrameRateRange"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_QuartzCore_CAFrameRateRange(Handle, ObjCRuntime.Selector(ref Cache_PreferredFrameRateRange.Value, Native.Library, "preferredFrameRateRange"u8));
         private static class Cache_SetPreferredFrameRateRange { internal static nint Value; }
         public void SetPreferredFrameRateRange(QuartzCore.CAFrameRateRange preferredFrameRateRange) =>
-            PommeAppKitDispatch.msg_nint_nint_QuartzCore_CAFrameRateRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredFrameRateRange.Value, Native.Library, "setPreferredFrameRateRange:"u8), preferredFrameRateRange);
+            PommeQuartzCoreDispatch.msg_nint_nint_QuartzCore_CAFrameRateRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredFrameRateRange.Value, Native.Library, "setPreferredFrameRateRange:"u8), preferredFrameRateRange);
     }
     public readonly partial struct CAEDRMetadata(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAEDRMetadata>
     {
@@ -1319,19 +1319,19 @@ public static unsafe partial class QuartzCore
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_HDR10MetadataWithDisplayInfoContentInfoOpticalOutputScale { internal static nint Value; }
         public static QuartzCore.CAEDRMetadata HDR10MetadataWithDisplayInfoContentInfoOpticalOutputScale(Foundation.NSData displayData, Foundation.NSData contentData, float scale) =>
-            new QuartzCore.CAEDRMetadata(PommeAppKitDispatch.msg_nint_nint_nint_nint_float_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HDR10MetadataWithDisplayInfoContentInfoOpticalOutputScale.Value, Native.Library, "HDR10MetadataWithDisplayInfo:contentInfo:opticalOutputScale:"u8), displayData.Handle, contentData.Handle, scale));
+            new QuartzCore.CAEDRMetadata(PommeQuartzCoreDispatch.msg_nint_nint_nint_nint_float_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HDR10MetadataWithDisplayInfoContentInfoOpticalOutputScale.Value, Native.Library, "HDR10MetadataWithDisplayInfo:contentInfo:opticalOutputScale:"u8), displayData.Handle, contentData.Handle, scale));
         private static class Cache_HDR10MetadataWithMinLuminanceMaxLuminanceOpticalOutputScale { internal static nint Value; }
         public static QuartzCore.CAEDRMetadata HDR10MetadataWithMinLuminanceMaxLuminanceOpticalOutputScale(float minNits, float maxNits, float scale) =>
-            new QuartzCore.CAEDRMetadata(PommeAppKitDispatch.msg_nint_nint_float_float_float_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HDR10MetadataWithMinLuminanceMaxLuminanceOpticalOutputScale.Value, Native.Library, "HDR10MetadataWithMinLuminance:maxLuminance:opticalOutputScale:"u8), minNits, maxNits, scale));
+            new QuartzCore.CAEDRMetadata(PommeQuartzCoreDispatch.msg_nint_nint_float_float_float_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HDR10MetadataWithMinLuminanceMaxLuminanceOpticalOutputScale.Value, Native.Library, "HDR10MetadataWithMinLuminance:maxLuminance:opticalOutputScale:"u8), minNits, maxNits, scale));
         private static class Cache_HLGMetadataWithAmbientViewingEnvironment { internal static nint Value; }
         public static QuartzCore.CAEDRMetadata HLGMetadataWithAmbientViewingEnvironment(Foundation.NSData data) =>
-            new QuartzCore.CAEDRMetadata(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HLGMetadataWithAmbientViewingEnvironment.Value, Native.Library, "HLGMetadataWithAmbientViewingEnvironment:"u8), data.Handle));
+            new QuartzCore.CAEDRMetadata(PommeQuartzCoreDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HLGMetadataWithAmbientViewingEnvironment.Value, Native.Library, "HLGMetadataWithAmbientViewingEnvironment:"u8), data.Handle));
         private static class Cache_HLGMetadata { internal static nint Value; }
         public static QuartzCore.CAEDRMetadata HLGMetadata() =>
-            new QuartzCore.CAEDRMetadata(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HLGMetadata.Value, Native.Library, "HLGMetadata"u8)));
+            new QuartzCore.CAEDRMetadata(PommeQuartzCoreDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HLGMetadata.Value, Native.Library, "HLGMetadata"u8)));
         private static class Cache_IsAvailable { internal static nint Value; }
         public static bool IsAvailable() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAvailable.Value, Native.Library, "isAvailable"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAvailable.Value, Native.Library, "isAvailable"u8));
     }
     public readonly partial struct CAMetalDrawableProtocol(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAMetalDrawableProtocol>
     {
@@ -1349,10 +1349,10 @@ public static unsafe partial class QuartzCore
         public Metal.MTLDrawableProtocol AsMTLDrawableProtocol => new(Handle);
         private static class Cache_Texture { internal static nint Value; }
         public Metal.MTLTextureProtocol Texture() =>
-            new Metal.MTLTextureProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Texture.Value, Native.Library, "texture"u8)));
+            new Metal.MTLTextureProtocol(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Texture.Value, Native.Library, "texture"u8)));
         private static class Cache_Layer { internal static nint Value; }
         public QuartzCore.CAMetalLayer Layer() =>
-            new QuartzCore.CAMetalLayer(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Layer.Value, Native.Library, "layer"u8)));
+            new QuartzCore.CAMetalLayer(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Layer.Value, Native.Library, "layer"u8)));
     }
     public readonly partial struct CAMetalLayer(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAMetalLayer>
     {
@@ -1378,85 +1378,85 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CALayer AsCALayer => new(Handle);
         private static class Cache_NextDrawable { internal static nint Value; }
         public QuartzCore.CAMetalDrawableProtocol NextDrawable() =>
-            new QuartzCore.CAMetalDrawableProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NextDrawable.Value, Native.Library, "nextDrawable"u8)));
+            new QuartzCore.CAMetalDrawableProtocol(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NextDrawable.Value, Native.Library, "nextDrawable"u8)));
         private static class Cache_Device { internal static nint Value; }
         public Metal.MTLDeviceProtocol Device() =>
-            new Metal.MTLDeviceProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8)));
+            new Metal.MTLDeviceProtocol(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8)));
         private static class Cache_SetDevice { internal static nint Value; }
         public void SetDevice(Metal.MTLDeviceProtocol device) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDevice.Value, Native.Library, "setDevice:"u8), device.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDevice.Value, Native.Library, "setDevice:"u8), device.Handle);
         private static class Cache_PreferredDevice { internal static nint Value; }
         public Metal.MTLDeviceProtocol PreferredDevice() =>
-            new Metal.MTLDeviceProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreferredDevice.Value, Native.Library, "preferredDevice"u8)));
+            new Metal.MTLDeviceProtocol(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreferredDevice.Value, Native.Library, "preferredDevice"u8)));
         private static class Cache_PixelFormat { internal static nint Value; }
         public Metal.MTLPixelFormat PixelFormat() =>
-            (Metal.MTLPixelFormat)PommeAppKitDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_PixelFormat.Value, Native.Library, "pixelFormat"u8));
+            (Metal.MTLPixelFormat)PommeQuartzCoreDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_PixelFormat.Value, Native.Library, "pixelFormat"u8));
         private static class Cache_SetPixelFormat { internal static nint Value; }
         public void SetPixelFormat(Metal.MTLPixelFormat pixelFormat) =>
-            PommeAppKitDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetPixelFormat.Value, Native.Library, "setPixelFormat:"u8), (ulong)pixelFormat);
+            PommeQuartzCoreDispatch.msg_nint_nint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SetPixelFormat.Value, Native.Library, "setPixelFormat:"u8), (ulong)pixelFormat);
         private static class Cache_FramebufferOnly { internal static nint Value; }
         public bool FramebufferOnly() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_FramebufferOnly.Value, Native.Library, "framebufferOnly"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_FramebufferOnly.Value, Native.Library, "framebufferOnly"u8));
         private static class Cache_SetFramebufferOnly { internal static nint Value; }
         public void SetFramebufferOnly(bool framebufferOnly) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetFramebufferOnly.Value, Native.Library, "setFramebufferOnly:"u8), framebufferOnly);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetFramebufferOnly.Value, Native.Library, "setFramebufferOnly:"u8), framebufferOnly);
         private static class Cache_DrawableSize { internal static nint Value; }
         public CoreFoundation.CGSize DrawableSize() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_DrawableSize.Value, Native.Library, "drawableSize"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_DrawableSize.Value, Native.Library, "drawableSize"u8));
         private static class Cache_SetDrawableSize { internal static nint Value; }
         public void SetDrawableSize(CoreFoundation.CGSize drawableSize) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetDrawableSize.Value, Native.Library, "setDrawableSize:"u8), drawableSize);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetDrawableSize.Value, Native.Library, "setDrawableSize:"u8), drawableSize);
         private static class Cache_MaximumDrawableCount { internal static nint Value; }
         public nuint MaximumDrawableCount() =>
-            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MaximumDrawableCount.Value, Native.Library, "maximumDrawableCount"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_MaximumDrawableCount.Value, Native.Library, "maximumDrawableCount"u8));
         private static class Cache_SetMaximumDrawableCount { internal static nint Value; }
         public void SetMaximumDrawableCount(nuint maximumDrawableCount) =>
-            PommeAppKitDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumDrawableCount.Value, Native.Library, "setMaximumDrawableCount:"u8), maximumDrawableCount);
+            PommeQuartzCoreDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumDrawableCount.Value, Native.Library, "setMaximumDrawableCount:"u8), maximumDrawableCount);
         private static class Cache_PresentsWithTransaction { internal static nint Value; }
         public bool PresentsWithTransaction() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PresentsWithTransaction.Value, Native.Library, "presentsWithTransaction"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PresentsWithTransaction.Value, Native.Library, "presentsWithTransaction"u8));
         private static class Cache_SetPresentsWithTransaction { internal static nint Value; }
         public void SetPresentsWithTransaction(bool presentsWithTransaction) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPresentsWithTransaction.Value, Native.Library, "setPresentsWithTransaction:"u8), presentsWithTransaction);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPresentsWithTransaction.Value, Native.Library, "setPresentsWithTransaction:"u8), presentsWithTransaction);
         private static class Cache_Colorspace { internal static nint Value; }
         public CoreGraphics.CGColorSpaceRef Colorspace() =>
-            (CoreGraphics.CGColorSpaceRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Colorspace.Value, Native.Library, "colorspace"u8));
+            (CoreGraphics.CGColorSpaceRef)PommeQuartzCoreDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Colorspace.Value, Native.Library, "colorspace"u8));
         private static class Cache_SetColorspace { internal static nint Value; }
         public void SetColorspace(CoreGraphics.CGColorSpaceRef colorspace) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorspace.Value, Native.Library, "setColorspace:"u8), colorspace);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorspace.Value, Native.Library, "setColorspace:"u8), colorspace);
         private static class Cache_WantsExtendedDynamicRangeContent { internal static nint Value; }
         public bool WantsExtendedDynamicRangeContent() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_WantsExtendedDynamicRangeContent.Value, Native.Library, "wantsExtendedDynamicRangeContent"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_WantsExtendedDynamicRangeContent.Value, Native.Library, "wantsExtendedDynamicRangeContent"u8));
         private static class Cache_SetWantsExtendedDynamicRangeContent { internal static nint Value; }
         public void SetWantsExtendedDynamicRangeContent(bool wantsExtendedDynamicRangeContent) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetWantsExtendedDynamicRangeContent.Value, Native.Library, "setWantsExtendedDynamicRangeContent:"u8), wantsExtendedDynamicRangeContent);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetWantsExtendedDynamicRangeContent.Value, Native.Library, "setWantsExtendedDynamicRangeContent:"u8), wantsExtendedDynamicRangeContent);
         private static class Cache_EDRMetadata { internal static nint Value; }
         public QuartzCore.CAEDRMetadata EDRMetadata() =>
-            new QuartzCore.CAEDRMetadata(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EDRMetadata.Value, Native.Library, "EDRMetadata"u8)));
+            new QuartzCore.CAEDRMetadata(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EDRMetadata.Value, Native.Library, "EDRMetadata"u8)));
         private static class Cache_SetEDRMetadata { internal static nint Value; }
         public void SetEDRMetadata(QuartzCore.CAEDRMetadata EDRMetadata) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEDRMetadata.Value, Native.Library, "setEDRMetadata:"u8), EDRMetadata.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEDRMetadata.Value, Native.Library, "setEDRMetadata:"u8), EDRMetadata.Handle);
         private static class Cache_DisplaySyncEnabled { internal static nint Value; }
         public bool DisplaySyncEnabled() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DisplaySyncEnabled.Value, Native.Library, "displaySyncEnabled"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_DisplaySyncEnabled.Value, Native.Library, "displaySyncEnabled"u8));
         private static class Cache_SetDisplaySyncEnabled { internal static nint Value; }
         public void SetDisplaySyncEnabled(bool displaySyncEnabled) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisplaySyncEnabled.Value, Native.Library, "setDisplaySyncEnabled:"u8), displaySyncEnabled);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetDisplaySyncEnabled.Value, Native.Library, "setDisplaySyncEnabled:"u8), displaySyncEnabled);
         private static class Cache_AllowsNextDrawableTimeout { internal static nint Value; }
         public bool AllowsNextDrawableTimeout() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsNextDrawableTimeout.Value, Native.Library, "allowsNextDrawableTimeout"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsNextDrawableTimeout.Value, Native.Library, "allowsNextDrawableTimeout"u8));
         private static class Cache_SetAllowsNextDrawableTimeout { internal static nint Value; }
         public void SetAllowsNextDrawableTimeout(bool allowsNextDrawableTimeout) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsNextDrawableTimeout.Value, Native.Library, "setAllowsNextDrawableTimeout:"u8), allowsNextDrawableTimeout);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsNextDrawableTimeout.Value, Native.Library, "setAllowsNextDrawableTimeout:"u8), allowsNextDrawableTimeout);
         private static class Cache_DeveloperHUDProperties { internal static nint Value; }
         public Foundation.NSDictionary DeveloperHUDProperties() =>
-            new Foundation.NSDictionary(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeveloperHUDProperties.Value, Native.Library, "developerHUDProperties"u8)));
+            new Foundation.NSDictionary(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DeveloperHUDProperties.Value, Native.Library, "developerHUDProperties"u8)));
         private static class Cache_SetDeveloperHUDProperties { internal static nint Value; }
         public void SetDeveloperHUDProperties(Foundation.NSDictionary developerHUDProperties) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDeveloperHUDProperties.Value, Native.Library, "setDeveloperHUDProperties:"u8), developerHUDProperties.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDeveloperHUDProperties.Value, Native.Library, "setDeveloperHUDProperties:"u8), developerHUDProperties.Handle);
         private static class Cache_ResidencySet { internal static nint Value; }
         public Metal.MTLResidencySetProtocol ResidencySet() =>
-            new Metal.MTLResidencySetProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ResidencySet.Value, Native.Library, "residencySet"u8)));
+            new Metal.MTLResidencySetProtocol(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ResidencySet.Value, Native.Library, "residencySet"u8)));
     }
     public readonly partial struct CAMetalDisplayLinkUpdate(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAMetalDisplayLinkUpdate>
     {
@@ -1481,13 +1481,13 @@ public static unsafe partial class QuartzCore
         public static CAMetalDisplayLinkUpdate New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Drawable { internal static nint Value; }
         public QuartzCore.CAMetalDrawableProtocol Drawable() =>
-            new QuartzCore.CAMetalDrawableProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Drawable.Value, Native.Library, "drawable"u8)));
+            new QuartzCore.CAMetalDrawableProtocol(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Drawable.Value, Native.Library, "drawable"u8)));
         private static class Cache_TargetTimestamp { internal static nint Value; }
         public double TargetTimestamp() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TargetTimestamp.Value, Native.Library, "targetTimestamp"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TargetTimestamp.Value, Native.Library, "targetTimestamp"u8));
         private static class Cache_TargetPresentationTimestamp { internal static nint Value; }
         public double TargetPresentationTimestamp() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TargetPresentationTimestamp.Value, Native.Library, "targetPresentationTimestamp"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TargetPresentationTimestamp.Value, Native.Library, "targetPresentationTimestamp"u8));
     }
     public readonly partial struct CAMetalDisplayLinkDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAMetalDisplayLinkDelegateProtocol>
     {
@@ -1504,7 +1504,7 @@ public static unsafe partial class QuartzCore
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CAMetalDisplayLinkDelegate"u8);
         private static class Cache_MetalDisplayLinkNeedsUpdate { internal static nint Value; }
         public void MetalDisplayLinkNeedsUpdate(QuartzCore.CAMetalDisplayLink link, QuartzCore.CAMetalDisplayLinkUpdate update) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MetalDisplayLinkNeedsUpdate.Value, Native.Library, "metalDisplayLink:needsUpdate:"u8), link.Handle, update.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MetalDisplayLinkNeedsUpdate.Value, Native.Library, "metalDisplayLink:needsUpdate:"u8), link.Handle, update.Handle);
     }
     public readonly partial struct CAMetalDisplayLink(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAMetalDisplayLink>
     {
@@ -1529,40 +1529,40 @@ public static unsafe partial class QuartzCore
         public static CAMetalDisplayLink New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithMetalLayer { internal static nint Value; }
         public CAMetalDisplayLink InitWithMetalLayer(QuartzCore.CAMetalLayer layer) =>
-            new CAMetalDisplayLink(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMetalLayer.Value, Native.Library, "initWithMetalLayer:"u8), layer.Handle));
+            new CAMetalDisplayLink(PommeQuartzCoreDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMetalLayer.Value, Native.Library, "initWithMetalLayer:"u8), layer.Handle));
         private static class Cache_AddToRunLoopForMode { internal static nint Value; }
         public void AddToRunLoopForMode(Foundation.NSRunLoop runloop, Foundation.NSString mode) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddToRunLoopForMode.Value, Native.Library, "addToRunLoop:forMode:"u8), runloop.Handle, mode.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddToRunLoopForMode.Value, Native.Library, "addToRunLoop:forMode:"u8), runloop.Handle, mode.Handle);
         private static class Cache_RemoveFromRunLoopForMode { internal static nint Value; }
         public void RemoveFromRunLoopForMode(Foundation.NSRunLoop runloop, Foundation.NSString mode) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromRunLoopForMode.Value, Native.Library, "removeFromRunLoop:forMode:"u8), runloop.Handle, mode.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromRunLoopForMode.Value, Native.Library, "removeFromRunLoop:forMode:"u8), runloop.Handle, mode.Handle);
         private static class Cache_Invalidate { internal static nint Value; }
         public void Invalidate() =>
-            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
         private static class Cache_Delegate { internal static nint Value; }
         public QuartzCore.CAMetalDisplayLinkDelegateProtocol Delegate() =>
-            new QuartzCore.CAMetalDisplayLinkDelegateProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
+            new QuartzCore.CAMetalDisplayLinkDelegateProtocol(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8)));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(QuartzCore.CAMetalDisplayLinkDelegateProtocol @delegate) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), @delegate.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), @delegate.Handle);
         private static class Cache_PreferredFrameLatency { internal static nint Value; }
         public float PreferredFrameLatency() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_PreferredFrameLatency.Value, Native.Library, "preferredFrameLatency"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_PreferredFrameLatency.Value, Native.Library, "preferredFrameLatency"u8));
         private static class Cache_SetPreferredFrameLatency { internal static nint Value; }
         public void SetPreferredFrameLatency(float preferredFrameLatency) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredFrameLatency.Value, Native.Library, "setPreferredFrameLatency:"u8), preferredFrameLatency);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredFrameLatency.Value, Native.Library, "setPreferredFrameLatency:"u8), preferredFrameLatency);
         private static class Cache_PreferredFrameRateRange { internal static nint Value; }
         public QuartzCore.CAFrameRateRange PreferredFrameRateRange() =>
-            PommeAppKitDispatch.msg_nint_nint_QuartzCore_CAFrameRateRange(Handle, ObjCRuntime.Selector(ref Cache_PreferredFrameRateRange.Value, Native.Library, "preferredFrameRateRange"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_QuartzCore_CAFrameRateRange(Handle, ObjCRuntime.Selector(ref Cache_PreferredFrameRateRange.Value, Native.Library, "preferredFrameRateRange"u8));
         private static class Cache_SetPreferredFrameRateRange { internal static nint Value; }
         public void SetPreferredFrameRateRange(QuartzCore.CAFrameRateRange preferredFrameRateRange) =>
-            PommeAppKitDispatch.msg_nint_nint_QuartzCore_CAFrameRateRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredFrameRateRange.Value, Native.Library, "setPreferredFrameRateRange:"u8), preferredFrameRateRange);
+            PommeQuartzCoreDispatch.msg_nint_nint_QuartzCore_CAFrameRateRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredFrameRateRange.Value, Native.Library, "setPreferredFrameRateRange:"u8), preferredFrameRateRange);
         private static class Cache_IsPaused { internal static nint Value; }
         public bool IsPaused() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPaused.Value, Native.Library, "isPaused"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsPaused.Value, Native.Library, "isPaused"u8));
         private static class Cache_SetPaused { internal static nint Value; }
         public void SetPaused(bool paused) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPaused.Value, Native.Library, "setPaused:"u8), paused);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPaused.Value, Native.Library, "setPaused:"u8), paused);
     }
     public readonly partial struct CAEmitterCell(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAEmitterCell>
     {
@@ -1589,223 +1589,223 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CAMediaTimingProtocol AsCAMediaTimingProtocol => new(Handle);
         private static class Cache_EmitterCell { internal static nint Value; }
         public static CAEmitterCell EmitterCell() =>
-            new CAEmitterCell(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EmitterCell.Value, Native.Library, "emitterCell"u8)));
+            new CAEmitterCell(PommeQuartzCoreDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EmitterCell.Value, Native.Library, "emitterCell"u8)));
         private static class Cache_DefaultValueForKey { internal static nint Value; }
         public static ObjCRuntime.ObjCObject DefaultValueForKey(Foundation.NSString key) =>
-            new ObjCRuntime.ObjCObject(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultValueForKey.Value, Native.Library, "defaultValueForKey:"u8), key.Handle));
+            new ObjCRuntime.ObjCObject(PommeQuartzCoreDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultValueForKey.Value, Native.Library, "defaultValueForKey:"u8), key.Handle));
         private static class Cache_ShouldArchiveValueForKey { internal static nint Value; }
         public bool ShouldArchiveValueForKey(Foundation.NSString key) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldArchiveValueForKey.Value, Native.Library, "shouldArchiveValueForKey:"u8), key.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldArchiveValueForKey.Value, Native.Library, "shouldArchiveValueForKey:"u8), key.Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
         private static class Cache_SetName { internal static nint Value; }
         public void SetName(Foundation.NSString name) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), name.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetName.Value, Native.Library, "setName:"u8), name.Handle);
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
         private static class Cache_SetEnabled { internal static nint Value; }
         public void SetEnabled(bool enabled) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), enabled);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), enabled);
         private static class Cache_BirthRate { internal static nint Value; }
         public float BirthRate() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_BirthRate.Value, Native.Library, "birthRate"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_BirthRate.Value, Native.Library, "birthRate"u8));
         private static class Cache_SetBirthRate { internal static nint Value; }
         public void SetBirthRate(float birthRate) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetBirthRate.Value, Native.Library, "setBirthRate:"u8), birthRate);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetBirthRate.Value, Native.Library, "setBirthRate:"u8), birthRate);
         private static class Cache_Lifetime { internal static nint Value; }
         public float Lifetime() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Lifetime.Value, Native.Library, "lifetime"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Lifetime.Value, Native.Library, "lifetime"u8));
         private static class Cache_SetLifetime { internal static nint Value; }
         public void SetLifetime(float lifetime) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetLifetime.Value, Native.Library, "setLifetime:"u8), lifetime);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetLifetime.Value, Native.Library, "setLifetime:"u8), lifetime);
         private static class Cache_LifetimeRange { internal static nint Value; }
         public float LifetimeRange() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_LifetimeRange.Value, Native.Library, "lifetimeRange"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_LifetimeRange.Value, Native.Library, "lifetimeRange"u8));
         private static class Cache_SetLifetimeRange { internal static nint Value; }
         public void SetLifetimeRange(float lifetimeRange) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetLifetimeRange.Value, Native.Library, "setLifetimeRange:"u8), lifetimeRange);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetLifetimeRange.Value, Native.Library, "setLifetimeRange:"u8), lifetimeRange);
         private static class Cache_EmissionLatitude { internal static nint Value; }
         public double EmissionLatitude() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_EmissionLatitude.Value, Native.Library, "emissionLatitude"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_EmissionLatitude.Value, Native.Library, "emissionLatitude"u8));
         private static class Cache_SetEmissionLatitude { internal static nint Value; }
         public void SetEmissionLatitude(double emissionLatitude) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmissionLatitude.Value, Native.Library, "setEmissionLatitude:"u8), emissionLatitude);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmissionLatitude.Value, Native.Library, "setEmissionLatitude:"u8), emissionLatitude);
         private static class Cache_EmissionLongitude { internal static nint Value; }
         public double EmissionLongitude() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_EmissionLongitude.Value, Native.Library, "emissionLongitude"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_EmissionLongitude.Value, Native.Library, "emissionLongitude"u8));
         private static class Cache_SetEmissionLongitude { internal static nint Value; }
         public void SetEmissionLongitude(double emissionLongitude) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmissionLongitude.Value, Native.Library, "setEmissionLongitude:"u8), emissionLongitude);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmissionLongitude.Value, Native.Library, "setEmissionLongitude:"u8), emissionLongitude);
         private static class Cache_EmissionRange { internal static nint Value; }
         public double EmissionRange() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_EmissionRange.Value, Native.Library, "emissionRange"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_EmissionRange.Value, Native.Library, "emissionRange"u8));
         private static class Cache_SetEmissionRange { internal static nint Value; }
         public void SetEmissionRange(double emissionRange) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmissionRange.Value, Native.Library, "setEmissionRange:"u8), emissionRange);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmissionRange.Value, Native.Library, "setEmissionRange:"u8), emissionRange);
         private static class Cache_Velocity { internal static nint Value; }
         public double Velocity() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Velocity.Value, Native.Library, "velocity"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Velocity.Value, Native.Library, "velocity"u8));
         private static class Cache_SetVelocity { internal static nint Value; }
         public void SetVelocity(double velocity) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetVelocity.Value, Native.Library, "setVelocity:"u8), velocity);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetVelocity.Value, Native.Library, "setVelocity:"u8), velocity);
         private static class Cache_VelocityRange { internal static nint Value; }
         public double VelocityRange() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_VelocityRange.Value, Native.Library, "velocityRange"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_VelocityRange.Value, Native.Library, "velocityRange"u8));
         private static class Cache_SetVelocityRange { internal static nint Value; }
         public void SetVelocityRange(double velocityRange) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetVelocityRange.Value, Native.Library, "setVelocityRange:"u8), velocityRange);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetVelocityRange.Value, Native.Library, "setVelocityRange:"u8), velocityRange);
         private static class Cache_XAcceleration { internal static nint Value; }
         public double XAcceleration() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_XAcceleration.Value, Native.Library, "xAcceleration"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_XAcceleration.Value, Native.Library, "xAcceleration"u8));
         private static class Cache_SetXAcceleration { internal static nint Value; }
         public void SetXAcceleration(double xAcceleration) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetXAcceleration.Value, Native.Library, "setXAcceleration:"u8), xAcceleration);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetXAcceleration.Value, Native.Library, "setXAcceleration:"u8), xAcceleration);
         private static class Cache_YAcceleration { internal static nint Value; }
         public double YAcceleration() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_YAcceleration.Value, Native.Library, "yAcceleration"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_YAcceleration.Value, Native.Library, "yAcceleration"u8));
         private static class Cache_SetYAcceleration { internal static nint Value; }
         public void SetYAcceleration(double yAcceleration) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetYAcceleration.Value, Native.Library, "setYAcceleration:"u8), yAcceleration);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetYAcceleration.Value, Native.Library, "setYAcceleration:"u8), yAcceleration);
         private static class Cache_ZAcceleration { internal static nint Value; }
         public double ZAcceleration() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ZAcceleration.Value, Native.Library, "zAcceleration"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ZAcceleration.Value, Native.Library, "zAcceleration"u8));
         private static class Cache_SetZAcceleration { internal static nint Value; }
         public void SetZAcceleration(double zAcceleration) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetZAcceleration.Value, Native.Library, "setZAcceleration:"u8), zAcceleration);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetZAcceleration.Value, Native.Library, "setZAcceleration:"u8), zAcceleration);
         private static class Cache_Scale { internal static nint Value; }
         public double Scale() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Scale.Value, Native.Library, "scale"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Scale.Value, Native.Library, "scale"u8));
         private static class Cache_SetScale { internal static nint Value; }
         public void SetScale(double scale) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetScale.Value, Native.Library, "setScale:"u8), scale);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetScale.Value, Native.Library, "setScale:"u8), scale);
         private static class Cache_ScaleRange { internal static nint Value; }
         public double ScaleRange() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ScaleRange.Value, Native.Library, "scaleRange"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ScaleRange.Value, Native.Library, "scaleRange"u8));
         private static class Cache_SetScaleRange { internal static nint Value; }
         public void SetScaleRange(double scaleRange) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetScaleRange.Value, Native.Library, "setScaleRange:"u8), scaleRange);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetScaleRange.Value, Native.Library, "setScaleRange:"u8), scaleRange);
         private static class Cache_ScaleSpeed { internal static nint Value; }
         public double ScaleSpeed() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ScaleSpeed.Value, Native.Library, "scaleSpeed"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ScaleSpeed.Value, Native.Library, "scaleSpeed"u8));
         private static class Cache_SetScaleSpeed { internal static nint Value; }
         public void SetScaleSpeed(double scaleSpeed) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetScaleSpeed.Value, Native.Library, "setScaleSpeed:"u8), scaleSpeed);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetScaleSpeed.Value, Native.Library, "setScaleSpeed:"u8), scaleSpeed);
         private static class Cache_Spin { internal static nint Value; }
         public double Spin() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Spin.Value, Native.Library, "spin"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Spin.Value, Native.Library, "spin"u8));
         private static class Cache_SetSpin { internal static nint Value; }
         public void SetSpin(double spin) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpin.Value, Native.Library, "setSpin:"u8), spin);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpin.Value, Native.Library, "setSpin:"u8), spin);
         private static class Cache_SpinRange { internal static nint Value; }
         public double SpinRange() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SpinRange.Value, Native.Library, "spinRange"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_SpinRange.Value, Native.Library, "spinRange"u8));
         private static class Cache_SetSpinRange { internal static nint Value; }
         public void SetSpinRange(double spinRange) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpinRange.Value, Native.Library, "setSpinRange:"u8), spinRange);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpinRange.Value, Native.Library, "setSpinRange:"u8), spinRange);
         private static class Cache_Color { internal static nint Value; }
         public CoreGraphics.CGColorRef Color() =>
-            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8));
+            (CoreGraphics.CGColorRef)PommeQuartzCoreDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8));
         private static class Cache_SetColor { internal static nint Value; }
         public void SetColor(CoreGraphics.CGColorRef color) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetColor.Value, Native.Library, "setColor:"u8), color);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetColor.Value, Native.Library, "setColor:"u8), color);
         private static class Cache_RedRange { internal static nint Value; }
         public float RedRange() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_RedRange.Value, Native.Library, "redRange"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_RedRange.Value, Native.Library, "redRange"u8));
         private static class Cache_SetRedRange { internal static nint Value; }
         public void SetRedRange(float redRange) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetRedRange.Value, Native.Library, "setRedRange:"u8), redRange);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetRedRange.Value, Native.Library, "setRedRange:"u8), redRange);
         private static class Cache_GreenRange { internal static nint Value; }
         public float GreenRange() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_GreenRange.Value, Native.Library, "greenRange"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_GreenRange.Value, Native.Library, "greenRange"u8));
         private static class Cache_SetGreenRange { internal static nint Value; }
         public void SetGreenRange(float greenRange) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetGreenRange.Value, Native.Library, "setGreenRange:"u8), greenRange);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetGreenRange.Value, Native.Library, "setGreenRange:"u8), greenRange);
         private static class Cache_BlueRange { internal static nint Value; }
         public float BlueRange() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_BlueRange.Value, Native.Library, "blueRange"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_BlueRange.Value, Native.Library, "blueRange"u8));
         private static class Cache_SetBlueRange { internal static nint Value; }
         public void SetBlueRange(float blueRange) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetBlueRange.Value, Native.Library, "setBlueRange:"u8), blueRange);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetBlueRange.Value, Native.Library, "setBlueRange:"u8), blueRange);
         private static class Cache_AlphaRange { internal static nint Value; }
         public float AlphaRange() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_AlphaRange.Value, Native.Library, "alphaRange"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_AlphaRange.Value, Native.Library, "alphaRange"u8));
         private static class Cache_SetAlphaRange { internal static nint Value; }
         public void SetAlphaRange(float alphaRange) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetAlphaRange.Value, Native.Library, "setAlphaRange:"u8), alphaRange);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetAlphaRange.Value, Native.Library, "setAlphaRange:"u8), alphaRange);
         private static class Cache_RedSpeed { internal static nint Value; }
         public float RedSpeed() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_RedSpeed.Value, Native.Library, "redSpeed"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_RedSpeed.Value, Native.Library, "redSpeed"u8));
         private static class Cache_SetRedSpeed { internal static nint Value; }
         public void SetRedSpeed(float redSpeed) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetRedSpeed.Value, Native.Library, "setRedSpeed:"u8), redSpeed);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetRedSpeed.Value, Native.Library, "setRedSpeed:"u8), redSpeed);
         private static class Cache_GreenSpeed { internal static nint Value; }
         public float GreenSpeed() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_GreenSpeed.Value, Native.Library, "greenSpeed"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_GreenSpeed.Value, Native.Library, "greenSpeed"u8));
         private static class Cache_SetGreenSpeed { internal static nint Value; }
         public void SetGreenSpeed(float greenSpeed) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetGreenSpeed.Value, Native.Library, "setGreenSpeed:"u8), greenSpeed);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetGreenSpeed.Value, Native.Library, "setGreenSpeed:"u8), greenSpeed);
         private static class Cache_BlueSpeed { internal static nint Value; }
         public float BlueSpeed() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_BlueSpeed.Value, Native.Library, "blueSpeed"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_BlueSpeed.Value, Native.Library, "blueSpeed"u8));
         private static class Cache_SetBlueSpeed { internal static nint Value; }
         public void SetBlueSpeed(float blueSpeed) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetBlueSpeed.Value, Native.Library, "setBlueSpeed:"u8), blueSpeed);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetBlueSpeed.Value, Native.Library, "setBlueSpeed:"u8), blueSpeed);
         private static class Cache_AlphaSpeed { internal static nint Value; }
         public float AlphaSpeed() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_AlphaSpeed.Value, Native.Library, "alphaSpeed"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_AlphaSpeed.Value, Native.Library, "alphaSpeed"u8));
         private static class Cache_SetAlphaSpeed { internal static nint Value; }
         public void SetAlphaSpeed(float alphaSpeed) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetAlphaSpeed.Value, Native.Library, "setAlphaSpeed:"u8), alphaSpeed);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetAlphaSpeed.Value, Native.Library, "setAlphaSpeed:"u8), alphaSpeed);
         private static class Cache_Contents { internal static nint Value; }
         public ObjCRuntime.ObjCObject Contents() =>
-            new ObjCRuntime.ObjCObject(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Contents.Value, Native.Library, "contents"u8)));
+            new ObjCRuntime.ObjCObject(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Contents.Value, Native.Library, "contents"u8)));
         private static class Cache_SetContents { internal static nint Value; }
         public void SetContents(ObjCRuntime.ObjCObject contents) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContents.Value, Native.Library, "setContents:"u8), contents.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetContents.Value, Native.Library, "setContents:"u8), contents.Handle);
         private static class Cache_ContentsRect { internal static nint Value; }
         public CoreFoundation.CGRect ContentsRect() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ContentsRect.Value, Native.Library, "contentsRect"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ContentsRect.Value, Native.Library, "contentsRect"u8));
         private static class Cache_SetContentsRect { internal static nint Value; }
         public void SetContentsRect(CoreFoundation.CGRect contentsRect) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentsRect.Value, Native.Library, "setContentsRect:"u8), contentsRect);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentsRect.Value, Native.Library, "setContentsRect:"u8), contentsRect);
         private static class Cache_ContentsScale { internal static nint Value; }
         public double ContentsScale() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ContentsScale.Value, Native.Library, "contentsScale"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_ContentsScale.Value, Native.Library, "contentsScale"u8));
         private static class Cache_SetContentsScale { internal static nint Value; }
         public void SetContentsScale(double contentsScale) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentsScale.Value, Native.Library, "setContentsScale:"u8), contentsScale);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetContentsScale.Value, Native.Library, "setContentsScale:"u8), contentsScale);
         private static class Cache_MinificationFilter { internal static nint Value; }
         public Foundation.NSString MinificationFilter() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MinificationFilter.Value, Native.Library, "minificationFilter"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MinificationFilter.Value, Native.Library, "minificationFilter"u8)));
         private static class Cache_SetMinificationFilter { internal static nint Value; }
         public void SetMinificationFilter(Foundation.NSString minificationFilter) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMinificationFilter.Value, Native.Library, "setMinificationFilter:"u8), minificationFilter.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMinificationFilter.Value, Native.Library, "setMinificationFilter:"u8), minificationFilter.Handle);
         private static class Cache_MagnificationFilter { internal static nint Value; }
         public Foundation.NSString MagnificationFilter() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MagnificationFilter.Value, Native.Library, "magnificationFilter"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MagnificationFilter.Value, Native.Library, "magnificationFilter"u8)));
         private static class Cache_SetMagnificationFilter { internal static nint Value; }
         public void SetMagnificationFilter(Foundation.NSString magnificationFilter) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMagnificationFilter.Value, Native.Library, "setMagnificationFilter:"u8), magnificationFilter.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMagnificationFilter.Value, Native.Library, "setMagnificationFilter:"u8), magnificationFilter.Handle);
         private static class Cache_MinificationFilterBias { internal static nint Value; }
         public float MinificationFilterBias() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_MinificationFilterBias.Value, Native.Library, "minificationFilterBias"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_MinificationFilterBias.Value, Native.Library, "minificationFilterBias"u8));
         private static class Cache_SetMinificationFilterBias { internal static nint Value; }
         public void SetMinificationFilterBias(float minificationFilterBias) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetMinificationFilterBias.Value, Native.Library, "setMinificationFilterBias:"u8), minificationFilterBias);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetMinificationFilterBias.Value, Native.Library, "setMinificationFilterBias:"u8), minificationFilterBias);
         private static class Cache_EmitterCells { internal static nint Value; }
         public Foundation.NSArray EmitterCells() =>
-            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EmitterCells.Value, Native.Library, "emitterCells"u8)));
+            new Foundation.NSArray(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EmitterCells.Value, Native.Library, "emitterCells"u8)));
         private static class Cache_SetEmitterCells { internal static nint Value; }
         public void SetEmitterCells(Foundation.NSArray emitterCells) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmitterCells.Value, Native.Library, "setEmitterCells:"u8), emitterCells.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmitterCells.Value, Native.Library, "setEmitterCells:"u8), emitterCells.Handle);
         private static class Cache_Style { internal static nint Value; }
         public Foundation.NSDictionary Style() =>
-            new Foundation.NSDictionary(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Style.Value, Native.Library, "style"u8)));
+            new Foundation.NSDictionary(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Style.Value, Native.Library, "style"u8)));
         private static class Cache_SetStyle { internal static nint Value; }
         public void SetStyle(Foundation.NSDictionary style) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStyle.Value, Native.Library, "setStyle:"u8), style.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStyle.Value, Native.Library, "setStyle:"u8), style.Handle);
     }
     public readonly partial struct CAEmitterLayer(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAEmitterLayer>
     {
@@ -1831,94 +1831,94 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CALayer AsCALayer => new(Handle);
         private static class Cache_EmitterCells { internal static nint Value; }
         public Foundation.NSArray EmitterCells() =>
-            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EmitterCells.Value, Native.Library, "emitterCells"u8)));
+            new Foundation.NSArray(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EmitterCells.Value, Native.Library, "emitterCells"u8)));
         private static class Cache_SetEmitterCells { internal static nint Value; }
         public void SetEmitterCells(Foundation.NSArray emitterCells) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmitterCells.Value, Native.Library, "setEmitterCells:"u8), emitterCells.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmitterCells.Value, Native.Library, "setEmitterCells:"u8), emitterCells.Handle);
         private static class Cache_BirthRate { internal static nint Value; }
         public float BirthRate() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_BirthRate.Value, Native.Library, "birthRate"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_BirthRate.Value, Native.Library, "birthRate"u8));
         private static class Cache_SetBirthRate { internal static nint Value; }
         public void SetBirthRate(float birthRate) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetBirthRate.Value, Native.Library, "setBirthRate:"u8), birthRate);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetBirthRate.Value, Native.Library, "setBirthRate:"u8), birthRate);
         private static class Cache_Lifetime { internal static nint Value; }
         public float Lifetime() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Lifetime.Value, Native.Library, "lifetime"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Lifetime.Value, Native.Library, "lifetime"u8));
         private static class Cache_SetLifetime { internal static nint Value; }
         public void SetLifetime(float lifetime) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetLifetime.Value, Native.Library, "setLifetime:"u8), lifetime);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetLifetime.Value, Native.Library, "setLifetime:"u8), lifetime);
         private static class Cache_EmitterPosition { internal static nint Value; }
         public CoreFoundation.CGPoint EmitterPosition() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_EmitterPosition.Value, Native.Library, "emitterPosition"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_EmitterPosition.Value, Native.Library, "emitterPosition"u8));
         private static class Cache_SetEmitterPosition { internal static nint Value; }
         public void SetEmitterPosition(CoreFoundation.CGPoint emitterPosition) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmitterPosition.Value, Native.Library, "setEmitterPosition:"u8), emitterPosition);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmitterPosition.Value, Native.Library, "setEmitterPosition:"u8), emitterPosition);
         private static class Cache_EmitterZPosition { internal static nint Value; }
         public double EmitterZPosition() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_EmitterZPosition.Value, Native.Library, "emitterZPosition"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_EmitterZPosition.Value, Native.Library, "emitterZPosition"u8));
         private static class Cache_SetEmitterZPosition { internal static nint Value; }
         public void SetEmitterZPosition(double emitterZPosition) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmitterZPosition.Value, Native.Library, "setEmitterZPosition:"u8), emitterZPosition);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmitterZPosition.Value, Native.Library, "setEmitterZPosition:"u8), emitterZPosition);
         private static class Cache_EmitterSize { internal static nint Value; }
         public CoreFoundation.CGSize EmitterSize() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_EmitterSize.Value, Native.Library, "emitterSize"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_EmitterSize.Value, Native.Library, "emitterSize"u8));
         private static class Cache_SetEmitterSize { internal static nint Value; }
         public void SetEmitterSize(CoreFoundation.CGSize emitterSize) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmitterSize.Value, Native.Library, "setEmitterSize:"u8), emitterSize);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmitterSize.Value, Native.Library, "setEmitterSize:"u8), emitterSize);
         private static class Cache_EmitterDepth { internal static nint Value; }
         public double EmitterDepth() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_EmitterDepth.Value, Native.Library, "emitterDepth"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_EmitterDepth.Value, Native.Library, "emitterDepth"u8));
         private static class Cache_SetEmitterDepth { internal static nint Value; }
         public void SetEmitterDepth(double emitterDepth) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmitterDepth.Value, Native.Library, "setEmitterDepth:"u8), emitterDepth);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmitterDepth.Value, Native.Library, "setEmitterDepth:"u8), emitterDepth);
         private static class Cache_EmitterShape { internal static nint Value; }
         public Foundation.NSString EmitterShape() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EmitterShape.Value, Native.Library, "emitterShape"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EmitterShape.Value, Native.Library, "emitterShape"u8)));
         private static class Cache_SetEmitterShape { internal static nint Value; }
         public void SetEmitterShape(Foundation.NSString emitterShape) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmitterShape.Value, Native.Library, "setEmitterShape:"u8), emitterShape.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmitterShape.Value, Native.Library, "setEmitterShape:"u8), emitterShape.Handle);
         private static class Cache_EmitterMode { internal static nint Value; }
         public Foundation.NSString EmitterMode() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EmitterMode.Value, Native.Library, "emitterMode"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EmitterMode.Value, Native.Library, "emitterMode"u8)));
         private static class Cache_SetEmitterMode { internal static nint Value; }
         public void SetEmitterMode(Foundation.NSString emitterMode) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmitterMode.Value, Native.Library, "setEmitterMode:"u8), emitterMode.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEmitterMode.Value, Native.Library, "setEmitterMode:"u8), emitterMode.Handle);
         private static class Cache_RenderMode { internal static nint Value; }
         public Foundation.NSString RenderMode() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RenderMode.Value, Native.Library, "renderMode"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RenderMode.Value, Native.Library, "renderMode"u8)));
         private static class Cache_SetRenderMode { internal static nint Value; }
         public void SetRenderMode(Foundation.NSString renderMode) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRenderMode.Value, Native.Library, "setRenderMode:"u8), renderMode.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetRenderMode.Value, Native.Library, "setRenderMode:"u8), renderMode.Handle);
         private static class Cache_PreservesDepth { internal static nint Value; }
         public bool PreservesDepth() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PreservesDepth.Value, Native.Library, "preservesDepth"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PreservesDepth.Value, Native.Library, "preservesDepth"u8));
         private static class Cache_SetPreservesDepth { internal static nint Value; }
         public void SetPreservesDepth(bool preservesDepth) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreservesDepth.Value, Native.Library, "setPreservesDepth:"u8), preservesDepth);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreservesDepth.Value, Native.Library, "setPreservesDepth:"u8), preservesDepth);
         private static class Cache_Velocity { internal static nint Value; }
         public float Velocity() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Velocity.Value, Native.Library, "velocity"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Velocity.Value, Native.Library, "velocity"u8));
         private static class Cache_SetVelocity { internal static nint Value; }
         public void SetVelocity(float velocity) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetVelocity.Value, Native.Library, "setVelocity:"u8), velocity);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetVelocity.Value, Native.Library, "setVelocity:"u8), velocity);
         private static class Cache_Scale { internal static nint Value; }
         public float Scale() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Scale.Value, Native.Library, "scale"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Scale.Value, Native.Library, "scale"u8));
         private static class Cache_SetScale { internal static nint Value; }
         public void SetScale(float scale) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetScale.Value, Native.Library, "setScale:"u8), scale);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetScale.Value, Native.Library, "setScale:"u8), scale);
         private static class Cache_Spin { internal static nint Value; }
         public float Spin() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Spin.Value, Native.Library, "spin"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_Spin.Value, Native.Library, "spin"u8));
         private static class Cache_SetSpin { internal static nint Value; }
         public void SetSpin(float spin) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpin.Value, Native.Library, "setSpin:"u8), spin);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpin.Value, Native.Library, "setSpin:"u8), spin);
         private static class Cache_Seed { internal static nint Value; }
         public uint Seed() =>
-            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Seed.Value, Native.Library, "seed"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_Seed.Value, Native.Library, "seed"u8));
         private static class Cache_SetSeed { internal static nint Value; }
         public void SetSeed(uint seed) =>
-            PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSeed.Value, Native.Library, "setSeed:"u8), seed);
+            PommeQuartzCoreDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSeed.Value, Native.Library, "setSeed:"u8), seed);
     }
     public readonly partial struct CAGradientLayer(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAGradientLayer>
     {
@@ -1944,34 +1944,34 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CALayer AsCALayer => new(Handle);
         private static class Cache_Colors { internal static nint Value; }
         public Foundation.NSArray Colors() =>
-            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Colors.Value, Native.Library, "colors"u8)));
+            new Foundation.NSArray(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Colors.Value, Native.Library, "colors"u8)));
         private static class Cache_SetColors { internal static nint Value; }
         public void SetColors(Foundation.NSArray colors) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetColors.Value, Native.Library, "setColors:"u8), colors.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetColors.Value, Native.Library, "setColors:"u8), colors.Handle);
         private static class Cache_Locations { internal static nint Value; }
         public Foundation.NSArray Locations() =>
-            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Locations.Value, Native.Library, "locations"u8)));
+            new Foundation.NSArray(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Locations.Value, Native.Library, "locations"u8)));
         private static class Cache_SetLocations { internal static nint Value; }
         public void SetLocations(Foundation.NSArray locations) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocations.Value, Native.Library, "setLocations:"u8), locations.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocations.Value, Native.Library, "setLocations:"u8), locations.Handle);
         private static class Cache_StartPoint { internal static nint Value; }
         public CoreFoundation.CGPoint StartPoint() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_StartPoint.Value, Native.Library, "startPoint"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_StartPoint.Value, Native.Library, "startPoint"u8));
         private static class Cache_SetStartPoint { internal static nint Value; }
         public void SetStartPoint(CoreFoundation.CGPoint startPoint) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStartPoint.Value, Native.Library, "setStartPoint:"u8), startPoint);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetStartPoint.Value, Native.Library, "setStartPoint:"u8), startPoint);
         private static class Cache_EndPoint { internal static nint Value; }
         public CoreFoundation.CGPoint EndPoint() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_EndPoint.Value, Native.Library, "endPoint"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_EndPoint.Value, Native.Library, "endPoint"u8));
         private static class Cache_SetEndPoint { internal static nint Value; }
         public void SetEndPoint(CoreFoundation.CGPoint endPoint) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEndPoint.Value, Native.Library, "setEndPoint:"u8), endPoint);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_SetEndPoint.Value, Native.Library, "setEndPoint:"u8), endPoint);
         private static class Cache_Type { internal static nint Value; }
         public Foundation.NSString Type() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8)));
         private static class Cache_SetType { internal static nint Value; }
         public void SetType(Foundation.NSString type) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetType.Value, Native.Library, "setType:"u8), type.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetType.Value, Native.Library, "setType:"u8), type.Handle);
     }
     public readonly partial struct CAOpenGLLayer(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAOpenGLLayer>
     {
@@ -1997,40 +1997,40 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CALayer AsCALayer => new(Handle);
         private static class Cache_CanDrawInCGLContextPixelFormatForLayerTimeDisplayTime { internal static nint Value; }
         public bool CanDrawInCGLContextPixelFormatForLayerTimeDisplayTime(void* ctx, void* pf, double t, CoreVideo.CVTimeStamp* ts) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_ptr_double_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CanDrawInCGLContextPixelFormatForLayerTimeDisplayTime.Value, Native.Library, "canDrawInCGLContext:pixelFormat:forLayerTime:displayTime:"u8), ctx, pf, t, ts);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_ptr_double_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CanDrawInCGLContextPixelFormatForLayerTimeDisplayTime.Value, Native.Library, "canDrawInCGLContext:pixelFormat:forLayerTime:displayTime:"u8), ctx, pf, t, ts);
         private static class Cache_DrawInCGLContextPixelFormatForLayerTimeDisplayTime { internal static nint Value; }
         public void DrawInCGLContextPixelFormatForLayerTimeDisplayTime(void* ctx, void* pf, double t, CoreVideo.CVTimeStamp* ts) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_ptr_double_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_DrawInCGLContextPixelFormatForLayerTimeDisplayTime.Value, Native.Library, "drawInCGLContext:pixelFormat:forLayerTime:displayTime:"u8), ctx, pf, t, ts);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_ptr_double_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_DrawInCGLContextPixelFormatForLayerTimeDisplayTime.Value, Native.Library, "drawInCGLContext:pixelFormat:forLayerTime:displayTime:"u8), ctx, pf, t, ts);
         private static class Cache_CopyCGLPixelFormatForDisplayMask { internal static nint Value; }
         public void* CopyCGLPixelFormatForDisplayMask(uint mask) =>
-            PommeAppKitDispatch.msg_nint_nint_uint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CopyCGLPixelFormatForDisplayMask.Value, Native.Library, "copyCGLPixelFormatForDisplayMask:"u8), mask);
+            PommeQuartzCoreDispatch.msg_nint_nint_uint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CopyCGLPixelFormatForDisplayMask.Value, Native.Library, "copyCGLPixelFormatForDisplayMask:"u8), mask);
         private static class Cache_ReleaseCGLPixelFormat { internal static nint Value; }
         public void ReleaseCGLPixelFormat(void* pf) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_ReleaseCGLPixelFormat.Value, Native.Library, "releaseCGLPixelFormat:"u8), pf);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_ReleaseCGLPixelFormat.Value, Native.Library, "releaseCGLPixelFormat:"u8), pf);
         private static class Cache_CopyCGLContextForPixelFormat { internal static nint Value; }
         public void* CopyCGLContextForPixelFormat(void* pf) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_CopyCGLContextForPixelFormat.Value, Native.Library, "copyCGLContextForPixelFormat:"u8), pf);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_CopyCGLContextForPixelFormat.Value, Native.Library, "copyCGLContextForPixelFormat:"u8), pf);
         private static class Cache_ReleaseCGLContext { internal static nint Value; }
         public void ReleaseCGLContext(void* ctx) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_ReleaseCGLContext.Value, Native.Library, "releaseCGLContext:"u8), ctx);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_ReleaseCGLContext.Value, Native.Library, "releaseCGLContext:"u8), ctx);
         private static class Cache_IsAsynchronous { internal static nint Value; }
         public bool IsAsynchronous() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAsynchronous.Value, Native.Library, "isAsynchronous"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAsynchronous.Value, Native.Library, "isAsynchronous"u8));
         private static class Cache_SetAsynchronous { internal static nint Value; }
         public void SetAsynchronous(bool asynchronous) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAsynchronous.Value, Native.Library, "setAsynchronous:"u8), asynchronous);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAsynchronous.Value, Native.Library, "setAsynchronous:"u8), asynchronous);
         private static class Cache_Colorspace { internal static nint Value; }
         public CoreGraphics.CGColorSpaceRef Colorspace() =>
-            (CoreGraphics.CGColorSpaceRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Colorspace.Value, Native.Library, "colorspace"u8));
+            (CoreGraphics.CGColorSpaceRef)PommeQuartzCoreDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Colorspace.Value, Native.Library, "colorspace"u8));
         private static class Cache_SetColorspace { internal static nint Value; }
         public void SetColorspace(CoreGraphics.CGColorSpaceRef colorspace) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorspace.Value, Native.Library, "setColorspace:"u8), colorspace);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorspace.Value, Native.Library, "setColorspace:"u8), colorspace);
         private static class Cache_WantsExtendedDynamicRangeContent { internal static nint Value; }
         public bool WantsExtendedDynamicRangeContent() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_WantsExtendedDynamicRangeContent.Value, Native.Library, "wantsExtendedDynamicRangeContent"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_WantsExtendedDynamicRangeContent.Value, Native.Library, "wantsExtendedDynamicRangeContent"u8));
         private static class Cache_SetWantsExtendedDynamicRangeContent { internal static nint Value; }
         public void SetWantsExtendedDynamicRangeContent(bool wantsExtendedDynamicRangeContent) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetWantsExtendedDynamicRangeContent.Value, Native.Library, "setWantsExtendedDynamicRangeContent:"u8), wantsExtendedDynamicRangeContent);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetWantsExtendedDynamicRangeContent.Value, Native.Library, "setWantsExtendedDynamicRangeContent:"u8), wantsExtendedDynamicRangeContent);
     }
     public readonly partial struct CARemoteLayerClient(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CARemoteLayerClient>
     {
@@ -2055,19 +2055,19 @@ public static unsafe partial class QuartzCore
         public static CARemoteLayerClient New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_InitWithServerPort { internal static nint Value; }
         public CARemoteLayerClient InitWithServerPort(uint port) =>
-            new CARemoteLayerClient(PommeAppKitDispatch.msg_nint_nint_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithServerPort.Value, Native.Library, "initWithServerPort:"u8), port));
+            new CARemoteLayerClient(PommeQuartzCoreDispatch.msg_nint_nint_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithServerPort.Value, Native.Library, "initWithServerPort:"u8), port));
         private static class Cache_Invalidate { internal static nint Value; }
         public void Invalidate() =>
-            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
         private static class Cache_ClientId { internal static nint Value; }
         public uint ClientId() =>
-            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_ClientId.Value, Native.Library, "clientId"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_ClientId.Value, Native.Library, "clientId"u8));
         private static class Cache_Layer { internal static nint Value; }
         public QuartzCore.CALayer Layer() =>
-            new QuartzCore.CALayer(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Layer.Value, Native.Library, "layer"u8)));
+            new QuartzCore.CALayer(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Layer.Value, Native.Library, "layer"u8)));
         private static class Cache_SetLayer { internal static nint Value; }
         public void SetLayer(QuartzCore.CALayer layer) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLayer.Value, Native.Library, "setLayer:"u8), layer.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLayer.Value, Native.Library, "setLayer:"u8), layer.Handle);
     }
     public readonly partial struct CARemoteLayerServer(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CARemoteLayerServer>
     {
@@ -2092,10 +2092,10 @@ public static unsafe partial class QuartzCore
         public static CARemoteLayerServer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_SharedServer { internal static nint Value; }
         public static QuartzCore.CARemoteLayerServer SharedServer() =>
-            new QuartzCore.CARemoteLayerServer(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedServer.Value, Native.Library, "sharedServer"u8)));
+            new QuartzCore.CARemoteLayerServer(PommeQuartzCoreDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedServer.Value, Native.Library, "sharedServer"u8)));
         private static class Cache_ServerPort { internal static nint Value; }
         public uint ServerPort() =>
-            PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_ServerPort.Value, Native.Library, "serverPort"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_ServerPort.Value, Native.Library, "serverPort"u8));
     }
     public readonly partial struct CARenderer(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CARenderer>
     {
@@ -2120,43 +2120,43 @@ public static unsafe partial class QuartzCore
         public static CARenderer New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_RendererWithCGLContextOptions { internal static nint Value; }
         public static QuartzCore.CARenderer RendererWithCGLContextOptions(void* ctx, Foundation.NSDictionary dict) =>
-            new QuartzCore.CARenderer(PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RendererWithCGLContextOptions.Value, Native.Library, "rendererWithCGLContext:options:"u8), ctx, dict.Handle));
+            new QuartzCore.CARenderer(PommeQuartzCoreDispatch.msg_nint_nint_ptr_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RendererWithCGLContextOptions.Value, Native.Library, "rendererWithCGLContext:options:"u8), ctx, dict.Handle));
         private static class Cache_RendererWithMTLTextureOptions { internal static nint Value; }
         public static QuartzCore.CARenderer RendererWithMTLTextureOptions(Metal.MTLTextureProtocol tex, Foundation.NSDictionary dict) =>
-            new QuartzCore.CARenderer(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RendererWithMTLTextureOptions.Value, Native.Library, "rendererWithMTLTexture:options:"u8), tex.Handle, dict.Handle));
+            new QuartzCore.CARenderer(PommeQuartzCoreDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RendererWithMTLTextureOptions.Value, Native.Library, "rendererWithMTLTexture:options:"u8), tex.Handle, dict.Handle));
         private static class Cache_BeginFrameAtTimeTimeStamp { internal static nint Value; }
         public void BeginFrameAtTimeTimeStamp(double t, CoreVideo.CVTimeStamp* ts) =>
-            PommeAppKitDispatch.msg_nint_nint_double_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_BeginFrameAtTimeTimeStamp.Value, Native.Library, "beginFrameAtTime:timeStamp:"u8), t, ts);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_BeginFrameAtTimeTimeStamp.Value, Native.Library, "beginFrameAtTime:timeStamp:"u8), t, ts);
         private static class Cache_UpdateBounds { internal static nint Value; }
         public CoreFoundation.CGRect UpdateBounds() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_UpdateBounds.Value, Native.Library, "updateBounds"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_UpdateBounds.Value, Native.Library, "updateBounds"u8));
         private static class Cache_AddUpdateRect { internal static nint Value; }
         public void AddUpdateRect(CoreFoundation.CGRect r) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_AddUpdateRect.Value, Native.Library, "addUpdateRect:"u8), r);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_AddUpdateRect.Value, Native.Library, "addUpdateRect:"u8), r);
         private static class Cache_Render { internal static nint Value; }
         public void Render() =>
-            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Render.Value, Native.Library, "render"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Render.Value, Native.Library, "render"u8));
         private static class Cache_NextFrameTime { internal static nint Value; }
         public double NextFrameTime() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_NextFrameTime.Value, Native.Library, "nextFrameTime"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_NextFrameTime.Value, Native.Library, "nextFrameTime"u8));
         private static class Cache_EndFrame { internal static nint Value; }
         public void EndFrame() =>
-            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EndFrame.Value, Native.Library, "endFrame"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EndFrame.Value, Native.Library, "endFrame"u8));
         private static class Cache_SetDestination { internal static nint Value; }
         public void SetDestination(Metal.MTLTextureProtocol tex) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDestination.Value, Native.Library, "setDestination:"u8), tex.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDestination.Value, Native.Library, "setDestination:"u8), tex.Handle);
         private static class Cache_Layer { internal static nint Value; }
         public QuartzCore.CALayer Layer() =>
-            new QuartzCore.CALayer(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Layer.Value, Native.Library, "layer"u8)));
+            new QuartzCore.CALayer(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Layer.Value, Native.Library, "layer"u8)));
         private static class Cache_SetLayer { internal static nint Value; }
         public void SetLayer(QuartzCore.CALayer layer) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLayer.Value, Native.Library, "setLayer:"u8), layer.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLayer.Value, Native.Library, "setLayer:"u8), layer.Handle);
         private static class Cache_Bounds { internal static nint Value; }
         public CoreFoundation.CGRect Bounds() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_Bounds.Value, Native.Library, "bounds"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_Bounds.Value, Native.Library, "bounds"u8));
         private static class Cache_SetBounds { internal static nint Value; }
         public void SetBounds(CoreFoundation.CGRect bounds) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetBounds.Value, Native.Library, "setBounds:"u8), bounds);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_SetBounds.Value, Native.Library, "setBounds:"u8), bounds);
     }
     public readonly partial struct CAReplicatorLayer(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAReplicatorLayer>
     {
@@ -2182,58 +2182,58 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CALayer AsCALayer => new(Handle);
         private static class Cache_InstanceCount { internal static nint Value; }
         public nint InstanceCount() =>
-            PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceCount.Value, Native.Library, "instanceCount"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceCount.Value, Native.Library, "instanceCount"u8));
         private static class Cache_SetInstanceCount { internal static nint Value; }
         public void SetInstanceCount(nint instanceCount) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstanceCount.Value, Native.Library, "setInstanceCount:"u8), instanceCount);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstanceCount.Value, Native.Library, "setInstanceCount:"u8), instanceCount);
         private static class Cache_PreservesDepth { internal static nint Value; }
         public bool PreservesDepth() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PreservesDepth.Value, Native.Library, "preservesDepth"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_PreservesDepth.Value, Native.Library, "preservesDepth"u8));
         private static class Cache_SetPreservesDepth { internal static nint Value; }
         public void SetPreservesDepth(bool preservesDepth) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreservesDepth.Value, Native.Library, "setPreservesDepth:"u8), preservesDepth);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPreservesDepth.Value, Native.Library, "setPreservesDepth:"u8), preservesDepth);
         private static class Cache_InstanceDelay { internal static nint Value; }
         public double InstanceDelay() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_InstanceDelay.Value, Native.Library, "instanceDelay"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_InstanceDelay.Value, Native.Library, "instanceDelay"u8));
         private static class Cache_SetInstanceDelay { internal static nint Value; }
         public void SetInstanceDelay(double instanceDelay) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstanceDelay.Value, Native.Library, "setInstanceDelay:"u8), instanceDelay);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstanceDelay.Value, Native.Library, "setInstanceDelay:"u8), instanceDelay);
         private static class Cache_InstanceTransform { internal static nint Value; }
         public QuartzCore.CATransform3D InstanceTransform() =>
-            PommeAppKitDispatch.msg_nint_nint_QuartzCore_CATransform3D(Handle, ObjCRuntime.Selector(ref Cache_InstanceTransform.Value, Native.Library, "instanceTransform"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_QuartzCore_CATransform3D(Handle, ObjCRuntime.Selector(ref Cache_InstanceTransform.Value, Native.Library, "instanceTransform"u8));
         private static class Cache_SetInstanceTransform { internal static nint Value; }
         public void SetInstanceTransform(QuartzCore.CATransform3D instanceTransform) =>
-            PommeAppKitDispatch.msg_nint_nint_QuartzCore_CATransform3D_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstanceTransform.Value, Native.Library, "setInstanceTransform:"u8), instanceTransform);
+            PommeQuartzCoreDispatch.msg_nint_nint_QuartzCore_CATransform3D_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstanceTransform.Value, Native.Library, "setInstanceTransform:"u8), instanceTransform);
         private static class Cache_InstanceColor { internal static nint Value; }
         public CoreGraphics.CGColorRef InstanceColor() =>
-            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_InstanceColor.Value, Native.Library, "instanceColor"u8));
+            (CoreGraphics.CGColorRef)PommeQuartzCoreDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_InstanceColor.Value, Native.Library, "instanceColor"u8));
         private static class Cache_SetInstanceColor { internal static nint Value; }
         public void SetInstanceColor(CoreGraphics.CGColorRef instanceColor) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstanceColor.Value, Native.Library, "setInstanceColor:"u8), instanceColor);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstanceColor.Value, Native.Library, "setInstanceColor:"u8), instanceColor);
         private static class Cache_InstanceRedOffset { internal static nint Value; }
         public float InstanceRedOffset() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_InstanceRedOffset.Value, Native.Library, "instanceRedOffset"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_InstanceRedOffset.Value, Native.Library, "instanceRedOffset"u8));
         private static class Cache_SetInstanceRedOffset { internal static nint Value; }
         public void SetInstanceRedOffset(float instanceRedOffset) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstanceRedOffset.Value, Native.Library, "setInstanceRedOffset:"u8), instanceRedOffset);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstanceRedOffset.Value, Native.Library, "setInstanceRedOffset:"u8), instanceRedOffset);
         private static class Cache_InstanceGreenOffset { internal static nint Value; }
         public float InstanceGreenOffset() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_InstanceGreenOffset.Value, Native.Library, "instanceGreenOffset"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_InstanceGreenOffset.Value, Native.Library, "instanceGreenOffset"u8));
         private static class Cache_SetInstanceGreenOffset { internal static nint Value; }
         public void SetInstanceGreenOffset(float instanceGreenOffset) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstanceGreenOffset.Value, Native.Library, "setInstanceGreenOffset:"u8), instanceGreenOffset);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstanceGreenOffset.Value, Native.Library, "setInstanceGreenOffset:"u8), instanceGreenOffset);
         private static class Cache_InstanceBlueOffset { internal static nint Value; }
         public float InstanceBlueOffset() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_InstanceBlueOffset.Value, Native.Library, "instanceBlueOffset"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_InstanceBlueOffset.Value, Native.Library, "instanceBlueOffset"u8));
         private static class Cache_SetInstanceBlueOffset { internal static nint Value; }
         public void SetInstanceBlueOffset(float instanceBlueOffset) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstanceBlueOffset.Value, Native.Library, "setInstanceBlueOffset:"u8), instanceBlueOffset);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstanceBlueOffset.Value, Native.Library, "setInstanceBlueOffset:"u8), instanceBlueOffset);
         private static class Cache_InstanceAlphaOffset { internal static nint Value; }
         public float InstanceAlphaOffset() =>
-            PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_InstanceAlphaOffset.Value, Native.Library, "instanceAlphaOffset"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_InstanceAlphaOffset.Value, Native.Library, "instanceAlphaOffset"u8));
         private static class Cache_SetInstanceAlphaOffset { internal static nint Value; }
         public void SetInstanceAlphaOffset(float instanceAlphaOffset) =>
-            PommeAppKitDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstanceAlphaOffset.Value, Native.Library, "setInstanceAlphaOffset:"u8), instanceAlphaOffset);
+            PommeQuartzCoreDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstanceAlphaOffset.Value, Native.Library, "setInstanceAlphaOffset:"u8), instanceAlphaOffset);
     }
     public readonly partial struct CAScrollLayer(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAScrollLayer>
     {
@@ -2259,16 +2259,16 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CALayer AsCALayer => new(Handle);
         private static class Cache_ScrollToPoint { internal static nint Value; }
         public void ScrollToPoint(CoreFoundation.CGPoint p) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_ScrollToPoint.Value, Native.Library, "scrollToPoint:"u8), p);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_ScrollToPoint.Value, Native.Library, "scrollToPoint:"u8), p);
         private static class Cache_ScrollToRect { internal static nint Value; }
         public void ScrollToRect(CoreFoundation.CGRect r) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_ScrollToRect.Value, Native.Library, "scrollToRect:"u8), r);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_ScrollToRect.Value, Native.Library, "scrollToRect:"u8), r);
         private static class Cache_ScrollMode { internal static nint Value; }
         public Foundation.NSString ScrollMode() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ScrollMode.Value, Native.Library, "scrollMode"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ScrollMode.Value, Native.Library, "scrollMode"u8)));
         private static class Cache_SetScrollMode { internal static nint Value; }
         public void SetScrollMode(Foundation.NSString scrollMode) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetScrollMode.Value, Native.Library, "setScrollMode:"u8), scrollMode.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetScrollMode.Value, Native.Library, "setScrollMode:"u8), scrollMode.Handle);
     }
     public readonly partial struct CAShapeLayer(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CAShapeLayer>
     {
@@ -2294,76 +2294,76 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CALayer AsCALayer => new(Handle);
         private static class Cache_Path { internal static nint Value; }
         public CoreGraphics.CGPathRef Path() =>
-            (CoreGraphics.CGPathRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
+            (CoreGraphics.CGPathRef)PommeQuartzCoreDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
         private static class Cache_SetPath { internal static nint Value; }
         public void SetPath(CoreGraphics.CGPathRef path) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetPath.Value, Native.Library, "setPath:"u8), path);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetPath.Value, Native.Library, "setPath:"u8), path);
         private static class Cache_FillColor { internal static nint Value; }
         public CoreGraphics.CGColorRef FillColor() =>
-            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_FillColor.Value, Native.Library, "fillColor"u8));
+            (CoreGraphics.CGColorRef)PommeQuartzCoreDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_FillColor.Value, Native.Library, "fillColor"u8));
         private static class Cache_SetFillColor { internal static nint Value; }
         public void SetFillColor(CoreGraphics.CGColorRef fillColor) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetFillColor.Value, Native.Library, "setFillColor:"u8), fillColor);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetFillColor.Value, Native.Library, "setFillColor:"u8), fillColor);
         private static class Cache_FillRule { internal static nint Value; }
         public Foundation.NSString FillRule() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FillRule.Value, Native.Library, "fillRule"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FillRule.Value, Native.Library, "fillRule"u8)));
         private static class Cache_SetFillRule { internal static nint Value; }
         public void SetFillRule(Foundation.NSString fillRule) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFillRule.Value, Native.Library, "setFillRule:"u8), fillRule.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFillRule.Value, Native.Library, "setFillRule:"u8), fillRule.Handle);
         private static class Cache_StrokeColor { internal static nint Value; }
         public CoreGraphics.CGColorRef StrokeColor() =>
-            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_StrokeColor.Value, Native.Library, "strokeColor"u8));
+            (CoreGraphics.CGColorRef)PommeQuartzCoreDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_StrokeColor.Value, Native.Library, "strokeColor"u8));
         private static class Cache_SetStrokeColor { internal static nint Value; }
         public void SetStrokeColor(CoreGraphics.CGColorRef strokeColor) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetStrokeColor.Value, Native.Library, "setStrokeColor:"u8), strokeColor);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetStrokeColor.Value, Native.Library, "setStrokeColor:"u8), strokeColor);
         private static class Cache_StrokeStart { internal static nint Value; }
         public double StrokeStart() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_StrokeStart.Value, Native.Library, "strokeStart"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_StrokeStart.Value, Native.Library, "strokeStart"u8));
         private static class Cache_SetStrokeStart { internal static nint Value; }
         public void SetStrokeStart(double strokeStart) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetStrokeStart.Value, Native.Library, "setStrokeStart:"u8), strokeStart);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetStrokeStart.Value, Native.Library, "setStrokeStart:"u8), strokeStart);
         private static class Cache_StrokeEnd { internal static nint Value; }
         public double StrokeEnd() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_StrokeEnd.Value, Native.Library, "strokeEnd"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_StrokeEnd.Value, Native.Library, "strokeEnd"u8));
         private static class Cache_SetStrokeEnd { internal static nint Value; }
         public void SetStrokeEnd(double strokeEnd) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetStrokeEnd.Value, Native.Library, "setStrokeEnd:"u8), strokeEnd);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetStrokeEnd.Value, Native.Library, "setStrokeEnd:"u8), strokeEnd);
         private static class Cache_LineWidth { internal static nint Value; }
         public double LineWidth() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LineWidth.Value, Native.Library, "lineWidth"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LineWidth.Value, Native.Library, "lineWidth"u8));
         private static class Cache_SetLineWidth { internal static nint Value; }
         public void SetLineWidth(double lineWidth) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetLineWidth.Value, Native.Library, "setLineWidth:"u8), lineWidth);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetLineWidth.Value, Native.Library, "setLineWidth:"u8), lineWidth);
         private static class Cache_MiterLimit { internal static nint Value; }
         public double MiterLimit() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_MiterLimit.Value, Native.Library, "miterLimit"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_MiterLimit.Value, Native.Library, "miterLimit"u8));
         private static class Cache_SetMiterLimit { internal static nint Value; }
         public void SetMiterLimit(double miterLimit) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetMiterLimit.Value, Native.Library, "setMiterLimit:"u8), miterLimit);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetMiterLimit.Value, Native.Library, "setMiterLimit:"u8), miterLimit);
         private static class Cache_LineCap { internal static nint Value; }
         public Foundation.NSString LineCap() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LineCap.Value, Native.Library, "lineCap"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LineCap.Value, Native.Library, "lineCap"u8)));
         private static class Cache_SetLineCap { internal static nint Value; }
         public void SetLineCap(Foundation.NSString lineCap) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLineCap.Value, Native.Library, "setLineCap:"u8), lineCap.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLineCap.Value, Native.Library, "setLineCap:"u8), lineCap.Handle);
         private static class Cache_LineJoin { internal static nint Value; }
         public Foundation.NSString LineJoin() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LineJoin.Value, Native.Library, "lineJoin"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LineJoin.Value, Native.Library, "lineJoin"u8)));
         private static class Cache_SetLineJoin { internal static nint Value; }
         public void SetLineJoin(Foundation.NSString lineJoin) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLineJoin.Value, Native.Library, "setLineJoin:"u8), lineJoin.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLineJoin.Value, Native.Library, "setLineJoin:"u8), lineJoin.Handle);
         private static class Cache_LineDashPhase { internal static nint Value; }
         public double LineDashPhase() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LineDashPhase.Value, Native.Library, "lineDashPhase"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LineDashPhase.Value, Native.Library, "lineDashPhase"u8));
         private static class Cache_SetLineDashPhase { internal static nint Value; }
         public void SetLineDashPhase(double lineDashPhase) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetLineDashPhase.Value, Native.Library, "setLineDashPhase:"u8), lineDashPhase);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetLineDashPhase.Value, Native.Library, "setLineDashPhase:"u8), lineDashPhase);
         private static class Cache_LineDashPattern { internal static nint Value; }
         public Foundation.NSArray LineDashPattern() =>
-            new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LineDashPattern.Value, Native.Library, "lineDashPattern"u8)));
+            new Foundation.NSArray(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LineDashPattern.Value, Native.Library, "lineDashPattern"u8)));
         private static class Cache_SetLineDashPattern { internal static nint Value; }
         public void SetLineDashPattern(Foundation.NSArray lineDashPattern) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLineDashPattern.Value, Native.Library, "setLineDashPattern:"u8), lineDashPattern.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLineDashPattern.Value, Native.Library, "setLineDashPattern:"u8), lineDashPattern.Handle);
     }
     public readonly partial struct CATextLayer(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CATextLayer>
     {
@@ -2389,52 +2389,52 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CALayer AsCALayer => new(Handle);
         private static class Cache_String { internal static nint Value; }
         public ObjCRuntime.ObjCObject String() =>
-            new ObjCRuntime.ObjCObject(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_String.Value, Native.Library, "string"u8)));
+            new ObjCRuntime.ObjCObject(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_String.Value, Native.Library, "string"u8)));
         private static class Cache_SetString { internal static nint Value; }
         public void SetString(ObjCRuntime.ObjCObject @string) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetString.Value, Native.Library, "setString:"u8), @string.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetString.Value, Native.Library, "setString:"u8), @string.Handle);
         private static class Cache_Font { internal static nint Value; }
         public void* Font() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Font.Value, Native.Library, "font"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Font.Value, Native.Library, "font"u8));
         private static class Cache_SetFont { internal static nint Value; }
         public void SetFont(void* font) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetFont.Value, Native.Library, "setFont:"u8), font);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetFont.Value, Native.Library, "setFont:"u8), font);
         private static class Cache_FontSize { internal static nint Value; }
         public double FontSize() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_FontSize.Value, Native.Library, "fontSize"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_FontSize.Value, Native.Library, "fontSize"u8));
         private static class Cache_SetFontSize { internal static nint Value; }
         public void SetFontSize(double fontSize) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetFontSize.Value, Native.Library, "setFontSize:"u8), fontSize);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetFontSize.Value, Native.Library, "setFontSize:"u8), fontSize);
         private static class Cache_ForegroundColor { internal static nint Value; }
         public CoreGraphics.CGColorRef ForegroundColor() =>
-            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ForegroundColor.Value, Native.Library, "foregroundColor"u8));
+            (CoreGraphics.CGColorRef)PommeQuartzCoreDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ForegroundColor.Value, Native.Library, "foregroundColor"u8));
         private static class Cache_SetForegroundColor { internal static nint Value; }
         public void SetForegroundColor(CoreGraphics.CGColorRef foregroundColor) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetForegroundColor.Value, Native.Library, "setForegroundColor:"u8), foregroundColor);
+            PommeQuartzCoreDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetForegroundColor.Value, Native.Library, "setForegroundColor:"u8), foregroundColor);
         private static class Cache_IsWrapped { internal static nint Value; }
         public bool IsWrapped() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsWrapped.Value, Native.Library, "isWrapped"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsWrapped.Value, Native.Library, "isWrapped"u8));
         private static class Cache_SetWrapped { internal static nint Value; }
         public void SetWrapped(bool wrapped) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetWrapped.Value, Native.Library, "setWrapped:"u8), wrapped);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetWrapped.Value, Native.Library, "setWrapped:"u8), wrapped);
         private static class Cache_TruncationMode { internal static nint Value; }
         public Foundation.NSString TruncationMode() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TruncationMode.Value, Native.Library, "truncationMode"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TruncationMode.Value, Native.Library, "truncationMode"u8)));
         private static class Cache_SetTruncationMode { internal static nint Value; }
         public void SetTruncationMode(Foundation.NSString truncationMode) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTruncationMode.Value, Native.Library, "setTruncationMode:"u8), truncationMode.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTruncationMode.Value, Native.Library, "setTruncationMode:"u8), truncationMode.Handle);
         private static class Cache_AlignmentMode { internal static nint Value; }
         public Foundation.NSString AlignmentMode() =>
-            new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AlignmentMode.Value, Native.Library, "alignmentMode"u8)));
+            new Foundation.NSString(PommeQuartzCoreDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AlignmentMode.Value, Native.Library, "alignmentMode"u8)));
         private static class Cache_SetAlignmentMode { internal static nint Value; }
         public void SetAlignmentMode(Foundation.NSString alignmentMode) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAlignmentMode.Value, Native.Library, "setAlignmentMode:"u8), alignmentMode.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAlignmentMode.Value, Native.Library, "setAlignmentMode:"u8), alignmentMode.Handle);
         private static class Cache_AllowsFontSubpixelQuantization { internal static nint Value; }
         public bool AllowsFontSubpixelQuantization() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsFontSubpixelQuantization.Value, Native.Library, "allowsFontSubpixelQuantization"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_AllowsFontSubpixelQuantization.Value, Native.Library, "allowsFontSubpixelQuantization"u8));
         private static class Cache_SetAllowsFontSubpixelQuantization { internal static nint Value; }
         public void SetAllowsFontSubpixelQuantization(bool allowsFontSubpixelQuantization) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsFontSubpixelQuantization.Value, Native.Library, "setAllowsFontSubpixelQuantization:"u8), allowsFontSubpixelQuantization);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsFontSubpixelQuantization.Value, Native.Library, "setAllowsFontSubpixelQuantization:"u8), allowsFontSubpixelQuantization);
     }
     public readonly partial struct CATiledLayer(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CATiledLayer>
     {
@@ -2460,25 +2460,25 @@ public static unsafe partial class QuartzCore
         public QuartzCore.CALayer AsCALayer => new(Handle);
         private static class Cache_FadeDuration { internal static nint Value; }
         public static double FadeDuration() =>
-            PommeAppKitDispatch.msg_nint_nint_double(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FadeDuration.Value, Native.Library, "fadeDuration"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FadeDuration.Value, Native.Library, "fadeDuration"u8));
         private static class Cache_LevelsOfDetail { internal static nint Value; }
         public nuint LevelsOfDetail() =>
-            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_LevelsOfDetail.Value, Native.Library, "levelsOfDetail"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_LevelsOfDetail.Value, Native.Library, "levelsOfDetail"u8));
         private static class Cache_SetLevelsOfDetail { internal static nint Value; }
         public void SetLevelsOfDetail(nuint levelsOfDetail) =>
-            PommeAppKitDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLevelsOfDetail.Value, Native.Library, "setLevelsOfDetail:"u8), levelsOfDetail);
+            PommeQuartzCoreDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLevelsOfDetail.Value, Native.Library, "setLevelsOfDetail:"u8), levelsOfDetail);
         private static class Cache_LevelsOfDetailBias { internal static nint Value; }
         public nuint LevelsOfDetailBias() =>
-            PommeAppKitDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_LevelsOfDetailBias.Value, Native.Library, "levelsOfDetailBias"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_LevelsOfDetailBias.Value, Native.Library, "levelsOfDetailBias"u8));
         private static class Cache_SetLevelsOfDetailBias { internal static nint Value; }
         public void SetLevelsOfDetailBias(nuint levelsOfDetailBias) =>
-            PommeAppKitDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLevelsOfDetailBias.Value, Native.Library, "setLevelsOfDetailBias:"u8), levelsOfDetailBias);
+            PommeQuartzCoreDispatch.msg_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLevelsOfDetailBias.Value, Native.Library, "setLevelsOfDetailBias:"u8), levelsOfDetailBias);
         private static class Cache_TileSize { internal static nint Value; }
         public CoreFoundation.CGSize TileSize() =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_TileSize.Value, Native.Library, "tileSize"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_TileSize.Value, Native.Library, "tileSize"u8));
         private static class Cache_SetTileSize { internal static nint Value; }
         public void SetTileSize(CoreFoundation.CGSize tileSize) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetTileSize.Value, Native.Library, "setTileSize:"u8), tileSize);
+            PommeQuartzCoreDispatch.msg_nint_nint_CoreFoundation_CGSize_void(Handle, ObjCRuntime.Selector(ref Cache_SetTileSize.Value, Native.Library, "setTileSize:"u8), tileSize);
     }
     public readonly partial struct CATransaction(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CATransaction>
     {
@@ -2503,49 +2503,49 @@ public static unsafe partial class QuartzCore
         public static CATransaction New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_Begin { internal static nint Value; }
         public static void Begin() =>
-            PommeAppKitDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Begin.Value, Native.Library, "begin"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Begin.Value, Native.Library, "begin"u8));
         private static class Cache_Commit { internal static nint Value; }
         public static void Commit() =>
-            PommeAppKitDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Commit.Value, Native.Library, "commit"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Commit.Value, Native.Library, "commit"u8));
         private static class Cache_Flush { internal static nint Value; }
         public static void Flush() =>
-            PommeAppKitDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Flush.Value, Native.Library, "flush"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Flush.Value, Native.Library, "flush"u8));
         private static class Cache_Lock { internal static nint Value; }
         public static void Lock() =>
-            PommeAppKitDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Lock.Value, Native.Library, "lock"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Lock.Value, Native.Library, "lock"u8));
         private static class Cache_Unlock { internal static nint Value; }
         public static void Unlock() =>
-            PommeAppKitDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Unlock.Value, Native.Library, "unlock"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Unlock.Value, Native.Library, "unlock"u8));
         private static class Cache_AnimationDuration { internal static nint Value; }
         public static double AnimationDuration() =>
-            PommeAppKitDispatch.msg_nint_nint_double(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnimationDuration.Value, Native.Library, "animationDuration"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_double(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnimationDuration.Value, Native.Library, "animationDuration"u8));
         private static class Cache_SetAnimationDuration { internal static nint Value; }
         public static void SetAnimationDuration(double dur) =>
-            PommeAppKitDispatch.msg_nint_nint_double_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetAnimationDuration.Value, Native.Library, "setAnimationDuration:"u8), dur);
+            PommeQuartzCoreDispatch.msg_nint_nint_double_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetAnimationDuration.Value, Native.Library, "setAnimationDuration:"u8), dur);
         private static class Cache_AnimationTimingFunction { internal static nint Value; }
         public static QuartzCore.CAMediaTimingFunction AnimationTimingFunction() =>
-            new QuartzCore.CAMediaTimingFunction(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnimationTimingFunction.Value, Native.Library, "animationTimingFunction"u8)));
+            new QuartzCore.CAMediaTimingFunction(PommeQuartzCoreDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AnimationTimingFunction.Value, Native.Library, "animationTimingFunction"u8)));
         private static class Cache_SetAnimationTimingFunction { internal static nint Value; }
         public static void SetAnimationTimingFunction(QuartzCore.CAMediaTimingFunction function) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetAnimationTimingFunction.Value, Native.Library, "setAnimationTimingFunction:"u8), function.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetAnimationTimingFunction.Value, Native.Library, "setAnimationTimingFunction:"u8), function.Handle);
         private static class Cache_DisableActions { internal static nint Value; }
         public static bool DisableActions() =>
-            PommeAppKitDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DisableActions.Value, Native.Library, "disableActions"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DisableActions.Value, Native.Library, "disableActions"u8));
         private static class Cache_SetDisableActions { internal static nint Value; }
         public static void SetDisableActions(bool flag) =>
-            PommeAppKitDispatch.msg_nint_nint_bool_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetDisableActions.Value, Native.Library, "setDisableActions:"u8), flag);
+            PommeQuartzCoreDispatch.msg_nint_nint_bool_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetDisableActions.Value, Native.Library, "setDisableActions:"u8), flag);
         private static class Cache_CompletionBlock { internal static nint Value; }
         public static nint CompletionBlock() =>
-            PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CompletionBlock.Value, Native.Library, "completionBlock"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CompletionBlock.Value, Native.Library, "completionBlock"u8));
         private static class Cache_SetCompletionBlock { internal static nint Value; }
         public static void SetCompletionBlock(nint block) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetCompletionBlock.Value, Native.Library, "setCompletionBlock:"u8), block);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetCompletionBlock.Value, Native.Library, "setCompletionBlock:"u8), block);
         private static class Cache_ValueForKey { internal static nint Value; }
         public static ObjCRuntime.ObjCObject ValueForKey(Foundation.NSString key) =>
-            new ObjCRuntime.ObjCObject(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValueForKey.Value, Native.Library, "valueForKey:"u8), key.Handle));
+            new ObjCRuntime.ObjCObject(PommeQuartzCoreDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValueForKey.Value, Native.Library, "valueForKey:"u8), key.Handle));
         private static class Cache_SetValueForKey { internal static nint Value; }
         public static void SetValueForKey(ObjCRuntime.ObjCObject anObject, Foundation.NSString key) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetValueForKey.Value, Native.Library, "setValue:forKey:"u8), anObject.Handle, key.Handle);
+            PommeQuartzCoreDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetValueForKey.Value, Native.Library, "setValue:forKey:"u8), anObject.Handle, key.Handle);
     }
     public readonly partial struct CATransformLayer(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CATransformLayer>
     {
@@ -2621,10 +2621,10 @@ public static unsafe partial class QuartzCore
         public Foundation.NSValue Receiver => new(Handle);
         private static class Cache_ValueWithCATransform3D { internal static nint Value; }
         public static Foundation.NSValue ValueWithCATransform3D(QuartzCore.CATransform3D t) =>
-            new Foundation.NSValue(PommeAppKitDispatch.msg_nint_nint_QuartzCore_CATransform3D_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValueWithCATransform3D.Value, Native.Library, "valueWithCATransform3D:"u8), t));
+            new Foundation.NSValue(PommeQuartzCoreDispatch.msg_nint_nint_QuartzCore_CATransform3D_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValueWithCATransform3D.Value, Native.Library, "valueWithCATransform3D:"u8), t));
         private static class Cache_CATransform3DValue { internal static nint Value; }
         public QuartzCore.CATransform3D CATransform3DValue() =>
-            PommeAppKitDispatch.msg_nint_nint_QuartzCore_CATransform3D(Handle, ObjCRuntime.Selector(ref Cache_CATransform3DValue.Value, Native.Library, "CATransform3DValue"u8));
+            PommeQuartzCoreDispatch.msg_nint_nint_QuartzCore_CATransform3D(Handle, ObjCRuntime.Selector(ref Cache_CATransform3DValue.Value, Native.Library, "CATransform3DValue"u8));
     }
     public static NSNullCategory AsQuartzCore(this Foundation.NSNull value) => new(value.Handle);
     public readonly partial struct NSNullCategory(nint handle) : ObjCRuntime.IObjCObject, IEquatable<NSNullCategory>
@@ -2644,52 +2644,52 @@ public static unsafe partial class QuartzCore
     }
     private static class Cache_CACurrentMediaTime { internal static nint Value; }
     public static double CACurrentMediaTime() =>
-        PommeAppKitDispatch.call_double(ObjCRuntime.Export(ref Cache_CACurrentMediaTime.Value, Native.Library, "CACurrentMediaTime"), "CACurrentMediaTime");
+        PommeQuartzCoreDispatch.call_double(ObjCRuntime.Export(ref Cache_CACurrentMediaTime.Value, Native.Library, "CACurrentMediaTime"), "CACurrentMediaTime");
     private static class Cache_CATransform3DIsIdentity { internal static nint Value; }
     public static bool CATransform3DIsIdentity(QuartzCore.CATransform3D t) =>
-        PommeAppKitDispatch.call_QuartzCore_CATransform3D_bool(ObjCRuntime.Export(ref Cache_CATransform3DIsIdentity.Value, Native.Library, "CATransform3DIsIdentity"), t, "CATransform3DIsIdentity");
+        PommeQuartzCoreDispatch.call_QuartzCore_CATransform3D_bool(ObjCRuntime.Export(ref Cache_CATransform3DIsIdentity.Value, Native.Library, "CATransform3DIsIdentity"), t, "CATransform3DIsIdentity");
     private static class Cache_CATransform3DEqualToTransform { internal static nint Value; }
     public static bool CATransform3DEqualToTransform(QuartzCore.CATransform3D a, QuartzCore.CATransform3D b) =>
-        PommeAppKitDispatch.call_QuartzCore_CATransform3D_QuartzCore_CATransform3D_bool(ObjCRuntime.Export(ref Cache_CATransform3DEqualToTransform.Value, Native.Library, "CATransform3DEqualToTransform"), a, b, "CATransform3DEqualToTransform");
+        PommeQuartzCoreDispatch.call_QuartzCore_CATransform3D_QuartzCore_CATransform3D_bool(ObjCRuntime.Export(ref Cache_CATransform3DEqualToTransform.Value, Native.Library, "CATransform3DEqualToTransform"), a, b, "CATransform3DEqualToTransform");
     private static class Cache_CATransform3DMakeTranslation { internal static nint Value; }
     public static QuartzCore.CATransform3D CATransform3DMakeTranslation(double tx, double ty, double tz) =>
-        PommeAppKitDispatch.call_double_double_double_QuartzCore_CATransform3D(ObjCRuntime.Export(ref Cache_CATransform3DMakeTranslation.Value, Native.Library, "CATransform3DMakeTranslation"), tx, ty, tz, "CATransform3DMakeTranslation");
+        PommeQuartzCoreDispatch.call_double_double_double_QuartzCore_CATransform3D(ObjCRuntime.Export(ref Cache_CATransform3DMakeTranslation.Value, Native.Library, "CATransform3DMakeTranslation"), tx, ty, tz, "CATransform3DMakeTranslation");
     private static class Cache_CATransform3DMakeScale { internal static nint Value; }
     public static QuartzCore.CATransform3D CATransform3DMakeScale(double sx, double sy, double sz) =>
-        PommeAppKitDispatch.call_double_double_double_QuartzCore_CATransform3D(ObjCRuntime.Export(ref Cache_CATransform3DMakeScale.Value, Native.Library, "CATransform3DMakeScale"), sx, sy, sz, "CATransform3DMakeScale");
+        PommeQuartzCoreDispatch.call_double_double_double_QuartzCore_CATransform3D(ObjCRuntime.Export(ref Cache_CATransform3DMakeScale.Value, Native.Library, "CATransform3DMakeScale"), sx, sy, sz, "CATransform3DMakeScale");
     private static class Cache_CATransform3DMakeRotation { internal static nint Value; }
     public static QuartzCore.CATransform3D CATransform3DMakeRotation(double angle, double x, double y, double z) =>
-        PommeAppKitDispatch.call_double_double_double_double_QuartzCore_CATransform3D(ObjCRuntime.Export(ref Cache_CATransform3DMakeRotation.Value, Native.Library, "CATransform3DMakeRotation"), angle, x, y, z, "CATransform3DMakeRotation");
+        PommeQuartzCoreDispatch.call_double_double_double_double_QuartzCore_CATransform3D(ObjCRuntime.Export(ref Cache_CATransform3DMakeRotation.Value, Native.Library, "CATransform3DMakeRotation"), angle, x, y, z, "CATransform3DMakeRotation");
     private static class Cache_CATransform3DTranslate { internal static nint Value; }
     public static QuartzCore.CATransform3D CATransform3DTranslate(QuartzCore.CATransform3D t, double tx, double ty, double tz) =>
-        PommeAppKitDispatch.call_QuartzCore_CATransform3D_double_double_double_QuartzCore_CATransform3D(ObjCRuntime.Export(ref Cache_CATransform3DTranslate.Value, Native.Library, "CATransform3DTranslate"), t, tx, ty, tz, "CATransform3DTranslate");
+        PommeQuartzCoreDispatch.call_QuartzCore_CATransform3D_double_double_double_QuartzCore_CATransform3D(ObjCRuntime.Export(ref Cache_CATransform3DTranslate.Value, Native.Library, "CATransform3DTranslate"), t, tx, ty, tz, "CATransform3DTranslate");
     private static class Cache_CATransform3DScale { internal static nint Value; }
     public static QuartzCore.CATransform3D CATransform3DScale(QuartzCore.CATransform3D t, double sx, double sy, double sz) =>
-        PommeAppKitDispatch.call_QuartzCore_CATransform3D_double_double_double_QuartzCore_CATransform3D(ObjCRuntime.Export(ref Cache_CATransform3DScale.Value, Native.Library, "CATransform3DScale"), t, sx, sy, sz, "CATransform3DScale");
+        PommeQuartzCoreDispatch.call_QuartzCore_CATransform3D_double_double_double_QuartzCore_CATransform3D(ObjCRuntime.Export(ref Cache_CATransform3DScale.Value, Native.Library, "CATransform3DScale"), t, sx, sy, sz, "CATransform3DScale");
     private static class Cache_CATransform3DRotate { internal static nint Value; }
     public static QuartzCore.CATransform3D CATransform3DRotate(QuartzCore.CATransform3D t, double angle, double x, double y, double z) =>
-        PommeAppKitDispatch.call_QuartzCore_CATransform3D_double_double_double_double_QuartzCore_CATransform3D(ObjCRuntime.Export(ref Cache_CATransform3DRotate.Value, Native.Library, "CATransform3DRotate"), t, angle, x, y, z, "CATransform3DRotate");
+        PommeQuartzCoreDispatch.call_QuartzCore_CATransform3D_double_double_double_double_QuartzCore_CATransform3D(ObjCRuntime.Export(ref Cache_CATransform3DRotate.Value, Native.Library, "CATransform3DRotate"), t, angle, x, y, z, "CATransform3DRotate");
     private static class Cache_CATransform3DConcat { internal static nint Value; }
     public static QuartzCore.CATransform3D CATransform3DConcat(QuartzCore.CATransform3D a, QuartzCore.CATransform3D b) =>
-        PommeAppKitDispatch.call_QuartzCore_CATransform3D_QuartzCore_CATransform3D_QuartzCore_CATransform3D(ObjCRuntime.Export(ref Cache_CATransform3DConcat.Value, Native.Library, "CATransform3DConcat"), a, b, "CATransform3DConcat");
+        PommeQuartzCoreDispatch.call_QuartzCore_CATransform3D_QuartzCore_CATransform3D_QuartzCore_CATransform3D(ObjCRuntime.Export(ref Cache_CATransform3DConcat.Value, Native.Library, "CATransform3DConcat"), a, b, "CATransform3DConcat");
     private static class Cache_CATransform3DInvert { internal static nint Value; }
     public static QuartzCore.CATransform3D CATransform3DInvert(QuartzCore.CATransform3D t) =>
-        PommeAppKitDispatch.call_QuartzCore_CATransform3D_QuartzCore_CATransform3D(ObjCRuntime.Export(ref Cache_CATransform3DInvert.Value, Native.Library, "CATransform3DInvert"), t, "CATransform3DInvert");
+        PommeQuartzCoreDispatch.call_QuartzCore_CATransform3D_QuartzCore_CATransform3D(ObjCRuntime.Export(ref Cache_CATransform3DInvert.Value, Native.Library, "CATransform3DInvert"), t, "CATransform3DInvert");
     private static class Cache_CATransform3DMakeAffineTransform { internal static nint Value; }
     public static QuartzCore.CATransform3D CATransform3DMakeAffineTransform(CoreFoundation.CGAffineTransform m) =>
-        PommeAppKitDispatch.call_CoreFoundation_CGAffineTransform_QuartzCore_CATransform3D(ObjCRuntime.Export(ref Cache_CATransform3DMakeAffineTransform.Value, Native.Library, "CATransform3DMakeAffineTransform"), m, "CATransform3DMakeAffineTransform");
+        PommeQuartzCoreDispatch.call_CoreFoundation_CGAffineTransform_QuartzCore_CATransform3D(ObjCRuntime.Export(ref Cache_CATransform3DMakeAffineTransform.Value, Native.Library, "CATransform3DMakeAffineTransform"), m, "CATransform3DMakeAffineTransform");
     private static class Cache_CATransform3DIsAffine { internal static nint Value; }
     public static bool CATransform3DIsAffine(QuartzCore.CATransform3D t) =>
-        PommeAppKitDispatch.call_QuartzCore_CATransform3D_bool(ObjCRuntime.Export(ref Cache_CATransform3DIsAffine.Value, Native.Library, "CATransform3DIsAffine"), t, "CATransform3DIsAffine");
+        PommeQuartzCoreDispatch.call_QuartzCore_CATransform3D_bool(ObjCRuntime.Export(ref Cache_CATransform3DIsAffine.Value, Native.Library, "CATransform3DIsAffine"), t, "CATransform3DIsAffine");
     private static class Cache_CATransform3DGetAffineTransform { internal static nint Value; }
     public static CoreFoundation.CGAffineTransform CATransform3DGetAffineTransform(QuartzCore.CATransform3D t) =>
-        PommeAppKitDispatch.call_QuartzCore_CATransform3D_CoreFoundation_CGAffineTransform(ObjCRuntime.Export(ref Cache_CATransform3DGetAffineTransform.Value, Native.Library, "CATransform3DGetAffineTransform"), t, "CATransform3DGetAffineTransform");
+        PommeQuartzCoreDispatch.call_QuartzCore_CATransform3D_CoreFoundation_CGAffineTransform(ObjCRuntime.Export(ref Cache_CATransform3DGetAffineTransform.Value, Native.Library, "CATransform3DGetAffineTransform"), t, "CATransform3DGetAffineTransform");
     private static class Cache_CAFrameRateRangeMake { internal static nint Value; }
     public static QuartzCore.CAFrameRateRange CAFrameRateRangeMake(float minimum, float maximum, float preferred) =>
-        PommeAppKitDispatch.call_float_float_float_QuartzCore_CAFrameRateRange(ObjCRuntime.Export(ref Cache_CAFrameRateRangeMake.Value, Native.Library, "CAFrameRateRangeMake"), minimum, maximum, preferred, "CAFrameRateRangeMake");
+        PommeQuartzCoreDispatch.call_float_float_float_QuartzCore_CAFrameRateRange(ObjCRuntime.Export(ref Cache_CAFrameRateRangeMake.Value, Native.Library, "CAFrameRateRangeMake"), minimum, maximum, preferred, "CAFrameRateRangeMake");
     private static class Cache_CAFrameRateRangeIsEqualToRange { internal static nint Value; }
     public static bool CAFrameRateRangeIsEqualToRange(QuartzCore.CAFrameRateRange range, QuartzCore.CAFrameRateRange other) =>
-        PommeAppKitDispatch.call_QuartzCore_CAFrameRateRange_QuartzCore_CAFrameRateRange_bool(ObjCRuntime.Export(ref Cache_CAFrameRateRangeIsEqualToRange.Value, Native.Library, "CAFrameRateRangeIsEqualToRange"), range, other, "CAFrameRateRangeIsEqualToRange");
+        PommeQuartzCoreDispatch.call_QuartzCore_CAFrameRateRange_QuartzCore_CAFrameRateRange_bool(ObjCRuntime.Export(ref Cache_CAFrameRateRangeIsEqualToRange.Value, Native.Library, "CAFrameRateRangeIsEqualToRange"), range, other, "CAFrameRateRangeIsEqualToRange");
     private static class Cache_CATransform3DIdentity { internal static nint Value; }
     public static QuartzCore.CATransform3D CATransform3DIdentity => *(QuartzCore.CATransform3D*)ObjCRuntime.Export(ref Cache_CATransform3DIdentity.Value, Native.Library, "CATransform3DIdentity");
     private static class Cache_kCAFillModeForwards { internal static nint Value; }

@@ -4,7 +4,7 @@ Low-level macOS bindings for .NET 11. The first target is the public macOS 26.5 
 
 ## Orientation
 
-- `src/Pomme/`: runtime and Foundation. `src/Pomme.Metal/`, `src/Pomme.AppKit/`, `src/Pomme.Frameworks/` and `src/Pomme.Matter/` add separate packages. The runtime must not require Xcode or the generator.
+- `src/Pomme/`: runtime and Foundation. `src/Pomme.Metal/`, `src/Pomme.QuartzCore/`, `src/Pomme.AppKit/`, `src/Pomme.Frameworks/` and `src/Pomme.Matter/` add separate packages. The runtime must not require Xcode or the generator.
 - `src/Pomme.CodeGen/`: command-line SDK importer using CppAst and CppAst.CodeGen. `src/generated/` contains its managed and native output, not a place to fix bugs.
 - `src/native/`: the Objective-C exception boundary. Apple Clang builds it from source; the runtime package carries the dylib and NativeAOT archive.
 - `src/Pomme.Tests/`: MSTest integration and regression tests on macOS.

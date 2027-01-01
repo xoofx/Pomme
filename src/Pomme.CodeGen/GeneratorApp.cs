@@ -203,10 +203,11 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
     {
         "ObjCRuntime" or "Foundation" or "CoreFoundation" or "CoreServices" or "Security" => "Pomme",
         "Metal" or "CoreGraphics" => "Pomme.Metal",
+        "QuartzCore" or "CoreVideo" or "IOSurface" => "Pomme.QuartzCore",
         "AppKit" or "AVFAudio" or "AVFoundation" or "AddressBook" or "AudioToolbox" or "CloudKit" or
         "Contacts" or "CoreAudio" or "CoreAudioTypes" or "CoreData" or "CoreImage" or "CoreLocation" or
-        "CoreMIDI" or "CoreMedia" or "CoreSpotlight" or "CoreText" or "CoreVideo" or "EventKit" or
-        "IOSurface" or "ImageIO" or "Intents" or "MapKit" or "QuartzCore" or "Symbols" or
+        "CoreMIDI" or "CoreMedia" or "CoreSpotlight" or "CoreText" or "EventKit" or
+        "ImageIO" or "Intents" or "MapKit" or "Symbols" or
         "UniformTypeIdentifiers" or "UserNotifications" or "_LocationEssentials" => "Pomme.AppKit",
         "Matter" => "Pomme.Matter",
         _ => "Pomme.Frameworks"

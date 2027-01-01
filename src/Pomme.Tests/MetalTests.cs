@@ -5,6 +5,7 @@
 using System;
 using System.Runtime.InteropServices;
 using static Pomme.Metal;
+using static Pomme.ObjCRuntime;
 
 namespace Pomme.Tests;
 
@@ -240,6 +241,116 @@ public class MetalTests
         Assert.IsNull(onSchedule.Exception);
         Assert.AreSame(reason, onComplete.Exception);
         Assert.ThrowsExactly<InvalidOperationException>(() => command.AddCompletedHandler(onComplete));
+    }
+
+    [TestMethod]
+    public void ProtocolRegistrationsReuseHandlersAndSurviveDisposalBeforeCommit()
+    {
+        RequireMacOS();
+        using var pool = new AutoreleasePool();
+        using var device = GetDevice();
+        using var queue = device.CreateCommandQueue();
+        using var first = queue.CreateCommandBuffer();
+        using var second = queue.CreateCommandBuffer();
+        var firstView = first.AsProtocol;
+        var secondView = second.AsProtocol;
+        var scheduled = 0;
+        var completed = 0;
+        using var onSchedule = new MTLCommandBufferHandler(buffer =>
+            Interlocked.Or(ref scheduled, buffer == firstView ? 1 : buffer == secondView ? 2 : 0));
+        using var onComplete = new MTLCommandBufferHandler(buffer =>
+            Interlocked.Or(ref completed, buffer == firstView ? 1 : buffer == secondView ? 2 : 0));
+
+        firstView.AddScheduledHandler(onSchedule);
+        firstView.AddCompletedHandler(onComplete);
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        secondView.AddScheduledHandler(onSchedule);
+        secondView.AddCompletedHandler(onComplete);
+        var bytes = GC.GetAllocatedBytesForCurrentThread() - before;
+
+        onSchedule.Dispose();
+        onComplete.Dispose();
+        GC.Collect();
+        Assert.ThrowsExactly<ObjectDisposedException>(() => secondView.AddScheduledHandler(onSchedule));
+        Assert.ThrowsExactly<ObjectDisposedException>(() => secondView.AddCompletedHandler(onComplete));
+        first.Commit();
+        second.Commit();
+        first.WaitUntilCompleted();
+        second.WaitUntilCompleted();
+
+        Assert.AreEqual(0L, bytes);
+        Assert.IsNull(onSchedule.Exception);
+        Assert.IsNull(onComplete.Exception);
+        Assert.AreEqual(3, Volatile.Read(ref scheduled));
+        Assert.AreEqual(3, Volatile.Read(ref completed));
+        Assert.ThrowsExactly<InvalidOperationException>(() => firstView.AddCompletedHandler(onComplete));
+    }
+
+    [TestMethod]
+    public unsafe void WarmedProtocolRegistrationAndBlockInvocationAllocateNoManagedMemory()
+    {
+        RequireMacOS();
+        using var pool = new AutoreleasePool();
+        // Metal normally runs callbacks on another thread. This test receiver invokes
+        // the actual native block synchronously so the counter covers the full round trip.
+        ObjCClass type;
+        fixed (byte* name = "PommeTestImmediateCommandBuffer"u8)
+            type = objc_allocateClassPair(NSObject.ClassStatic, (sbyte*)name, 0);
+        Assert.IsFalse(type.IsNull);
+        try
+        {
+            delegate* unmanaged<nint, nint, ulong> status = &UncommittedStatus;
+            delegate* unmanaged<nint, nint, nint, void> invoke = &InvokeHandler;
+            fixed (byte* statusTypes = "Q@:"u8, handlerTypes = "v@:@?"u8)
+            {
+                Assert.IsTrue(class_addMethod(type, Selector("status"), status, (sbyte*)statusTypes));
+                Assert.IsTrue(class_addMethod(type, Selector("addScheduledHandler:"), invoke, (sbyte*)handlerTypes));
+                Assert.IsTrue(class_addMethod(type, Selector("addCompletedHandler:"), invoke, (sbyte*)handlerTypes));
+            }
+            objc_registerClassPair(type);
+            var receiver = new NSObject(objc_alloc(type).Handle).Init();
+            try
+            {
+                var command = new MTLCommandBufferProtocol(receiver.Handle);
+                var calls = 0;
+                using var handler = new MTLCommandBufferHandler(value =>
+                {
+                    if (value == command) calls++;
+                });
+                Register(command, handler);
+                var before = GC.GetAllocatedBytesForCurrentThread();
+                Register(command, handler);
+                var bytes = GC.GetAllocatedBytesForCurrentThread() - before;
+
+                Assert.IsNull(handler.Exception);
+                Assert.AreEqual(4_000, calls);
+                Assert.AreEqual(0L, bytes);
+            }
+            finally { objc_release(receiver); }
+        }
+        finally { objc_disposeClassPair(type); }
+
+        static ObjCSelector Selector(string name) => Foundation.NSSelectorFromString(Foundation.NSString.FromString(name));
+
+        static void Register(MTLCommandBufferProtocol command, MTLCommandBufferHandler handler)
+        {
+            for (var i = 0; i < 1_000; i++)
+            {
+                command.AddScheduledHandler(handler);
+                command.AddCompletedHandler(handler);
+            }
+        }
+    }
+
+    [UnmanagedCallersOnly]
+    private static ulong UncommittedStatus(nint self, nint selector) => (ulong)MTLCommandBufferStatus.MTLCommandBufferStatusNotEnqueued;
+
+    [UnmanagedCallersOnly]
+    private static unsafe void InvokeHandler(nint self, nint selector, nint block)
+    {
+        // Apple arm64 block literal: isa, flags + reserved, then the invoke pointer.
+        var invoke = (delegate* unmanaged[Cdecl]<nint, nint, void>)((nint*)block)[2];
+        invoke(block, self);
     }
 
     [TestMethod]

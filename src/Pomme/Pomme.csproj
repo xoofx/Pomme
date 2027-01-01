@@ -5,6 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Pomme.Metal" />
+    <InternalsVisibleTo Include="Pomme.QuartzCore" />
     <InternalsVisibleTo Include="Pomme.AppKit" />
     <InternalsVisibleTo Include="Pomme.Frameworks" />
     <InternalsVisibleTo Include="Pomme.Matter" />

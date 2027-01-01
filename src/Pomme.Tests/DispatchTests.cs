@@ -20,12 +20,30 @@ public sealed class DispatchTests
     }
 
     [TestMethod]
+    public void AppKitForwardsFrameworksAndNestedTypesToQuartzCore()
+    {
+        var quartz = typeof(QuartzCore).Assembly;
+        Assert.AreEqual("Pomme.QuartzCore", quartz.GetName().Name);
+        var dependencies = quartz.GetReferencedAssemblies().Select(a => a.Name!)
+            .Where(name => name.StartsWith("Pomme", StringComparison.Ordinal)).ToArray();
+        CollectionAssert.AreEquivalent(new[] { "Pomme", "Pomme.Metal" }, dependencies);
+        var appKit = typeof(AppKit).Assembly;
+        foreach (var framework in new[] { typeof(QuartzCore), typeof(CoreVideo), typeof(IOSurface) })
+        {
+            Assert.AreSame(quartz, framework.Assembly);
+            Assert.AreSame(framework, appKit.GetType(framework.FullName!, throwOnError: true));
+            foreach (var nested in framework.GetNestedTypes(BindingFlags.Public))
+                Assert.AreSame(nested, appKit.GetType(nested.FullName!, throwOnError: true));
+        }
+    }
+
+    [TestMethod]
     public void EveryImportedTrampolineExistsInTheNativeBridge()
     {
         // Inspect metadata without loading all the framework classes or invoking their initializers.
         Assembly[] assemblies =
         [
-            typeof(Foundation).Assembly, typeof(Metal).Assembly, typeof(AppKit).Assembly,
+            typeof(Foundation).Assembly, typeof(Metal).Assembly, typeof(QuartzCore).Assembly, typeof(AppKit).Assembly,
             typeof(JavaScriptCore).Assembly, typeof(Matter).Assembly
         ];
         const string libraryName = "libPommeNative.dylib";

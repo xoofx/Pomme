@@ -268,6 +268,8 @@ public static unsafe partial class Metal
     /// <summary>A reusable block for scheduled and completed command buffer notifications.</summary>
     /// <remarks>
     /// The callback receives a borrowed protocol view on a Metal thread. It must run synchronously.
+    /// Reuse across buffers; synchronize shared state if callbacks can overlap. Registration and dispatch
+    /// allocate no managed memory after warm-up, excluding the callback's own work.
     /// Dispose once registration is complete; Metal's native copies keep the callback alive.
     /// </remarks>
     public sealed class MTLCommandBufferHandler : IDisposable
@@ -287,6 +289,41 @@ public static unsafe partial class Metal
 
         /// <summary>Release the caller's ownership without cancelling registered notifications.</summary>
         public void Dispose() => Block.Dispose();
+    }
+
+    /// <summary>A borrowed command buffer. Keep it alive until registration returns.</summary>
+    public readonly partial struct MTLCommandBufferProtocol
+    {
+        /// <summary>Register a reusable callback before committing. Metal copies the block.</summary>
+        /// <remarks>Disposing the handler after registration does not cancel the scheduling notification.</remarks>
+        /// <exception cref="ArgumentNullException">The handler is null.</exception>
+        /// <exception cref="InvalidOperationException">The buffer is nil or already committed.</exception>
+        /// <exception cref="ObjectDisposedException">The handler has been disposed.</exception>
+        public void AddScheduledHandler(MTLCommandBufferHandler handler)
+        {
+            ArgumentNullException.ThrowIfNull(handler);
+            RequireUncommitted();
+            handler.Block.WithHandle(this, static (pointer, command) => command.AddScheduledHandler(pointer));
+        }
+
+        /// <summary>Register a reusable callback before committing. Metal copies the block.</summary>
+        /// <remarks>Disposing the handler after registration does not cancel the completion notification.</remarks>
+        /// <exception cref="ArgumentNullException">The handler is null.</exception>
+        /// <exception cref="InvalidOperationException">The buffer is nil or already committed.</exception>
+        /// <exception cref="ObjectDisposedException">The handler has been disposed.</exception>
+        public void AddCompletedHandler(MTLCommandBufferHandler handler)
+        {
+            ArgumentNullException.ThrowIfNull(handler);
+            RequireUncommitted();
+            handler.Block.WithHandle(this, static (pointer, command) => command.AddCompletedHandler(pointer));
+        }
+
+        internal void RequireUncommitted()
+        {
+            RequireHandle(Handle);
+            if (Status() >= MTLCommandBufferStatus.MTLCommandBufferStatusCommitted)
+                throw new InvalidOperationException("The command buffer has already been committed.");
+        }
     }
 
     /// <summary>An owned command buffer. Copies share one lifetime; disposal invalidates all copies.</summary>
@@ -338,23 +375,21 @@ public static unsafe partial class Metal
         /// <summary>Register a scheduling notification before committing this buffer.</summary>
         public void AddScheduledHandler(MTLCommandBufferHandler handler)
         {
-            ArgumentNullException.ThrowIfNull(handler);
-            RequireUncommitted();
-            handler.Block.WithHandle(AsProtocol, static (pointer, command) => command.AddScheduledHandler(pointer));
+            _ownership.RequireLive();
+            AsProtocol.AddScheduledHandler(handler);
         }
 
         /// <summary>Register a completion notification before committing this buffer.</summary>
         public void AddCompletedHandler(MTLCommandBufferHandler handler)
         {
-            ArgumentNullException.ThrowIfNull(handler);
-            RequireUncommitted();
-            handler.Block.WithHandle(AsProtocol, static (pointer, command) => command.AddCompletedHandler(pointer));
+            _ownership.RequireLive();
+            AsProtocol.AddCompletedHandler(handler);
         }
 
         private void RequireUncommitted()
         {
-            if (Status >= MTLCommandBufferStatus.MTLCommandBufferStatusCommitted)
-                throw new InvalidOperationException("The command buffer has already been committed.");
+            _ownership.RequireLive();
+            AsProtocol.RequireUncommitted();
         }
 
         /// <summary>Submit this buffer for execution once all encoders have ended.</summary>

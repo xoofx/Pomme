@@ -11,7 +11,8 @@ python3 - "$work/feed" "$version" <<'PY'
 import pathlib, re, sys, zipfile
 import xml.etree.ElementTree as xml
 feed, version = pathlib.Path(sys.argv[1]), sys.argv[2]
-dependencies = {"Pomme": None, "Pomme.Metal": "Pomme", "Pomme.AppKit": "Pomme.Metal",
+dependencies = {"Pomme": None, "Pomme.Metal": "Pomme", "Pomme.QuartzCore": "Pomme.Metal",
+                "Pomme.AppKit": "Pomme.QuartzCore",
                 "Pomme.Frameworks": "Pomme.AppKit", "Pomme.Matter": "Pomme"}
 for name, dependency in dependencies.items():
     with zipfile.ZipFile(feed / f"{name}.{version}.nupkg") as package:
@@ -38,6 +39,48 @@ PY
 other="$version.2"
 (cd src && dotnet pack Pomme -c Release --no-build -p:MinVerVersionOverride="$other" -p:PackageOutputPath="$work/feed" &&
     dotnet pack Pomme.Matter -c Release --no-build -p:MinVerVersionOverride="$other" -p:PackageOutputPath="$work/feed")
+# Compile the same source with the standalone presentation package and with the
+# last AppKit package that defined these types. Run the old binary unmodified
+# against the new AppKit dependency graph, not against its old dependencies.
+mkdir "$work/presentation"
+cp eng/PackageProbe/Presentation.cs "$work/presentation/Program.cs"
+cat > "$work/presentation/Presentation.csproj" <<EOF
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RestoreAdditionalProjectSources>\$(MSBuildProjectDirectory)/../feed</RestoreAdditionalProjectSources>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="\$(Binding)" Version="[\$(BindingVersion)]" />
+  </ItemGroup>
+</Project>
+EOF
+(
+    cd "$work/presentation"
+    dotnet publish -c Release -p:Binding=Pomme.QuartzCore -p:BindingVersion="$version" -o "$work/quartz"
+    test -f "$work/quartz/Pomme.QuartzCore.dll"
+    test ! -f "$work/quartz/Pomme.AppKit.dll"
+    test ! -f "$work/quartz/Pomme.Frameworks.dll"
+    dotnet "$work/quartz/Presentation.dll"
+    dotnet publish -c Release -r osx-arm64 -p:PublishAot=true -p:Binding=Pomme.QuartzCore -p:BindingVersion="$version" -o "$work/quartz-aot"
+    test ! -f "$work/quartz-aot/libPommeNative.dylib"
+    "$work/quartz-aot/Presentation"
+
+    dotnet build -c Release -p:Binding=Pomme.AppKit -p:BindingVersion=0.2.0 -o "$work/legacy"
+    test -f "$work/legacy/Pomme.AppKit.dll"
+    test ! -f "$work/legacy/Pomme.QuartzCore.dll"
+    grep -aq 'Pomme.AppKit' "$work/legacy/Presentation.dll"
+    dotnet publish -c Release -r osx-arm64 --no-self-contained -p:Binding=Pomme.AppKit -p:BindingVersion="$version" -o "$work/forwarded"
+    test -f "$work/forwarded/Pomme.AppKit.dll"
+    test -f "$work/forwarded/Pomme.QuartzCore.dll"
+    cp "$work/legacy/Presentation.dll" "$work/forwarded/"
+    "$work/forwarded/Presentation"
+    echo "Verified AppKit 0.2.0 binary forwarding."
+)
 mkdir "$work/app"
 cp eng/PackageProbe/Program.cs "$work/app/"
 cat > "$work/app/Consumer.csproj" <<EOF
