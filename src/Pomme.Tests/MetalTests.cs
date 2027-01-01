@@ -394,6 +394,49 @@ public class MetalTests
     }
 
     [TestMethod]
+    public void AnOpenEncoderRejectsCommitAndASecondEncoder()
+    {
+        // Metal aborts the process for both, so the calls must not reach it.
+        RequireMacOS();
+        using var pool = new AutoreleasePool();
+        using var device = GetDevice();
+        using var queue = device.CreateCommandQueue();
+        using var command = queue.CreateCommandBuffer();
+        var encoder = command.CreateComputeCommandEncoder();
+        var copy = command;
+        Assert.ThrowsExactly<InvalidOperationException>(() => command.Commit());
+        Assert.ThrowsExactly<InvalidOperationException>(() => copy.Commit());
+        Assert.ThrowsExactly<InvalidOperationException>(() => command.CreateComputeCommandEncoder());
+        encoder.Dispose();
+
+        using (command.CreateComputeCommandEncoder())
+            Assert.ThrowsExactly<InvalidOperationException>(() => command.Commit());
+        command.Commit();
+        command.WaitUntilCompleted();
+    }
+
+    [TestMethod]
+    public void AnEncoderThatOutlivesItsCommandDoesNotBlockTheNextOne()
+    {
+        // The next command reuses the state of the disposed one.
+        RequireMacOS();
+        using var pool = new AutoreleasePool();
+        using var device = GetDevice();
+        using var queue = device.CreateCommandQueue();
+        var abandoned = queue.CreateCommandBuffer();
+        var old = abandoned.CreateComputeCommandEncoder();
+        abandoned.Dispose();
+
+        using var command = queue.CreateCommandBuffer();
+        var encoder = command.CreateComputeCommandEncoder();
+        old.Dispose();
+        Assert.ThrowsExactly<InvalidOperationException>(() => command.Commit());
+        encoder.Dispose();
+        command.Commit();
+        command.WaitUntilCompleted();
+    }
+
+    [TestMethod]
     public void FailedEncodingScopeLeavesTheCommandReadyForAnotherEncoder()
     {
         RequireMacOS();

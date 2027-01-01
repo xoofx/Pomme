@@ -407,14 +407,15 @@ public static unsafe partial class Metal
         }
 
         /// <summary>Creates an owned encoder, retaining the native autoreleased result.</summary>
-        /// <exception cref="InvalidOperationException">The command buffer has been committed, or Metal could not create the encoder.</exception>
+        /// <remarks>End this encoder before creating another one. An encoder made through the raw protocol view is not checked.</remarks>
+        /// <exception cref="InvalidOperationException">The command buffer has been committed, its last encoder has not ended, or Metal could not create the encoder.</exception>
         /// <exception cref="ObjectDisposedException">This owner has been disposed.</exception>
         public MTLComputeCommandEncoder CreateComputeCommandEncoder()
         {
-            RequireUncommitted();
+            RequireNotEncoding();
             using var pool = new AutoreleasePool();
             var value = AsProtocol.ComputeCommandEncoder();
-            return new(_ownership.RetainChild(RequireCreated(value.Handle, "compute command encoder")));
+            return new(_ownership.RetainExclusiveChild(RequireCreated(value.Handle, "compute command encoder")));
         }
 
         /// <summary>Register a scheduling notification before committing this buffer.</summary>
@@ -431,18 +432,22 @@ public static unsafe partial class Metal
             AsProtocol.AddCompletedHandler(handler);
         }
 
-        private void RequireUncommitted()
+        // Metal aborts the process in these states. That is no exception, so nothing could catch it.
+        private void RequireNotEncoding()
         {
             _ownership.RequireLive();
             AsProtocol.RequireUncommitted();
+            if (_ownership.HasOpenChild)
+                throw new InvalidOperationException("End the compute encoder of this command buffer first.");
         }
 
         /// <summary>Submit this buffer for execution once all encoders have ended.</summary>
-        /// <exception cref="InvalidOperationException">The command buffer has already been committed.</exception>
+        /// <remarks>An encoder made through the raw protocol view is not checked.</remarks>
+        /// <exception cref="InvalidOperationException">The command buffer has already been committed, or its encoder has not ended.</exception>
         /// <exception cref="ObjectDisposedException">This owner has been disposed.</exception>
         public void Commit()
         {
-            RequireUncommitted();
+            RequireNotEncoding();
             AsProtocol.Commit();
         }
 

@@ -45,6 +45,17 @@ public static partial class Metal
             return new Ownership(slot, objc_retain(new ObjCObject(borrowed)).Handle);
         }
 
+        // Metal encodes one child at a time. Keep the last one: its own disposal closes it
+        // here too, through any copy, so there is no second state to keep in step.
+        internal Ownership RetainExclusiveChild(nint borrowed)
+        {
+            var child = RetainChild(borrowed);
+            _slot!.OpenChild = child;
+            return child;
+        }
+
+        internal bool HasOpenChild => _slot is not null && _slot.OpenChild.Handle != 0;
+
         internal void RequireLive()
         {
             if (_slot is null) throw new InvalidOperationException("The Metal handle is null.");
@@ -68,6 +79,7 @@ public static partial class Metal
             Volatile.Write(ref _slot.Handle, 0);
             var parent = _slot.Parent;
             _slot.Parent = null;
+            _slot.OpenChild = default;
             if (parent is null)
                 Volatile.Write(ref _slot.Spare, null);
             else if (next > 0 && Volatile.Read(ref parent.Handle) != 0)
@@ -81,6 +93,7 @@ public static partial class Metal
             internal long Generation = 1;
             internal Slot? Parent;
             internal Slot? Spare;
+            internal Ownership OpenChild;
         }
     }
 }

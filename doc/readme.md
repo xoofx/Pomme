@@ -168,7 +168,7 @@ command.WaitUntilCompleted();
 Console.WriteLine(buffer.AsSpan<uint>()[31]); // 32
 ```
 
-Owned compute wrappers implement `IDisposable`. Copies share one release: disposing any copy clears every copy's `Handle`. Do not race disposal with use. Use `device.AsProtocol.Name()` to call the raw API without transferring ownership. A previously borrowed view stays a pointer after disposal, not a live object.
+Owned compute wrappers implement `IDisposable`. Copies share one release: disposing any copy clears every copy's `Handle`. Do not race disposal with use. Metal aborts the process when a command buffer is committed, or gets a second encoder, while an encoder is open. The command owner throws `InvalidOperationException` instead, but it does not see an encoder made through a raw view. Use `device.AsProtocol.Name()` to call the raw API without transferring ownership. A previously borrowed view stays a pointer after disposal, not a live object.
 
 Owners allocate shared state at creation. Sequential command and encoder creation reuses that state after warmup; overlapping lifetimes may allocate. Raw protocol handles never allocate ownership state. Buffer spans borrow shared memory and must not outlive the buffer or race GPU access. Keep resources on the same device. Shader compilation here is Metal's runtime compilation of MSL, **not** a C# shader compiler or an offline metallib toolchain.
 
