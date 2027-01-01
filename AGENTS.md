@@ -21,6 +21,7 @@ dotnet pack -c Release --no-build
 sh ../eng/check-aot.sh
 sh ../eng/check-exceptions.sh
 sh ../eng/check-package.sh
+ruby ../eng/check-names.rb
 ```
 
 Run native tests on a Mac. Report the architecture, SDK version, skipped tests and unavailable hardware. A skipped GPU test is not a successful Metal run. Test changes to interop on CoreCLR and in a published NativeAOT consumer.
@@ -44,7 +45,7 @@ Run native tests on a Mac. Report the architecture, SDK version, skipped tests a
 - Regenerate into a clean directory, compare the output and check repeatability against the same SDK. Keep output independent of absolute paths, current culture and timestamps.
 - Keep Apple policies in Pomme. For general fixes follow the guidance in each sibling repository and run both CppAst and CppAst.CodeGen tests. Check C consumers such as XenoAtom.Interop before releasing either dependency.
 - Track unsupported declarations with a reason. Do not emit throwing placeholders or count parsed declarations as working bindings. Verify the surface against an independent SDK inventory.
-- A generated name keeps its selector, signature, framework class and package. After a change of the SDK or a naming rule, read every removed line in `src/generated/`: package validation does not see a name that moved to another selector. Keep `TypeHomes` and the partition of the frameworks stable.
+- A generated name keeps its selector, signature, framework class and package. After a change of the SDK or a naming rule, run `ruby eng/check-names.rb`. It compares the names with those of the last release and fails when one moved to another selector, which package validation does not see. Keep `TypeHomes` and the partition of the frameworks stable.
 - Stop with an error when two declarations claim one name. Never choose silently.
 - Preserve class vs instance methods, all selector components, category contributions, protocol inheritance, optional members and OS availability. Never assume a selector exists because it appeared in a header.
 
