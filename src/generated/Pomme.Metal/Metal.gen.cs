@@ -7784,9 +7784,9 @@ public static unsafe partial class Metal
         private static class Cache_SetVertexBufferOffsetAtIndex { internal static nint Value; }
         public void SetVertexBufferOffsetAtIndex(Metal.MTLBufferProtocol buffer, nuint offset, nuint index) =>
             PommeMetalDispatch.msg_nint_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetVertexBufferOffsetAtIndex.Value, Native.Library, "setVertexBuffer:offset:atIndex:"u8), buffer.Handle, offset, index);
-        private static class Cache_InstanceSetVertexBufferOffsetAtIndex { internal static nint Value; }
-        public void InstanceSetVertexBufferOffsetAtIndex(nuint offset, nuint index) =>
-            PommeMetalDispatch.msg_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceSetVertexBufferOffsetAtIndex.Value, Native.Library, "setVertexBufferOffset:atIndex:"u8), offset, index);
+        private static class Cache_SetVertexBufferOffsetAtIndex__2 { internal static nint Value; }
+        public void SetVertexBufferOffsetAtIndex(nuint offset, nuint index) =>
+            PommeMetalDispatch.msg_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetVertexBufferOffsetAtIndex__2.Value, Native.Library, "setVertexBufferOffset:atIndex:"u8), offset, index);
         private static class Cache_SetVertexBuffersOffsetsWithRange { internal static nint Value; }
         public void SetVertexBuffersOffsetsWithRange(Metal.MTLBufferProtocol* buffers, nuint* offsets, Foundation.NSRange range) =>
             PommeMetalDispatch.msg_nint_nint_ptr_ptr_Foundation_NSRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetVertexBuffersOffsetsWithRange.Value, Native.Library, "setVertexBuffers:offsets:withRange:"u8), buffers, offsets, range);
@@ -7796,9 +7796,9 @@ public static unsafe partial class Metal
         private static class Cache_SetVertexBuffersOffsetsAttributeStridesWithRange { internal static nint Value; }
         public void SetVertexBuffersOffsetsAttributeStridesWithRange(Metal.MTLBufferProtocol* buffers, nuint* offsets, nuint* strides, Foundation.NSRange range) =>
             PommeMetalDispatch.msg_nint_nint_ptr_ptr_ptr_Foundation_NSRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetVertexBuffersOffsetsAttributeStridesWithRange.Value, Native.Library, "setVertexBuffers:offsets:attributeStrides:withRange:"u8), buffers, offsets, strides, range);
-        private static class Cache_InstanceSetVertexBufferOffsetAttributeStrideAtIndex { internal static nint Value; }
-        public void InstanceSetVertexBufferOffsetAttributeStrideAtIndex(nuint offset, nuint stride, nuint index) =>
-            PommeMetalDispatch.msg_nint_nint_nuint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceSetVertexBufferOffsetAttributeStrideAtIndex.Value, Native.Library, "setVertexBufferOffset:attributeStride:atIndex:"u8), offset, stride, index);
+        private static class Cache_SetVertexBufferOffsetAttributeStrideAtIndex__2 { internal static nint Value; }
+        public void SetVertexBufferOffsetAttributeStrideAtIndex(nuint offset, nuint stride, nuint index) =>
+            PommeMetalDispatch.msg_nint_nint_nuint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetVertexBufferOffsetAttributeStrideAtIndex__2.Value, Native.Library, "setVertexBufferOffset:attributeStride:atIndex:"u8), offset, stride, index);
         private static class Cache_SetVertexBytesLengthAttributeStrideAtIndex { internal static nint Value; }
         public void SetVertexBytesLengthAttributeStrideAtIndex(void* bytes, nuint length, nuint stride, nuint index) =>
             PommeMetalDispatch.msg_nint_nint_ptr_nuint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetVertexBytesLengthAttributeStrideAtIndex.Value, Native.Library, "setVertexBytes:length:attributeStride:atIndex:"u8), bytes, length, stride, index);
@@ -7874,9 +7874,9 @@ public static unsafe partial class Metal
         private static class Cache_SetFragmentBufferOffsetAtIndex { internal static nint Value; }
         public void SetFragmentBufferOffsetAtIndex(Metal.MTLBufferProtocol buffer, nuint offset, nuint index) =>
             PommeMetalDispatch.msg_nint_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFragmentBufferOffsetAtIndex.Value, Native.Library, "setFragmentBuffer:offset:atIndex:"u8), buffer.Handle, offset, index);
-        private static class Cache_InstanceSetFragmentBufferOffsetAtIndex { internal static nint Value; }
-        public void InstanceSetFragmentBufferOffsetAtIndex(nuint offset, nuint index) =>
-            PommeMetalDispatch.msg_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceSetFragmentBufferOffsetAtIndex.Value, Native.Library, "setFragmentBufferOffset:atIndex:"u8), offset, index);
+        private static class Cache_SetFragmentBufferOffsetAtIndex__2 { internal static nint Value; }
+        public void SetFragmentBufferOffsetAtIndex(nuint offset, nuint index) =>
+            PommeMetalDispatch.msg_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFragmentBufferOffsetAtIndex__2.Value, Native.Library, "setFragmentBufferOffset:atIndex:"u8), offset, index);
         private static class Cache_SetFragmentBuffersOffsetsWithRange { internal static nint Value; }
         public void SetFragmentBuffersOffsetsWithRange(Metal.MTLBufferProtocol* buffers, nuint* offsets, Foundation.NSRange range) =>
             PommeMetalDispatch.msg_nint_nint_ptr_ptr_Foundation_NSRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetFragmentBuffersOffsetsWithRange.Value, Native.Library, "setFragmentBuffers:offsets:withRange:"u8), buffers, offsets, range);
@@ -7952,9 +7952,9 @@ public static unsafe partial class Metal
         private static class Cache_SetObjectBufferOffsetAtIndex { internal static nint Value; }
         public void SetObjectBufferOffsetAtIndex(Metal.MTLBufferProtocol buffer, nuint offset, nuint index) =>
             PommeMetalDispatch.msg_nint_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetObjectBufferOffsetAtIndex.Value, Native.Library, "setObjectBuffer:offset:atIndex:"u8), buffer.Handle, offset, index);
-        private static class Cache_InstanceSetObjectBufferOffsetAtIndex { internal static nint Value; }
-        public void InstanceSetObjectBufferOffsetAtIndex(nuint offset, nuint index) =>
-            PommeMetalDispatch.msg_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceSetObjectBufferOffsetAtIndex.Value, Native.Library, "setObjectBufferOffset:atIndex:"u8), offset, index);
+        private static class Cache_SetObjectBufferOffsetAtIndex__2 { internal static nint Value; }
+        public void SetObjectBufferOffsetAtIndex(nuint offset, nuint index) =>
+            PommeMetalDispatch.msg_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetObjectBufferOffsetAtIndex__2.Value, Native.Library, "setObjectBufferOffset:atIndex:"u8), offset, index);
         private static class Cache_SetObjectBuffersOffsetsWithRange { internal static nint Value; }
         public void SetObjectBuffersOffsetsWithRange(Metal.MTLBufferProtocol* buffers, nuint* offsets, Foundation.NSRange range) =>
             PommeMetalDispatch.msg_nint_nint_ptr_ptr_Foundation_NSRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetObjectBuffersOffsetsWithRange.Value, Native.Library, "setObjectBuffers:offsets:withRange:"u8), buffers, offsets, range);
@@ -7985,9 +7985,9 @@ public static unsafe partial class Metal
         private static class Cache_SetMeshBufferOffsetAtIndex { internal static nint Value; }
         public void SetMeshBufferOffsetAtIndex(Metal.MTLBufferProtocol buffer, nuint offset, nuint index) =>
             PommeMetalDispatch.msg_nint_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMeshBufferOffsetAtIndex.Value, Native.Library, "setMeshBuffer:offset:atIndex:"u8), buffer.Handle, offset, index);
-        private static class Cache_InstanceSetMeshBufferOffsetAtIndex { internal static nint Value; }
-        public void InstanceSetMeshBufferOffsetAtIndex(nuint offset, nuint index) =>
-            PommeMetalDispatch.msg_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceSetMeshBufferOffsetAtIndex.Value, Native.Library, "setMeshBufferOffset:atIndex:"u8), offset, index);
+        private static class Cache_SetMeshBufferOffsetAtIndex__2 { internal static nint Value; }
+        public void SetMeshBufferOffsetAtIndex(nuint offset, nuint index) =>
+            PommeMetalDispatch.msg_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMeshBufferOffsetAtIndex__2.Value, Native.Library, "setMeshBufferOffset:atIndex:"u8), offset, index);
         private static class Cache_SetMeshBuffersOffsetsWithRange { internal static nint Value; }
         public void SetMeshBuffersOffsetsWithRange(Metal.MTLBufferProtocol* buffers, nuint* offsets, Foundation.NSRange range) =>
             PommeMetalDispatch.msg_nint_nint_ptr_ptr_Foundation_NSRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetMeshBuffersOffsetsWithRange.Value, Native.Library, "setMeshBuffers:offsets:withRange:"u8), buffers, offsets, range);
@@ -8075,9 +8075,9 @@ public static unsafe partial class Metal
         private static class Cache_SetTileBufferOffsetAtIndex { internal static nint Value; }
         public void SetTileBufferOffsetAtIndex(Metal.MTLBufferProtocol buffer, nuint offset, nuint index) =>
             PommeMetalDispatch.msg_nint_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTileBufferOffsetAtIndex.Value, Native.Library, "setTileBuffer:offset:atIndex:"u8), buffer.Handle, offset, index);
-        private static class Cache_InstanceSetTileBufferOffsetAtIndex { internal static nint Value; }
-        public void InstanceSetTileBufferOffsetAtIndex(nuint offset, nuint index) =>
-            PommeMetalDispatch.msg_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceSetTileBufferOffsetAtIndex.Value, Native.Library, "setTileBufferOffset:atIndex:"u8), offset, index);
+        private static class Cache_SetTileBufferOffsetAtIndex__2 { internal static nint Value; }
+        public void SetTileBufferOffsetAtIndex(nuint offset, nuint index) =>
+            PommeMetalDispatch.msg_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTileBufferOffsetAtIndex__2.Value, Native.Library, "setTileBufferOffset:atIndex:"u8), offset, index);
         private static class Cache_SetTileBuffersOffsetsWithRange { internal static nint Value; }
         public void SetTileBuffersOffsetsWithRange(Metal.MTLBufferProtocol* buffers, nuint* offsets, Foundation.NSRange range) =>
             PommeMetalDispatch.msg_nint_nint_ptr_ptr_Foundation_NSRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetTileBuffersOffsetsWithRange.Value, Native.Library, "setTileBuffers:offsets:withRange:"u8), buffers, offsets, range);
@@ -8192,9 +8192,9 @@ public static unsafe partial class Metal
         private static class Cache_SetBufferOffsetAtIndex { internal static nint Value; }
         public void SetBufferOffsetAtIndex(Metal.MTLBufferProtocol buffer, nuint offset, nuint index) =>
             PommeMetalDispatch.msg_nint_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBufferOffsetAtIndex.Value, Native.Library, "setBuffer:offset:atIndex:"u8), buffer.Handle, offset, index);
-        private static class Cache_InstanceSetBufferOffsetAtIndex { internal static nint Value; }
-        public void InstanceSetBufferOffsetAtIndex(nuint offset, nuint index) =>
-            PommeMetalDispatch.msg_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceSetBufferOffsetAtIndex.Value, Native.Library, "setBufferOffset:atIndex:"u8), offset, index);
+        private static class Cache_SetBufferOffsetAtIndex__2 { internal static nint Value; }
+        public void SetBufferOffsetAtIndex(nuint offset, nuint index) =>
+            PommeMetalDispatch.msg_nint_nint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBufferOffsetAtIndex__2.Value, Native.Library, "setBufferOffset:atIndex:"u8), offset, index);
         private static class Cache_SetBuffersOffsetsWithRange { internal static nint Value; }
         public void SetBuffersOffsetsWithRange(Metal.MTLBufferProtocol* buffers, nuint* offsets, Foundation.NSRange range) =>
             PommeMetalDispatch.msg_nint_nint_ptr_ptr_Foundation_NSRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetBuffersOffsetsWithRange.Value, Native.Library, "setBuffers:offsets:withRange:"u8), buffers, offsets, range);
@@ -8204,9 +8204,9 @@ public static unsafe partial class Metal
         private static class Cache_SetBuffersOffsetsAttributeStridesWithRange { internal static nint Value; }
         public void SetBuffersOffsetsAttributeStridesWithRange(Metal.MTLBufferProtocol* buffers, nuint* offsets, nuint* strides, Foundation.NSRange range) =>
             PommeMetalDispatch.msg_nint_nint_ptr_ptr_ptr_Foundation_NSRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetBuffersOffsetsAttributeStridesWithRange.Value, Native.Library, "setBuffers:offsets:attributeStrides:withRange:"u8), buffers, offsets, strides, range);
-        private static class Cache_InstanceSetBufferOffsetAttributeStrideAtIndex { internal static nint Value; }
-        public void InstanceSetBufferOffsetAttributeStrideAtIndex(nuint offset, nuint stride, nuint index) =>
-            PommeMetalDispatch.msg_nint_nint_nuint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceSetBufferOffsetAttributeStrideAtIndex.Value, Native.Library, "setBufferOffset:attributeStride:atIndex:"u8), offset, stride, index);
+        private static class Cache_SetBufferOffsetAttributeStrideAtIndex__2 { internal static nint Value; }
+        public void SetBufferOffsetAttributeStrideAtIndex(nuint offset, nuint stride, nuint index) =>
+            PommeMetalDispatch.msg_nint_nint_nuint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBufferOffsetAttributeStrideAtIndex__2.Value, Native.Library, "setBufferOffset:attributeStride:atIndex:"u8), offset, stride, index);
         private static class Cache_SetBytesLengthAttributeStrideAtIndex { internal static nint Value; }
         public void SetBytesLengthAttributeStrideAtIndex(void* bytes, nuint length, nuint stride, nuint index) =>
             PommeMetalDispatch.msg_nint_nint_ptr_nuint_nuint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetBytesLengthAttributeStrideAtIndex.Value, Native.Library, "setBytes:length:attributeStride:atIndex:"u8), bytes, length, stride, index);

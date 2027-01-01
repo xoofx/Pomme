@@ -8,7 +8,7 @@ public static unsafe partial class OpenGL
 {
     internal const string OpenGLLibraryName = "/System/Library/Frameworks/OpenGL.framework/OpenGL";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(OpenGLLibraryName); }
-    public enum _CGLPixelFormatAttribute : uint
+    public enum CGLPixelFormatAttribute : uint
     {
         kCGLPFAAllRenderers = unchecked((uint)1),
         kCGLPFATripleBuffer = unchecked((uint)3),
@@ -52,7 +52,7 @@ public static unsafe partial class OpenGL
         kCGLPFAMultiScreen = unchecked((uint)81),
         kCGLPFAFullScreen = unchecked((uint)54),
     }
-    public enum _CGLRendererProperty : uint
+    public enum CGLRendererProperty : uint
     {
         kCGLRPOffScreen = unchecked((uint)53),
         kCGLRPRendererID = unchecked((uint)70),
@@ -89,7 +89,7 @@ public static unsafe partial class OpenGL
         kCGLRPVideoMemory = unchecked((uint)120),
         kCGLRPTextureMemory = unchecked((uint)121),
     }
-    public enum _CGLContextEnable : uint
+    public enum CGLContextEnable : uint
     {
         kCGLCESwapRectangle = unchecked((uint)201),
         kCGLCESwapLimit = unchecked((uint)203),
@@ -100,14 +100,14 @@ public static unsafe partial class OpenGL
         kCGLCEMPEngine = unchecked((uint)313),
         kCGLCECrashOnRemovedFunctions = unchecked((uint)316),
     }
-    public enum _CGLGPURestartStatus : uint
+    public enum CGLGPURestartStatus : uint
     {
         kCGLCPGPURestartStatusNone = unchecked((uint)0),
         kCGLCPGPURestartStatusCaused = unchecked((uint)1),
         kCGLCPGPURestartStatusBlacklisted = unchecked((uint)2),
         kCGLCPGPURestartStatusDenied = unchecked((uint)2),
     }
-    public enum _CGLContextParameter : uint
+    public enum CGLContextParameter : uint
     {
         kCGLCPSwapRectangle = unchecked((uint)200),
         kCGLCPSwapInterval = unchecked((uint)222),
@@ -137,7 +137,7 @@ public static unsafe partial class OpenGL
         kCGLCPContextPriorityRequestNormal = unchecked((uint)1),
         kCGLCPContextPriorityRequestLow = unchecked((uint)2),
     }
-    public enum _CGLGlobalOption : uint
+    public enum CGLGlobalOption : uint
     {
         kCGLGOFormatCacheSize = unchecked((uint)501),
         kCGLGOClearFormatCache = unchecked((uint)502),
@@ -146,14 +146,14 @@ public static unsafe partial class OpenGL
         kCGLGOResetLibrary = unchecked((uint)504),
         kCGLGOUseErrorHandler = unchecked((uint)505),
     }
-    public enum _CGLOpenGLProfile : uint
+    public enum CGLOpenGLProfile : uint
     {
         kCGLOGLPVersion_Legacy = unchecked((uint)4096),
         kCGLOGLPVersion_3_2_Core = unchecked((uint)12800),
         kCGLOGLPVersion_GL3_Core = unchecked((uint)12800),
         kCGLOGLPVersion_GL4_Core = unchecked((uint)16640),
     }
-    public enum _CGLError : uint
+    public enum CGLError : uint
     {
         kCGLNoError = unchecked((uint)0),
         kCGLBadAttribute = unchecked((uint)10000),
@@ -200,8 +200,8 @@ public static unsafe partial class OpenGL
     public const uint kCGLRendererIntelHD5000ID = unchecked((uint)148736);
     public const uint kCGLRendererMesa3DFXID = unchecked((uint)262144);
     private static class Cache_CGLSetCurrentContext { internal static nint Value; }
-    public static OpenGL._CGLError CGLSetCurrentContext(void* ctx) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLSetCurrentContext.Value, Native.Library, "CGLSetCurrentContext"), ctx, "CGLSetCurrentContext");
+    public static OpenGL.CGLError CGLSetCurrentContext(void* ctx) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLSetCurrentContext.Value, Native.Library, "CGLSetCurrentContext"), ctx, "CGLSetCurrentContext");
     private static class Cache_CGLGetCurrentContext { internal static nint Value; }
     public static void* CGLGetCurrentContext() =>
         PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CGLGetCurrentContext.Value, Native.Library, "CGLGetCurrentContext"), "CGLGetCurrentContext");
@@ -212,17 +212,17 @@ public static unsafe partial class OpenGL
     public static void* CGLGetDeviceFromGLRenderer(int rendererID) =>
         PommeFrameworksDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_CGLGetDeviceFromGLRenderer.Value, Native.Library, "CGLGetDeviceFromGLRenderer"), rendererID, "CGLGetDeviceFromGLRenderer");
     private static class Cache_CGLTexImageIOSurface2D { internal static nint Value; }
-    public static OpenGL._CGLError CGLTexImageIOSurface2D(void* ctx, uint target, uint internal_format, int width, int height, uint format, uint type, CoreGraphics.IOSurfaceRef ioSurface, uint plane) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint_uint_int_int_uint_uint_ptr_uint_uint(ObjCRuntime.Export(ref Cache_CGLTexImageIOSurface2D.Value, Native.Library, "CGLTexImageIOSurface2D"), ctx, target, internal_format, width, height, format, type, ioSurface, plane, "CGLTexImageIOSurface2D");
+    public static OpenGL.CGLError CGLTexImageIOSurface2D(void* ctx, uint target, uint internal_format, int width, int height, uint format, uint type, CoreGraphics.IOSurfaceRef ioSurface, uint plane) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_uint_uint_int_int_uint_uint_ptr_uint_uint(ObjCRuntime.Export(ref Cache_CGLTexImageIOSurface2D.Value, Native.Library, "CGLTexImageIOSurface2D"), ctx, target, internal_format, width, height, format, type, ioSurface, plane, "CGLTexImageIOSurface2D");
     private static class Cache_CGLChoosePixelFormat { internal static nint Value; }
-    public static OpenGL._CGLError CGLChoosePixelFormat(OpenGL._CGLPixelFormatAttribute* attribs, void** pix, int* npix) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_CGLChoosePixelFormat.Value, Native.Library, "CGLChoosePixelFormat"), attribs, pix, npix, "CGLChoosePixelFormat");
+    public static OpenGL.CGLError CGLChoosePixelFormat(OpenGL.CGLPixelFormatAttribute* attribs, void** pix, int* npix) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_CGLChoosePixelFormat.Value, Native.Library, "CGLChoosePixelFormat"), attribs, pix, npix, "CGLChoosePixelFormat");
     private static class Cache_CGLDestroyPixelFormat { internal static nint Value; }
-    public static OpenGL._CGLError CGLDestroyPixelFormat(void* pix) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLDestroyPixelFormat.Value, Native.Library, "CGLDestroyPixelFormat"), pix, "CGLDestroyPixelFormat");
+    public static OpenGL.CGLError CGLDestroyPixelFormat(void* pix) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLDestroyPixelFormat.Value, Native.Library, "CGLDestroyPixelFormat"), pix, "CGLDestroyPixelFormat");
     private static class Cache_CGLDescribePixelFormat { internal static nint Value; }
-    public static OpenGL._CGLError CGLDescribePixelFormat(void* pix, int pix_num, OpenGL._CGLPixelFormatAttribute attrib, int* value) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_int_uint_ptr_uint(ObjCRuntime.Export(ref Cache_CGLDescribePixelFormat.Value, Native.Library, "CGLDescribePixelFormat"), pix, pix_num, (uint)attrib, value, "CGLDescribePixelFormat");
+    public static OpenGL.CGLError CGLDescribePixelFormat(void* pix, int pix_num, OpenGL.CGLPixelFormatAttribute attrib, int* value) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_int_uint_ptr_uint(ObjCRuntime.Export(ref Cache_CGLDescribePixelFormat.Value, Native.Library, "CGLDescribePixelFormat"), pix, pix_num, (uint)attrib, value, "CGLDescribePixelFormat");
     private static class Cache_CGLReleasePixelFormat { internal static nint Value; }
     public static void CGLReleasePixelFormat(void* pix) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGLReleasePixelFormat.Value, Native.Library, "CGLReleasePixelFormat"), pix, "CGLReleasePixelFormat");
@@ -233,23 +233,23 @@ public static unsafe partial class OpenGL
     public static uint CGLGetPixelFormatRetainCount(void* pix) =>
         PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLGetPixelFormatRetainCount.Value, Native.Library, "CGLGetPixelFormatRetainCount"), pix, "CGLGetPixelFormatRetainCount");
     private static class Cache_CGLQueryRendererInfo { internal static nint Value; }
-    public static OpenGL._CGLError CGLQueryRendererInfo(uint display_mask, void** rend, int* nrend) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_uint_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_CGLQueryRendererInfo.Value, Native.Library, "CGLQueryRendererInfo"), display_mask, rend, nrend, "CGLQueryRendererInfo");
+    public static OpenGL.CGLError CGLQueryRendererInfo(uint display_mask, void** rend, int* nrend) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_uint_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_CGLQueryRendererInfo.Value, Native.Library, "CGLQueryRendererInfo"), display_mask, rend, nrend, "CGLQueryRendererInfo");
     private static class Cache_CGLDestroyRendererInfo { internal static nint Value; }
-    public static OpenGL._CGLError CGLDestroyRendererInfo(void* rend) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLDestroyRendererInfo.Value, Native.Library, "CGLDestroyRendererInfo"), rend, "CGLDestroyRendererInfo");
+    public static OpenGL.CGLError CGLDestroyRendererInfo(void* rend) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLDestroyRendererInfo.Value, Native.Library, "CGLDestroyRendererInfo"), rend, "CGLDestroyRendererInfo");
     private static class Cache_CGLDescribeRenderer { internal static nint Value; }
-    public static OpenGL._CGLError CGLDescribeRenderer(void* rend, int rend_num, OpenGL._CGLRendererProperty prop, int* value) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_int_uint_ptr_uint(ObjCRuntime.Export(ref Cache_CGLDescribeRenderer.Value, Native.Library, "CGLDescribeRenderer"), rend, rend_num, (uint)prop, value, "CGLDescribeRenderer");
+    public static OpenGL.CGLError CGLDescribeRenderer(void* rend, int rend_num, OpenGL.CGLRendererProperty prop, int* value) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_int_uint_ptr_uint(ObjCRuntime.Export(ref Cache_CGLDescribeRenderer.Value, Native.Library, "CGLDescribeRenderer"), rend, rend_num, (uint)prop, value, "CGLDescribeRenderer");
     private static class Cache_CGLCreateContext { internal static nint Value; }
-    public static OpenGL._CGLError CGLCreateContext(void* pix, void* share, void** ctx) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_CGLCreateContext.Value, Native.Library, "CGLCreateContext"), pix, share, ctx, "CGLCreateContext");
+    public static OpenGL.CGLError CGLCreateContext(void* pix, void* share, void** ctx) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_CGLCreateContext.Value, Native.Library, "CGLCreateContext"), pix, share, ctx, "CGLCreateContext");
     private static class Cache_CGLDestroyContext { internal static nint Value; }
-    public static OpenGL._CGLError CGLDestroyContext(void* ctx) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLDestroyContext.Value, Native.Library, "CGLDestroyContext"), ctx, "CGLDestroyContext");
+    public static OpenGL.CGLError CGLDestroyContext(void* ctx) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLDestroyContext.Value, Native.Library, "CGLDestroyContext"), ctx, "CGLDestroyContext");
     private static class Cache_CGLCopyContext { internal static nint Value; }
-    public static OpenGL._CGLError CGLCopyContext(void* src, void* dst, uint mask) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_ptr_uint_uint(ObjCRuntime.Export(ref Cache_CGLCopyContext.Value, Native.Library, "CGLCopyContext"), src, dst, mask, "CGLCopyContext");
+    public static OpenGL.CGLError CGLCopyContext(void* src, void* dst, uint mask) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_ptr_uint_uint(ObjCRuntime.Export(ref Cache_CGLCopyContext.Value, Native.Library, "CGLCopyContext"), src, dst, mask, "CGLCopyContext");
     private static class Cache_CGLRetainContext { internal static nint Value; }
     public static void* CGLRetainContext(void* ctx) =>
         PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGLRetainContext.Value, Native.Library, "CGLRetainContext"), ctx, "CGLRetainContext");
@@ -263,17 +263,17 @@ public static unsafe partial class OpenGL
     public static void* CGLGetPixelFormat(void* ctx) =>
         PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGLGetPixelFormat.Value, Native.Library, "CGLGetPixelFormat"), ctx, "CGLGetPixelFormat");
     private static class Cache_CGLCreatePBuffer { internal static nint Value; }
-    public static OpenGL._CGLError CGLCreatePBuffer(int width, int height, uint target, uint internalFormat, int max_level, void** pbuffer) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_int_int_uint_uint_int_ptr_uint(ObjCRuntime.Export(ref Cache_CGLCreatePBuffer.Value, Native.Library, "CGLCreatePBuffer"), width, height, target, internalFormat, max_level, pbuffer, "CGLCreatePBuffer");
+    public static OpenGL.CGLError CGLCreatePBuffer(int width, int height, uint target, uint internalFormat, int max_level, void** pbuffer) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_int_int_uint_uint_int_ptr_uint(ObjCRuntime.Export(ref Cache_CGLCreatePBuffer.Value, Native.Library, "CGLCreatePBuffer"), width, height, target, internalFormat, max_level, pbuffer, "CGLCreatePBuffer");
     private static class Cache_CGLDestroyPBuffer { internal static nint Value; }
-    public static OpenGL._CGLError CGLDestroyPBuffer(void* pbuffer) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLDestroyPBuffer.Value, Native.Library, "CGLDestroyPBuffer"), pbuffer, "CGLDestroyPBuffer");
+    public static OpenGL.CGLError CGLDestroyPBuffer(void* pbuffer) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLDestroyPBuffer.Value, Native.Library, "CGLDestroyPBuffer"), pbuffer, "CGLDestroyPBuffer");
     private static class Cache_CGLDescribePBuffer { internal static nint Value; }
-    public static OpenGL._CGLError CGLDescribePBuffer(void* obj, int* width, int* height, uint* target, uint* internalFormat, int* mipmap) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_CGLDescribePBuffer.Value, Native.Library, "CGLDescribePBuffer"), obj, width, height, target, internalFormat, mipmap, "CGLDescribePBuffer");
+    public static OpenGL.CGLError CGLDescribePBuffer(void* obj, int* width, int* height, uint* target, uint* internalFormat, int* mipmap) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_CGLDescribePBuffer.Value, Native.Library, "CGLDescribePBuffer"), obj, width, height, target, internalFormat, mipmap, "CGLDescribePBuffer");
     private static class Cache_CGLTexImagePBuffer { internal static nint Value; }
-    public static OpenGL._CGLError CGLTexImagePBuffer(void* ctx, void* pbuffer, uint source) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_ptr_uint_uint(ObjCRuntime.Export(ref Cache_CGLTexImagePBuffer.Value, Native.Library, "CGLTexImagePBuffer"), ctx, pbuffer, source, "CGLTexImagePBuffer");
+    public static OpenGL.CGLError CGLTexImagePBuffer(void* ctx, void* pbuffer, uint source) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_ptr_uint_uint(ObjCRuntime.Export(ref Cache_CGLTexImagePBuffer.Value, Native.Library, "CGLTexImagePBuffer"), ctx, pbuffer, source, "CGLTexImagePBuffer");
     private static class Cache_CGLRetainPBuffer { internal static nint Value; }
     public static void* CGLRetainPBuffer(void* pbuffer) =>
         PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGLRetainPBuffer.Value, Native.Library, "CGLRetainPBuffer"), pbuffer, "CGLRetainPBuffer");
@@ -284,76 +284,76 @@ public static unsafe partial class OpenGL
     public static uint CGLGetPBufferRetainCount(void* pbuffer) =>
         PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLGetPBufferRetainCount.Value, Native.Library, "CGLGetPBufferRetainCount"), pbuffer, "CGLGetPBufferRetainCount");
     private static class Cache_CGLSetOffScreen { internal static nint Value; }
-    public static OpenGL._CGLError CGLSetOffScreen(void* ctx, int width, int height, int rowbytes, void* baseaddr) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_int_int_int_ptr_uint(ObjCRuntime.Export(ref Cache_CGLSetOffScreen.Value, Native.Library, "CGLSetOffScreen"), ctx, width, height, rowbytes, baseaddr, "CGLSetOffScreen");
+    public static OpenGL.CGLError CGLSetOffScreen(void* ctx, int width, int height, int rowbytes, void* baseaddr) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_int_int_int_ptr_uint(ObjCRuntime.Export(ref Cache_CGLSetOffScreen.Value, Native.Library, "CGLSetOffScreen"), ctx, width, height, rowbytes, baseaddr, "CGLSetOffScreen");
     private static class Cache_CGLGetOffScreen { internal static nint Value; }
-    public static OpenGL._CGLError CGLGetOffScreen(void* ctx, int* width, int* height, int* rowbytes, void** baseaddr) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_CGLGetOffScreen.Value, Native.Library, "CGLGetOffScreen"), ctx, width, height, rowbytes, baseaddr, "CGLGetOffScreen");
+    public static OpenGL.CGLError CGLGetOffScreen(void* ctx, int* width, int* height, int* rowbytes, void** baseaddr) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_CGLGetOffScreen.Value, Native.Library, "CGLGetOffScreen"), ctx, width, height, rowbytes, baseaddr, "CGLGetOffScreen");
     private static class Cache_CGLSetFullScreen { internal static nint Value; }
-    public static OpenGL._CGLError CGLSetFullScreen(void* ctx) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLSetFullScreen.Value, Native.Library, "CGLSetFullScreen"), ctx, "CGLSetFullScreen");
+    public static OpenGL.CGLError CGLSetFullScreen(void* ctx) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLSetFullScreen.Value, Native.Library, "CGLSetFullScreen"), ctx, "CGLSetFullScreen");
     private static class Cache_CGLSetFullScreenOnDisplay { internal static nint Value; }
-    public static OpenGL._CGLError CGLSetFullScreenOnDisplay(void* ctx, uint display_mask) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint_uint(ObjCRuntime.Export(ref Cache_CGLSetFullScreenOnDisplay.Value, Native.Library, "CGLSetFullScreenOnDisplay"), ctx, display_mask, "CGLSetFullScreenOnDisplay");
+    public static OpenGL.CGLError CGLSetFullScreenOnDisplay(void* ctx, uint display_mask) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_uint_uint(ObjCRuntime.Export(ref Cache_CGLSetFullScreenOnDisplay.Value, Native.Library, "CGLSetFullScreenOnDisplay"), ctx, display_mask, "CGLSetFullScreenOnDisplay");
     private static class Cache_CGLSetPBuffer { internal static nint Value; }
-    public static OpenGL._CGLError CGLSetPBuffer(void* ctx, void* pbuffer, uint face, int level, int screen) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_ptr_uint_int_int_uint(ObjCRuntime.Export(ref Cache_CGLSetPBuffer.Value, Native.Library, "CGLSetPBuffer"), ctx, pbuffer, face, level, screen, "CGLSetPBuffer");
+    public static OpenGL.CGLError CGLSetPBuffer(void* ctx, void* pbuffer, uint face, int level, int screen) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_ptr_uint_int_int_uint(ObjCRuntime.Export(ref Cache_CGLSetPBuffer.Value, Native.Library, "CGLSetPBuffer"), ctx, pbuffer, face, level, screen, "CGLSetPBuffer");
     private static class Cache_CGLGetPBuffer { internal static nint Value; }
-    public static OpenGL._CGLError CGLGetPBuffer(void* ctx, void** pbuffer, uint* face, int* level, int* screen) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_CGLGetPBuffer.Value, Native.Library, "CGLGetPBuffer"), ctx, pbuffer, face, level, screen, "CGLGetPBuffer");
+    public static OpenGL.CGLError CGLGetPBuffer(void* ctx, void** pbuffer, uint* face, int* level, int* screen) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_CGLGetPBuffer.Value, Native.Library, "CGLGetPBuffer"), ctx, pbuffer, face, level, screen, "CGLGetPBuffer");
     private static class Cache_CGLClearDrawable { internal static nint Value; }
-    public static OpenGL._CGLError CGLClearDrawable(void* ctx) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLClearDrawable.Value, Native.Library, "CGLClearDrawable"), ctx, "CGLClearDrawable");
+    public static OpenGL.CGLError CGLClearDrawable(void* ctx) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLClearDrawable.Value, Native.Library, "CGLClearDrawable"), ctx, "CGLClearDrawable");
     private static class Cache_CGLFlushDrawable { internal static nint Value; }
-    public static OpenGL._CGLError CGLFlushDrawable(void* ctx) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLFlushDrawable.Value, Native.Library, "CGLFlushDrawable"), ctx, "CGLFlushDrawable");
+    public static OpenGL.CGLError CGLFlushDrawable(void* ctx) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLFlushDrawable.Value, Native.Library, "CGLFlushDrawable"), ctx, "CGLFlushDrawable");
     private static class Cache_CGLEnable { internal static nint Value; }
-    public static OpenGL._CGLError CGLEnable(void* ctx, OpenGL._CGLContextEnable pname) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint_uint(ObjCRuntime.Export(ref Cache_CGLEnable.Value, Native.Library, "CGLEnable"), ctx, (uint)pname, "CGLEnable");
+    public static OpenGL.CGLError CGLEnable(void* ctx, OpenGL.CGLContextEnable pname) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_uint_uint(ObjCRuntime.Export(ref Cache_CGLEnable.Value, Native.Library, "CGLEnable"), ctx, (uint)pname, "CGLEnable");
     private static class Cache_CGLDisable { internal static nint Value; }
-    public static OpenGL._CGLError CGLDisable(void* ctx, OpenGL._CGLContextEnable pname) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint_uint(ObjCRuntime.Export(ref Cache_CGLDisable.Value, Native.Library, "CGLDisable"), ctx, (uint)pname, "CGLDisable");
+    public static OpenGL.CGLError CGLDisable(void* ctx, OpenGL.CGLContextEnable pname) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_uint_uint(ObjCRuntime.Export(ref Cache_CGLDisable.Value, Native.Library, "CGLDisable"), ctx, (uint)pname, "CGLDisable");
     private static class Cache_CGLIsEnabled { internal static nint Value; }
-    public static OpenGL._CGLError CGLIsEnabled(void* ctx, OpenGL._CGLContextEnable pname, int* enable) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint_ptr_uint(ObjCRuntime.Export(ref Cache_CGLIsEnabled.Value, Native.Library, "CGLIsEnabled"), ctx, (uint)pname, enable, "CGLIsEnabled");
+    public static OpenGL.CGLError CGLIsEnabled(void* ctx, OpenGL.CGLContextEnable pname, int* enable) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_uint_ptr_uint(ObjCRuntime.Export(ref Cache_CGLIsEnabled.Value, Native.Library, "CGLIsEnabled"), ctx, (uint)pname, enable, "CGLIsEnabled");
     private static class Cache_CGLSetParameter { internal static nint Value; }
-    public static OpenGL._CGLError CGLSetParameter(void* ctx, OpenGL._CGLContextParameter pname, int* @params) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint_ptr_uint(ObjCRuntime.Export(ref Cache_CGLSetParameter.Value, Native.Library, "CGLSetParameter"), ctx, (uint)pname, @params, "CGLSetParameter");
+    public static OpenGL.CGLError CGLSetParameter(void* ctx, OpenGL.CGLContextParameter pname, int* @params) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_uint_ptr_uint(ObjCRuntime.Export(ref Cache_CGLSetParameter.Value, Native.Library, "CGLSetParameter"), ctx, (uint)pname, @params, "CGLSetParameter");
     private static class Cache_CGLGetParameter { internal static nint Value; }
-    public static OpenGL._CGLError CGLGetParameter(void* ctx, OpenGL._CGLContextParameter pname, int* @params) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint_ptr_uint(ObjCRuntime.Export(ref Cache_CGLGetParameter.Value, Native.Library, "CGLGetParameter"), ctx, (uint)pname, @params, "CGLGetParameter");
+    public static OpenGL.CGLError CGLGetParameter(void* ctx, OpenGL.CGLContextParameter pname, int* @params) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_uint_ptr_uint(ObjCRuntime.Export(ref Cache_CGLGetParameter.Value, Native.Library, "CGLGetParameter"), ctx, (uint)pname, @params, "CGLGetParameter");
     private static class Cache_CGLSetVirtualScreen { internal static nint Value; }
-    public static OpenGL._CGLError CGLSetVirtualScreen(void* ctx, int screen) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_int_uint(ObjCRuntime.Export(ref Cache_CGLSetVirtualScreen.Value, Native.Library, "CGLSetVirtualScreen"), ctx, screen, "CGLSetVirtualScreen");
+    public static OpenGL.CGLError CGLSetVirtualScreen(void* ctx, int screen) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_int_uint(ObjCRuntime.Export(ref Cache_CGLSetVirtualScreen.Value, Native.Library, "CGLSetVirtualScreen"), ctx, screen, "CGLSetVirtualScreen");
     private static class Cache_CGLGetVirtualScreen { internal static nint Value; }
-    public static OpenGL._CGLError CGLGetVirtualScreen(void* ctx, int* screen) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_CGLGetVirtualScreen.Value, Native.Library, "CGLGetVirtualScreen"), ctx, screen, "CGLGetVirtualScreen");
+    public static OpenGL.CGLError CGLGetVirtualScreen(void* ctx, int* screen) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_CGLGetVirtualScreen.Value, Native.Library, "CGLGetVirtualScreen"), ctx, screen, "CGLGetVirtualScreen");
     private static class Cache_CGLUpdateContext { internal static nint Value; }
-    public static OpenGL._CGLError CGLUpdateContext(void* ctx) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLUpdateContext.Value, Native.Library, "CGLUpdateContext"), ctx, "CGLUpdateContext");
+    public static OpenGL.CGLError CGLUpdateContext(void* ctx) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLUpdateContext.Value, Native.Library, "CGLUpdateContext"), ctx, "CGLUpdateContext");
     private static class Cache_CGLSetGlobalOption { internal static nint Value; }
-    public static OpenGL._CGLError CGLSetGlobalOption(OpenGL._CGLGlobalOption pname, int* @params) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_CGLSetGlobalOption.Value, Native.Library, "CGLSetGlobalOption"), (uint)pname, @params, "CGLSetGlobalOption");
+    public static OpenGL.CGLError CGLSetGlobalOption(OpenGL.CGLGlobalOption pname, int* @params) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_CGLSetGlobalOption.Value, Native.Library, "CGLSetGlobalOption"), (uint)pname, @params, "CGLSetGlobalOption");
     private static class Cache_CGLGetGlobalOption { internal static nint Value; }
-    public static OpenGL._CGLError CGLGetGlobalOption(OpenGL._CGLGlobalOption pname, int* @params) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_CGLGetGlobalOption.Value, Native.Library, "CGLGetGlobalOption"), (uint)pname, @params, "CGLGetGlobalOption");
+    public static OpenGL.CGLError CGLGetGlobalOption(OpenGL.CGLGlobalOption pname, int* @params) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_CGLGetGlobalOption.Value, Native.Library, "CGLGetGlobalOption"), (uint)pname, @params, "CGLGetGlobalOption");
     private static class Cache_CGLSetOption { internal static nint Value; }
-    public static OpenGL._CGLError CGLSetOption(OpenGL._CGLGlobalOption pname, int param) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_uint_int_uint(ObjCRuntime.Export(ref Cache_CGLSetOption.Value, Native.Library, "CGLSetOption"), (uint)pname, param, "CGLSetOption");
+    public static OpenGL.CGLError CGLSetOption(OpenGL.CGLGlobalOption pname, int param) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_uint_int_uint(ObjCRuntime.Export(ref Cache_CGLSetOption.Value, Native.Library, "CGLSetOption"), (uint)pname, param, "CGLSetOption");
     private static class Cache_CGLGetOption { internal static nint Value; }
-    public static OpenGL._CGLError CGLGetOption(OpenGL._CGLGlobalOption pname, int* param) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_CGLGetOption.Value, Native.Library, "CGLGetOption"), (uint)pname, param, "CGLGetOption");
+    public static OpenGL.CGLError CGLGetOption(OpenGL.CGLGlobalOption pname, int* param) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_CGLGetOption.Value, Native.Library, "CGLGetOption"), (uint)pname, param, "CGLGetOption");
     private static class Cache_CGLLockContext { internal static nint Value; }
-    public static OpenGL._CGLError CGLLockContext(void* ctx) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLLockContext.Value, Native.Library, "CGLLockContext"), ctx, "CGLLockContext");
+    public static OpenGL.CGLError CGLLockContext(void* ctx) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLLockContext.Value, Native.Library, "CGLLockContext"), ctx, "CGLLockContext");
     private static class Cache_CGLUnlockContext { internal static nint Value; }
-    public static OpenGL._CGLError CGLUnlockContext(void* ctx) =>
-        (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLUnlockContext.Value, Native.Library, "CGLUnlockContext"), ctx, "CGLUnlockContext");
+    public static OpenGL.CGLError CGLUnlockContext(void* ctx) =>
+        (OpenGL.CGLError)PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGLUnlockContext.Value, Native.Library, "CGLUnlockContext"), ctx, "CGLUnlockContext");
     private static class Cache_CGLGetVersion { internal static nint Value; }
     public static void CGLGetVersion(int* majorvers, int* minorvers) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CGLGetVersion.Value, Native.Library, "CGLGetVersion"), majorvers, minorvers, "CGLGetVersion");
     private static class Cache_CGLErrorString { internal static nint Value; }
-    public static sbyte* CGLErrorString(OpenGL._CGLError error) =>
+    public static sbyte* CGLErrorString(OpenGL.CGLError error) =>
         (sbyte*)PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_CGLErrorString.Value, Native.Library, "CGLErrorString"), (uint)error, "CGLErrorString");
     private static class Cache_glCullFace { internal static nint Value; }
     public static void glCullFace(uint mode) =>

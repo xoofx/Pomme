@@ -16,6 +16,7 @@
   <Project Path="Pomme.CodeGen/Pomme.CodeGen.csproj" Id="2c9d2936-4ff9-4715-acae-40ee2d2f8707" />
   <Project Path="Pomme.Tests/Pomme.Tests.csproj" />
   <Project Path="Pomme/Pomme.csproj" />
+  <Project Path="Pomme.CoreServices/Pomme.CoreServices.csproj" />
   <Project Path="Pomme.Metal/Pomme.Metal.csproj" />
   <Project Path="Pomme.QuartzCore/Pomme.QuartzCore.csproj" />
   <Project Path="Pomme.AppKit/Pomme.AppKit.csproj" />

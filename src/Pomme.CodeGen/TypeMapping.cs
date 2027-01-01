@@ -130,6 +130,35 @@ internal sealed partial class GeneratorApp
         _writer.CloseBraceBlock();
     }
 
+    // Older C headers name a record or an enum twice: typedef struct _NSRange { ... } NSRange.
+    // Bind the documented name, not the reserved tag. Never choose between two candidates.
+    private Dictionary<CppType, string> PublicNames()
+    {
+        var names = new Dictionary<CppType, string>();
+        foreach (var alias in _sdk.Typedefs)
+        {
+            if (alias.ElementType is not (CppClass { ClassKind: CppClassKind.Struct } or CppEnum) ||
+                alias.ElementType is not ICppMember { Name: ['_', ..] } || !PublicSymbol(alias.Name) ||
+                Framework(alias) is not { } framework || framework != Framework(alias.ElementType)) continue;
+            if (!names.TryAdd(alias.ElementType, alias.Name) && names[alias.ElementType] != alias.Name)
+                throw new InvalidOperationException($"{alias.ElementType} has two public names: {names[alias.ElementType]} and {alias.Name}");
+        }
+        return names;
+    }
+
+    // A C typedef shares its spelling with an unrelated record or a pointer to it, as in
+    // typedef struct X { ... } *X. The bound record would silently take the documented name.
+    private void CheckPublicNames()
+    {
+        var types = _types.Where(pair => pair.Key is CppClass { ClassKind: CppClassKind.Struct } or CppEnum)
+            .ToDictionary(pair => pair.Value, pair => pair.Key);
+        foreach (var alias in _sdk.Typedefs)
+        {
+            if (Framework(alias) is { } framework && types.TryGetValue($"{framework}.{alias.Name}", out var type) && Unwrap(alias) != type)
+                throw new InvalidOperationException($"{framework}.{alias.Name} names both {type} and {alias.ElementType}");
+        }
+    }
+
     private static bool PackedFloat3(CppClass c) =>
         c.Name == "_MTLPackedFloat3" && c.SizeOf == 12 && c.AlignOf == 4 && Framework(c) == "Metal";
 

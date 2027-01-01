@@ -3022,10 +3022,10 @@ public static unsafe partial class ApplicationServices
     public static int ICParseURL(void* inst, byte* hint, void* data, long len, long* selStart, long* selEnd, sbyte** url) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ICParseURL.Value, Native.Library, "ICParseURL"), inst, hint, data, len, selStart, selEnd, url, "ICParseURL");
     private static class Cache_ICCreateGURLEvent { internal static nint Value; }
-    public static int ICCreateGURLEvent(void* inst, uint helperCreator, sbyte** urlH, CoreServices.AEDesc* theEvent) =>
+    public static int ICCreateGURLEvent(void* inst, uint helperCreator, sbyte** urlH, Foundation.AEDesc* theEvent) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ICCreateGURLEvent.Value, Native.Library, "ICCreateGURLEvent"), inst, helperCreator, urlH, theEvent, "ICCreateGURLEvent");
     private static class Cache_ICSendGURLEvent { internal static nint Value; }
-    public static int ICSendGURLEvent(void* inst, CoreServices.AEDesc* theEvent) =>
+    public static int ICSendGURLEvent(void* inst, Foundation.AEDesc* theEvent) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ICSendGURLEvent.Value, Native.Library, "ICSendGURLEvent"), inst, theEvent, "ICSendGURLEvent");
     private static class Cache_ICMapFilename { internal static nint Value; }
     public static int ICMapFilename(void* inst, byte* filename, ApplicationServices.ICMapEntry* entry) =>
@@ -3118,7 +3118,7 @@ public static unsafe partial class ApplicationServices
     public static short KillProcess(void* inProcess) =>
         PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_KillProcess.Value, Native.Library, "KillProcess"), inProcess, "KillProcess");
     private static class Cache_GetProcessBundleLocation { internal static nint Value; }
-    public static int GetProcessBundleLocation(void* psn, CoreServices.FSRef* location) =>
+    public static int GetProcessBundleLocation(void* psn, CoreFoundation.FSRef* location) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_GetProcessBundleLocation.Value, Native.Library, "GetProcessBundleLocation"), psn, location, "GetProcessBundleLocation");
     private static class Cache_CopyProcessName { internal static nint Value; }
     public static int CopyProcessName(void* psn, CoreFoundation.CFStringRef* name) =>
@@ -3196,7 +3196,7 @@ public static unsafe partial class ApplicationServices
     public static int TranslationPerformForData(ApplicationServices.TranslationRef inTranslation, CoreFoundation.CFDataRef inSourceData, CoreFoundation.CFDataRef* outDestinationData) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_TranslationPerformForData.Value, Native.Library, "TranslationPerformForData"), inTranslation, inSourceData, outDestinationData, "TranslationPerformForData");
     private static class Cache_TranslationPerformForFile { internal static nint Value; }
-    public static int TranslationPerformForFile(ApplicationServices.TranslationRef inTranslation, CoreServices.FSRef* inSourceFile, CoreServices.FSRef* inDestinationDirectory, CoreFoundation.CFStringRef inDestinationName, CoreServices.FSRef* outTranslatedFile) =>
+    public static int TranslationPerformForFile(ApplicationServices.TranslationRef inTranslation, CoreFoundation.FSRef* inSourceFile, CoreFoundation.FSRef* inDestinationDirectory, CoreFoundation.CFStringRef inDestinationName, CoreFoundation.FSRef* outTranslatedFile) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_TranslationPerformForFile.Value, Native.Library, "TranslationPerformForFile"), inTranslation, inSourceFile, inDestinationDirectory, inDestinationName, outTranslatedFile, "TranslationPerformForFile");
     private static class Cache_TranslationPerformForURL { internal static nint Value; }
     public static int TranslationPerformForURL(ApplicationServices.TranslationRef inTranslation, CoreFoundation.CFURLRef inSourceURL, CoreFoundation.CFURLRef inDestinationURL, CoreFoundation.CFURLRef* outTranslatedURL) =>

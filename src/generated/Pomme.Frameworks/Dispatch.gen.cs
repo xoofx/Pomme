@@ -11275,11 +11275,11 @@ internal static unsafe class PommeFrameworksDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_GLKit__GLKVertexAttributeParameters(nint target, ulong a0, GLKit._GLKVertexAttributeParameters* result);
-    internal static GLKit._GLKVertexAttributeParameters call_ulong_GLKit__GLKVertexAttributeParameters(nint target, ulong a0, string operation)
+    private static extern nint pomme_v1_call_ulong_GLKit_GLKVertexAttributeParameters(nint target, ulong a0, GLKit.GLKVertexAttributeParameters* result);
+    internal static GLKit.GLKVertexAttributeParameters call_ulong_GLKit_GLKVertexAttributeParameters(nint target, ulong a0, string operation)
     {
-        GLKit._GLKVertexAttributeParameters result;
-        var error = pomme_v1_call_ulong_GLKit__GLKVertexAttributeParameters(target, a0, &result);
+        GLKit.GLKVertexAttributeParameters result;
+        var error = pomme_v1_call_ulong_GLKit_GLKVertexAttributeParameters(target, a0, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -13147,6 +13147,15 @@ internal static unsafe class PommeFrameworksDispatch
         if (error != 0) ObjCException.ThrowMessage(error, a1);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D* result);
+    internal static CoreLocation.CLLocationCoordinate2D msg_nint_nint_CoreLocation_CLLocationCoordinate2D(nint a0, nint a1)
+    {
+        CoreLocation.CLLocationCoordinate2D result;
+        var error = pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D(a0, a1, &result);
+        if (error != 0) ObjCException.ThrowMessage(error, a1);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_msg_nint_nint_CoreMedia_CMTime(nint a0, nint a1, CoreMedia.CMTime* result);
     internal static CoreMedia.CMTime msg_nint_nint_CoreMedia_CMTime(nint a0, nint a1)
     {
@@ -13951,15 +13960,6 @@ internal static unsafe class PommeFrameworksDispatch
     {
         SensorKit.SRAmbientLightChromaticity result;
         var error = pomme_v1_msg_nint_nint_SensorKit_SRAmbientLightChromaticity(a0, a1, &result);
-        if (error != 0) ObjCException.ThrowMessage(error, a1);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D* result);
-    internal static _LocationEssentials.CLLocationCoordinate2D msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(nint a0, nint a1)
-    {
-        _LocationEssentials.CLLocationCoordinate2D result;
-        var error = pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(a0, a1, &result);
         if (error != 0) ObjCException.ThrowMessage(error, a1);
         return result;
     }

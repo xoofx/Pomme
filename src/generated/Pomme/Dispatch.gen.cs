@@ -209,184 +209,6 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_int(nint target, Security.cssm_dl_db_handle a0, int* result);
-    internal static int call_Security_cssm_dl_db_handle_int(nint target, Security.cssm_dl_db_handle a0, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_int(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_long_int(nint target, Security.cssm_dl_db_handle a0, long a1, int* result);
-    internal static int call_Security_cssm_dl_db_handle_long_int(nint target, Security.cssm_dl_db_handle a0, long a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_long_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_long_ptr_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, long a1, void* a2, void* a3, void* a4, int* result);
-    internal static int call_Security_cssm_dl_db_handle_long_ptr_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, long a1, void* a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_long_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_ptr_int(nint target, Security.cssm_dl_db_handle a0, void* a1, int* result);
-    internal static int call_Security_cssm_dl_db_handle_ptr_int(nint target, Security.cssm_dl_db_handle a0, void* a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_ptr_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, void* a1, void* a2, int* result);
-    internal static int call_Security_cssm_dl_db_handle_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, void* a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_ptr_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_ptr_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, void* a1, void* a2, void* a3, int* result);
-    internal static int call_Security_cssm_dl_db_handle_ptr_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, void* a1, void* a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_ptr_ptr_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_ptr_ptr_ptr_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, void* a1, void* a2, void* a3, void* a4, void* a5, int* result);
-    internal static int call_Security_cssm_dl_db_handle_ptr_ptr_ptr_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, void* a1, void* a2, void* a3, void* a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_ptr_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_uint_int(nint target, Security.cssm_dl_db_handle a0, uint a1, int* result);
-    internal static int call_Security_cssm_dl_db_handle_uint_int(nint target, Security.cssm_dl_db_handle a0, uint a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_uint_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, int* result);
-    internal static int call_Security_cssm_dl_db_handle_uint_ptr_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, void* a3, int* result);
-    internal static int call_Security_cssm_dl_db_handle_uint_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, void* a3, void* a4, int* result);
-    internal static int call_Security_cssm_dl_db_handle_uint_ptr_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_ptr_ptr_uint_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, void* a3, void* a4, uint a5, int* result);
-    internal static int call_Security_cssm_dl_db_handle_uint_ptr_ptr_ptr_uint_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, void* a3, void* a4, uint a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_ptr_ptr_uint_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_uint_ptr_uint_ptr_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, uint a3, void* a4, uint a5, void* a6, int* result);
-    internal static int call_Security_cssm_dl_db_handle_uint_ptr_uint_ptr_uint_ptr_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, uint a3, void* a4, uint a5, void* a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_uint_ptr_uint_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_byte(nint target, byte* result);
-    internal static byte call_byte(nint target, string operation)
-    {
-        byte result;
-        var error = pomme_v1_call_byte(target, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_byte_int(nint target, byte a0, int* result);
-    internal static int call_byte_int(nint target, byte a0, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_byte_int(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_byte_ptr(nint target, byte a0, void** result);
-    internal static void* call_byte_ptr(nint target, byte a0, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_byte_ptr(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_byte_ptr_int(nint target, byte a0, void* a1, int* result);
-    internal static int call_byte_ptr_int(nint target, byte a0, void* a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_byte_ptr_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_byte_ptr_ptr(nint target, byte a0, void* a1, void** result);
-    internal static void* call_byte_ptr_ptr(nint target, byte a0, void* a1, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_byte_ptr_ptr(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_byte_short(nint target, byte a0, short* result);
-    internal static short call_byte_short(nint target, byte a0, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_byte_short(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_byte_void(nint target, byte a0);
-    internal static void call_byte_void(nint target, byte a0, string operation)
-    {
-        var error = pomme_v1_call_byte_void(target, a0);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_double(nint target, double* result);
     internal static double call_double(nint target, string operation)
     {
@@ -396,38 +218,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_double_double_double(nint target, double a0, double a1, double* result);
-    internal static double call_double_double_double(nint target, double a0, double a1, string operation)
-    {
-        double result;
-        var error = pomme_v1_call_double_double_double(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_double_double_ptr_ulong_CoreFoundation_CFGregorianUnits(nint target, double a0, double a1, void* a2, ulong a3, CoreFoundation.CFGregorianUnits* result);
     internal static CoreFoundation.CFGregorianUnits call_double_double_ptr_ulong_CoreFoundation_CFGregorianUnits(nint target, double a0, double a1, void* a2, ulong a3, string operation)
     {
         CoreFoundation.CFGregorianUnits result;
         var error = pomme_v1_call_double_double_ptr_ulong_CoreFoundation_CFGregorianUnits(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_double_double_short(nint target, double a0, double a1, short* result);
-    internal static short call_double_double_short(nint target, double a0, double a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_double_double_short(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_double_int(nint target, double a0, int* result);
-    internal static int call_double_int(nint target, double a0, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_double_int(target, a0, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -477,383 +272,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int(nint target, int* result);
-    internal static int call_int(nint target, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_int(target, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_int_byte(nint target, int a0, byte* result);
     internal static byte call_int_byte(nint target, int a0, string operation)
     {
         byte result;
         var error = pomme_v1_call_int_byte(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_double(nint target, int a0, double* result);
-    internal static double call_int_double(nint target, int a0, string operation)
-    {
-        double result;
-        var error = pomme_v1_call_int_double(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_double_ulong(nint target, int a0, double a1, ulong* result);
-    internal static ulong call_int_double_ulong(nint target, int a0, double a1, string operation)
-    {
-        ulong result;
-        var error = pomme_v1_call_int_double_ulong(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_int(nint target, int a0, int* result);
-    internal static int call_int_int(nint target, int a0, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_int_int(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_int_int(nint target, int a0, int a1, int* result);
-    internal static int call_int_int_int(nint target, int a0, int a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_int_int_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_int_ptr_ptr(nint target, int a0, int a1, void* a2, void** result);
-    internal static void* call_int_int_ptr_ptr(nint target, int a0, int a1, void* a2, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_int_int_ptr_ptr(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_ptr(nint target, int a0, void** result);
-    internal static void* call_int_ptr(nint target, int a0, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_int_ptr(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_ptr_int(nint target, int a0, void* a1, int* result);
-    internal static int call_int_ptr_int(nint target, int a0, void* a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_int_ptr_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_ptr_ptr(nint target, int a0, void* a1, void** result);
-    internal static void* call_int_ptr_ptr(nint target, int a0, void* a1, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_int_ptr_ptr(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_ptr_ptr_ptr_short(nint target, int a0, void* a1, void* a2, void* a3, short* result);
-    internal static short call_int_ptr_ptr_ptr_short(nint target, int a0, void* a1, void* a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_int_ptr_ptr_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_ptr_sbyte(nint target, int a0, void* a1, sbyte* result);
-    internal static sbyte call_int_ptr_sbyte(nint target, int a0, void* a1, string operation)
-    {
-        sbyte result;
-        var error = pomme_v1_call_int_ptr_sbyte(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_ptr_short(nint target, int a0, void* a1, short* result);
-    internal static short call_int_ptr_short(nint target, int a0, void* a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_int_ptr_short(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_short(nint target, int a0, short* result);
-    internal static short call_int_short(nint target, int a0, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_int_short(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_short_ptr_ptr_ptr_ptr_ptr_short(nint target, int a0, short a1, void* a2, void* a3, void* a4, void* a5, void* a6, short* result);
-    internal static short call_int_short_ptr_ptr_ptr_ptr_ptr_short(nint target, int a0, short a1, void* a2, void* a3, void* a4, void* a5, void* a6, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_int_short_ptr_ptr_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_short_short(nint target, int a0, short a1, short* result);
-    internal static short call_int_short_short(nint target, int a0, short a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_int_short_short(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_short_void(nint target, int a0, short a1);
-    internal static void call_int_short_void(nint target, int a0, short a1, string operation)
-    {
-        var error = pomme_v1_call_int_short_void(target, a0, a1);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_uint_ptr_ptr_void(nint target, int a0, uint a1, void* a2, void* a3);
-    internal static void call_int_uint_ptr_ptr_void(nint target, int a0, uint a1, void* a2, void* a3, string operation)
-    {
-        var error = pomme_v1_call_int_uint_ptr_ptr_void(target, a0, a1, a2, a3);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_ulong_byte(nint target, int a0, ulong a1, byte* result);
-    internal static byte call_int_ulong_byte(nint target, int a0, ulong a1, string operation)
-    {
-        byte result;
-        var error = pomme_v1_call_int_ulong_byte(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_ushort_long_short(nint target, int a0, ushort a1, long a2, short* result);
-    internal static short call_int_ushort_long_short(nint target, int a0, ushort a1, long a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_int_ushort_long_short(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_ushort_long_ulong_ptr_int(nint target, int a0, ushort a1, long a2, ulong a3, void* a4, int* result);
-    internal static int call_int_ushort_long_ulong_ptr_int(nint target, int a0, ushort a1, long a2, ulong a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_int_ushort_long_ulong_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_ushort_long_ulong_ptr_ptr_short(nint target, int a0, ushort a1, long a2, ulong a3, void* a4, void* a5, short* result);
-    internal static short call_int_ushort_long_ulong_ptr_ptr_short(nint target, int a0, ushort a1, long a2, ulong a3, void* a4, void* a5, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_int_ushort_long_ulong_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_ushort_ushort_long_ulong_ptr_short(nint target, int a0, ushort a1, ushort a2, long a3, ulong a4, void* a5, short* result);
-    internal static short call_int_ushort_ushort_long_ulong_ptr_short(nint target, int a0, ushort a1, ushort a2, long a3, ulong a4, void* a5, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_int_ushort_ushort_long_ulong_ptr_short(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_void(nint target, int a0);
-    internal static void call_int_void(nint target, int a0, string operation)
-    {
-        var error = pomme_v1_call_int_void(target, a0);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long(nint target, long* result);
-    internal static long call_long(nint target, string operation)
-    {
-        long result;
-        var error = pomme_v1_call_long(target, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_int(nint target, long a0, int* result);
-    internal static int call_long_int(nint target, long a0, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_int(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_long(nint target, long a0, long* result);
-    internal static long call_long_long(nint target, long a0, string operation)
-    {
-        long result;
-        var error = pomme_v1_call_long_long(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_long_int(nint target, long a0, long a1, int* result);
-    internal static int call_long_long_int(nint target, long a0, long a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_long_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_long_long(nint target, long a0, long a1, long* result);
-    internal static long call_long_long_long(nint target, long a0, long a1, string operation)
-    {
-        long result;
-        var error = pomme_v1_call_long_long_long(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_long_long_ptr_ptr_ptr_int(nint target, long a0, long a1, long a2, void* a3, void* a4, void* a5, int* result);
-    internal static int call_long_long_long_ptr_ptr_ptr_int(nint target, long a0, long a1, long a2, void* a3, void* a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_long_long_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_long_long_ptr_ptr_ptr_ptr_int(nint target, long a0, long a1, long a2, void* a3, void* a4, void* a5, void* a6, int* result);
-    internal static int call_long_long_long_ptr_ptr_ptr_ptr_int(nint target, long a0, long a1, long a2, void* a3, void* a4, void* a5, void* a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_long_long_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_long_long_ptr_ptr_ptr_ptr_ptr_ptr_int(nint target, long a0, long a1, long a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8, int* result);
-    internal static int call_long_long_long_ptr_ptr_ptr_ptr_ptr_ptr_int(nint target, long a0, long a1, long a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_long_long_ptr_ptr_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_long_long_ptr_ptr_ptr_ptr_ptr_uint_ptr_int(nint target, long a0, long a1, long a2, void* a3, void* a4, void* a5, void* a6, void* a7, uint a8, void* a9, int* result);
-    internal static int call_long_long_long_ptr_ptr_ptr_ptr_ptr_uint_ptr_int(nint target, long a0, long a1, long a2, void* a3, void* a4, void* a5, void* a6, void* a7, uint a8, void* a9, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_long_long_ptr_ptr_ptr_ptr_ptr_uint_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_long_long_ulong_ptr_uint_ptr_ptr_int(nint target, long a0, long a1, long a2, ulong a3, void* a4, uint a5, void* a6, void* a7, int* result);
-    internal static int call_long_long_long_ulong_ptr_uint_ptr_ptr_int(nint target, long a0, long a1, long a2, ulong a3, void* a4, uint a5, void* a6, void* a7, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_long_long_ulong_ptr_uint_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_long_ptr_int(nint target, long a0, long a1, void* a2, int* result);
-    internal static int call_long_long_ptr_int(nint target, long a0, long a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_long_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_long_ptr_ptr_int(nint target, long a0, long a1, void* a2, void* a3, int* result);
-    internal static int call_long_long_ptr_ptr_int(nint target, long a0, long a1, void* a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_long_ptr_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_long_ptr_ptr_ptr_int(nint target, long a0, long a1, void* a2, void* a3, void* a4, int* result);
-    internal static int call_long_long_ptr_ptr_ptr_int(nint target, long a0, long a1, void* a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_long_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_long_ptr_ptr_ptr_ptr_int(nint target, long a0, long a1, void* a2, void* a3, void* a4, void* a5, int* result);
-    internal static int call_long_long_ptr_ptr_ptr_ptr_int(nint target, long a0, long a1, void* a2, void* a3, void* a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_long_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_long_ptr_ptr_ptr_ptr_ptr_int(nint target, long a0, long a1, void* a2, void* a3, void* a4, void* a5, void* a6, int* result);
-    internal static int call_long_long_ptr_ptr_ptr_ptr_ptr_int(nint target, long a0, long a1, void* a2, void* a3, void* a4, void* a5, void* a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_long_ptr_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_long_ptr_ptr_short(nint target, long a0, long a1, void* a2, void* a3, short* result);
-    internal static short call_long_long_ptr_ptr_short(nint target, long a0, long a1, void* a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_long_long_ptr_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_long_uint_ptr_ptr_int(nint target, long a0, long a1, uint a2, void* a3, void* a4, int* result);
-    internal static int call_long_long_uint_ptr_ptr_int(nint target, long a0, long a1, uint a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_long_uint_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_long_ulong_ptr_ptr_ptr_ptr_ptr_int(nint target, long a0, long a1, ulong a2, void* a3, void* a4, void* a5, void* a6, void* a7, int* result);
-    internal static int call_long_long_ulong_ptr_ptr_ptr_ptr_ptr_int(nint target, long a0, long a1, ulong a2, void* a3, void* a4, void* a5, void* a6, void* a7, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_long_ulong_ptr_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_long_ulong_ptr_uint_ptr_ptr_int(nint target, long a0, long a1, ulong a2, void* a3, uint a4, void* a5, void* a6, int* result);
-    internal static int call_long_long_ulong_ptr_uint_ptr_ptr_int(nint target, long a0, long a1, ulong a2, void* a3, uint a4, void* a5, void* a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_long_ulong_ptr_uint_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -867,324 +290,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ptr_int(nint target, long a0, void* a1, int* result);
-    internal static int call_long_ptr_int(nint target, long a0, void* a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ptr_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ptr_long_ptr_ptr_int(nint target, long a0, void* a1, long a2, void* a3, void* a4, int* result);
-    internal static int call_long_ptr_long_ptr_ptr_int(nint target, long a0, void* a1, long a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ptr_long_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ptr_ptr(nint target, long a0, void* a1, void** result);
-    internal static void* call_long_ptr_ptr(nint target, long a0, void* a1, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_long_ptr_ptr(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ptr_ptr_int(nint target, long a0, void* a1, void* a2, int* result);
-    internal static int call_long_ptr_ptr_int(nint target, long a0, void* a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ptr_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ptr_ptr_int_int(nint target, long a0, void* a1, void* a2, int a3, int* result);
-    internal static int call_long_ptr_ptr_int_int(nint target, long a0, void* a1, void* a2, int a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ptr_ptr_int_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ptr_ptr_long(nint target, long a0, void* a1, void* a2, long* result);
-    internal static long call_long_ptr_ptr_long(nint target, long a0, void* a1, void* a2, string operation)
-    {
-        long result;
-        var error = pomme_v1_call_long_ptr_ptr_long(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ptr_ptr_ptr_int(nint target, long a0, void* a1, void* a2, void* a3, int* result);
-    internal static int call_long_ptr_ptr_ptr_int(nint target, long a0, void* a1, void* a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ptr_ptr_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ptr_ptr_ptr_ptr_int(nint target, long a0, void* a1, void* a2, void* a3, void* a4, int* result);
-    internal static int call_long_ptr_ptr_ptr_ptr_int(nint target, long a0, void* a1, void* a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ptr_ptr_ptr_ptr_ptr_int(nint target, long a0, void* a1, void* a2, void* a3, void* a4, void* a5, int* result);
-    internal static int call_long_ptr_ptr_ptr_ptr_ptr_int(nint target, long a0, void* a1, void* a2, void* a3, void* a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ptr_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(nint target, long a0, void* a1, void* a2, void* a3, uint a4, void* a5, void* a6, void* a7, int* result);
-    internal static int call_long_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(nint target, long a0, void* a1, void* a2, void* a3, uint a4, void* a5, void* a6, void* a7, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ptr_ptr_uint_ptr_ptr_ptr_int(nint target, long a0, void* a1, void* a2, uint a3, void* a4, void* a5, void* a6, int* result);
-    internal static int call_long_ptr_ptr_uint_ptr_ptr_ptr_int(nint target, long a0, void* a1, void* a2, uint a3, void* a4, void* a5, void* a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ptr_ptr_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ptr_ptr_uint_ptr_ptr_ptr_ptr_int(nint target, long a0, void* a1, void* a2, uint a3, void* a4, void* a5, void* a6, void* a7, int* result);
-    internal static int call_long_ptr_ptr_uint_ptr_ptr_ptr_ptr_int(nint target, long a0, void* a1, void* a2, uint a3, void* a4, void* a5, void* a6, void* a7, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ptr_ptr_uint_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ptr_short(nint target, long a0, void* a1, short* result);
-    internal static short call_long_ptr_short(nint target, long a0, void* a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_long_ptr_short(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ptr_uint_ptr_int(nint target, long a0, void* a1, uint a2, void* a3, int* result);
-    internal static int call_long_ptr_uint_ptr_int(nint target, long a0, void* a1, uint a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ptr_uint_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ptr_uint_ptr_ptr_ptr_ptr_int(nint target, long a0, void* a1, uint a2, void* a3, void* a4, void* a5, void* a6, int* result);
-    internal static int call_long_ptr_uint_ptr_ptr_ptr_ptr_int(nint target, long a0, void* a1, uint a2, void* a3, void* a4, void* a5, void* a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ptr_uint_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ptr_uint_ulong_long_ptr_int(nint target, long a0, void* a1, uint a2, ulong a3, long a4, void* a5, int* result);
-    internal static int call_long_ptr_uint_ulong_long_ptr_int(nint target, long a0, void* a1, uint a2, ulong a3, long a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ptr_uint_ulong_long_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ptr_void(nint target, long a0, void* a1);
-    internal static void call_long_ptr_void(nint target, long a0, void* a1, string operation)
-    {
-        var error = pomme_v1_call_long_ptr_void(target, a0, a1);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_short_long(nint target, long a0, short a1, long* result);
-    internal static long call_long_short_long(nint target, long a0, short a1, string operation)
-    {
-        long result;
-        var error = pomme_v1_call_long_short_long(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_long_uint_long(nint target, long a0, uint a1, long* result);
     internal static long call_long_uint_long(nint target, long a0, uint a1, string operation)
     {
         long result;
         var error = pomme_v1_call_long_uint_long(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_uint_ptr_int(nint target, long a0, uint a1, void* a2, int* result);
-    internal static int call_long_uint_ptr_int(nint target, long a0, uint a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_uint_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_uint_ptr_nuint_ptr_int(nint target, long a0, uint a1, void* a2, nuint a3, void* a4, int* result);
-    internal static int call_long_uint_ptr_nuint_ptr_int(nint target, long a0, uint a1, void* a2, nuint a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_uint_ptr_nuint_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_uint_ptr_ptr_int(nint target, long a0, uint a1, void* a2, void* a3, int* result);
-    internal static int call_long_uint_ptr_ptr_int(nint target, long a0, uint a1, void* a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_uint_ptr_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_uint_ptr_ptr_ptr_int(nint target, long a0, uint a1, void* a2, void* a3, void* a4, int* result);
-    internal static int call_long_uint_ptr_ptr_ptr_int(nint target, long a0, uint a1, void* a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_uint_ptr_ptr_ptr_ptr_int(nint target, long a0, uint a1, void* a2, void* a3, void* a4, void* a5, int* result);
-    internal static int call_long_uint_ptr_ptr_ptr_ptr_int(nint target, long a0, uint a1, void* a2, void* a3, void* a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_uint_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_uint_ptr_ptr_uint_ptr_int(nint target, long a0, uint a1, void* a2, void* a3, uint a4, void* a5, int* result);
-    internal static int call_long_uint_ptr_ptr_uint_ptr_int(nint target, long a0, uint a1, void* a2, void* a3, uint a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_uint_ptr_ptr_uint_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_uint_uint_ptr_ptr_ptr_ptr_ptr_ptr_int(nint target, long a0, uint a1, uint a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8, int* result);
-    internal static int call_long_uint_uint_ptr_ptr_ptr_ptr_ptr_ptr_int(nint target, long a0, uint a1, uint a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_uint_uint_ptr_ptr_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_uint_uint_ptr_ptr_ptr_uint_ptr_ptr_int(nint target, long a0, uint a1, uint a2, void* a3, void* a4, void* a5, uint a6, void* a7, void* a8, int* result);
-    internal static int call_long_uint_uint_ptr_ptr_ptr_uint_ptr_ptr_int(nint target, long a0, uint a1, uint a2, void* a3, void* a4, void* a5, uint a6, void* a7, void* a8, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_uint_uint_ptr_ptr_ptr_uint_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_uint_uint_uint_ptr_ptr_uint_ptr_ptr_ptr_int(nint target, long a0, uint a1, uint a2, uint a3, void* a4, void* a5, uint a6, void* a7, void* a8, void* a9, int* result);
-    internal static int call_long_uint_uint_uint_ptr_ptr_uint_ptr_ptr_ptr_int(nint target, long a0, uint a1, uint a2, uint a3, void* a4, void* a5, uint a6, void* a7, void* a8, void* a9, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_uint_uint_uint_ptr_ptr_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ulong_int(nint target, long a0, ulong a1, int* result);
-    internal static int call_long_ulong_int(nint target, long a0, ulong a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ulong_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ulong_ptr_int(nint target, long a0, ulong a1, void* a2, int* result);
-    internal static int call_long_ulong_ptr_int(nint target, long a0, ulong a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ulong_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ulong_ptr_ptr_int(nint target, long a0, ulong a1, void* a2, void* a3, int* result);
-    internal static int call_long_ulong_ptr_ptr_int(nint target, long a0, ulong a1, void* a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ulong_ptr_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ulong_ptr_ptr_ptr_int(nint target, long a0, ulong a1, void* a2, void* a3, void* a4, int* result);
-    internal static int call_long_ulong_ptr_ptr_ptr_int(nint target, long a0, ulong a1, void* a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ulong_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ulong_ptr_ptr_ptr_uint_int(nint target, long a0, ulong a1, void* a2, void* a3, void* a4, uint a5, int* result);
-    internal static int call_long_ulong_ptr_ptr_ptr_uint_int(nint target, long a0, ulong a1, void* a2, void* a3, void* a4, uint a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ulong_ptr_ptr_ptr_uint_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ulong_ptr_ptr_uint_ptr_int(nint target, long a0, ulong a1, void* a2, void* a3, uint a4, void* a5, int* result);
-    internal static int call_long_ulong_ptr_ptr_uint_ptr_int(nint target, long a0, ulong a1, void* a2, void* a3, uint a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ulong_ptr_ptr_uint_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ulong_ptr_uint_ptr_ptr_ptr_int(nint target, long a0, ulong a1, void* a2, uint a3, void* a4, void* a5, void* a6, int* result);
-    internal static int call_long_ulong_ptr_uint_ptr_ptr_ptr_int(nint target, long a0, ulong a1, void* a2, uint a3, void* a4, void* a5, void* a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ulong_ptr_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_long_ulong_uint_ptr_ptr_int(nint target, long a0, ulong a1, uint a2, void* a3, void* a4, int* result);
-    internal static int call_long_ulong_uint_ptr_ptr_int(nint target, long a0, ulong a1, uint a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_long_ulong_uint_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -1270,13 +380,6 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_nint_bool_void(nint target, nint a0, bool a1);
-    internal static void call_nint_bool_void(nint target, nint a0, bool a1, string operation)
-    {
-        var error = pomme_v1_call_nint_bool_void(target, a0, a1);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_nint_int(nint target, nint a0, int* result);
     internal static int call_nint_int(nint target, nint a0, string operation)
     {
@@ -1327,13 +430,6 @@ internal static unsafe class PommeDispatch
         var error = pomme_v1_call_nint_nint_nint(target, a0, a1, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_nint_nint_nint_void(nint target, nint a0, nint a1, nint a2);
-    internal static void call_nint_nint_nint_void(nint target, nint a0, nint a1, nint a2, string operation)
-    {
-        var error = pomme_v1_call_nint_nint_nint_void(target, a0, a1, a2);
-        if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_nint_nint_ptr(nint target, nint a0, nint a1, void** result);
@@ -1400,24 +496,6 @@ internal static unsafe class PommeDispatch
     {
         nint result;
         var error = pomme_v1_call_nint_nuint_ptr_nint(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_nint_nuint_ptr_nuint_nint(nint target, nint a0, nuint a1, void* a2, nuint a3, nint* result);
-    internal static nint call_nint_nuint_ptr_nuint_nint(nint target, nint a0, nuint a1, void* a2, nuint a3, string operation)
-    {
-        nint result;
-        var error = pomme_v1_call_nint_nuint_ptr_nuint_nint(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_nint_nuint_ptr_nuint_ptr_nuint_nint(nint target, nint a0, nuint a1, void* a2, nuint a3, void* a4, nuint a5, nint* result);
-    internal static nint call_nint_nuint_ptr_nuint_ptr_nuint_nint(nint target, nint a0, nuint a1, void* a2, nuint a3, void* a4, nuint a5, string operation)
-    {
-        nint result;
-        var error = pomme_v1_call_nint_nuint_ptr_nuint_ptr_nuint_nint(target, a0, a1, a2, a3, a4, a5, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -1561,31 +639,6 @@ internal static unsafe class PommeDispatch
         var error = pomme_v1_call_nint_uint(target, a0, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_nint_uint_ptr_int(nint target, nint a0, uint a1, void* a2, int* result);
-    internal static int call_nint_uint_ptr_int(nint target, nint a0, uint a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_nint_uint_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_nint_ushort(nint target, nint a0, ushort* result);
-    internal static ushort call_nint_ushort(nint target, nint a0, string operation)
-    {
-        ushort result;
-        var error = pomme_v1_call_nint_ushort(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_nint_ushort_void(nint target, nint a0, ushort a1);
-    internal static void call_nint_ushort_void(nint target, nint a0, ushort a1, string operation)
-    {
-        var error = pomme_v1_call_nint_ushort_void(target, a0, a1);
-        if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_nint_void(nint target, nint a0);
@@ -1806,22 +859,6 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_CoreServices_MDQueryBatchingParams(nint target, void* a0, CoreServices.MDQueryBatchingParams* result);
-    internal static CoreServices.MDQueryBatchingParams call_ptr_CoreServices_MDQueryBatchingParams(nint target, void* a0, string operation)
-    {
-        CoreServices.MDQueryBatchingParams result;
-        var error = pomme_v1_call_ptr_CoreServices_MDQueryBatchingParams(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_CoreServices_MDQueryBatchingParams_void(nint target, void* a0, CoreServices.MDQueryBatchingParams a1);
-    internal static void call_ptr_CoreServices_MDQueryBatchingParams_void(nint target, void* a0, CoreServices.MDQueryBatchingParams a1, string operation)
-    {
-        var error = pomme_v1_call_ptr_CoreServices_MDQueryBatchingParams_void(target, a0, a1);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_bool(nint target, void* a0, bool* result);
     internal static bool call_ptr_bool(nint target, void* a0, string operation)
     {
@@ -1849,47 +886,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_byte_byte_int(nint target, void* a0, byte a1, byte a2, int* result);
-    internal static int call_ptr_byte_byte_int(nint target, void* a0, byte a1, byte a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_byte_byte_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_byte_int(nint target, void* a0, byte a1, int* result);
-    internal static int call_ptr_byte_int(nint target, void* a0, byte a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_byte_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_byte_ptr_long_byte(nint target, void* a0, byte a1, void* a2, long a3, byte* result);
     internal static byte call_ptr_byte_ptr_long_byte(nint target, void* a0, byte a1, void* a2, long a3, string operation)
     {
         byte result;
         var error = pomme_v1_call_ptr_byte_ptr_long_byte(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_byte_ptr_ptr_short(nint target, void* a0, byte a1, void* a2, void* a3, short* result);
-    internal static short call_ptr_byte_ptr_ptr_short(nint target, void* a0, byte a1, void* a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_byte_ptr_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_byte_ptr_ptr_ulong_short(nint target, void* a0, byte a1, void* a2, void* a3, ulong a4, short* result);
-    internal static short call_ptr_byte_ptr_ptr_ulong_short(nint target, void* a0, byte a1, void* a2, void* a3, ulong a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_byte_ptr_ptr_ulong_short(target, a0, a1, a2, a3, a4, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -2000,13 +1001,6 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_double_ptr_void(nint target, void* a0, double a1, void* a2);
-    internal static void call_ptr_double_ptr_void(nint target, void* a0, double a1, void* a2, string operation)
-    {
-        var error = pomme_v1_call_ptr_double_ptr_void(target, a0, a1, a2);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_double_ulong_ptr_int(nint target, void* a0, double a1, ulong a2, void* a3, int* result);
     internal static int call_ptr_double_ulong_ptr_int(nint target, void* a0, double a1, ulong a2, void* a3, string operation)
     {
@@ -2032,29 +1026,11 @@ internal static unsafe class PommeDispatch
         if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_float(nint target, void* a0, float* result);
-    internal static float call_ptr_float(nint target, void* a0, string operation)
-    {
-        float result;
-        var error = pomme_v1_call_ptr_float(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_int(nint target, void* a0, int* result);
     internal static int call_ptr_int(nint target, void* a0, string operation)
     {
         int result;
         var error = pomme_v1_call_ptr_int(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_int_byte_int(nint target, void* a0, int a1, byte a2, int* result);
-    internal static int call_ptr_int_byte_int(nint target, void* a0, int a1, byte a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_int_byte_int(target, a0, a1, a2, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -2077,54 +1053,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_int_int_int_short(nint target, void* a0, int a1, int a2, int a3, short* result);
-    internal static short call_ptr_int_int_int_short(nint target, void* a0, int a1, int a2, int a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_int_int_int_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_int_int_int_ulong_ptr_ptr_ptr(nint target, void* a0, int a1, int a2, int a3, ulong a4, void* a5, void* a6, void** result);
     internal static void* call_ptr_int_int_int_ulong_ptr_ptr_ptr(nint target, void* a0, int a1, int a2, int a3, ulong a4, void* a5, void* a6, string operation)
     {
         void* result;
         var error = pomme_v1_call_ptr_int_int_int_ulong_ptr_ptr_ptr(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_int_int_ptr(nint target, void* a0, int a1, int a2, void** result);
-    internal static void* call_ptr_int_int_ptr(nint target, void* a0, int a1, int a2, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_ptr_int_int_ptr(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_int_int_ptr_short(nint target, void* a0, int a1, int a2, void* a3, short* result);
-    internal static short call_ptr_int_int_ptr_short(nint target, void* a0, int a1, int a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_int_int_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_int_int_void(nint target, void* a0, int a1, int a2);
-    internal static void call_ptr_int_int_void(nint target, void* a0, int a1, int a2, string operation)
-    {
-        var error = pomme_v1_call_ptr_int_int_void(target, a0, a1, a2);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_int_ptr(nint target, void* a0, int a1, void** result);
-    internal static void* call_ptr_int_ptr(nint target, void* a0, int a1, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_ptr_int_ptr(target, a0, a1, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -2138,74 +1071,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_int_ptr_int(nint target, void* a0, int a1, void* a2, int* result);
-    internal static int call_ptr_int_ptr_int(nint target, void* a0, int a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_int_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_int_ptr_ptr(nint target, void* a0, int a1, void* a2, void** result);
-    internal static void* call_ptr_int_ptr_ptr(nint target, void* a0, int a1, void* a2, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_ptr_int_ptr_ptr(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_int_ptr_ptr_ptr_ptr_short(nint target, void* a0, int a1, void* a2, void* a3, void* a4, void* a5, short* result);
-    internal static short call_ptr_int_ptr_ptr_ptr_ptr_short(nint target, void* a0, int a1, void* a2, void* a3, void* a4, void* a5, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_int_ptr_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_int_ptr_ptr_short(nint target, void* a0, int a1, void* a2, void* a3, short* result);
-    internal static short call_ptr_int_ptr_ptr_short(nint target, void* a0, int a1, void* a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_int_ptr_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_int_ptr_ptr_void(nint target, void* a0, int a1, void* a2, void* a3);
     internal static void call_ptr_int_ptr_ptr_void(nint target, void* a0, int a1, void* a2, void* a3, string operation)
     {
         var error = pomme_v1_call_ptr_int_ptr_ptr_void(target, a0, a1, a2, a3);
         if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_int_ptr_short(nint target, void* a0, int a1, void* a2, short* result);
-    internal static short call_ptr_int_ptr_short(nint target, void* a0, int a1, void* a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_int_ptr_short(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_int_short(nint target, void* a0, int a1, short* result);
-    internal static short call_ptr_int_short(nint target, void* a0, int a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_int_short(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_int_uint_ptr_int(nint target, void* a0, int a1, uint a2, void* a3, int* result);
-    internal static int call_ptr_int_uint_ptr_int(nint target, void* a0, int a1, uint a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_int_uint_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_int_ulong_ptr_ptr_ptr(nint target, void* a0, int a1, ulong a2, void* a3, void* a4, void** result);
@@ -2269,33 +1139,6 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_byte_ptr_short(nint target, void* a0, long a1, byte a2, void* a3, short* result);
-    internal static short call_ptr_long_byte_ptr_short(nint target, void* a0, long a1, byte a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_long_byte_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_long(nint target, void* a0, long a1, long* result);
-    internal static long call_ptr_long_long(nint target, void* a0, long a1, string operation)
-    {
-        long result;
-        var error = pomme_v1_call_ptr_long_long(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_long_long(nint target, void* a0, long a1, long a2, long* result);
-    internal static long call_ptr_long_long_long(nint target, void* a0, long a1, long a2, string operation)
-    {
-        long result;
-        var error = pomme_v1_call_ptr_long_long_long(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_long_long_void(nint target, void* a0, long a1, long a2);
     internal static void call_ptr_long_long_void(nint target, void* a0, long a1, long a2, string operation)
     {
@@ -2339,54 +1182,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_ptr_int(nint target, void* a0, long a1, void* a2, int* result);
-    internal static int call_ptr_long_ptr_int(nint target, void* a0, long a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_long_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_ptr_long_ptr_long_long(nint target, void* a0, long a1, void* a2, long a3, void* a4, long a5, long* result);
-    internal static long call_ptr_long_ptr_long_ptr_long_long(nint target, void* a0, long a1, void* a2, long a3, void* a4, long a5, string operation)
-    {
-        long result;
-        var error = pomme_v1_call_ptr_long_ptr_long_ptr_long_long(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_ptr_long_void(nint target, void* a0, long a1, void* a2, long a3);
-    internal static void call_ptr_long_ptr_long_void(nint target, void* a0, long a1, void* a2, long a3, string operation)
-    {
-        var error = pomme_v1_call_ptr_long_ptr_long_void(target, a0, a1, a2, a3);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_long_ptr_ptr(nint target, void* a0, long a1, void* a2, void** result);
     internal static void* call_ptr_long_ptr_ptr(nint target, void* a0, long a1, void* a2, string operation)
     {
         void* result;
         var error = pomme_v1_call_ptr_long_ptr_ptr(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_ptr_ptr_double_ptr_byte(nint target, void* a0, long a1, void* a2, void* a3, double a4, void* a5, byte* result);
-    internal static byte call_ptr_long_ptr_ptr_double_ptr_byte(nint target, void* a0, long a1, void* a2, void* a3, double a4, void* a5, string operation)
-    {
-        byte result;
-        var error = pomme_v1_call_ptr_long_ptr_ptr_double_ptr_byte(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_ptr_ptr_long(nint target, void* a0, long a1, void* a2, void* a3, long* result);
-    internal static long call_ptr_long_ptr_ptr_long(nint target, void* a0, long a1, void* a2, void* a3, string operation)
-    {
-        long result;
-        var error = pomme_v1_call_ptr_long_ptr_ptr_long(target, a0, a1, a2, a3, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -2409,61 +1209,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_ptr_ptr_ptr_long(nint target, void* a0, long a1, void* a2, void* a3, void* a4, long* result);
-    internal static long call_ptr_long_ptr_ptr_ptr_long(nint target, void* a0, long a1, void* a2, void* a3, void* a4, string operation)
-    {
-        long result;
-        var error = pomme_v1_call_ptr_long_ptr_ptr_ptr_long(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_long_ptr_ptr_ptr_ptr(nint target, void* a0, long a1, void* a2, void* a3, void* a4, void** result);
     internal static void* call_ptr_long_ptr_ptr_ptr_ptr(nint target, void* a0, long a1, void* a2, void* a3, void* a4, string operation)
     {
         void* result;
         var error = pomme_v1_call_ptr_long_ptr_ptr_ptr_ptr(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_ptr_ptr_ptr_void(nint target, void* a0, long a1, void* a2, void* a3, void* a4);
-    internal static void call_ptr_long_ptr_ptr_ptr_void(nint target, void* a0, long a1, void* a2, void* a3, void* a4, string operation)
-    {
-        var error = pomme_v1_call_ptr_long_ptr_ptr_ptr_void(target, a0, a1, a2, a3, a4);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_ptr_ptr_short(nint target, void* a0, long a1, void* a2, void* a3, short* result);
-    internal static short call_ptr_long_ptr_ptr_short(nint target, void* a0, long a1, void* a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_long_ptr_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_ptr_ptr_ulong_ptr_ptr(nint target, void* a0, long a1, void* a2, void* a3, ulong a4, void* a5, void** result);
-    internal static void* call_ptr_long_ptr_ptr_ulong_ptr_ptr(nint target, void* a0, long a1, void* a2, void* a3, ulong a4, void* a5, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_ptr_long_ptr_ptr_ulong_ptr_ptr(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_ptr_ptr_void(nint target, void* a0, long a1, void* a2, void* a3);
-    internal static void call_ptr_long_ptr_ptr_void(nint target, void* a0, long a1, void* a2, void* a3, string operation)
-    {
-        var error = pomme_v1_call_ptr_long_ptr_ptr_void(target, a0, a1, a2, a3);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_ptr_short(nint target, void* a0, long a1, void* a2, short* result);
-    internal static short call_ptr_long_ptr_short(nint target, void* a0, long a1, void* a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_long_ptr_short(target, a0, a1, a2, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -2475,56 +1225,11 @@ internal static unsafe class PommeDispatch
         if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_short(nint target, void* a0, long a1, short* result);
-    internal static short call_ptr_long_short(nint target, void* a0, long a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_long_short(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_long_uint(nint target, void* a0, long a1, uint* result);
     internal static uint call_ptr_long_uint(nint target, void* a0, long a1, string operation)
     {
         uint result;
         var error = pomme_v1_call_ptr_long_uint(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_uint_ptr_long_short(nint target, void* a0, long a1, uint a2, void* a3, long a4, short* result);
-    internal static short call_ptr_long_uint_ptr_long_short(nint target, void* a0, long a1, uint a2, void* a3, long a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_long_uint_ptr_long_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_uint_ptr_ptr_ptr_long_int(nint target, void* a0, long a1, uint a2, void* a3, void* a4, void* a5, long a6, int* result);
-    internal static int call_ptr_long_uint_ptr_ptr_ptr_long_int(nint target, void* a0, long a1, uint a2, void* a3, void* a4, void* a5, long a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_long_uint_ptr_ptr_ptr_long_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_uint_ptr_ptr_ptr_long_ptr_short(nint target, void* a0, long a1, uint a2, void* a3, void* a4, void* a5, long a6, void* a7, short* result);
-    internal static short call_ptr_long_uint_ptr_ptr_ptr_long_ptr_short(nint target, void* a0, long a1, uint a2, void* a3, void* a4, void* a5, long a6, void* a7, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_long_uint_ptr_ptr_ptr_long_ptr_short(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_long_uint_ptr_ptr_short(nint target, void* a0, long a1, uint a2, void* a3, void* a4, short* result);
-    internal static short call_ptr_long_uint_ptr_ptr_short(nint target, void* a0, long a1, uint a2, void* a3, void* a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_long_uint_ptr_ptr_short(target, a0, a1, a2, a3, a4, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -2606,45 +1311,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_nint_nint_int(nint target, void* a0, nint a1, nint a2, int* result);
-    internal static int call_ptr_nint_nint_int(nint target, void* a0, nint a1, nint a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_nint_nint_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_nint_nint_void(nint target, void* a0, nint a1, nint a2);
-    internal static void call_ptr_nint_nint_void(nint target, void* a0, nint a1, nint a2, string operation)
-    {
-        var error = pomme_v1_call_ptr_nint_nint_void(target, a0, a1, a2);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_nint_void(nint target, void* a0, nint a1);
     internal static void call_ptr_nint_void(nint target, void* a0, nint a1, string operation)
     {
         var error = pomme_v1_call_ptr_nint_void(target, a0, a1);
         if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_nuint(nint target, void* a0, nuint* result);
-    internal static nuint call_ptr_nuint(nint target, void* a0, string operation)
-    {
-        nuint result;
-        var error = pomme_v1_call_ptr_nuint(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_nuint_int(nint target, void* a0, nuint a1, int* result);
-    internal static int call_ptr_nuint_int(nint target, void* a0, nuint a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_nuint_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_nuint_nuint_ptr(nint target, void* a0, nuint a1, nuint a2, void** result);
@@ -2661,24 +1332,6 @@ internal static unsafe class PommeDispatch
     {
         void* result;
         var error = pomme_v1_call_ptr_nuint_ptr(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_nuint_ptr_byte_ptr_ptr_ptr_int(nint target, void* a0, nuint a1, void* a2, byte a3, void* a4, void* a5, void* a6, int* result);
-    internal static int call_ptr_nuint_ptr_byte_ptr_ptr_ptr_int(nint target, void* a0, nuint a1, void* a2, byte a3, void* a4, void* a5, void* a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_nuint_ptr_byte_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_nuint_ptr_int(nint target, void* a0, nuint a1, void* a2, int* result);
-    internal static int call_ptr_nuint_ptr_int(nint target, void* a0, nuint a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_nuint_ptr_int(target, a0, a1, a2, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -2769,29 +1422,11 @@ internal static unsafe class PommeDispatch
         if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_bool(nint target, void* a0, void* a1, bool* result);
-    internal static bool call_ptr_ptr_bool(nint target, void* a0, void* a1, string operation)
-    {
-        bool result;
-        var error = pomme_v1_call_ptr_ptr_bool(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_byte(nint target, void* a0, void* a1, byte* result);
     internal static byte call_ptr_ptr_byte(nint target, void* a0, void* a1, string operation)
     {
         byte result;
         var error = pomme_v1_call_ptr_ptr_byte(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_byte_int(nint target, void* a0, void* a1, byte a2, int* result);
-    internal static int call_ptr_ptr_byte_int(nint target, void* a0, void* a1, byte a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_byte_int(target, a0, a1, a2, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -2805,38 +1440,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_byte_ptr_ptr_short(nint target, void* a0, void* a1, byte a2, void* a3, void* a4, short* result);
-    internal static short call_ptr_ptr_byte_ptr_ptr_short(nint target, void* a0, void* a1, byte a2, void* a3, void* a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ptr_byte_ptr_ptr_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_byte_ptr_short(nint target, void* a0, void* a1, byte a2, void* a3, short* result);
-    internal static short call_ptr_ptr_byte_ptr_short(nint target, void* a0, void* a1, byte a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ptr_byte_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_double(nint target, void* a0, void* a1, double* result);
     internal static double call_ptr_ptr_double(nint target, void* a0, void* a1, string operation)
     {
         double result;
         var error = pomme_v1_call_ptr_ptr_double(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_double_byte(nint target, void* a0, void* a1, double a2, byte* result);
-    internal static byte call_ptr_ptr_double_byte(nint target, void* a0, void* a1, double a2, string operation)
-    {
-        byte result;
-        var error = pomme_v1_call_ptr_ptr_double_byte(target, a0, a1, a2, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -2859,70 +1467,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_double_ptr_int(nint target, void* a0, void* a1, double a2, void* a3, int* result);
-    internal static int call_ptr_ptr_double_ptr_int(nint target, void* a0, void* a1, double a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_double_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_int(nint target, void* a0, void* a1, int* result);
-    internal static int call_ptr_ptr_int(nint target, void* a0, void* a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_int_int(nint target, void* a0, void* a1, int a2, int* result);
-    internal static int call_ptr_ptr_int_int(nint target, void* a0, void* a1, int a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_int_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_int_long_int(nint target, void* a0, void* a1, int a2, long a3, int* result);
-    internal static int call_ptr_ptr_int_long_int(nint target, void* a0, void* a1, int a2, long a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_int_long_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_int_short_int_ptr_void(nint target, void* a0, void* a1, int a2, short a3, int a4, void* a5);
-    internal static void call_ptr_ptr_int_short_int_ptr_void(nint target, void* a0, void* a1, int a2, short a3, int a4, void* a5, string operation)
-    {
-        var error = pomme_v1_call_ptr_ptr_int_short_int_ptr_void(target, a0, a1, a2, a3, a4, a5);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_int_short_ptr_void(nint target, void* a0, void* a1, int a2, short a3, void* a4);
-    internal static void call_ptr_ptr_int_short_ptr_void(nint target, void* a0, void* a1, int a2, short a3, void* a4, string operation)
-    {
-        var error = pomme_v1_call_ptr_ptr_int_short_ptr_void(target, a0, a1, a2, a3, a4);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_long(nint target, void* a0, void* a1, long* result);
     internal static long call_ptr_ptr_long(nint target, void* a0, void* a1, string operation)
     {
         long result;
         var error = pomme_v1_call_ptr_ptr_long(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_long_CoreFoundation_CFRange(nint target, void* a0, void* a1, long a2, CoreFoundation.CFRange* result);
-    internal static CoreFoundation.CFRange call_ptr_ptr_long_CoreFoundation_CFRange(nint target, void* a0, void* a1, long a2, string operation)
-    {
-        CoreFoundation.CFRange result;
-        var error = pomme_v1_call_ptr_ptr_long_CoreFoundation_CFRange(target, a0, a1, a2, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -2954,29 +1503,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_long_int(nint target, void* a0, void* a1, long a2, int* result);
-    internal static int call_ptr_ptr_long_int(nint target, void* a0, void* a1, long a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_long_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_long_long(nint target, void* a0, void* a1, long a2, long* result);
     internal static long call_ptr_ptr_long_long(nint target, void* a0, void* a1, long a2, string operation)
     {
         long result;
         var error = pomme_v1_call_ptr_ptr_long_long(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_long_long_int(nint target, void* a0, void* a1, long a2, long a3, int* result);
-    internal static int call_ptr_ptr_long_long_int(nint target, void* a0, void* a1, long a2, long a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_long_long_int(target, a0, a1, a2, a3, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -3015,15 +1546,6 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_long_ptr_int(nint target, void* a0, void* a1, long a2, void* a3, int* result);
-    internal static int call_ptr_ptr_long_ptr_int(nint target, void* a0, void* a1, long a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_long_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_long_ptr_long(nint target, void* a0, void* a1, long a2, void* a3, long* result);
     internal static long call_ptr_ptr_long_ptr_long(nint target, void* a0, void* a1, long a2, void* a3, string operation)
     {
@@ -3047,33 +1569,6 @@ internal static unsafe class PommeDispatch
     {
         void* result;
         var error = pomme_v1_call_ptr_ptr_long_ptr_ptr_long_ptr(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_long_ptr_ptr_ptr(nint target, void* a0, void* a1, long a2, void* a3, void* a4, void** result);
-    internal static void* call_ptr_ptr_long_ptr_ptr_ptr(nint target, void* a0, void* a1, long a2, void* a3, void* a4, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_ptr_ptr_long_ptr_ptr_ptr(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_long_ptr_short(nint target, void* a0, void* a1, long a2, void* a3, short* result);
-    internal static short call_ptr_ptr_long_ptr_short(nint target, void* a0, void* a1, long a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ptr_long_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_long_short(nint target, void* a0, void* a1, long a2, short* result);
-    internal static short call_ptr_ptr_long_short(nint target, void* a0, void* a1, long a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ptr_long_short(target, a0, a1, a2, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -3175,29 +1670,11 @@ internal static unsafe class PommeDispatch
         if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_nint(nint target, void* a0, void* a1, nint* result);
-    internal static nint call_ptr_ptr_nint(nint target, void* a0, void* a1, string operation)
-    {
-        nint result;
-        var error = pomme_v1_call_ptr_ptr_nint(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_nint_nint_nint_void(nint target, void* a0, void* a1, nint a2, nint a3, nint a4);
     internal static void call_ptr_ptr_nint_nint_nint_void(nint target, void* a0, void* a1, nint a2, nint a3, nint a4, string operation)
     {
         var error = pomme_v1_call_ptr_ptr_nint_nint_nint_void(target, a0, a1, a2, a3, a4);
         if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_nint_ptr(nint target, void* a0, void* a1, nint a2, void** result);
-    internal static void* call_ptr_ptr_nint_ptr(nint target, void* a0, void* a1, nint a2, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_ptr_ptr_nint_ptr(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_nint_ulong_void(nint target, void* a0, void* a1, nint a2, ulong a3);
@@ -3214,29 +1691,11 @@ internal static unsafe class PommeDispatch
         if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_nuint_int(nint target, void* a0, void* a1, nuint a2, int* result);
-    internal static int call_ptr_ptr_nuint_int(nint target, void* a0, void* a1, nuint a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_nuint_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_nuint_ptr(nint target, void* a0, void* a1, nuint a2, void** result);
     internal static void* call_ptr_ptr_nuint_ptr(nint target, void* a0, void* a1, nuint a2, string operation)
     {
         void* result;
         var error = pomme_v1_call_ptr_ptr_nuint_ptr(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_nuint_ptr_int(nint target, void* a0, void* a1, nuint a2, void* a3, int* result);
-    internal static int call_ptr_ptr_nuint_ptr_int(nint target, void* a0, void* a1, nuint a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_nuint_ptr_int(target, a0, a1, a2, a3, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -3320,15 +1779,6 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_byte_uint_ptr_nuint_ptr_int(nint target, void* a0, void* a1, void* a2, byte a3, uint a4, void* a5, nuint a6, void* a7, int* result);
-    internal static int call_ptr_ptr_ptr_byte_uint_ptr_nuint_ptr_int(nint target, void* a0, void* a1, void* a2, byte a3, uint a4, void* a5, nuint a6, void* a7, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_byte_uint_ptr_nuint_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_ptr_double_long(nint target, void* a0, void* a1, void* a2, double a3, long* result);
     internal static long call_ptr_ptr_ptr_double_long(nint target, void* a0, void* a1, void* a2, double a3, string operation)
     {
@@ -3343,24 +1793,6 @@ internal static unsafe class PommeDispatch
     {
         int result;
         var error = pomme_v1_call_ptr_ptr_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_int_int_short(nint target, void* a0, void* a1, void* a2, int a3, int a4, short* result);
-    internal static short call_ptr_ptr_ptr_int_int_short(nint target, void* a0, void* a1, void* a2, int a3, int a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ptr_ptr_int_int_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_int_ptr_ulong_double_uint_ptr(nint target, void* a0, void* a1, void* a2, int a3, void* a4, ulong a5, double a6, uint a7, void** result);
-    internal static void* call_ptr_ptr_ptr_int_ptr_ulong_double_uint_ptr(nint target, void* a0, void* a1, void* a2, int a3, void* a4, ulong a5, double a6, uint a7, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_ptr_ptr_ptr_int_ptr_ulong_double_uint_ptr(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -3408,22 +1840,6 @@ internal static unsafe class PommeDispatch
         if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_nint_ptr(nint target, void* a0, void* a1, void* a2, nint a3, void** result);
-    internal static void* call_ptr_ptr_ptr_nint_ptr(nint target, void* a0, void* a1, void* a2, nint a3, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_ptr_ptr_ptr_nint_ptr(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_nint_void(nint target, void* a0, void* a1, void* a2, nint a3);
-    internal static void call_ptr_ptr_ptr_nint_void(nint target, void* a0, void* a1, void* a2, nint a3, string operation)
-    {
-        var error = pomme_v1_call_ptr_ptr_ptr_nint_void(target, a0, a1, a2, a3);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr(nint target, void* a0, void* a1, void* a2, void** result);
     internal static void* call_ptr_ptr_ptr_ptr(nint target, void* a0, void* a1, void* a2, string operation)
     {
@@ -3449,47 +1865,11 @@ internal static unsafe class PommeDispatch
         if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_int(nint target, void* a0, void* a1, void* a2, void* a3, int* result);
-    internal static int call_ptr_ptr_ptr_ptr_int(nint target, void* a0, void* a1, void* a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_int_int(nint target, void* a0, void* a1, void* a2, void* a3, int a4, int* result);
-    internal static int call_ptr_ptr_ptr_ptr_int_int(nint target, void* a0, void* a1, void* a2, void* a3, int a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_int_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_ptr(nint target, void* a0, void* a1, void* a2, void* a3, void** result);
     internal static void* call_ptr_ptr_ptr_ptr_ptr(nint target, void* a0, void* a1, void* a2, void* a3, string operation)
     {
         void* result;
         var error = pomme_v1_call_ptr_ptr_ptr_ptr_ptr(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_ptr_byte(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, byte* result);
-    internal static byte call_ptr_ptr_ptr_ptr_ptr_byte(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, string operation)
-    {
-        byte result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_ptr_byte(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_ptr_int(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, int* result);
-    internal static int call_ptr_ptr_ptr_ptr_ptr_int(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -3519,83 +1899,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_ptr_ptr_int(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, int* result);
-    internal static int call_ptr_ptr_ptr_ptr_ptr_ptr_int(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_ptr_ptr_ptr(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, void** result);
     internal static void* call_ptr_ptr_ptr_ptr_ptr_ptr_ptr(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, string operation)
     {
         void* result;
         var error = pomme_v1_call_ptr_ptr_ptr_ptr_ptr_ptr_ptr(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void** result);
-    internal static void* call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_short(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, short* result);
-    internal static short call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_short(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, uint a6, void* a7, void* a8, void* a9, int* result);
-    internal static int call_ptr_ptr_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, uint a6, void* a7, void* a8, void* a9, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_ptr_short(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, short* result);
-    internal static short call_ptr_ptr_ptr_ptr_ptr_short(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_ptr_uint_int(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, uint a5, int* result);
-    internal static int call_ptr_ptr_ptr_ptr_ptr_uint_int(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, uint a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_ptr_uint_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_ptr_uint_ptr_int(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, uint a5, void* a6, int* result);
-    internal static int call_ptr_ptr_ptr_ptr_ptr_uint_ptr_int(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, uint a5, void* a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_ptr_uint_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, uint a5, void* a6, void* a7, void* a8, int* result);
-    internal static int call_ptr_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(nint target, void* a0, void* a1, void* a2, void* a3, void* a4, uint a5, void* a6, void* a7, void* a8, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -3607,56 +1915,11 @@ internal static unsafe class PommeDispatch
         if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_short(nint target, void* a0, void* a1, void* a2, void* a3, short* result);
-    internal static short call_ptr_ptr_ptr_ptr_short(nint target, void* a0, void* a1, void* a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_uint_int(nint target, void* a0, void* a1, void* a2, void* a3, uint a4, int* result);
-    internal static int call_ptr_ptr_ptr_ptr_uint_int(nint target, void* a0, void* a1, void* a2, void* a3, uint a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_uint_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_uint_ptr(nint target, void* a0, void* a1, void* a2, void* a3, uint a4, void** result);
     internal static void* call_ptr_ptr_ptr_ptr_uint_ptr(nint target, void* a0, void* a1, void* a2, void* a3, uint a4, string operation)
     {
         void* result;
         var error = pomme_v1_call_ptr_ptr_ptr_ptr_uint_ptr(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_uint_ptr_double_ptr_int(nint target, void* a0, void* a1, void* a2, void* a3, uint a4, void* a5, double a6, void* a7, int* result);
-    internal static int call_ptr_ptr_ptr_ptr_uint_ptr_double_ptr_int(nint target, void* a0, void* a1, void* a2, void* a3, uint a4, void* a5, double a6, void* a7, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_uint_ptr_double_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(nint target, void* a0, void* a1, void* a2, void* a3, uint a4, void* a5, void* a6, void* a7, int* result);
-    internal static int call_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(nint target, void* a0, void* a1, void* a2, void* a3, uint a4, void* a5, void* a6, void* a7, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_ulong_double_uint_ptr(nint target, void* a0, void* a1, void* a2, void* a3, ulong a4, double a5, uint a6, void** result);
-    internal static void* call_ptr_ptr_ptr_ptr_ulong_double_uint_ptr(nint target, void* a0, void* a1, void* a2, void* a3, ulong a4, double a5, uint a6, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_ulong_double_uint_ptr(target, a0, a1, a2, a3, a4, a5, a6, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -3670,29 +1933,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_ulong_short(nint target, void* a0, void* a1, void* a2, void* a3, ulong a4, short* result);
-    internal static short call_ptr_ptr_ptr_ptr_ulong_short(nint target, void* a0, void* a1, void* a2, void* a3, ulong a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_ulong_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_ulong_void(nint target, void* a0, void* a1, void* a2, void* a3, ulong a4);
     internal static void call_ptr_ptr_ptr_ptr_ulong_void(nint target, void* a0, void* a1, void* a2, void* a3, ulong a4, string operation)
     {
         var error = pomme_v1_call_ptr_ptr_ptr_ptr_ulong_void(target, a0, a1, a2, a3, a4);
         if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_ushort_uint_uint_uint_ptr_ptr_ptr_int(nint target, void* a0, void* a1, void* a2, void* a3, ushort a4, uint a5, uint a6, uint a7, void* a8, void* a9, void* a10, int* result);
-    internal static int call_ptr_ptr_ptr_ptr_ushort_uint_uint_uint_ptr_ptr_ptr_int(nint target, void* a0, void* a1, void* a2, void* a3, ushort a4, uint a5, uint a6, uint a7, void* a8, void* a9, void* a10, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ptr_ushort_uint_uint_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_ptr_ptr_void(nint target, void* a0, void* a1, void* a2, void* a3);
@@ -3702,63 +1947,11 @@ internal static unsafe class PommeDispatch
         if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_short(nint target, void* a0, void* a1, void* a2, short* result);
-    internal static short call_ptr_ptr_ptr_short(nint target, void* a0, void* a1, void* a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ptr_ptr_short(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_uint_int(nint target, void* a0, void* a1, void* a2, uint a3, int* result);
-    internal static int call_ptr_ptr_ptr_uint_int(nint target, void* a0, void* a1, void* a2, uint a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_uint_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_uint_nint_void(nint target, void* a0, void* a1, void* a2, uint a3, nint a4);
-    internal static void call_ptr_ptr_ptr_uint_nint_void(nint target, void* a0, void* a1, void* a2, uint a3, nint a4, string operation)
-    {
-        var error = pomme_v1_call_ptr_ptr_ptr_uint_nint_void(target, a0, a1, a2, a3, a4);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_ptr_uint_ptr(nint target, void* a0, void* a1, void* a2, uint a3, void** result);
     internal static void* call_ptr_ptr_ptr_uint_ptr(nint target, void* a0, void* a1, void* a2, uint a3, string operation)
     {
         void* result;
         var error = pomme_v1_call_ptr_ptr_ptr_uint_ptr(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_uint_ptr_int(nint target, void* a0, void* a1, void* a2, uint a3, void* a4, int* result);
-    internal static int call_ptr_ptr_ptr_uint_ptr_int(nint target, void* a0, void* a1, void* a2, uint a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_uint_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_uint_uint_uint_uint_ptr_uint_ptr_ptr_int(nint target, void* a0, void* a1, void* a2, uint a3, uint a4, uint a5, uint a6, void* a7, uint a8, void* a9, void* a10, int* result);
-    internal static int call_ptr_ptr_ptr_uint_uint_uint_uint_ptr_uint_ptr_ptr_int(nint target, void* a0, void* a1, void* a2, uint a3, uint a4, uint a5, uint a6, void* a7, uint a8, void* a9, void* a10, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_uint_uint_uint_uint_ptr_uint_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ulong_int(nint target, void* a0, void* a1, void* a2, ulong a3, int* result);
-    internal static int call_ptr_ptr_ptr_ulong_int(nint target, void* a0, void* a1, void* a2, ulong a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ulong_int(target, a0, a1, a2, a3, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -3799,33 +1992,6 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ushort_int(nint target, void* a0, void* a1, void* a2, ushort a3, int* result);
-    internal static int call_ptr_ptr_ptr_ushort_int(nint target, void* a0, void* a1, void* a2, ushort a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ushort_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ushort_ptr_int(nint target, void* a0, void* a1, void* a2, ushort a3, void* a4, int* result);
-    internal static int call_ptr_ptr_ptr_ushort_ptr_int(nint target, void* a0, void* a1, void* a2, ushort a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ushort_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ptr_ushort_uint_uint_uint_ptr_ptr_ptr_int(nint target, void* a0, void* a1, void* a2, ushort a3, uint a4, uint a5, uint a6, void* a7, void* a8, void* a9, int* result);
-    internal static int call_ptr_ptr_ptr_ushort_uint_uint_uint_ptr_ptr_ptr_int(nint target, void* a0, void* a1, void* a2, ushort a3, uint a4, uint a5, uint a6, void* a7, void* a8, void* a9, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ptr_ushort_uint_uint_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_ptr_void(nint target, void* a0, void* a1, void* a2);
     internal static void call_ptr_ptr_ptr_void(nint target, void* a0, void* a1, void* a2, string operation)
     {
@@ -3833,74 +1999,11 @@ internal static unsafe class PommeDispatch
         if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_short(nint target, void* a0, void* a1, short* result);
-    internal static short call_ptr_ptr_short(nint target, void* a0, void* a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ptr_short(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_short_ptr(nint target, void* a0, void* a1, short a2, void** result);
-    internal static void* call_ptr_ptr_short_ptr(nint target, void* a0, void* a1, short a2, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_ptr_ptr_short_ptr(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_short_ptr_ptr_ptr_ptr(nint target, void* a0, void* a1, short a2, void* a3, void* a4, void* a5, void** result);
-    internal static void* call_ptr_ptr_short_ptr_ptr_ptr_ptr(nint target, void* a0, void* a1, short a2, void* a3, void* a4, void* a5, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_ptr_ptr_short_ptr_ptr_ptr_ptr(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_short_short(nint target, void* a0, void* a1, short a2, short* result);
-    internal static short call_ptr_ptr_short_short(nint target, void* a0, void* a1, short a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ptr_short_short(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_short_short_short(nint target, void* a0, void* a1, short a2, short a3, short* result);
-    internal static short call_ptr_ptr_short_short_short(nint target, void* a0, void* a1, short a2, short a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ptr_short_short_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_short_ulong_ulong(nint target, void* a0, void* a1, short a2, ulong a3, ulong* result);
     internal static ulong call_ptr_ptr_short_ulong_ulong(nint target, void* a0, void* a1, short a2, ulong a3, string operation)
     {
         ulong result;
         var error = pomme_v1_call_ptr_ptr_short_ulong_ulong(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_uint(nint target, void* a0, void* a1, uint* result);
-    internal static uint call_ptr_ptr_uint(nint target, void* a0, void* a1, string operation)
-    {
-        uint result;
-        var error = pomme_v1_call_ptr_ptr_uint(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_uint_byte(nint target, void* a0, void* a1, uint a2, byte* result);
-    internal static byte call_ptr_ptr_uint_byte(nint target, void* a0, void* a1, uint a2, string operation)
-    {
-        byte result;
-        var error = pomme_v1_call_ptr_ptr_uint_byte(target, a0, a1, a2, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -3914,47 +2017,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_uint_int(nint target, void* a0, void* a1, uint a2, int* result);
-    internal static int call_ptr_ptr_uint_int(nint target, void* a0, void* a1, uint a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_uint_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_uint_long_ptr_ptr_ptr(nint target, void* a0, void* a1, uint a2, long a3, void* a4, void* a5, void** result);
-    internal static void* call_ptr_ptr_uint_long_ptr_ptr_ptr(nint target, void* a0, void* a1, uint a2, long a3, void* a4, void* a5, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_ptr_ptr_uint_long_ptr_ptr_ptr(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_uint_ptr(nint target, void* a0, void* a1, uint a2, void** result);
     internal static void* call_ptr_ptr_uint_ptr(nint target, void* a0, void* a1, uint a2, string operation)
     {
         void* result;
         var error = pomme_v1_call_ptr_ptr_uint_ptr(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_uint_ptr_double_ptr_int(nint target, void* a0, void* a1, uint a2, void* a3, double a4, void* a5, int* result);
-    internal static int call_ptr_ptr_uint_ptr_double_ptr_int(nint target, void* a0, void* a1, uint a2, void* a3, double a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_uint_ptr_double_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_uint_ptr_int(nint target, void* a0, void* a1, uint a2, void* a3, int* result);
-    internal static int call_ptr_ptr_uint_ptr_int(nint target, void* a0, void* a1, uint a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_uint_ptr_int(target, a0, a1, a2, a3, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -3968,47 +2035,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_uint_ptr_ptr_int(nint target, void* a0, void* a1, uint a2, void* a3, void* a4, int* result);
-    internal static int call_ptr_ptr_uint_ptr_ptr_int(nint target, void* a0, void* a1, uint a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_uint_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_uint_ptr_ptr_ptr_int(nint target, void* a0, void* a1, uint a2, void* a3, void* a4, void* a5, int* result);
-    internal static int call_ptr_ptr_uint_ptr_ptr_ptr_int(nint target, void* a0, void* a1, uint a2, void* a3, void* a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_uint_ptr_ptr_void(nint target, void* a0, void* a1, uint a2, void* a3, void* a4);
     internal static void call_ptr_ptr_uint_ptr_ptr_void(nint target, void* a0, void* a1, uint a2, void* a3, void* a4, string operation)
     {
         var error = pomme_v1_call_ptr_ptr_uint_ptr_ptr_void(target, a0, a1, a2, a3, a4);
         if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_uint_uint_int(nint target, void* a0, void* a1, uint a2, uint a3, int* result);
-    internal static int call_ptr_ptr_uint_uint_int(nint target, void* a0, void* a1, uint a2, uint a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_uint_uint_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_uint_uint_ptr_int(nint target, void* a0, void* a1, uint a2, uint a3, void* a4, int* result);
-    internal static int call_ptr_ptr_uint_uint_ptr_int(nint target, void* a0, void* a1, uint a2, uint a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_uint_uint_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_uint_void(nint target, void* a0, void* a1, uint a2);
@@ -4018,29 +2049,11 @@ internal static unsafe class PommeDispatch
         if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ulong(nint target, void* a0, void* a1, ulong* result);
-    internal static ulong call_ptr_ptr_ulong(nint target, void* a0, void* a1, string operation)
-    {
-        ulong result;
-        var error = pomme_v1_call_ptr_ptr_ulong(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_ulong_CoreFoundation_CFRange(nint target, void* a0, void* a1, ulong a2, CoreFoundation.CFRange* result);
     internal static CoreFoundation.CFRange call_ptr_ptr_ulong_CoreFoundation_CFRange(nint target, void* a0, void* a1, ulong a2, string operation)
     {
         CoreFoundation.CFRange result;
         var error = pomme_v1_call_ptr_ptr_ulong_CoreFoundation_CFRange(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ulong_int(nint target, void* a0, void* a1, ulong a2, int* result);
-    internal static int call_ptr_ptr_ulong_int(nint target, void* a0, void* a1, ulong a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ulong_int(target, a0, a1, a2, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -4090,15 +2103,6 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ulong_ptr_int(nint target, void* a0, void* a1, ulong a2, void* a3, int* result);
-    internal static int call_ptr_ptr_ulong_ptr_int(nint target, void* a0, void* a1, ulong a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ulong_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_ulong_ptr_ptr(nint target, void* a0, void* a1, ulong a2, void* a3, void** result);
     internal static void* call_ptr_ptr_ulong_ptr_ptr(nint target, void* a0, void* a1, ulong a2, void* a3, string operation)
     {
@@ -4113,15 +2117,6 @@ internal static unsafe class PommeDispatch
     {
         void* result;
         var error = pomme_v1_call_ptr_ptr_ulong_ptr_ptr_double_ptr(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ulong_ptr_ptr_int(nint target, void* a0, void* a1, ulong a2, void* a3, void* a4, int* result);
-    internal static int call_ptr_ptr_ulong_ptr_ptr_int(nint target, void* a0, void* a1, ulong a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ulong_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -4153,99 +2148,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ulong_ptr_ptr_ptr_short(nint target, void* a0, void* a1, ulong a2, void* a3, void* a4, void* a5, short* result);
-    internal static short call_ptr_ptr_ulong_ptr_ptr_ptr_short(nint target, void* a0, void* a1, ulong a2, void* a3, void* a4, void* a5, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ptr_ulong_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ulong_ptr_ptr_ptr_uint_ptr_int(nint target, void* a0, void* a1, ulong a2, void* a3, void* a4, void* a5, uint a6, void* a7, int* result);
-    internal static int call_ptr_ptr_ulong_ptr_ptr_ptr_uint_ptr_int(nint target, void* a0, void* a1, ulong a2, void* a3, void* a4, void* a5, uint a6, void* a7, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ulong_ptr_ptr_ptr_uint_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ulong_ptr_ptr_uint_ptr_ptr_ptr_ptr_short(nint target, void* a0, void* a1, ulong a2, void* a3, void* a4, uint a5, void* a6, void* a7, void* a8, void* a9, short* result);
-    internal static short call_ptr_ptr_ulong_ptr_ptr_uint_ptr_ptr_ptr_ptr_short(nint target, void* a0, void* a1, ulong a2, void* a3, void* a4, uint a5, void* a6, void* a7, void* a8, void* a9, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ptr_ulong_ptr_ptr_uint_ptr_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ulong_ptr_ptr_ulong_ptr_int(nint target, void* a0, void* a1, ulong a2, void* a3, void* a4, ulong a5, void* a6, int* result);
-    internal static int call_ptr_ptr_ulong_ptr_ptr_ulong_ptr_int(nint target, void* a0, void* a1, ulong a2, void* a3, void* a4, ulong a5, void* a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ulong_ptr_ptr_ulong_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ulong_ptr_ptr_ulong_ptr_ptr_ulong_ptr_int(nint target, void* a0, void* a1, ulong a2, void* a3, void* a4, ulong a5, void* a6, void* a7, ulong a8, void* a9, int* result);
-    internal static int call_ptr_ptr_ulong_ptr_ptr_ulong_ptr_ptr_ulong_ptr_int(nint target, void* a0, void* a1, ulong a2, void* a3, void* a4, ulong a5, void* a6, void* a7, ulong a8, void* a9, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ulong_ptr_ptr_ulong_ptr_ptr_ulong_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ulong_ptr_ulong_ptr_ptr_int(nint target, void* a0, void* a1, ulong a2, void* a3, ulong a4, void* a5, void* a6, int* result);
-    internal static int call_ptr_ptr_ulong_ptr_ulong_ptr_ptr_int(nint target, void* a0, void* a1, ulong a2, void* a3, ulong a4, void* a5, void* a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ulong_ptr_ulong_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ulong_ptr_ulong_ptr_ulong_ptr_ulong_int(nint target, void* a0, void* a1, ulong a2, void* a3, ulong a4, void* a5, ulong a6, void* a7, ulong a8, int* result);
-    internal static int call_ptr_ptr_ulong_ptr_ulong_ptr_ulong_ptr_ulong_int(nint target, void* a0, void* a1, ulong a2, void* a3, ulong a4, void* a5, ulong a6, void* a7, ulong a8, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ulong_ptr_ulong_ptr_ulong_ptr_ulong_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ptr_ulong_ulong(nint target, void* a0, void* a1, ulong a2, ulong* result);
     internal static ulong call_ptr_ptr_ulong_ulong(nint target, void* a0, void* a1, ulong a2, string operation)
     {
         ulong result;
         var error = pomme_v1_call_ptr_ptr_ulong_ulong(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ulong_ulong_ptr_ptr_int(nint target, void* a0, void* a1, ulong a2, ulong a3, void* a4, void* a5, int* result);
-    internal static int call_ptr_ptr_ulong_ulong_ptr_ptr_int(nint target, void* a0, void* a1, ulong a2, ulong a3, void* a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ulong_ulong_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ulong_void(nint target, void* a0, void* a1, ulong a2);
-    internal static void call_ptr_ptr_ulong_void(nint target, void* a0, void* a1, ulong a2, string operation)
-    {
-        var error = pomme_v1_call_ptr_ptr_ulong_void(target, a0, a1, a2);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ptr_ushort_uint_ptr_ptr_ptr_ptr_int(nint target, void* a0, void* a1, ushort a2, uint a3, void* a4, void* a5, void* a6, void* a7, int* result);
-    internal static int call_ptr_ptr_ushort_uint_ptr_ptr_ptr_ptr_int(nint target, void* a0, void* a1, ushort a2, uint a3, void* a4, void* a5, void* a6, void* a7, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ptr_ushort_uint_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -4257,119 +2164,6 @@ internal static unsafe class PommeDispatch
         if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_sbyte(nint target, void* a0, sbyte* result);
-    internal static sbyte call_ptr_sbyte(nint target, void* a0, string operation)
-    {
-        sbyte result;
-        var error = pomme_v1_call_ptr_sbyte(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_sbyte_int(nint target, void* a0, sbyte a1, int* result);
-    internal static int call_ptr_sbyte_int(nint target, void* a0, sbyte a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_sbyte_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_sbyte_ptr_long_ptr_ptr_ptr_short(nint target, void* a0, sbyte a1, void* a2, long a3, void* a4, void* a5, void* a6, short* result);
-    internal static short call_ptr_sbyte_ptr_long_ptr_ptr_ptr_short(nint target, void* a0, sbyte a1, void* a2, long a3, void* a4, void* a5, void* a6, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_sbyte_ptr_long_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_sbyte_ptr_short(nint target, void* a0, sbyte a1, void* a2, short* result);
-    internal static short call_ptr_sbyte_ptr_short(nint target, void* a0, sbyte a1, void* a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_sbyte_ptr_short(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_sbyte_ptr_uint_long_long_short(nint target, void* a0, sbyte a1, void* a2, uint a3, long a4, long a5, short* result);
-    internal static short call_ptr_sbyte_ptr_uint_long_long_short(nint target, void* a0, sbyte a1, void* a2, uint a3, long a4, long a5, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_sbyte_ptr_uint_long_long_short(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_sbyte_void(nint target, void* a0, sbyte a1);
-    internal static void call_ptr_sbyte_void(nint target, void* a0, sbyte a1, string operation)
-    {
-        var error = pomme_v1_call_ptr_sbyte_void(target, a0, a1);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_short(nint target, void* a0, short* result);
-    internal static short call_ptr_short(nint target, void* a0, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_short(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_short_int(nint target, void* a0, short a1, int* result);
-    internal static int call_ptr_short_int(nint target, void* a0, short a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_short_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_short_ptr(nint target, void* a0, short a1, void** result);
-    internal static void* call_ptr_short_ptr(nint target, void* a0, short a1, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_ptr_short_ptr(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_short_ptr_short(nint target, void* a0, short a1, void* a2, short* result);
-    internal static short call_ptr_short_ptr_short(nint target, void* a0, short a1, void* a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_short_ptr_short(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_short_ptr_uint_short(nint target, void* a0, short a1, void* a2, uint a3, short* result);
-    internal static short call_ptr_short_ptr_uint_short(nint target, void* a0, short a1, void* a2, uint a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_short_ptr_uint_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_short_ptr_void(nint target, void* a0, short a1, void* a2);
-    internal static void call_ptr_short_ptr_void(nint target, void* a0, short a1, void* a2, string operation)
-    {
-        var error = pomme_v1_call_ptr_short_ptr_void(target, a0, a1, a2);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_short_short(nint target, void* a0, short a1, short* result);
-    internal static short call_ptr_short_short(nint target, void* a0, short a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_short_short(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_short_short_ptr(nint target, void* a0, short a1, short a2, void** result);
     internal static void* call_ptr_short_short_ptr(nint target, void* a0, short a1, short a2, string operation)
     {
@@ -4377,13 +2171,6 @@ internal static unsafe class PommeDispatch
         var error = pomme_v1_call_ptr_short_short_ptr(target, a0, a1, a2, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_short_void(nint target, void* a0, short a1);
-    internal static void call_ptr_short_void(nint target, void* a0, short a1, string operation)
-    {
-        var error = pomme_v1_call_ptr_short_void(target, a0, a1);
-        if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_uint(nint target, void* a0, uint* result);
@@ -4404,146 +2191,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_byte_ptr_short(nint target, void* a0, uint a1, byte a2, void* a3, short* result);
-    internal static short call_ptr_uint_byte_ptr_short(nint target, void* a0, uint a1, byte a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_uint_byte_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_int(nint target, void* a0, uint a1, int* result);
-    internal static int call_ptr_uint_int(nint target, void* a0, uint a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_int_int_int_short(nint target, void* a0, uint a1, int a2, int a3, int a4, short* result);
-    internal static short call_ptr_uint_int_int_int_short(nint target, void* a0, uint a1, int a2, int a3, int a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_uint_int_int_int_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_int_int_ptr_short(nint target, void* a0, uint a1, int a2, int a3, void* a4, short* result);
-    internal static short call_ptr_uint_int_int_ptr_short(nint target, void* a0, uint a1, int a2, int a3, void* a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_uint_int_int_ptr_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_int_ptr_ptr_ptr_ptr_short(nint target, void* a0, uint a1, int a2, void* a3, void* a4, void* a5, void* a6, short* result);
-    internal static short call_ptr_uint_int_ptr_ptr_ptr_ptr_short(nint target, void* a0, uint a1, int a2, void* a3, void* a4, void* a5, void* a6, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_uint_int_ptr_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_int_ptr_ptr_ptr_short(nint target, void* a0, uint a1, int a2, void* a3, void* a4, void* a5, short* result);
-    internal static short call_ptr_uint_int_ptr_ptr_ptr_short(nint target, void* a0, uint a1, int a2, void* a3, void* a4, void* a5, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_uint_int_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_int_ptr_ptr_short(nint target, void* a0, uint a1, int a2, void* a3, void* a4, short* result);
-    internal static short call_ptr_uint_int_ptr_ptr_short(nint target, void* a0, uint a1, int a2, void* a3, void* a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_uint_int_ptr_ptr_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_int_ptr_short(nint target, void* a0, uint a1, int a2, void* a3, short* result);
-    internal static short call_ptr_uint_int_ptr_short(nint target, void* a0, uint a1, int a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_uint_int_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_int_short(nint target, void* a0, uint a1, int a2, short* result);
-    internal static short call_ptr_uint_int_short(nint target, void* a0, uint a1, int a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_uint_int_short(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_long_ptr_ptr(nint target, void* a0, uint a1, long a2, void* a3, void** result);
-    internal static void* call_ptr_uint_long_ptr_ptr(nint target, void* a0, uint a1, long a2, void* a3, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_ptr_uint_long_ptr_ptr(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_uint_ptr(nint target, void* a0, uint a1, void** result);
     internal static void* call_ptr_uint_ptr(nint target, void* a0, uint a1, string operation)
     {
         void* result;
         var error = pomme_v1_call_ptr_uint_ptr(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_byte_int(nint target, void* a0, uint a1, void* a2, byte a3, int* result);
-    internal static int call_ptr_uint_ptr_byte_int(nint target, void* a0, uint a1, void* a2, byte a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_ptr_byte_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_byte_ptr_ptr_int(nint target, void* a0, uint a1, void* a2, byte a3, void* a4, void* a5, int* result);
-    internal static int call_ptr_uint_ptr_byte_ptr_ptr_int(nint target, void* a0, uint a1, void* a2, byte a3, void* a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_ptr_byte_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_int(nint target, void* a0, uint a1, void* a2, int* result);
-    internal static int call_ptr_uint_ptr_int(nint target, void* a0, uint a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_int_int(nint target, void* a0, uint a1, void* a2, int a3, int* result);
-    internal static int call_ptr_uint_ptr_int_int(nint target, void* a0, uint a1, void* a2, int a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_ptr_int_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_long_int(nint target, void* a0, uint a1, void* a2, long a3, int* result);
-    internal static int call_ptr_uint_ptr_long_int(nint target, void* a0, uint a1, void* a2, long a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_ptr_long_int(target, a0, a1, a2, a3, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -4555,306 +2207,11 @@ internal static unsafe class PommeDispatch
         if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_ptr(nint target, void* a0, uint a1, void* a2, void** result);
-    internal static void* call_ptr_uint_ptr_ptr(nint target, void* a0, uint a1, void* a2, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_ptr_uint_ptr_ptr(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_ptr_int(nint target, void* a0, uint a1, void* a2, void* a3, int* result);
-    internal static int call_ptr_uint_ptr_ptr_int(nint target, void* a0, uint a1, void* a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_ptr_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_ptr_ptr_int(nint target, void* a0, uint a1, void* a2, void* a3, void* a4, int* result);
-    internal static int call_ptr_uint_ptr_ptr_ptr_int(nint target, void* a0, uint a1, void* a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_ptr_ptr_long_int(nint target, void* a0, uint a1, void* a2, void* a3, void* a4, long a5, int* result);
-    internal static int call_ptr_uint_ptr_ptr_ptr_long_int(nint target, void* a0, uint a1, void* a2, void* a3, void* a4, long a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_ptr_ptr_ptr_long_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_uint_ptr_ptr_ptr_ptr(nint target, void* a0, uint a1, void* a2, void* a3, void* a4, void** result);
     internal static void* call_ptr_uint_ptr_ptr_ptr_ptr(nint target, void* a0, uint a1, void* a2, void* a3, void* a4, string operation)
     {
         void* result;
         var error = pomme_v1_call_ptr_uint_ptr_ptr_ptr_ptr(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_ptr_ptr_ptr_int(nint target, void* a0, uint a1, void* a2, void* a3, void* a4, void* a5, int* result);
-    internal static int call_ptr_uint_ptr_ptr_ptr_ptr_int(nint target, void* a0, uint a1, void* a2, void* a3, void* a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_ptr_ptr_ptr_short(nint target, void* a0, uint a1, void* a2, void* a3, void* a4, void* a5, short* result);
-    internal static short call_ptr_uint_ptr_ptr_ptr_ptr_short(nint target, void* a0, uint a1, void* a2, void* a3, void* a4, void* a5, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_uint_ptr_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_ptr_ptr_short(nint target, void* a0, uint a1, void* a2, void* a3, void* a4, short* result);
-    internal static short call_ptr_uint_ptr_ptr_ptr_short(nint target, void* a0, uint a1, void* a2, void* a3, void* a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_uint_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_ptr_short(nint target, void* a0, uint a1, void* a2, void* a3, short* result);
-    internal static short call_ptr_uint_ptr_ptr_short(nint target, void* a0, uint a1, void* a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_uint_ptr_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_short(nint target, void* a0, uint a1, void* a2, short* result);
-    internal static short call_ptr_uint_ptr_short(nint target, void* a0, uint a1, void* a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_uint_ptr_short(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_uint_ptr_ptr_int(nint target, void* a0, uint a1, void* a2, uint a3, void* a4, void* a5, int* result);
-    internal static int call_ptr_uint_ptr_uint_ptr_ptr_int(nint target, void* a0, uint a1, void* a2, uint a3, void* a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_ptr_uint_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_uint_ptr_ptr_ptr_ptr_int(nint target, void* a0, uint a1, void* a2, uint a3, void* a4, void* a5, void* a6, void* a7, int* result);
-    internal static int call_ptr_uint_ptr_uint_ptr_ptr_ptr_ptr_int(nint target, void* a0, uint a1, void* a2, uint a3, void* a4, void* a5, void* a6, void* a7, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_ptr_uint_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_uint_ptr_uint_ptr_ptr_int(nint target, void* a0, uint a1, void* a2, uint a3, void* a4, uint a5, void* a6, void* a7, int* result);
-    internal static int call_ptr_uint_ptr_uint_ptr_uint_ptr_ptr_int(nint target, void* a0, uint a1, void* a2, uint a3, void* a4, uint a5, void* a6, void* a7, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_ptr_uint_ptr_uint_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_ushort_uint_uint_ptr_ptr_ptr_int(nint target, void* a0, uint a1, void* a2, uint a3, void* a4, uint a5, void* a6, uint a7, void* a8, ushort a9, uint a10, uint a11, void* a12, void* a13, void* a14, int* result);
-    internal static int call_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_ushort_uint_uint_ptr_ptr_ptr_int(nint target, void* a0, uint a1, void* a2, uint a3, void* a4, uint a5, void* a6, uint a7, void* a8, ushort a9, uint a10, uint a11, void* a12, void* a13, void* a14, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_ushort_uint_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_ushort_uint_uint_uint_ptr_ptr_int(nint target, void* a0, uint a1, void* a2, uint a3, void* a4, uint a5, void* a6, uint a7, void* a8, ushort a9, uint a10, uint a11, uint a12, void* a13, void* a14, int* result);
-    internal static int call_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_ushort_uint_uint_uint_ptr_ptr_int(nint target, void* a0, uint a1, void* a2, uint a3, void* a4, uint a5, void* a6, uint a7, void* a8, ushort a9, uint a10, uint a11, uint a12, void* a13, void* a14, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_ushort_uint_uint_uint_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_short(nint target, void* a0, uint a1, short* result);
-    internal static short call_ptr_uint_short(nint target, void* a0, uint a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_uint_short(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_short_ptr_int(nint target, void* a0, uint a1, short a2, void* a3, int* result);
-    internal static int call_ptr_uint_short_ptr_int(nint target, void* a0, uint a1, short a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_short_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_short_ptr_ptr_ptr_short(nint target, void* a0, uint a1, short a2, void* a3, void* a4, void* a5, short* result);
-    internal static short call_ptr_uint_short_ptr_ptr_ptr_short(nint target, void* a0, uint a1, short a2, void* a3, void* a4, void* a5, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_uint_short_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_short_ptr_short(nint target, void* a0, uint a1, short a2, void* a3, short* result);
-    internal static short call_ptr_uint_short_ptr_short(nint target, void* a0, uint a1, short a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_uint_short_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_short_ptr_void(nint target, void* a0, uint a1, short a2, void* a3);
-    internal static void call_ptr_uint_short_ptr_void(nint target, void* a0, uint a1, short a2, void* a3, string operation)
-    {
-        var error = pomme_v1_call_ptr_uint_short_ptr_void(target, a0, a1, a2, a3);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_uint_byte_int(nint target, void* a0, uint a1, uint a2, byte a3, int* result);
-    internal static int call_ptr_uint_uint_byte_int(nint target, void* a0, uint a1, uint a2, byte a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_uint_byte_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_uint_int(nint target, void* a0, uint a1, uint a2, int* result);
-    internal static int call_ptr_uint_uint_int(nint target, void* a0, uint a1, uint a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_uint_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_uint_ptr_int(nint target, void* a0, uint a1, uint a2, void* a3, int* result);
-    internal static int call_ptr_uint_uint_ptr_int(nint target, void* a0, uint a1, uint a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_uint_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_uint_ptr_long_int(nint target, void* a0, uint a1, uint a2, void* a3, long a4, int* result);
-    internal static int call_ptr_uint_uint_ptr_long_int(nint target, void* a0, uint a1, uint a2, void* a3, long a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_uint_ptr_long_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_uint_ptr_long_short(nint target, void* a0, uint a1, uint a2, void* a3, long a4, short* result);
-    internal static short call_ptr_uint_uint_ptr_long_short(nint target, void* a0, uint a1, uint a2, void* a3, long a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_uint_uint_ptr_long_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_uint_ptr_ptr_int(nint target, void* a0, uint a1, uint a2, void* a3, void* a4, int* result);
-    internal static int call_ptr_uint_uint_ptr_ptr_int(nint target, void* a0, uint a1, uint a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_uint_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_uint_ptr_ptr_long_ptr_short(nint target, void* a0, uint a1, uint a2, void* a3, void* a4, long a5, void* a6, short* result);
-    internal static short call_ptr_uint_uint_ptr_ptr_long_ptr_short(nint target, void* a0, uint a1, uint a2, void* a3, void* a4, long a5, void* a6, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_uint_uint_ptr_ptr_long_ptr_short(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_uint_ptr_short(nint target, void* a0, uint a1, uint a2, void* a3, short* result);
-    internal static short call_ptr_uint_uint_ptr_short(nint target, void* a0, uint a1, uint a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_uint_uint_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_uint_ptr_ulong_ptr_ptr_int(nint target, void* a0, uint a1, uint a2, void* a3, ulong a4, void* a5, void* a6, int* result);
-    internal static int call_ptr_uint_uint_ptr_ulong_ptr_ptr_int(nint target, void* a0, uint a1, uint a2, void* a3, ulong a4, void* a5, void* a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_uint_ptr_ulong_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_uint_ptr_ulong_ulong_ptr_int(nint target, void* a0, uint a1, uint a2, void* a3, ulong a4, ulong a5, void* a6, int* result);
-    internal static int call_ptr_uint_uint_ptr_ulong_ulong_ptr_int(nint target, void* a0, uint a1, uint a2, void* a3, ulong a4, ulong a5, void* a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_uint_ptr_ulong_ulong_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_uint_ulong_uint_uint_ptr_ptr_int(nint target, void* a0, uint a1, uint a2, ulong a3, uint a4, uint a5, void* a6, void* a7, int* result);
-    internal static int call_ptr_uint_uint_ulong_uint_uint_ptr_ptr_int(nint target, void* a0, uint a1, uint a2, ulong a3, uint a4, uint a5, void* a6, void* a7, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_uint_ulong_uint_uint_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_uint_ulong_uint_uint_uint_uint_ptr_ptr_ptr_int(nint target, void* a0, uint a1, uint a2, ulong a3, uint a4, uint a5, uint a6, uint a7, void* a8, void* a9, void* a10, int* result);
-    internal static int call_ptr_uint_uint_ulong_uint_uint_uint_uint_ptr_ptr_ptr_int(nint target, void* a0, uint a1, uint a2, ulong a3, uint a4, uint a5, uint a6, uint a7, void* a8, void* a9, void* a10, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_uint_ulong_uint_uint_uint_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_uint_ulong_ulong_ptr_ptr_ptr_int(nint target, void* a0, uint a1, uint a2, ulong a3, ulong a4, void* a5, void* a6, void* a7, int* result);
-    internal static int call_ptr_uint_uint_ulong_ulong_ptr_ptr_ptr_int(nint target, void* a0, uint a1, uint a2, ulong a3, ulong a4, void* a5, void* a6, void* a7, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_uint_ulong_ulong_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_uint_ulong_ptr_int(nint target, void* a0, uint a1, ulong a2, void* a3, int* result);
-    internal static int call_ptr_uint_ulong_ptr_int(nint target, void* a0, uint a1, ulong a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_uint_ulong_ptr_int(target, a0, a1, a2, a3, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -4920,54 +2277,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_int(nint target, void* a0, ulong a1, int* result);
-    internal static int call_ptr_ulong_int(nint target, void* a0, ulong a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ulong_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_int_ptr_int(nint target, void* a0, ulong a1, int a2, void* a3, int* result);
-    internal static int call_ptr_ulong_int_ptr_int(nint target, void* a0, ulong a1, int a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ulong_int_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_int_ptr_nint_nint_void(nint target, void* a0, ulong a1, int a2, void* a3, nint a4, nint a5);
-    internal static void call_ptr_ulong_int_ptr_nint_nint_void(nint target, void* a0, ulong a1, int a2, void* a3, nint a4, nint a5, string operation)
-    {
-        var error = pomme_v1_call_ptr_ulong_int_ptr_nint_nint_void(target, a0, a1, a2, a3, a4, a5);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ulong_ptr(nint target, void* a0, ulong a1, void** result);
     internal static void* call_ptr_ulong_ptr(nint target, void* a0, ulong a1, string operation)
     {
         void* result;
         var error = pomme_v1_call_ptr_ulong_ptr(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_byte(nint target, void* a0, ulong a1, void* a2, byte* result);
-    internal static byte call_ptr_ulong_ptr_byte(nint target, void* a0, ulong a1, void* a2, string operation)
-    {
-        byte result;
-        var error = pomme_v1_call_ptr_ulong_ptr_byte(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_int(nint target, void* a0, ulong a1, void* a2, int* result);
-    internal static int call_ptr_ulong_ptr_int(nint target, void* a0, ulong a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ulong_ptr_int(target, a0, a1, a2, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -4990,214 +2304,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_ptr_int(nint target, void* a0, ulong a1, void* a2, void* a3, int* result);
-    internal static int call_ptr_ulong_ptr_ptr_int(nint target, void* a0, ulong a1, void* a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ulong_ptr_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_ptr_ptr_byte(nint target, void* a0, ulong a1, void* a2, void* a3, void* a4, byte* result);
-    internal static byte call_ptr_ulong_ptr_ptr_ptr_byte(nint target, void* a0, ulong a1, void* a2, void* a3, void* a4, string operation)
-    {
-        byte result;
-        var error = pomme_v1_call_ptr_ulong_ptr_ptr_ptr_byte(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_ptr_ptr_ptr_ptr_ptr_int(nint target, void* a0, ulong a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, int* result);
-    internal static int call_ptr_ulong_ptr_ptr_ptr_ptr_ptr_ptr_int(nint target, void* a0, ulong a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ulong_ptr_ptr_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_ptr_ptr_short(nint target, void* a0, ulong a1, void* a2, void* a3, void* a4, short* result);
-    internal static short call_ptr_ulong_ptr_ptr_ptr_short(nint target, void* a0, ulong a1, void* a2, void* a3, void* a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ulong_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_ptr_uint_ptr_ptr_ptr_ptr_short(nint target, void* a0, ulong a1, void* a2, void* a3, uint a4, void* a5, void* a6, void* a7, void* a8, short* result);
-    internal static short call_ptr_ulong_ptr_ptr_uint_ptr_ptr_ptr_ptr_short(nint target, void* a0, ulong a1, void* a2, void* a3, uint a4, void* a5, void* a6, void* a7, void* a8, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ulong_ptr_ptr_uint_ptr_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_ptr_ulong_ptr_ptr_ptr_ptr_int(nint target, void* a0, ulong a1, void* a2, void* a3, ulong a4, void* a5, void* a6, void* a7, void* a8, int* result);
-    internal static int call_ptr_ulong_ptr_ptr_ulong_ptr_ptr_ptr_ptr_int(nint target, void* a0, ulong a1, void* a2, void* a3, ulong a4, void* a5, void* a6, void* a7, void* a8, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ulong_ptr_ptr_ulong_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_ptr_void(nint target, void* a0, ulong a1, void* a2, void* a3);
-    internal static void call_ptr_ulong_ptr_ptr_void(nint target, void* a0, ulong a1, void* a2, void* a3, string operation)
-    {
-        var error = pomme_v1_call_ptr_ulong_ptr_ptr_void(target, a0, a1, a2, a3);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_sbyte_ptr_short(nint target, void* a0, ulong a1, void* a2, sbyte a3, void* a4, short* result);
-    internal static short call_ptr_ulong_ptr_sbyte_ptr_short(nint target, void* a0, ulong a1, void* a2, sbyte a3, void* a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ulong_ptr_sbyte_ptr_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_short(nint target, void* a0, ulong a1, void* a2, short* result);
-    internal static short call_ptr_ulong_ptr_short(nint target, void* a0, ulong a1, void* a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ulong_ptr_short(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_uint_ptr_ptr_ptr_ptr_short(nint target, void* a0, ulong a1, void* a2, uint a3, void* a4, void* a5, void* a6, void* a7, short* result);
-    internal static short call_ptr_ulong_ptr_uint_ptr_ptr_ptr_ptr_short(nint target, void* a0, ulong a1, void* a2, uint a3, void* a4, void* a5, void* a6, void* a7, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ulong_ptr_uint_ptr_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_uint_ptr_ptr_ptr_short(nint target, void* a0, ulong a1, void* a2, uint a3, void* a4, void* a5, void* a6, short* result);
-    internal static short call_ptr_ulong_ptr_uint_ptr_ptr_ptr_short(nint target, void* a0, ulong a1, void* a2, uint a3, void* a4, void* a5, void* a6, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ulong_ptr_uint_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_uint_ptr_ptr_ptr_void(nint target, void* a0, ulong a1, void* a2, uint a3, void* a4, void* a5, void* a6);
-    internal static void call_ptr_ulong_ptr_uint_ptr_ptr_ptr_void(nint target, void* a0, ulong a1, void* a2, uint a3, void* a4, void* a5, void* a6, string operation)
-    {
-        var error = pomme_v1_call_ptr_ulong_ptr_uint_ptr_ptr_ptr_void(target, a0, a1, a2, a3, a4, a5, a6);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_uint_ptr_short(nint target, void* a0, ulong a1, void* a2, uint a3, void* a4, short* result);
-    internal static short call_ptr_ulong_ptr_uint_ptr_short(nint target, void* a0, ulong a1, void* a2, uint a3, void* a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ulong_ptr_uint_ptr_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_uint_ptr_uint_ptr_ptr_int(nint target, void* a0, ulong a1, void* a2, uint a3, void* a4, uint a5, void* a6, void* a7, int* result);
-    internal static int call_ptr_ulong_ptr_uint_ptr_uint_ptr_ptr_int(nint target, void* a0, ulong a1, void* a2, uint a3, void* a4, uint a5, void* a6, void* a7, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ulong_ptr_uint_ptr_uint_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_uint_ptr_ulong_ptr_ptr_ptr_short(nint target, void* a0, ulong a1, void* a2, uint a3, void* a4, ulong a5, void* a6, void* a7, void* a8, short* result);
-    internal static short call_ptr_ulong_ptr_uint_ptr_ulong_ptr_ptr_ptr_short(nint target, void* a0, ulong a1, void* a2, uint a3, void* a4, ulong a5, void* a6, void* a7, void* a8, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ulong_ptr_uint_ptr_ulong_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_uint_ptr_ulong_ptr_sbyte_ptr_ptr_int(nint target, void* a0, ulong a1, void* a2, uint a3, void* a4, ulong a5, void* a6, sbyte a7, void* a8, void* a9, int* result);
-    internal static int call_ptr_ulong_ptr_uint_ptr_ulong_ptr_sbyte_ptr_ptr_int(nint target, void* a0, ulong a1, void* a2, uint a3, void* a4, ulong a5, void* a6, sbyte a7, void* a8, void* a9, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ulong_ptr_uint_ptr_ulong_ptr_sbyte_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_uint_short(nint target, void* a0, ulong a1, void* a2, uint a3, short* result);
-    internal static short call_ptr_ulong_ptr_uint_short(nint target, void* a0, ulong a1, void* a2, uint a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ulong_ptr_uint_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_uint_ulong_ptr_int(nint target, void* a0, ulong a1, void* a2, uint a3, ulong a4, void* a5, int* result);
-    internal static int call_ptr_ulong_ptr_uint_ulong_ptr_int(nint target, void* a0, ulong a1, void* a2, uint a3, ulong a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ulong_ptr_uint_ulong_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_uint_ulong_ptr_ptr_ptr_ulong_ptr_ptr_ptr_int(nint target, void* a0, ulong a1, void* a2, uint a3, ulong a4, void* a5, void* a6, void* a7, ulong a8, void* a9, void* a10, void* a11, int* result);
-    internal static int call_ptr_ulong_ptr_uint_ulong_ptr_ptr_ptr_ulong_ptr_ptr_ptr_int(nint target, void* a0, ulong a1, void* a2, uint a3, ulong a4, void* a5, void* a6, void* a7, ulong a8, void* a9, void* a10, void* a11, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ulong_ptr_uint_ulong_ptr_ptr_ptr_ulong_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_uint_ulong_ptr_ptr_ptr_ulong_ptr_ptr_ptr_ulong_ptr_ptr_int(nint target, void* a0, ulong a1, void* a2, uint a3, ulong a4, void* a5, void* a6, void* a7, ulong a8, void* a9, void* a10, void* a11, ulong a12, void* a13, void* a14, int* result);
-    internal static int call_ptr_ulong_ptr_uint_ulong_ptr_ptr_ptr_ulong_ptr_ptr_ptr_ulong_ptr_ptr_int(nint target, void* a0, ulong a1, void* a2, uint a3, ulong a4, void* a5, void* a6, void* a7, ulong a8, void* a9, void* a10, void* a11, ulong a12, void* a13, void* a14, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ulong_ptr_uint_ulong_ptr_ptr_ptr_ulong_ptr_ptr_ptr_ulong_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_ulong_ptr_int(nint target, void* a0, ulong a1, void* a2, ulong a3, void* a4, int* result);
-    internal static int call_ptr_ulong_ptr_ulong_ptr_int(nint target, void* a0, ulong a1, void* a2, ulong a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ulong_ptr_ulong_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_ptr_ulong_ptr_ptr_int(nint target, void* a0, ulong a1, void* a2, ulong a3, void* a4, void* a5, int* result);
-    internal static int call_ptr_ulong_ptr_ulong_ptr_ptr_int(nint target, void* a0, ulong a1, void* a2, ulong a3, void* a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ulong_ptr_ulong_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ulong_ptr_void(nint target, void* a0, ulong a1, void* a2);
     internal static void call_ptr_ulong_ptr_void(nint target, void* a0, ulong a1, void* a2, string operation)
     {
         var error = pomme_v1_call_ptr_ulong_ptr_void(target, a0, a1, a2);
         if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ulong_short(nint target, void* a0, ulong a1, short* result);
-    internal static short call_ptr_ulong_short(nint target, void* a0, ulong a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ptr_ulong_short(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_ulong_ulong_double_CoreFoundation_CFRange(nint target, void* a0, ulong a1, ulong a2, double a3, CoreFoundation.CFRange* result);
@@ -5234,303 +2345,10 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ushort_int(nint target, void* a0, ushort a1, int* result);
-    internal static int call_ptr_ushort_int(nint target, void* a0, ushort a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ushort_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ushort_ptr_int(nint target, void* a0, ushort a1, void* a2, int* result);
-    internal static int call_ptr_ushort_ptr_int(nint target, void* a0, ushort a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ushort_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_ushort_ushort_uint_uint_uint_ptr_ulong_ptr_ptr_int(nint target, void* a0, ushort a1, ushort a2, uint a3, uint a4, uint a5, void* a6, ulong a7, void* a8, void* a9, int* result);
-    internal static int call_ptr_ushort_ushort_uint_uint_uint_ptr_ulong_ptr_ptr_int(nint target, void* a0, ushort a1, ushort a2, uint a3, uint a4, uint a5, void* a6, ulong a7, void* a8, void* a9, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ptr_ushort_ushort_uint_uint_uint_ptr_ulong_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ptr_void(nint target, void* a0);
     internal static void call_ptr_void(nint target, void* a0, string operation)
     {
         var error = pomme_v1_call_ptr_void(target, a0);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short(nint target, short* result);
-    internal static short call_short(nint target, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_short(target, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_byte_short(nint target, short a0, byte a1, short* result);
-    internal static short call_short_byte_short(nint target, short a0, byte a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_short_byte_short(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_int(nint target, short a0, int* result);
-    internal static int call_short_int(nint target, short a0, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_short_int(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_int_int_sbyte_sbyte_ptr_short(nint target, short a0, int a1, int a2, sbyte a3, sbyte a4, void* a5, short* result);
-    internal static short call_short_int_int_sbyte_sbyte_ptr_short(nint target, short a0, int a1, int a2, sbyte a3, sbyte a4, void* a5, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_short_int_int_sbyte_sbyte_ptr_short(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_int_ptr_short(nint target, short a0, int a1, void* a2, short* result);
-    internal static short call_short_int_ptr_short(nint target, short a0, int a1, void* a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_short_int_ptr_short(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_int_short(nint target, short a0, int a1, short* result);
-    internal static short call_short_int_short(nint target, short a0, int a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_short_int_short(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_long(nint target, short a0, long* result);
-    internal static long call_short_long(nint target, short a0, string operation)
-    {
-        long result;
-        var error = pomme_v1_call_short_long(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_long_short(nint target, short a0, long a1, short* result);
-    internal static short call_short_long_short(nint target, short a0, long a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_short_long_short(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_ptr(nint target, short a0, void** result);
-    internal static void* call_short_ptr(nint target, short a0, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_short_ptr(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_ptr_int(nint target, short a0, void* a1, int* result);
-    internal static int call_short_ptr_int(nint target, short a0, void* a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_short_ptr_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_ptr_short(nint target, short a0, void* a1, short* result);
-    internal static short call_short_ptr_short(nint target, short a0, void* a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_short_ptr_short(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_ptr_ulong_int(nint target, short a0, void* a1, ulong a2, int* result);
-    internal static int call_short_ptr_ulong_int(nint target, short a0, void* a1, ulong a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_short_ptr_ulong_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_ptr_ulong_ptr_int(nint target, short a0, void* a1, ulong a2, void* a3, int* result);
-    internal static int call_short_ptr_ulong_ptr_int(nint target, short a0, void* a1, ulong a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_short_ptr_ulong_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_ptr_void(nint target, short a0, void* a1);
-    internal static void call_short_ptr_void(nint target, short a0, void* a1, string operation)
-    {
-        var error = pomme_v1_call_short_ptr_void(target, a0, a1);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_short_int(nint target, short a0, short a1, int* result);
-    internal static int call_short_short_int(nint target, short a0, short a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_short_short_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_short_ptr_int(nint target, short a0, short a1, void* a2, int* result);
-    internal static int call_short_short_ptr_int(nint target, short a0, short a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_short_short_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_short_short_ptr_int(nint target, short a0, short a1, short a2, void* a3, int* result);
-    internal static int call_short_short_short_ptr_int(nint target, short a0, short a1, short a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_short_short_short_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_short_short_ptr_ptr_int(nint target, short a0, short a1, short a2, void* a3, void* a4, int* result);
-    internal static int call_short_short_short_ptr_ptr_int(nint target, short a0, short a1, short a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_short_short_short_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_uint_byte_ptr_ptr_short(nint target, short a0, uint a1, byte a2, void* a3, void* a4, short* result);
-    internal static short call_short_uint_byte_ptr_ptr_short(nint target, short a0, uint a1, byte a2, void* a3, void* a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_short_uint_byte_ptr_ptr_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_uint_byte_ptr_short(nint target, short a0, uint a1, byte a2, void* a3, short* result);
-    internal static short call_short_uint_byte_ptr_short(nint target, short a0, uint a1, byte a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_short_uint_byte_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_uint_ptr_byte_ptr_short(nint target, short a0, uint a1, void* a2, byte a3, void* a4, short* result);
-    internal static short call_short_uint_ptr_byte_ptr_short(nint target, short a0, uint a1, void* a2, byte a3, void* a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_short_uint_ptr_byte_ptr_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_uint_ptr_int(nint target, short a0, uint a1, void* a2, int* result);
-    internal static int call_short_uint_ptr_int(nint target, short a0, uint a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_short_uint_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_uint_ptr_ptr_int(nint target, short a0, uint a1, void* a2, void* a3, int* result);
-    internal static int call_short_uint_ptr_ptr_int(nint target, short a0, uint a1, void* a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_short_uint_ptr_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_uint_ptr_ptr_ptr_ptr_ptr_int(nint target, short a0, uint a1, void* a2, void* a3, void* a4, void* a5, void* a6, int* result);
-    internal static int call_short_uint_ptr_ptr_ptr_ptr_ptr_int(nint target, short a0, uint a1, void* a2, void* a3, void* a4, void* a5, void* a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_short_uint_ptr_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_uint_ptr_ptr_short(nint target, short a0, uint a1, void* a2, void* a3, short* result);
-    internal static short call_short_uint_ptr_ptr_short(nint target, short a0, uint a1, void* a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_short_uint_ptr_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_uint_ptr_short(nint target, short a0, uint a1, void* a2, short* result);
-    internal static short call_short_uint_ptr_short(nint target, short a0, uint a1, void* a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_short_uint_ptr_short(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_uint_short(nint target, short a0, uint a1, short* result);
-    internal static short call_short_uint_short(nint target, short a0, uint a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_short_uint_short(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_uint_uint_ptr_short(nint target, short a0, uint a1, uint a2, void* a3, short* result);
-    internal static short call_short_uint_uint_ptr_short(nint target, short a0, uint a1, uint a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_short_uint_uint_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_ulong_ptr_uint_ptr_ptr_ptr_short(nint target, short a0, ulong a1, void* a2, uint a3, void* a4, void* a5, void* a6, short* result);
-    internal static short call_short_ulong_ptr_uint_ptr_ptr_ptr_short(nint target, short a0, ulong a1, void* a2, uint a3, void* a4, void* a5, void* a6, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_short_ulong_ptr_uint_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_short_void(nint target, short a0);
-    internal static void call_short_void(nint target, short a0, string operation)
-    {
-        var error = pomme_v1_call_short_void(target, a0);
         if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
@@ -5548,42 +2366,6 @@ internal static unsafe class PommeDispatch
     {
         byte result;
         var error = pomme_v1_call_uint_byte(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_int(nint target, uint a0, int* result);
-    internal static int call_uint_int(nint target, uint a0, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_int(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_int_byte_int(nint target, uint a0, int a1, byte a2, int* result);
-    internal static int call_uint_int_byte_int(nint target, uint a0, int a1, byte a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_int_byte_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_int_ptr_int(nint target, uint a0, int a1, void* a2, int* result);
-    internal static int call_uint_int_ptr_int(nint target, uint a0, int a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_int_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_int_short(nint target, uint a0, int a1, short* result);
-    internal static short call_uint_int_short(nint target, uint a0, int a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_int_short(target, a0, a1, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -5606,545 +2388,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_byte(nint target, uint a0, void* a1, byte* result);
-    internal static byte call_uint_ptr_byte(nint target, uint a0, void* a1, string operation)
-    {
-        byte result;
-        var error = pomme_v1_call_uint_ptr_byte(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_byte_short(nint target, uint a0, void* a1, byte a2, short* result);
-    internal static short call_uint_ptr_byte_short(nint target, uint a0, void* a1, byte a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_ptr_byte_short(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_int(nint target, uint a0, void* a1, int* result);
-    internal static int call_uint_ptr_int(nint target, uint a0, void* a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_ptr_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_long_ptr_ptr_ptr_int(nint target, uint a0, void* a1, long a2, void* a3, void* a4, void* a5, int* result);
-    internal static int call_uint_ptr_long_ptr_ptr_ptr_int(nint target, uint a0, void* a1, long a2, void* a3, void* a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_ptr_long_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_long_ptr_short(nint target, uint a0, void* a1, long a2, void* a3, short* result);
-    internal static short call_uint_ptr_long_ptr_short(nint target, uint a0, void* a1, long a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_ptr_long_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_long_uint_ptr_ptr_ptr_short(nint target, uint a0, void* a1, long a2, uint a3, void* a4, void* a5, void* a6, short* result);
-    internal static short call_uint_ptr_long_uint_ptr_ptr_ptr_short(nint target, uint a0, void* a1, long a2, uint a3, void* a4, void* a5, void* a6, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_ptr_long_uint_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_long_uint_ptr_short(nint target, uint a0, void* a1, long a2, uint a3, void* a4, short* result);
-    internal static short call_uint_ptr_long_uint_ptr_short(nint target, uint a0, void* a1, long a2, uint a3, void* a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_ptr_long_uint_ptr_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_ptr(nint target, uint a0, void* a1, void** result);
-    internal static void* call_uint_ptr_ptr(nint target, uint a0, void* a1, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_uint_ptr_ptr(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_ptr_byte_ptr_short(nint target, uint a0, void* a1, void* a2, byte a3, void* a4, short* result);
-    internal static short call_uint_ptr_ptr_byte_ptr_short(nint target, uint a0, void* a1, void* a2, byte a3, void* a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_ptr_ptr_byte_ptr_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_ptr_int(nint target, uint a0, void* a1, void* a2, int* result);
-    internal static int call_uint_ptr_ptr_int(nint target, uint a0, void* a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_ptr_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_ptr_long_uint_ptr_ptr_short(nint target, uint a0, void* a1, void* a2, long a3, uint a4, void* a5, void* a6, short* result);
-    internal static short call_uint_ptr_ptr_long_uint_ptr_ptr_short(nint target, uint a0, void* a1, void* a2, long a3, uint a4, void* a5, void* a6, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_ptr_ptr_long_uint_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_ptr_ptr_int(nint target, uint a0, void* a1, void* a2, void* a3, int* result);
-    internal static int call_uint_ptr_ptr_ptr_int(nint target, uint a0, void* a1, void* a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_ptr_ptr_ptr_int(nint target, uint a0, void* a1, void* a2, void* a3, void* a4, int* result);
-    internal static int call_uint_ptr_ptr_ptr_ptr_int(nint target, uint a0, void* a1, void* a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_ptr_ptr_ptr_ptr_byte(nint target, uint a0, void* a1, void* a2, void* a3, void* a4, void* a5, byte* result);
-    internal static byte call_uint_ptr_ptr_ptr_ptr_ptr_byte(nint target, uint a0, void* a1, void* a2, void* a3, void* a4, void* a5, string operation)
-    {
-        byte result;
-        var error = pomme_v1_call_uint_ptr_ptr_ptr_ptr_ptr_byte(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_ptr_ptr_ptr_short(nint target, uint a0, void* a1, void* a2, void* a3, void* a4, short* result);
-    internal static short call_uint_ptr_ptr_ptr_ptr_short(nint target, uint a0, void* a1, void* a2, void* a3, void* a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_ptr_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_ptr_short(nint target, uint a0, void* a1, void* a2, short* result);
-    internal static short call_uint_ptr_ptr_short(nint target, uint a0, void* a1, void* a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_ptr_ptr_short(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_short(nint target, uint a0, void* a1, short* result);
-    internal static short call_uint_ptr_short(nint target, uint a0, void* a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_ptr_short(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_uint(nint target, uint a0, void* a1, uint* result);
-    internal static uint call_uint_ptr_uint(nint target, uint a0, void* a1, string operation)
-    {
-        uint result;
-        var error = pomme_v1_call_uint_ptr_uint(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_uint_ptr_byte_ptr_short(nint target, uint a0, void* a1, uint a2, void* a3, byte a4, void* a5, short* result);
-    internal static short call_uint_ptr_uint_ptr_byte_ptr_short(nint target, uint a0, void* a1, uint a2, void* a3, byte a4, void* a5, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_ptr_uint_ptr_byte_ptr_short(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_uint_ptr_ptr_ptr_ptr_int(nint target, uint a0, void* a1, uint a2, void* a3, void* a4, void* a5, void* a6, int* result);
-    internal static int call_uint_ptr_uint_ptr_ptr_ptr_ptr_int(nint target, uint a0, void* a1, uint a2, void* a3, void* a4, void* a5, void* a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_ptr_uint_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_uint_uint_ptr_ptr_ptr_ptr_short(nint target, uint a0, void* a1, uint a2, uint a3, void* a4, void* a5, void* a6, void* a7, short* result);
-    internal static short call_uint_ptr_uint_uint_ptr_ptr_ptr_ptr_short(nint target, uint a0, void* a1, uint a2, uint a3, void* a4, void* a5, void* a6, void* a7, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_ptr_uint_uint_ptr_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_uint_uint_ptr_ptr_short(nint target, uint a0, void* a1, uint a2, uint a3, void* a4, void* a5, short* result);
-    internal static short call_uint_ptr_uint_uint_ptr_ptr_short(nint target, uint a0, void* a1, uint a2, uint a3, void* a4, void* a5, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_ptr_uint_uint_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_ulong_ptr_int(nint target, uint a0, void* a1, ulong a2, void* a3, int* result);
-    internal static int call_uint_ptr_ulong_ptr_int(nint target, uint a0, void* a1, ulong a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_ptr_ulong_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_ulong_ptr_ptr_int(nint target, uint a0, void* a1, ulong a2, void* a3, void* a4, int* result);
-    internal static int call_uint_ptr_ulong_ptr_ptr_int(nint target, uint a0, void* a1, ulong a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_ptr_ulong_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_ulong_ptr_ulong_ptr_ptr_int(nint target, uint a0, void* a1, ulong a2, void* a3, ulong a4, void* a5, void* a6, int* result);
-    internal static int call_uint_ptr_ulong_ptr_ulong_ptr_ptr_int(nint target, uint a0, void* a1, ulong a2, void* a3, ulong a4, void* a5, void* a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_ptr_ulong_ptr_ulong_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ptr_ushort(nint target, uint a0, void* a1, ushort* result);
-    internal static ushort call_uint_ptr_ushort(nint target, uint a0, void* a1, string operation)
-    {
-        ushort result;
-        var error = pomme_v1_call_uint_ptr_ushort(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_short(nint target, uint a0, short* result);
-    internal static short call_uint_short(nint target, uint a0, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_short(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_short_int_ptr_ptr_ptr_ptr_short(nint target, uint a0, short a1, int a2, void* a3, void* a4, void* a5, void* a6, short* result);
-    internal static short call_uint_short_int_ptr_ptr_ptr_ptr_short(nint target, uint a0, short a1, int a2, void* a3, void* a4, void* a5, void* a6, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_short_int_ptr_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_short_long_short(nint target, uint a0, short a1, long a2, short* result);
-    internal static short call_uint_short_long_short(nint target, uint a0, short a1, long a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_short_long_short(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_short_ptr(nint target, uint a0, short a1, void** result);
-    internal static void* call_uint_short_ptr(nint target, uint a0, short a1, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_uint_short_ptr(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_uint_uint(nint target, uint a0, uint* result);
     internal static uint call_uint_uint(nint target, uint a0, string operation)
     {
         uint result;
         var error = pomme_v1_call_uint_uint(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_int(nint target, uint a0, uint a1, int* result);
-    internal static int call_uint_uint_int(nint target, uint a0, uint a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_uint_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr(nint target, uint a0, uint a1, void** result);
-    internal static void* call_uint_uint_ptr(nint target, uint a0, uint a1, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_uint_uint_ptr(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr_byte(nint target, uint a0, uint a1, void* a2, byte* result);
-    internal static byte call_uint_uint_ptr_byte(nint target, uint a0, uint a1, void* a2, string operation)
-    {
-        byte result;
-        var error = pomme_v1_call_uint_uint_ptr_byte(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr_byte_short(nint target, uint a0, uint a1, void* a2, byte a3, short* result);
-    internal static short call_uint_uint_ptr_byte_short(nint target, uint a0, uint a1, void* a2, byte a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_uint_ptr_byte_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr_ptr_byte_byte_short(nint target, uint a0, uint a1, void* a2, void* a3, byte a4, byte a5, short* result);
-    internal static short call_uint_uint_ptr_ptr_byte_byte_short(nint target, uint a0, uint a1, void* a2, void* a3, byte a4, byte a5, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_uint_ptr_ptr_byte_byte_short(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr_ptr_byte_short(nint target, uint a0, uint a1, void* a2, void* a3, byte a4, short* result);
-    internal static short call_uint_uint_ptr_ptr_byte_short(nint target, uint a0, uint a1, void* a2, void* a3, byte a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_uint_ptr_ptr_byte_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr_ptr_int(nint target, uint a0, uint a1, void* a2, void* a3, int* result);
-    internal static int call_uint_uint_ptr_ptr_int(nint target, uint a0, uint a1, void* a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_uint_ptr_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr_ptr_ptr_byte_short(nint target, uint a0, uint a1, void* a2, void* a3, void* a4, byte a5, short* result);
-    internal static short call_uint_uint_ptr_ptr_ptr_byte_short(nint target, uint a0, uint a1, void* a2, void* a3, void* a4, byte a5, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_uint_ptr_ptr_ptr_byte_short(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr_ptr_ptr_int(nint target, uint a0, uint a1, void* a2, void* a3, void* a4, int* result);
-    internal static int call_uint_uint_ptr_ptr_ptr_int(nint target, uint a0, uint a1, void* a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr_ptr_ptr_ptr_long_ptr_ptr_ptr_void(nint target, uint a0, uint a1, void* a2, void* a3, void* a4, void* a5, long a6, void* a7, void* a8, void* a9);
-    internal static void call_uint_uint_ptr_ptr_ptr_ptr_long_ptr_ptr_ptr_void(nint target, uint a0, uint a1, void* a2, void* a3, void* a4, void* a5, long a6, void* a7, void* a8, void* a9, string operation)
-    {
-        var error = pomme_v1_call_uint_uint_ptr_ptr_ptr_ptr_long_ptr_ptr_ptr_void(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr_ptr_ptr_ptr_long_ptr_void(nint target, uint a0, uint a1, void* a2, void* a3, void* a4, void* a5, long a6, void* a7);
-    internal static void call_uint_uint_ptr_ptr_ptr_ptr_long_ptr_void(nint target, uint a0, uint a1, void* a2, void* a3, void* a4, void* a5, long a6, void* a7, string operation)
-    {
-        var error = pomme_v1_call_uint_uint_ptr_ptr_ptr_ptr_long_ptr_void(target, a0, a1, a2, a3, a4, a5, a6, a7);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr_ptr_ptr_short(nint target, uint a0, uint a1, void* a2, void* a3, void* a4, short* result);
-    internal static short call_uint_uint_ptr_ptr_ptr_short(nint target, uint a0, uint a1, void* a2, void* a3, void* a4, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_uint_ptr_ptr_ptr_short(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr_ptr_ptr_void(nint target, uint a0, uint a1, void* a2, void* a3, void* a4);
-    internal static void call_uint_uint_ptr_ptr_ptr_void(nint target, uint a0, uint a1, void* a2, void* a3, void* a4, string operation)
-    {
-        var error = pomme_v1_call_uint_uint_ptr_ptr_ptr_void(target, a0, a1, a2, a3, a4);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr_ptr_short(nint target, uint a0, uint a1, void* a2, void* a3, short* result);
-    internal static short call_uint_uint_ptr_ptr_short(nint target, uint a0, uint a1, void* a2, void* a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_uint_ptr_ptr_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr_ptr_uint_ptr_int(nint target, uint a0, uint a1, void* a2, void* a3, uint a4, void* a5, int* result);
-    internal static int call_uint_uint_ptr_ptr_uint_ptr_int(nint target, uint a0, uint a1, void* a2, void* a3, uint a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_uint_ptr_ptr_uint_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr_ptr_uint_ptr_short(nint target, uint a0, uint a1, void* a2, void* a3, uint a4, void* a5, short* result);
-    internal static short call_uint_uint_ptr_ptr_uint_ptr_short(nint target, uint a0, uint a1, void* a2, void* a3, uint a4, void* a5, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_uint_ptr_ptr_uint_ptr_short(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr_short(nint target, uint a0, uint a1, void* a2, short* result);
-    internal static short call_uint_uint_ptr_short(nint target, uint a0, uint a1, void* a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_uint_ptr_short(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr_short_int_ptr_short(nint target, uint a0, uint a1, void* a2, short a3, int a4, void* a5, short* result);
-    internal static short call_uint_uint_ptr_short_int_ptr_short(nint target, uint a0, uint a1, void* a2, short a3, int a4, void* a5, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_uint_ptr_short_int_ptr_short(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr_uint_int(nint target, uint a0, uint a1, void* a2, uint a3, int* result);
-    internal static int call_uint_uint_ptr_uint_int(nint target, uint a0, uint a1, void* a2, uint a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_uint_ptr_uint_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_ptr_uint_ptr_ptr_int(nint target, uint a0, uint a1, void* a2, uint a3, void* a4, void* a5, int* result);
-    internal static int call_uint_uint_ptr_uint_ptr_ptr_int(nint target, uint a0, uint a1, void* a2, uint a3, void* a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_uint_ptr_uint_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_short(nint target, uint a0, uint a1, short* result);
-    internal static short call_uint_uint_short(nint target, uint a0, uint a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_uint_short(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_short_ptr_ulong_byte_int(nint target, uint a0, uint a1, short a2, void* a3, ulong a4, byte a5, int* result);
-    internal static int call_uint_uint_short_ptr_ulong_byte_int(nint target, uint a0, uint a1, short a2, void* a3, ulong a4, byte a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_uint_short_ptr_ulong_byte_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_short_uint_ulong_ptr_ptr_ptr_ptr_int(nint target, uint a0, uint a1, short a2, uint a3, ulong a4, void* a5, void* a6, void* a7, void* a8, int* result);
-    internal static int call_uint_uint_short_uint_ulong_ptr_ptr_ptr_ptr_int(nint target, uint a0, uint a1, short a2, uint a3, ulong a4, void* a5, void* a6, void* a7, void* a8, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_uint_short_uint_ulong_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_uint_int(nint target, uint a0, uint a1, uint a2, int* result);
-    internal static int call_uint_uint_uint_int(nint target, uint a0, uint a1, uint a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_uint_uint_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_uint_ptr_long_short_int_ptr(nint target, uint a0, uint a1, uint a2, void* a3, long a4, short a5, int a6, void** result);
-    internal static void* call_uint_uint_uint_ptr_long_short_int_ptr(nint target, uint a0, uint a1, uint a2, void* a3, long a4, short a5, int a6, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_uint_uint_uint_ptr_long_short_int_ptr(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_uint_ptr_long_short_int_ptr_ptr_ptr_ptr_int(nint target, uint a0, uint a1, uint a2, void* a3, long a4, short a5, int a6, void* a7, void* a8, void* a9, void* a10, int* result);
-    internal static int call_uint_uint_uint_ptr_long_short_int_ptr_ptr_ptr_ptr_int(nint target, uint a0, uint a1, uint a2, void* a3, long a4, short a5, int a6, void* a7, void* a8, void* a9, void* a10, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_uint_uint_ptr_long_short_int_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_uint_ptr_ptr_int(nint target, uint a0, uint a1, uint a2, void* a3, void* a4, int* result);
-    internal static int call_uint_uint_uint_ptr_ptr_int(nint target, uint a0, uint a1, uint a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_uint_uint_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_uint_ptr_ptr_ptr(nint target, uint a0, uint a1, uint a2, void* a3, void* a4, void** result);
-    internal static void* call_uint_uint_uint_ptr_ptr_ptr(nint target, uint a0, uint a1, uint a2, void* a3, void* a4, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_uint_uint_uint_ptr_ptr_ptr(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_uint_uint(nint target, uint a0, uint a1, uint a2, uint* result);
-    internal static uint call_uint_uint_uint_uint(nint target, uint a0, uint a1, uint a2, string operation)
-    {
-        uint result;
-        var error = pomme_v1_call_uint_uint_uint_uint(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_uint_uint_uint_uint_uint_ptr_byte_short(nint target, uint a0, uint a1, uint a2, uint a3, uint a4, uint a5, void* a6, byte a7, short* result);
-    internal static short call_uint_uint_uint_uint_uint_uint_ptr_byte_short(nint target, uint a0, uint a1, uint a2, uint a3, uint a4, uint a5, void* a6, byte a7, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_uint_uint_uint_uint_uint_uint_ptr_byte_short(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -6158,63 +2406,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ulong_ptr_ptr_int(nint target, uint a0, ulong a1, void* a2, void* a3, int* result);
-    internal static int call_uint_ulong_ptr_ptr_int(nint target, uint a0, ulong a1, void* a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_ulong_ptr_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_ulong_ulong_ptr_ptr_ptr_int(nint target, uint a0, ulong a1, ulong a2, void* a3, void* a4, void* a5, int* result);
-    internal static int call_uint_ulong_ulong_ptr_ptr_ptr_int(nint target, uint a0, ulong a1, ulong a2, void* a3, void* a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_uint_ulong_ulong_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_uint_void(nint target, uint a0);
-    internal static void call_uint_void(nint target, uint a0, string operation)
-    {
-        var error = pomme_v1_call_uint_void(target, a0);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ulong(nint target, ulong* result);
     internal static ulong call_ulong(nint target, string operation)
     {
         ulong result;
         var error = pomme_v1_call_ulong(target, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_byte_uint_ptr(nint target, ulong a0, byte a1, uint a2, void** result);
-    internal static void* call_ulong_byte_uint_ptr(nint target, ulong a0, byte a1, uint a2, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_ulong_byte_uint_ptr(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_int(nint target, ulong a0, int* result);
-    internal static int call_ulong_int(nint target, ulong a0, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_int(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_int_uint_ptr_int(nint target, ulong a0, int a1, uint a2, void* a3, int* result);
-    internal static int call_ulong_int_uint_ptr_int(nint target, ulong a0, int a1, uint a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_int_uint_ptr_int(target, a0, a1, a2, a3, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -6228,241 +2424,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_byte_short(nint target, ulong a0, void* a1, byte a2, short* result);
-    internal static short call_ulong_ptr_byte_short(nint target, ulong a0, void* a1, byte a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ulong_ptr_byte_short(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_int(nint target, ulong a0, void* a1, int* result);
-    internal static int call_ulong_ptr_int(nint target, ulong a0, void* a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_ptr_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_ptr_byte_short(nint target, ulong a0, void* a1, void* a2, byte a3, short* result);
-    internal static short call_ulong_ptr_ptr_byte_short(nint target, ulong a0, void* a1, void* a2, byte a3, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ulong_ptr_ptr_byte_short(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_ptr_int(nint target, ulong a0, void* a1, void* a2, int* result);
-    internal static int call_ulong_ptr_ptr_int(nint target, ulong a0, void* a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_ptr_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_ptr_ptr_ptr_int(nint target, ulong a0, void* a1, void* a2, void* a3, void* a4, int* result);
-    internal static int call_ulong_ptr_ptr_ptr_ptr_int(nint target, ulong a0, void* a1, void* a2, void* a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_ptr_ptr_ptr_ulong_int(nint target, ulong a0, void* a1, void* a2, void* a3, void* a4, ulong a5, int* result);
-    internal static int call_ulong_ptr_ptr_ptr_ptr_ulong_int(nint target, ulong a0, void* a1, void* a2, void* a3, void* a4, ulong a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_ptr_ptr_ptr_ptr_ulong_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_ptr_short(nint target, ulong a0, void* a1, void* a2, short* result);
-    internal static short call_ulong_ptr_ptr_short(nint target, ulong a0, void* a1, void* a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ulong_ptr_ptr_short(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_ptr_uint_uint_ptr_ptr_ptr_ptr_int(nint target, ulong a0, void* a1, void* a2, uint a3, uint a4, void* a5, void* a6, void* a7, void* a8, int* result);
-    internal static int call_ulong_ptr_ptr_uint_uint_ptr_ptr_ptr_ptr_int(nint target, ulong a0, void* a1, void* a2, uint a3, uint a4, void* a5, void* a6, void* a7, void* a8, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_ptr_ptr_uint_uint_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_ptr_uint_uint_ptr_ptr_ptr_ptr_ulong_int(nint target, ulong a0, void* a1, void* a2, uint a3, uint a4, void* a5, void* a6, void* a7, void* a8, ulong a9, int* result);
-    internal static int call_ulong_ptr_ptr_uint_uint_ptr_ptr_ptr_ptr_ulong_int(nint target, ulong a0, void* a1, void* a2, uint a3, uint a4, void* a5, void* a6, void* a7, void* a8, ulong a9, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_ptr_ptr_uint_uint_ptr_ptr_ptr_ptr_ulong_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_ptr_void(nint target, ulong a0, void* a1, void* a2);
-    internal static void call_ulong_ptr_ptr_void(nint target, ulong a0, void* a1, void* a2, string operation)
-    {
-        var error = pomme_v1_call_ulong_ptr_ptr_void(target, a0, a1, a2);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_short(nint target, ulong a0, void* a1, short* result);
-    internal static short call_ulong_ptr_short(nint target, ulong a0, void* a1, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ulong_ptr_short(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_uint_int(nint target, ulong a0, void* a1, uint a2, int* result);
-    internal static int call_ulong_ptr_uint_int(nint target, ulong a0, void* a1, uint a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_ptr_uint_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_uint_ptr_int(nint target, ulong a0, void* a1, uint a2, void* a3, int* result);
-    internal static int call_ulong_ptr_uint_ptr_int(nint target, ulong a0, void* a1, uint a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_ptr_uint_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_uint_ptr_uint_ptr_int(nint target, ulong a0, void* a1, uint a2, void* a3, uint a4, void* a5, int* result);
-    internal static int call_ulong_ptr_uint_ptr_uint_ptr_int(nint target, ulong a0, void* a1, uint a2, void* a3, uint a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_ptr_uint_ptr_uint_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_uint_ptr_uint_ptr_ptr_int(nint target, ulong a0, void* a1, uint a2, void* a3, uint a4, void* a5, void* a6, int* result);
-    internal static int call_ulong_ptr_uint_ptr_uint_ptr_ptr_int(nint target, ulong a0, void* a1, uint a2, void* a3, uint a4, void* a5, void* a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_ptr_uint_ptr_uint_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_uint_ptr_uint_ptr_ptr_ulong_int(nint target, ulong a0, void* a1, uint a2, void* a3, uint a4, void* a5, void* a6, ulong a7, int* result);
-    internal static int call_ulong_ptr_uint_ptr_uint_ptr_ptr_ulong_int(nint target, ulong a0, void* a1, uint a2, void* a3, uint a4, void* a5, void* a6, ulong a7, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_ptr_uint_ptr_uint_ptr_ptr_ulong_int(target, a0, a1, a2, a3, a4, a5, a6, a7, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_uint_uint_ptr_int(nint target, ulong a0, void* a1, uint a2, uint a3, void* a4, int* result);
-    internal static int call_ulong_ptr_uint_uint_ptr_int(nint target, ulong a0, void* a1, uint a2, uint a3, void* a4, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_ptr_uint_uint_ptr_int(target, a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_uint_uint_ptr_ptr_ptr_int(nint target, ulong a0, void* a1, uint a2, uint a3, void* a4, void* a5, void* a6, int* result);
-    internal static int call_ulong_ptr_uint_uint_ptr_ptr_ptr_int(nint target, ulong a0, void* a1, uint a2, uint a3, void* a4, void* a5, void* a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_ptr_uint_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ptr_void(nint target, ulong a0, void* a1);
-    internal static void call_ulong_ptr_void(nint target, ulong a0, void* a1, string operation)
-    {
-        var error = pomme_v1_call_ulong_ptr_void(target, a0, a1);
-        if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_short(nint target, ulong a0, short* result);
-    internal static short call_ulong_short(nint target, ulong a0, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ulong_short(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ulong_uint(nint target, ulong a0, uint* result);
     internal static uint call_ulong_uint(nint target, ulong a0, string operation)
     {
         uint result;
         var error = pomme_v1_call_ulong_uint(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_uint_ptr_int(nint target, ulong a0, uint a1, void* a2, int* result);
-    internal static int call_ulong_uint_ptr_int(nint target, ulong a0, uint a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_uint_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_uint_ptr_ptr_int(nint target, ulong a0, uint a1, void* a2, void* a3, int* result);
-    internal static int call_ulong_uint_ptr_ptr_int(nint target, ulong a0, uint a1, void* a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_uint_ptr_ptr_int(target, a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_uint_uint_ptr_ptr_ptr_int(nint target, ulong a0, uint a1, uint a2, void* a3, void* a4, void* a5, int* result);
-    internal static int call_ulong_uint_uint_ptr_ptr_ptr_int(nint target, ulong a0, uint a1, uint a2, void* a3, void* a4, void* a5, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_uint_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_uint_uint_ptr_ptr_ptr_ulong_int(nint target, ulong a0, uint a1, uint a2, void* a3, void* a4, void* a5, ulong a6, int* result);
-    internal static int call_ulong_uint_uint_ptr_ptr_ptr_ulong_int(nint target, ulong a0, uint a1, uint a2, void* a3, void* a4, void* a5, ulong a6, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_uint_uint_ptr_ptr_ptr_ulong_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_uint_uint_ptr_ptr_uint_uint_ptr_ptr_ptr_int(nint target, ulong a0, uint a1, uint a2, void* a3, void* a4, uint a5, uint a6, void* a7, void* a8, void* a9, int* result);
-    internal static int call_ulong_uint_uint_ptr_ptr_uint_uint_ptr_ptr_ptr_int(nint target, ulong a0, uint a1, uint a2, void* a3, void* a4, uint a5, uint a6, void* a7, void* a8, void* a9, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_uint_uint_ptr_ptr_uint_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_uint_uint_ptr_ptr_uint_uint_ptr_ptr_ptr_ulong_int(nint target, ulong a0, uint a1, uint a2, void* a3, void* a4, uint a5, uint a6, void* a7, void* a8, void* a9, ulong a10, int* result);
-    internal static int call_ulong_uint_uint_ptr_ptr_uint_uint_ptr_ptr_ptr_ulong_int(nint target, ulong a0, uint a1, uint a2, void* a3, void* a4, uint a5, uint a6, void* a7, void* a8, void* a9, ulong a10, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_uint_uint_ptr_ptr_uint_uint_ptr_ptr_ptr_ulong_int(target, a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -6476,56 +2442,11 @@ internal static unsafe class PommeDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ulong_int(nint target, ulong a0, ulong a1, int* result);
-    internal static int call_ulong_ulong_int(nint target, ulong a0, ulong a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_ulong_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ulong_ptr_int(nint target, ulong a0, ulong a1, void* a2, int* result);
-    internal static int call_ulong_ulong_ptr_int(nint target, ulong a0, ulong a1, void* a2, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ulong_ulong_ptr_int(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ulong_ushort_ulong_short(nint target, ulong a0, ushort a1, ulong a2, short* result);
-    internal static short call_ulong_ushort_ulong_short(nint target, ulong a0, ushort a1, ulong a2, string operation)
-    {
-        short result;
-        var error = pomme_v1_call_ulong_ushort_ulong_short(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_ushort(nint target, ushort* result);
     internal static ushort call_ushort(nint target, string operation)
     {
         ushort result;
         var error = pomme_v1_call_ushort(target, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ushort_ptr_int(nint target, ushort a0, void* a1, int* result);
-    internal static int call_ushort_ptr_int(nint target, ushort a0, void* a1, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ushort_ptr_int(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ushort_ptr_ptr_ptr_int(nint target, ushort a0, void* a1, void* a2, void* a3, int* result);
-    internal static int call_ushort_ptr_ptr_ptr_int(nint target, ushort a0, void* a1, void* a2, void* a3, string operation)
-    {
-        int result;
-        var error = pomme_v1_call_ushort_ptr_ptr_ptr_int(target, a0, a1, a2, a3, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }

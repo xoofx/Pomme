@@ -4016,13 +4016,13 @@ public static unsafe partial class AudioToolbox
     public static int MusicEventIteratorHasCurrentEvent(void* inIterator, byte* outHasCurEvent) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MusicEventIteratorHasCurrentEvent.Value, Native.Library, "MusicEventIteratorHasCurrentEvent"), inIterator, outHasCurEvent, "MusicEventIteratorHasCurrentEvent");
     private static class Cache_MusicSequenceLoadSMFWithFlags { internal static nint Value; }
-    public static int MusicSequenceLoadSMFWithFlags(void* inSequence, CoreServices.FSRef* inFileRef, AudioToolbox.MusicSequenceLoadFlags inFlags) =>
+    public static int MusicSequenceLoadSMFWithFlags(void* inSequence, CoreFoundation.FSRef* inFileRef, AudioToolbox.MusicSequenceLoadFlags inFlags) =>
         PommeAppKitDispatch.call_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_MusicSequenceLoadSMFWithFlags.Value, Native.Library, "MusicSequenceLoadSMFWithFlags"), inSequence, inFileRef, (uint)inFlags, "MusicSequenceLoadSMFWithFlags");
     private static class Cache_MusicSequenceLoadSMFDataWithFlags { internal static nint Value; }
     public static int MusicSequenceLoadSMFDataWithFlags(void* inSequence, CoreFoundation.CFDataRef inData, AudioToolbox.MusicSequenceLoadFlags inFlags) =>
         PommeAppKitDispatch.call_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_MusicSequenceLoadSMFDataWithFlags.Value, Native.Library, "MusicSequenceLoadSMFDataWithFlags"), inSequence, inData, (uint)inFlags, "MusicSequenceLoadSMFDataWithFlags");
     private static class Cache_MusicSequenceSaveMIDIFile { internal static nint Value; }
-    public static int MusicSequenceSaveMIDIFile(void* inSequence, CoreServices.FSRef* inParentDirectory, CoreFoundation.CFStringRef inFileName, ushort inResolution, uint inFlags) =>
+    public static int MusicSequenceSaveMIDIFile(void* inSequence, CoreFoundation.FSRef* inParentDirectory, CoreFoundation.CFStringRef inFileName, ushort inResolution, uint inFlags) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ushort_uint_int(ObjCRuntime.Export(ref Cache_MusicSequenceSaveMIDIFile.Value, Native.Library, "MusicSequenceSaveMIDIFile"), inSequence, inParentDirectory, inFileName, inResolution, inFlags, "MusicSequenceSaveMIDIFile");
     private static class Cache_MusicSequenceSaveSMFData { internal static nint Value; }
     public static int MusicSequenceSaveSMFData(void* inSequence, CoreFoundation.CFDataRef* outData, ushort inResolution) =>
@@ -4151,13 +4151,13 @@ public static unsafe partial class AudioToolbox
     public static int AudioFileGetGlobalInfo(uint inPropertyID, uint inSpecifierSize, void* inSpecifier, uint* ioDataSize, void* outPropertyData) =>
         PommeAppKitDispatch.call_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AudioFileGetGlobalInfo.Value, Native.Library, "AudioFileGetGlobalInfo"), inPropertyID, inSpecifierSize, inSpecifier, ioDataSize, outPropertyData, "AudioFileGetGlobalInfo");
     private static class Cache_AudioFileCreate { internal static nint Value; }
-    public static int AudioFileCreate(CoreServices.FSRef* inParentRef, CoreFoundation.CFStringRef inFileName, uint inFileType, CoreAudioTypes.AudioStreamBasicDescription* inFormat, AudioToolbox.AudioFileFlags inFlags, CoreServices.FSRef* outNewFileRef, void** outAudioFile) =>
+    public static int AudioFileCreate(CoreFoundation.FSRef* inParentRef, CoreFoundation.CFStringRef inFileName, uint inFileType, CoreAudioTypes.AudioStreamBasicDescription* inFormat, AudioToolbox.AudioFileFlags inFlags, CoreFoundation.FSRef* outNewFileRef, void** outAudioFile) =>
         PommeAppKitDispatch.call_ptr_ptr_uint_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AudioFileCreate.Value, Native.Library, "AudioFileCreate"), inParentRef, inFileName, inFileType, inFormat, (uint)inFlags, outNewFileRef, outAudioFile, "AudioFileCreate");
     private static class Cache_AudioFileInitialize { internal static nint Value; }
-    public static int AudioFileInitialize(CoreServices.FSRef* inFileRef, uint inFileType, CoreAudioTypes.AudioStreamBasicDescription* inFormat, AudioToolbox.AudioFileFlags inFlags, void** outAudioFile) =>
+    public static int AudioFileInitialize(CoreFoundation.FSRef* inFileRef, uint inFileType, CoreAudioTypes.AudioStreamBasicDescription* inFormat, AudioToolbox.AudioFileFlags inFlags, void** outAudioFile) =>
         PommeAppKitDispatch.call_ptr_uint_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_AudioFileInitialize.Value, Native.Library, "AudioFileInitialize"), inFileRef, inFileType, inFormat, (uint)inFlags, outAudioFile, "AudioFileInitialize");
     private static class Cache_AudioFileOpen { internal static nint Value; }
-    public static int AudioFileOpen(CoreServices.FSRef* inFileRef, AudioToolbox.AudioFilePermissions inPermissions, uint inFileTypeHint, void** outAudioFile) =>
+    public static int AudioFileOpen(CoreFoundation.FSRef* inFileRef, AudioToolbox.AudioFilePermissions inPermissions, uint inFileTypeHint, void** outAudioFile) =>
         PommeAppKitDispatch.call_ptr_sbyte_uint_ptr_int(ObjCRuntime.Export(ref Cache_AudioFileOpen.Value, Native.Library, "AudioFileOpen"), inFileRef, (sbyte)inPermissions, inFileTypeHint, outAudioFile, "AudioFileOpen");
     private static class Cache_AudioFileStreamOpen { internal static nint Value; }
     public static int AudioFileStreamOpen(void* inClientData, void* inPropertyListenerProc, void* inPacketsProc, uint inFileTypeHint, void** outAudioFileStream) =>
@@ -4406,10 +4406,10 @@ public static unsafe partial class AudioToolbox
     public static int ExtAudioFileCreateWithURL(CoreFoundation.CFURLRef inURL, uint inFileType, CoreAudioTypes.AudioStreamBasicDescription* inStreamDesc, CoreAudioTypes.AudioChannelLayout* inChannelLayout, uint inFlags, AudioToolbox.ExtAudioFileRef* outExtAudioFile) =>
         PommeAppKitDispatch.call_ptr_uint_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_ExtAudioFileCreateWithURL.Value, Native.Library, "ExtAudioFileCreateWithURL"), inURL, inFileType, inStreamDesc, inChannelLayout, inFlags, outExtAudioFile, "ExtAudioFileCreateWithURL");
     private static class Cache_ExtAudioFileOpen { internal static nint Value; }
-    public static int ExtAudioFileOpen(CoreServices.FSRef* inFSRef, AudioToolbox.ExtAudioFileRef* outExtAudioFile) =>
+    public static int ExtAudioFileOpen(CoreFoundation.FSRef* inFSRef, AudioToolbox.ExtAudioFileRef* outExtAudioFile) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ExtAudioFileOpen.Value, Native.Library, "ExtAudioFileOpen"), inFSRef, outExtAudioFile, "ExtAudioFileOpen");
     private static class Cache_ExtAudioFileCreateNew { internal static nint Value; }
-    public static int ExtAudioFileCreateNew(CoreServices.FSRef* inParentDir, CoreFoundation.CFStringRef inFileName, uint inFileType, CoreAudioTypes.AudioStreamBasicDescription* inStreamDesc, CoreAudioTypes.AudioChannelLayout* inChannelLayout, AudioToolbox.ExtAudioFileRef* outExtAudioFile) =>
+    public static int ExtAudioFileCreateNew(CoreFoundation.FSRef* inParentDir, CoreFoundation.CFStringRef inFileName, uint inFileType, CoreAudioTypes.AudioStreamBasicDescription* inStreamDesc, CoreAudioTypes.AudioChannelLayout* inChannelLayout, AudioToolbox.ExtAudioFileRef* outExtAudioFile) =>
         PommeAppKitDispatch.call_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ExtAudioFileCreateNew.Value, Native.Library, "ExtAudioFileCreateNew"), inParentDir, inFileName, inFileType, inStreamDesc, inChannelLayout, outExtAudioFile, "ExtAudioFileCreateNew");
     private static class Cache_ExtAudioFileDispose { internal static nint Value; }
     public static int ExtAudioFileDispose(AudioToolbox.ExtAudioFileRef inExtAudioFile) =>
@@ -4520,13 +4520,13 @@ public static unsafe partial class AudioToolbox
     public static int AudioFileComponentGetGlobalInfo(CoreServices.ComponentInstanceRecord* inComponent, uint inPropertyID, uint inSpecifierSize, void* inSpecifier, uint* ioPropertyDataSize, void* outPropertyData) =>
         PommeAppKitDispatch.call_ptr_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AudioFileComponentGetGlobalInfo.Value, Native.Library, "AudioFileComponentGetGlobalInfo"), inComponent, inPropertyID, inSpecifierSize, inSpecifier, ioPropertyDataSize, outPropertyData, "AudioFileComponentGetGlobalInfo");
     private static class Cache_AudioFileComponentCreate { internal static nint Value; }
-    public static int AudioFileComponentCreate(CoreServices.ComponentInstanceRecord* inComponent, CoreServices.FSRef* inParentRef, CoreFoundation.CFStringRef inFileName, CoreAudioTypes.AudioStreamBasicDescription* inFormat, uint inFlags, CoreServices.FSRef* outNewFileRef) =>
+    public static int AudioFileComponentCreate(CoreServices.ComponentInstanceRecord* inComponent, CoreFoundation.FSRef* inParentRef, CoreFoundation.CFStringRef inFileName, CoreAudioTypes.AudioStreamBasicDescription* inFormat, uint inFlags, CoreFoundation.FSRef* outNewFileRef) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_AudioFileComponentCreate.Value, Native.Library, "AudioFileComponentCreate"), inComponent, inParentRef, inFileName, inFormat, inFlags, outNewFileRef, "AudioFileComponentCreate");
     private static class Cache_AudioFileComponentInitialize { internal static nint Value; }
-    public static int AudioFileComponentInitialize(CoreServices.ComponentInstanceRecord* inComponent, CoreServices.FSRef* inFileRef, CoreAudioTypes.AudioStreamBasicDescription* inFormat, uint inFlags) =>
+    public static int AudioFileComponentInitialize(CoreServices.ComponentInstanceRecord* inComponent, CoreFoundation.FSRef* inFileRef, CoreAudioTypes.AudioStreamBasicDescription* inFormat, uint inFlags) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_AudioFileComponentInitialize.Value, Native.Library, "AudioFileComponentInitialize"), inComponent, inFileRef, inFormat, inFlags, "AudioFileComponentInitialize");
     private static class Cache_AudioFileComponentOpenFile { internal static nint Value; }
-    public static int AudioFileComponentOpenFile(CoreServices.ComponentInstanceRecord* inComponent, CoreServices.FSRef* inFileRef, sbyte inPermissions, short inRefNum) =>
+    public static int AudioFileComponentOpenFile(CoreServices.ComponentInstanceRecord* inComponent, CoreFoundation.FSRef* inFileRef, sbyte inPermissions, short inRefNum) =>
         PommeAppKitDispatch.call_ptr_ptr_sbyte_short_int(ObjCRuntime.Export(ref Cache_AudioFileComponentOpenFile.Value, Native.Library, "AudioFileComponentOpenFile"), inComponent, inFileRef, inPermissions, inRefNum, "AudioFileComponentOpenFile");
     private static class Cache_CAClockNew { internal static nint Value; }
     public static int CAClockNew(uint inReservedFlags, AudioToolbox.CAClockRef* outCAClock) =>
@@ -4601,7 +4601,7 @@ public static unsafe partial class AudioToolbox
     public static int CAClockParseMIDI(AudioToolbox.CAClockRef inCAClock, CoreMIDI.MIDIPacketList* inMIDIPacketList) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CAClockParseMIDI.Value, Native.Library, "CAClockParseMIDI"), inCAClock, inMIDIPacketList, "CAClockParseMIDI");
     private static class Cache_GetNameFromSoundBank { internal static nint Value; }
-    public static int GetNameFromSoundBank(CoreServices.FSRef* inSoundBankRef, CoreFoundation.CFStringRef* outName) =>
+    public static int GetNameFromSoundBank(CoreFoundation.FSRef* inSoundBankRef, CoreFoundation.CFStringRef* outName) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_GetNameFromSoundBank.Value, Native.Library, "GetNameFromSoundBank"), inSoundBankRef, outName, "GetNameFromSoundBank");
     private static class Cache_CopyNameFromSoundBank { internal static nint Value; }
     public static int CopyNameFromSoundBank(CoreFoundation.CFURLRef inURL, CoreFoundation.CFStringRef* outName) =>

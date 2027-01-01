@@ -224,9 +224,9 @@ public static unsafe partial class PDFKit
         private static class Cache_DrawWithBox { internal static nint Value; }
         public void DrawWithBox(PDFKit.PDFDisplayBox box) =>
             PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_DrawWithBox.Value, Native.Library, "drawWithBox:"u8), (long)box);
-        private static class Cache_InstanceTransformContextForBox { internal static nint Value; }
-        public void InstanceTransformContextForBox(PDFKit.PDFDisplayBox box) =>
-            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceTransformContextForBox.Value, Native.Library, "transformContextForBox:"u8), (long)box);
+        private static class Cache_TransformContextForBox__2 { internal static nint Value; }
+        public void TransformContextForBox(PDFKit.PDFDisplayBox box) =>
+            PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_TransformContextForBox__2.Value, Native.Library, "transformContextForBox:"u8), (long)box);
     }
     public readonly partial struct PDFDocument(nint handle) : ObjCRuntime.IObjCObject, IEquatable<PDFDocument>
     {

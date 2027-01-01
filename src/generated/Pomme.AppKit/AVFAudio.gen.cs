@@ -1979,7 +1979,7 @@ public static unsafe partial class AVFAudio
             new AVFAudio.AVAudioRoutingArbiter(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedRoutingArbiter.Value, Native.Library, "sharedRoutingArbiter"u8)));
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct _AVBeatRange
+    public partial struct AVBeatRange
     {
         [FieldOffset(0)] public double start;
         [FieldOffset(8)] public double length;
@@ -2119,11 +2119,11 @@ public static unsafe partial class AVFAudio
         public void SetDestinationMIDIEndpoint(uint destinationMIDIEndpoint) =>
             PommeAppKitDispatch.msg_nint_nint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDestinationMIDIEndpoint.Value, Native.Library, "setDestinationMIDIEndpoint:"u8), destinationMIDIEndpoint);
         private static class Cache_LoopRange { internal static nint Value; }
-        public AVFAudio._AVBeatRange LoopRange() =>
-            PommeAppKitDispatch.msg_nint_nint_AVFAudio__AVBeatRange(Handle, ObjCRuntime.Selector(ref Cache_LoopRange.Value, Native.Library, "loopRange"u8));
+        public AVFAudio.AVBeatRange LoopRange() =>
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVBeatRange(Handle, ObjCRuntime.Selector(ref Cache_LoopRange.Value, Native.Library, "loopRange"u8));
         private static class Cache_SetLoopRange { internal static nint Value; }
-        public void SetLoopRange(AVFAudio._AVBeatRange loopRange) =>
-            PommeAppKitDispatch.msg_nint_nint_AVFAudio__AVBeatRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetLoopRange.Value, Native.Library, "setLoopRange:"u8), loopRange);
+        public void SetLoopRange(AVFAudio.AVBeatRange loopRange) =>
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVBeatRange_void(Handle, ObjCRuntime.Selector(ref Cache_SetLoopRange.Value, Native.Library, "setLoopRange:"u8), loopRange);
         private static class Cache_IsLoopingEnabled { internal static nint Value; }
         public bool IsLoopingEnabled() =>
             PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsLoopingEnabled.Value, Native.Library, "isLoopingEnabled"u8));
@@ -2173,23 +2173,23 @@ public static unsafe partial class AVFAudio
         public void AddEventAtBeat(AVFAudio.AVMusicEvent @event, double beat) =>
             PommeAppKitDispatch.msg_nint_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_AddEventAtBeat.Value, Native.Library, "addEvent:atBeat:"u8), @event.Handle, beat);
         private static class Cache_MoveEventsInRangeByAmount { internal static nint Value; }
-        public void MoveEventsInRangeByAmount(AVFAudio._AVBeatRange range, double beatAmount) =>
-            PommeAppKitDispatch.msg_nint_nint_AVFAudio__AVBeatRange_double_void(Handle, ObjCRuntime.Selector(ref Cache_MoveEventsInRangeByAmount.Value, Native.Library, "moveEventsInRange:byAmount:"u8), range, beatAmount);
+        public void MoveEventsInRangeByAmount(AVFAudio.AVBeatRange range, double beatAmount) =>
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVBeatRange_double_void(Handle, ObjCRuntime.Selector(ref Cache_MoveEventsInRangeByAmount.Value, Native.Library, "moveEventsInRange:byAmount:"u8), range, beatAmount);
         private static class Cache_ClearEventsInRange { internal static nint Value; }
-        public void ClearEventsInRange(AVFAudio._AVBeatRange range) =>
-            PommeAppKitDispatch.msg_nint_nint_AVFAudio__AVBeatRange_void(Handle, ObjCRuntime.Selector(ref Cache_ClearEventsInRange.Value, Native.Library, "clearEventsInRange:"u8), range);
+        public void ClearEventsInRange(AVFAudio.AVBeatRange range) =>
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVBeatRange_void(Handle, ObjCRuntime.Selector(ref Cache_ClearEventsInRange.Value, Native.Library, "clearEventsInRange:"u8), range);
         private static class Cache_CutEventsInRange { internal static nint Value; }
-        public void CutEventsInRange(AVFAudio._AVBeatRange range) =>
-            PommeAppKitDispatch.msg_nint_nint_AVFAudio__AVBeatRange_void(Handle, ObjCRuntime.Selector(ref Cache_CutEventsInRange.Value, Native.Library, "cutEventsInRange:"u8), range);
+        public void CutEventsInRange(AVFAudio.AVBeatRange range) =>
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVBeatRange_void(Handle, ObjCRuntime.Selector(ref Cache_CutEventsInRange.Value, Native.Library, "cutEventsInRange:"u8), range);
         private static class Cache_CopyEventsInRangeFromTrackInsertAtBeat { internal static nint Value; }
-        public void CopyEventsInRangeFromTrackInsertAtBeat(AVFAudio._AVBeatRange range, AVFAudio.AVMusicTrack sourceTrack, double insertStartBeat) =>
-            PommeAppKitDispatch.msg_nint_nint_AVFAudio__AVBeatRange_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_CopyEventsInRangeFromTrackInsertAtBeat.Value, Native.Library, "copyEventsInRange:fromTrack:insertAtBeat:"u8), range, sourceTrack.Handle, insertStartBeat);
+        public void CopyEventsInRangeFromTrackInsertAtBeat(AVFAudio.AVBeatRange range, AVFAudio.AVMusicTrack sourceTrack, double insertStartBeat) =>
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVBeatRange_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_CopyEventsInRangeFromTrackInsertAtBeat.Value, Native.Library, "copyEventsInRange:fromTrack:insertAtBeat:"u8), range, sourceTrack.Handle, insertStartBeat);
         private static class Cache_CopyAndMergeEventsInRangeFromTrackMergeAtBeat { internal static nint Value; }
-        public void CopyAndMergeEventsInRangeFromTrackMergeAtBeat(AVFAudio._AVBeatRange range, AVFAudio.AVMusicTrack sourceTrack, double mergeStartBeat) =>
-            PommeAppKitDispatch.msg_nint_nint_AVFAudio__AVBeatRange_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_CopyAndMergeEventsInRangeFromTrackMergeAtBeat.Value, Native.Library, "copyAndMergeEventsInRange:fromTrack:mergeAtBeat:"u8), range, sourceTrack.Handle, mergeStartBeat);
+        public void CopyAndMergeEventsInRangeFromTrackMergeAtBeat(AVFAudio.AVBeatRange range, AVFAudio.AVMusicTrack sourceTrack, double mergeStartBeat) =>
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVBeatRange_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_CopyAndMergeEventsInRangeFromTrackMergeAtBeat.Value, Native.Library, "copyAndMergeEventsInRange:fromTrack:mergeAtBeat:"u8), range, sourceTrack.Handle, mergeStartBeat);
         private static class Cache_EnumerateEventsInRangeUsingBlock { internal static nint Value; }
-        public void EnumerateEventsInRangeUsingBlock(AVFAudio._AVBeatRange range, nint block) =>
-            PommeAppKitDispatch.msg_nint_nint_AVFAudio__AVBeatRange_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateEventsInRangeUsingBlock.Value, Native.Library, "enumerateEventsInRange:usingBlock:"u8), range, block);
+        public void EnumerateEventsInRangeUsingBlock(AVFAudio.AVBeatRange range, nint block) =>
+            PommeAppKitDispatch.msg_nint_nint_AVFAudio_AVBeatRange_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EnumerateEventsInRangeUsingBlock.Value, Native.Library, "enumerateEventsInRange:usingBlock:"u8), range, block);
         private static class Cache_UsesAutomatedParameters { internal static nint Value; }
         public bool UsesAutomatedParameters() =>
             PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_UsesAutomatedParameters.Value, Native.Library, "usesAutomatedParameters"u8));

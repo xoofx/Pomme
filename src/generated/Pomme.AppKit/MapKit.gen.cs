@@ -37,7 +37,7 @@ public static unsafe partial class MapKit
         public MKMapItem InitWithPlacemark(MapKit.MKPlacemark placemark) =>
             new MKMapItem(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPlacemark.Value, Native.Library, "initWithPlacemark:"u8), placemark.Handle));
         private static class Cache_InitWithLocationAddress { internal static nint Value; }
-        public MKMapItem InitWithLocationAddress(_LocationEssentials.CLLocation location, MapKit.MKAddress address) =>
+        public MKMapItem InitWithLocationAddress(CoreLocation.CLLocation location, MapKit.MKAddress address) =>
             new MKMapItem(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocationAddress.Value, Native.Library, "initWithLocation:address:"u8), location.Handle, address.Handle));
         private static class Cache_OpenInMapsWithLaunchOptions { internal static nint Value; }
         public bool OpenInMapsWithLaunchOptions(Foundation.NSDictionary launchOptions) =>
@@ -64,8 +64,8 @@ public static unsafe partial class MapKit
         public bool IsCurrentLocation() =>
             PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsCurrentLocation.Value, Native.Library, "isCurrentLocation"u8));
         private static class Cache_Location { internal static nint Value; }
-        public _LocationEssentials.CLLocation Location() =>
-            new _LocationEssentials.CLLocation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
+        public CoreLocation.CLLocation Location() =>
+            new CoreLocation.CLLocation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
         private static class Cache_Address { internal static nint Value; }
         public MapKit.MKAddress Address() =>
             new MapKit.MKAddress(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Address.Value, Native.Library, "address"u8)));
@@ -149,14 +149,14 @@ public static unsafe partial class MapKit
         public CoreLocation.CLPlacemark AsCLPlacemark => new(Handle);
         public MapKit.MKAnnotationProtocol AsMKAnnotationProtocol => new(Handle);
         private static class Cache_InitWithCoordinate { internal static nint Value; }
-        public MKPlacemark InitWithCoordinate(_LocationEssentials.CLLocationCoordinate2D coordinate) =>
-            new MKPlacemark(PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinate.Value, Native.Library, "initWithCoordinate:"u8), coordinate));
+        public MKPlacemark InitWithCoordinate(CoreLocation.CLLocationCoordinate2D coordinate) =>
+            new MKPlacemark(PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinate.Value, Native.Library, "initWithCoordinate:"u8), coordinate));
         private static class Cache_InitWithCoordinateAddressDictionary { internal static nint Value; }
-        public MKPlacemark InitWithCoordinateAddressDictionary(_LocationEssentials.CLLocationCoordinate2D coordinate, Foundation.NSDictionary addressDictionary) =>
-            new MKPlacemark(PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinateAddressDictionary.Value, Native.Library, "initWithCoordinate:addressDictionary:"u8), coordinate, addressDictionary.Handle));
+        public MKPlacemark InitWithCoordinateAddressDictionary(CoreLocation.CLLocationCoordinate2D coordinate, Foundation.NSDictionary addressDictionary) =>
+            new MKPlacemark(PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinateAddressDictionary.Value, Native.Library, "initWithCoordinate:addressDictionary:"u8), coordinate, addressDictionary.Handle));
         private static class Cache_InitWithCoordinatePostalAddress { internal static nint Value; }
-        public MKPlacemark InitWithCoordinatePostalAddress(_LocationEssentials.CLLocationCoordinate2D coordinate, Contacts.CNPostalAddress postalAddress) =>
-            new MKPlacemark(PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinatePostalAddress.Value, Native.Library, "initWithCoordinate:postalAddress:"u8), coordinate, postalAddress.Handle));
+        public MKPlacemark InitWithCoordinatePostalAddress(CoreLocation.CLLocationCoordinate2D coordinate, Contacts.CNPostalAddress postalAddress) =>
+            new MKPlacemark(PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinatePostalAddress.Value, Native.Library, "initWithCoordinate:postalAddress:"u8), coordinate, postalAddress.Handle));
         private static class Cache_CountryCode { internal static nint Value; }
         public Foundation.NSString CountryCode() =>
             new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CountryCode.Value, Native.Library, "countryCode"u8)));
@@ -178,11 +178,11 @@ public static unsafe partial class MapKit
         private static class Cache_SetCoordinate { internal static nint Value; }
         public bool CanInvoke_SetCoordinate() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetCoordinate.Value, Native.Library, "setCoordinate:"u8)));
-        public void SetCoordinate(_LocationEssentials.CLLocationCoordinate2D newCoordinate) =>
-            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_void(Handle, ObjCRuntime.Selector(ref Cache_SetCoordinate.Value, Native.Library, "setCoordinate:"u8), newCoordinate);
+        public void SetCoordinate(CoreLocation.CLLocationCoordinate2D newCoordinate) =>
+            PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D_void(Handle, ObjCRuntime.Selector(ref Cache_SetCoordinate.Value, Native.Library, "setCoordinate:"u8), newCoordinate);
         private static class Cache_Coordinate { internal static nint Value; }
-        public _LocationEssentials.CLLocationCoordinate2D Coordinate() =>
-            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_Coordinate.Value, Native.Library, "coordinate"u8));
+        public CoreLocation.CLLocationCoordinate2D Coordinate() =>
+            PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_Coordinate.Value, Native.Library, "coordinate"u8));
         private static class Cache_Title { internal static nint Value; }
         public bool CanInvoke_Title() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
@@ -343,7 +343,7 @@ public static unsafe partial class MapKit
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
     public partial struct MKCoordinateRegion
     {
-        [FieldOffset(0)] public _LocationEssentials.CLLocationCoordinate2D center;
+        [FieldOffset(0)] public CoreLocation.CLLocationCoordinate2D center;
         [FieldOffset(16)] public MapKit.MKCoordinateSpan span;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
@@ -389,8 +389,8 @@ public static unsafe partial class MapKit
         public bool CanReplaceMapContent() =>
             PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanReplaceMapContent.Value, Native.Library, "canReplaceMapContent"u8));
         private static class Cache_Coordinate { internal static nint Value; }
-        public _LocationEssentials.CLLocationCoordinate2D Coordinate() =>
-            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_Coordinate.Value, Native.Library, "coordinate"u8));
+        public CoreLocation.CLLocationCoordinate2D Coordinate() =>
+            PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_Coordinate.Value, Native.Library, "coordinate"u8));
         private static class Cache_BoundingMapRect { internal static nint Value; }
         public MapKit.MKMapRect BoundingMapRect() =>
             PommeAppKitDispatch.msg_nint_nint_MapKit_MKMapRect(Handle, ObjCRuntime.Selector(ref Cache_BoundingMapRect.Value, Native.Library, "boundingMapRect"u8));
@@ -419,14 +419,14 @@ public static unsafe partial class MapKit
         public MapKit.MKShape AsMKShape => new(Handle);
         public MapKit.MKOverlayProtocol AsMKOverlayProtocol => new(Handle);
         private static class Cache_CircleWithCenterCoordinateRadius { internal static nint Value; }
-        public static MKCircle CircleWithCenterCoordinateRadius(_LocationEssentials.CLLocationCoordinate2D coord, double radius) =>
-            new MKCircle(PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CircleWithCenterCoordinateRadius.Value, Native.Library, "circleWithCenterCoordinate:radius:"u8), coord, radius));
+        public static MKCircle CircleWithCenterCoordinateRadius(CoreLocation.CLLocationCoordinate2D coord, double radius) =>
+            new MKCircle(PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CircleWithCenterCoordinateRadius.Value, Native.Library, "circleWithCenterCoordinate:radius:"u8), coord, radius));
         private static class Cache_CircleWithMapRect { internal static nint Value; }
         public static MKCircle CircleWithMapRect(MapKit.MKMapRect mapRect) =>
             new MKCircle(PommeAppKitDispatch.msg_nint_nint_MapKit_MKMapRect_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CircleWithMapRect.Value, Native.Library, "circleWithMapRect:"u8), mapRect));
         private static class Cache_Coordinate { internal static nint Value; }
-        public _LocationEssentials.CLLocationCoordinate2D Coordinate() =>
-            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_Coordinate.Value, Native.Library, "coordinate"u8));
+        public CoreLocation.CLLocationCoordinate2D Coordinate() =>
+            PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_Coordinate.Value, Native.Library, "coordinate"u8));
         private static class Cache_Radius { internal static nint Value; }
         public double Radius() =>
             PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Radius.Value, Native.Library, "radius"u8));
@@ -542,7 +542,7 @@ public static unsafe partial class MapKit
         public static MKPolyline PolylineWithPointsCount(MapKit.MKMapPoint* points, nuint count) =>
             new MKPolyline(PommeAppKitDispatch.msg_nint_nint_ptr_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PolylineWithPointsCount.Value, Native.Library, "polylineWithPoints:count:"u8), points, count));
         private static class Cache_PolylineWithCoordinatesCount { internal static nint Value; }
-        public static MKPolyline PolylineWithCoordinatesCount(_LocationEssentials.CLLocationCoordinate2D* coords, nuint count) =>
+        public static MKPolyline PolylineWithCoordinatesCount(CoreLocation.CLLocationCoordinate2D* coords, nuint count) =>
             new MKPolyline(PommeAppKitDispatch.msg_nint_nint_ptr_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PolylineWithCoordinatesCount.Value, Native.Library, "polylineWithCoordinates:count:"u8), coords, count));
     }
     public readonly partial struct MKMultiPoint(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MKMultiPoint>
@@ -572,7 +572,7 @@ public static unsafe partial class MapKit
         public MapKit.MKMapPoint* Points() =>
             (MapKit.MKMapPoint*)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Points.Value, Native.Library, "points"u8));
         private static class Cache_GetCoordinatesRange { internal static nint Value; }
-        public void GetCoordinatesRange(_LocationEssentials.CLLocationCoordinate2D* coords, Foundation.NSRange range) =>
+        public void GetCoordinatesRange(CoreLocation.CLLocationCoordinate2D* coords, Foundation.NSRange range) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_Foundation_NSRange_void(Handle, ObjCRuntime.Selector(ref Cache_GetCoordinatesRange.Value, Native.Library, "getCoordinates:range:"u8), coords, range);
         private static class Cache_LocationAtPointIndex { internal static nint Value; }
         public double LocationAtPointIndex(nuint index) =>
@@ -897,17 +897,17 @@ public static unsafe partial class MapKit
         public MKPointAnnotation Init() =>
             new MKPointAnnotation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_InitWithCoordinate { internal static nint Value; }
-        public MKPointAnnotation InitWithCoordinate(_LocationEssentials.CLLocationCoordinate2D coordinate) =>
-            new MKPointAnnotation(PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinate.Value, Native.Library, "initWithCoordinate:"u8), coordinate));
+        public MKPointAnnotation InitWithCoordinate(CoreLocation.CLLocationCoordinate2D coordinate) =>
+            new MKPointAnnotation(PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinate.Value, Native.Library, "initWithCoordinate:"u8), coordinate));
         private static class Cache_InitWithCoordinateTitleSubtitle { internal static nint Value; }
-        public MKPointAnnotation InitWithCoordinateTitleSubtitle(_LocationEssentials.CLLocationCoordinate2D coordinate, Foundation.NSString title, Foundation.NSString subtitle) =>
-            new MKPointAnnotation(PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinateTitleSubtitle.Value, Native.Library, "initWithCoordinate:title:subtitle:"u8), coordinate, title.Handle, subtitle.Handle));
+        public MKPointAnnotation InitWithCoordinateTitleSubtitle(CoreLocation.CLLocationCoordinate2D coordinate, Foundation.NSString title, Foundation.NSString subtitle) =>
+            new MKPointAnnotation(PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinateTitleSubtitle.Value, Native.Library, "initWithCoordinate:title:subtitle:"u8), coordinate, title.Handle, subtitle.Handle));
         private static class Cache_Coordinate { internal static nint Value; }
-        public _LocationEssentials.CLLocationCoordinate2D Coordinate() =>
-            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_Coordinate.Value, Native.Library, "coordinate"u8));
+        public CoreLocation.CLLocationCoordinate2D Coordinate() =>
+            PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_Coordinate.Value, Native.Library, "coordinate"u8));
         private static class Cache_SetCoordinate { internal static nint Value; }
-        public void SetCoordinate(_LocationEssentials.CLLocationCoordinate2D coordinate) =>
-            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_void(Handle, ObjCRuntime.Selector(ref Cache_SetCoordinate.Value, Native.Library, "setCoordinate:"u8), coordinate);
+        public void SetCoordinate(CoreLocation.CLLocationCoordinate2D coordinate) =>
+            PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D_void(Handle, ObjCRuntime.Selector(ref Cache_SetCoordinate.Value, Native.Library, "setCoordinate:"u8), coordinate);
     }
     public readonly partial struct MKMultiPolyline(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MKMultiPolyline>
     {
@@ -971,10 +971,10 @@ public static unsafe partial class MapKit
         public static MKPolygon PolygonWithPointsCountInteriorPolygons(MapKit.MKMapPoint* points, nuint count, Foundation.NSArray interiorPolygons) =>
             new MKPolygon(PommeAppKitDispatch.msg_nint_nint_ptr_nuint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PolygonWithPointsCountInteriorPolygons.Value, Native.Library, "polygonWithPoints:count:interiorPolygons:"u8), points, count, interiorPolygons.Handle));
         private static class Cache_PolygonWithCoordinatesCount { internal static nint Value; }
-        public static MKPolygon PolygonWithCoordinatesCount(_LocationEssentials.CLLocationCoordinate2D* coords, nuint count) =>
+        public static MKPolygon PolygonWithCoordinatesCount(CoreLocation.CLLocationCoordinate2D* coords, nuint count) =>
             new MKPolygon(PommeAppKitDispatch.msg_nint_nint_ptr_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PolygonWithCoordinatesCount.Value, Native.Library, "polygonWithCoordinates:count:"u8), coords, count));
         private static class Cache_PolygonWithCoordinatesCountInteriorPolygons { internal static nint Value; }
-        public static MKPolygon PolygonWithCoordinatesCountInteriorPolygons(_LocationEssentials.CLLocationCoordinate2D* coords, nuint count, Foundation.NSArray interiorPolygons) =>
+        public static MKPolygon PolygonWithCoordinatesCountInteriorPolygons(CoreLocation.CLLocationCoordinate2D* coords, nuint count, Foundation.NSArray interiorPolygons) =>
             new MKPolygon(PommeAppKitDispatch.msg_nint_nint_ptr_nuint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PolygonWithCoordinatesCountInteriorPolygons.Value, Native.Library, "polygonWithCoordinates:count:interiorPolygons:"u8), coords, count, interiorPolygons.Handle));
         private static class Cache_InteriorPolygons { internal static nint Value; }
         public Foundation.NSArray InteriorPolygons() =>
@@ -1109,7 +1109,7 @@ public static unsafe partial class MapKit
         public static MKGeodesicPolyline PolylineWithPointsCount(MapKit.MKMapPoint* points, nuint count) =>
             new MKGeodesicPolyline(PommeAppKitDispatch.msg_nint_nint_ptr_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PolylineWithPointsCount.Value, Native.Library, "polylineWithPoints:count:"u8), points, count));
         private static class Cache_PolylineWithCoordinatesCount { internal static nint Value; }
-        public static MKGeodesicPolyline PolylineWithCoordinatesCount(_LocationEssentials.CLLocationCoordinate2D* coords, nuint count) =>
+        public static MKGeodesicPolyline PolylineWithCoordinatesCount(CoreLocation.CLLocationCoordinate2D* coords, nuint count) =>
             new MKGeodesicPolyline(PommeAppKitDispatch.msg_nint_nint_ptr_nuint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PolylineWithCoordinatesCount.Value, Native.Library, "polylineWithCoordinates:count:"u8), coords, count));
     }
     public readonly partial struct MKPointOfInterestFilter(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MKPointOfInterestFilter>
@@ -1173,14 +1173,14 @@ public static unsafe partial class MapKit
         public static MKLocalPointsOfInterestRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithCenterCoordinateRadius { internal static nint Value; }
-        public MKLocalPointsOfInterestRequest InitWithCenterCoordinateRadius(_LocationEssentials.CLLocationCoordinate2D coordinate, double radius) =>
-            new MKLocalPointsOfInterestRequest(PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCenterCoordinateRadius.Value, Native.Library, "initWithCenterCoordinate:radius:"u8), coordinate, radius));
+        public MKLocalPointsOfInterestRequest InitWithCenterCoordinateRadius(CoreLocation.CLLocationCoordinate2D coordinate, double radius) =>
+            new MKLocalPointsOfInterestRequest(PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCenterCoordinateRadius.Value, Native.Library, "initWithCenterCoordinate:radius:"u8), coordinate, radius));
         private static class Cache_InitWithCoordinateRegion { internal static nint Value; }
         public MKLocalPointsOfInterestRequest InitWithCoordinateRegion(MapKit.MKCoordinateRegion region) =>
             new MKLocalPointsOfInterestRequest(PommeAppKitDispatch.msg_nint_nint_MapKit_MKCoordinateRegion_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinateRegion.Value, Native.Library, "initWithCoordinateRegion:"u8), region));
         private static class Cache_Coordinate { internal static nint Value; }
-        public _LocationEssentials.CLLocationCoordinate2D Coordinate() =>
-            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_Coordinate.Value, Native.Library, "coordinate"u8));
+        public CoreLocation.CLLocationCoordinate2D Coordinate() =>
+            PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_Coordinate.Value, Native.Library, "coordinate"u8));
         private static class Cache_Radius { internal static nint Value; }
         public double Radius() =>
             PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Radius.Value, Native.Library, "radius"u8));
@@ -1493,20 +1493,20 @@ public static unsafe partial class MapKit
         public static MKMapCamera Camera() =>
             new MKMapCamera(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Camera.Value, Native.Library, "camera"u8)));
         private static class Cache_CameraLookingAtCenterCoordinateFromEyeCoordinateEyeAltitude { internal static nint Value; }
-        public static MKMapCamera CameraLookingAtCenterCoordinateFromEyeCoordinateEyeAltitude(_LocationEssentials.CLLocationCoordinate2D centerCoordinate, _LocationEssentials.CLLocationCoordinate2D eyeCoordinate, double eyeAltitude) =>
-            new MKMapCamera(PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D__LocationEssentials_CLLocationCoordinate2D_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CameraLookingAtCenterCoordinateFromEyeCoordinateEyeAltitude.Value, Native.Library, "cameraLookingAtCenterCoordinate:fromEyeCoordinate:eyeAltitude:"u8), centerCoordinate, eyeCoordinate, eyeAltitude));
+        public static MKMapCamera CameraLookingAtCenterCoordinateFromEyeCoordinateEyeAltitude(CoreLocation.CLLocationCoordinate2D centerCoordinate, CoreLocation.CLLocationCoordinate2D eyeCoordinate, double eyeAltitude) =>
+            new MKMapCamera(PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D_CoreLocation_CLLocationCoordinate2D_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CameraLookingAtCenterCoordinateFromEyeCoordinateEyeAltitude.Value, Native.Library, "cameraLookingAtCenterCoordinate:fromEyeCoordinate:eyeAltitude:"u8), centerCoordinate, eyeCoordinate, eyeAltitude));
         private static class Cache_CameraLookingAtCenterCoordinateFromDistancePitchHeading { internal static nint Value; }
-        public static MKMapCamera CameraLookingAtCenterCoordinateFromDistancePitchHeading(_LocationEssentials.CLLocationCoordinate2D centerCoordinate, double distance, double pitch, double heading) =>
-            new MKMapCamera(PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CameraLookingAtCenterCoordinateFromDistancePitchHeading.Value, Native.Library, "cameraLookingAtCenterCoordinate:fromDistance:pitch:heading:"u8), centerCoordinate, distance, pitch, heading));
+        public static MKMapCamera CameraLookingAtCenterCoordinateFromDistancePitchHeading(CoreLocation.CLLocationCoordinate2D centerCoordinate, double distance, double pitch, double heading) =>
+            new MKMapCamera(PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CameraLookingAtCenterCoordinateFromDistancePitchHeading.Value, Native.Library, "cameraLookingAtCenterCoordinate:fromDistance:pitch:heading:"u8), centerCoordinate, distance, pitch, heading));
         private static class Cache_CameraLookingAtMapItemForViewSizeAllowPitch { internal static nint Value; }
         public static MKMapCamera CameraLookingAtMapItemForViewSizeAllowPitch(MapKit.MKMapItem mapItem, CoreFoundation.CGSize viewSize, bool allowPitch) =>
             new MKMapCamera(PommeAppKitDispatch.msg_nint_nint_nint_CoreFoundation_CGSize_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CameraLookingAtMapItemForViewSizeAllowPitch.Value, Native.Library, "cameraLookingAtMapItem:forViewSize:allowPitch:"u8), mapItem.Handle, viewSize, allowPitch));
         private static class Cache_CenterCoordinate { internal static nint Value; }
-        public _LocationEssentials.CLLocationCoordinate2D CenterCoordinate() =>
-            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_CenterCoordinate.Value, Native.Library, "centerCoordinate"u8));
+        public CoreLocation.CLLocationCoordinate2D CenterCoordinate() =>
+            PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_CenterCoordinate.Value, Native.Library, "centerCoordinate"u8));
         private static class Cache_SetCenterCoordinate { internal static nint Value; }
-        public void SetCenterCoordinate(_LocationEssentials.CLLocationCoordinate2D centerCoordinate) =>
-            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_void(Handle, ObjCRuntime.Selector(ref Cache_SetCenterCoordinate.Value, Native.Library, "setCenterCoordinate:"u8), centerCoordinate);
+        public void SetCenterCoordinate(CoreLocation.CLLocationCoordinate2D centerCoordinate) =>
+            PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D_void(Handle, ObjCRuntime.Selector(ref Cache_SetCenterCoordinate.Value, Native.Library, "setCenterCoordinate:"u8), centerCoordinate);
         private static class Cache_CenterCoordinateDistance { internal static nint Value; }
         public double CenterCoordinateDistance() =>
             PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_CenterCoordinateDistance.Value, Native.Library, "centerCoordinateDistance"u8));
@@ -1630,8 +1630,8 @@ public static unsafe partial class MapKit
         /// <summary>Send +new. Balance a non-nil result with one objc_release.</summary>
         public static MKMapSnapshot New() => new(ObjCRuntime.NewInstance(ClassStatic));
         private static class Cache_PointForCoordinate { internal static nint Value; }
-        public CoreFoundation.CGPoint PointForCoordinate(_LocationEssentials.CLLocationCoordinate2D coordinate) =>
-            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_PointForCoordinate.Value, Native.Library, "pointForCoordinate:"u8), coordinate);
+        public CoreFoundation.CGPoint PointForCoordinate(CoreLocation.CLLocationCoordinate2D coordinate) =>
+            PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_PointForCoordinate.Value, Native.Library, "pointForCoordinate:"u8), coordinate);
         private static class Cache_Image { internal static nint Value; }
         public AppKit.NSImage Image() =>
             new AppKit.NSImage(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Image.Value, Native.Library, "image"u8)));
@@ -1957,8 +1957,8 @@ public static unsafe partial class MapKit
         public void SetRegionAnimated(MapKit.MKCoordinateRegion region, bool animated) =>
             PommeAppKitDispatch.msg_nint_nint_MapKit_MKCoordinateRegion_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetRegionAnimated.Value, Native.Library, "setRegion:animated:"u8), region, animated);
         private static class Cache_SetCenterCoordinateAnimated { internal static nint Value; }
-        public void SetCenterCoordinateAnimated(_LocationEssentials.CLLocationCoordinate2D coordinate, bool animated) =>
-            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetCenterCoordinateAnimated.Value, Native.Library, "setCenterCoordinate:animated:"u8), coordinate, animated);
+        public void SetCenterCoordinateAnimated(CoreLocation.CLLocationCoordinate2D coordinate, bool animated) =>
+            PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetCenterCoordinateAnimated.Value, Native.Library, "setCenterCoordinate:animated:"u8), coordinate, animated);
         private static class Cache_RegionThatFits { internal static nint Value; }
         public MapKit.MKCoordinateRegion RegionThatFits(MapKit.MKCoordinateRegion region) =>
             PommeAppKitDispatch.msg_nint_nint_MapKit_MKCoordinateRegion_MapKit_MKCoordinateRegion(Handle, ObjCRuntime.Selector(ref Cache_RegionThatFits.Value, Native.Library, "regionThatFits:"u8), region);
@@ -1984,11 +1984,11 @@ public static unsafe partial class MapKit
         public void SetCameraBoundaryAnimated(MapKit.MKMapCameraBoundary cameraBoundary, bool animated) =>
             PommeAppKitDispatch.msg_nint_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetCameraBoundaryAnimated.Value, Native.Library, "setCameraBoundary:animated:"u8), cameraBoundary.Handle, animated);
         private static class Cache_ConvertCoordinateToPointToView { internal static nint Value; }
-        public CoreFoundation.CGPoint ConvertCoordinateToPointToView(_LocationEssentials.CLLocationCoordinate2D coordinate, AppKit.NSView view) =>
-            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_ConvertCoordinateToPointToView.Value, Native.Library, "convertCoordinate:toPointToView:"u8), coordinate, view.Handle);
+        public CoreFoundation.CGPoint ConvertCoordinateToPointToView(CoreLocation.CLLocationCoordinate2D coordinate, AppKit.NSView view) =>
+            PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint_CoreFoundation_CGPoint(Handle, ObjCRuntime.Selector(ref Cache_ConvertCoordinateToPointToView.Value, Native.Library, "convertCoordinate:toPointToView:"u8), coordinate, view.Handle);
         private static class Cache_ConvertPointToCoordinateFromView { internal static nint Value; }
-        public _LocationEssentials.CLLocationCoordinate2D ConvertPointToCoordinateFromView(CoreFoundation.CGPoint point, AppKit.NSView view) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint__LocationEssentials_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_ConvertPointToCoordinateFromView.Value, Native.Library, "convertPoint:toCoordinateFromView:"u8), point, view.Handle);
+        public CoreLocation.CLLocationCoordinate2D ConvertPointToCoordinateFromView(CoreFoundation.CGPoint point, AppKit.NSView view) =>
+            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint_nint_CoreLocation_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_ConvertPointToCoordinateFromView.Value, Native.Library, "convertPoint:toCoordinateFromView:"u8), point, view.Handle);
         private static class Cache_ConvertRegionToRectToView { internal static nint Value; }
         public CoreFoundation.CGRect ConvertRegionToRectToView(MapKit.MKCoordinateRegion region, AppKit.NSView view) =>
             PommeAppKitDispatch.msg_nint_nint_MapKit_MKCoordinateRegion_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ConvertRegionToRectToView.Value, Native.Library, "convertRegion:toRectToView:"u8), region, view.Handle);
@@ -2059,11 +2059,11 @@ public static unsafe partial class MapKit
         public void SetRegion(MapKit.MKCoordinateRegion region) =>
             PommeAppKitDispatch.msg_nint_nint_MapKit_MKCoordinateRegion_void(Handle, ObjCRuntime.Selector(ref Cache_SetRegion.Value, Native.Library, "setRegion:"u8), region);
         private static class Cache_CenterCoordinate { internal static nint Value; }
-        public _LocationEssentials.CLLocationCoordinate2D CenterCoordinate() =>
-            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_CenterCoordinate.Value, Native.Library, "centerCoordinate"u8));
+        public CoreLocation.CLLocationCoordinate2D CenterCoordinate() =>
+            PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_CenterCoordinate.Value, Native.Library, "centerCoordinate"u8));
         private static class Cache_SetCenterCoordinate { internal static nint Value; }
-        public void SetCenterCoordinate(_LocationEssentials.CLLocationCoordinate2D centerCoordinate) =>
-            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_void(Handle, ObjCRuntime.Selector(ref Cache_SetCenterCoordinate.Value, Native.Library, "setCenterCoordinate:"u8), centerCoordinate);
+        public void SetCenterCoordinate(CoreLocation.CLLocationCoordinate2D centerCoordinate) =>
+            PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D_void(Handle, ObjCRuntime.Selector(ref Cache_SetCenterCoordinate.Value, Native.Library, "setCenterCoordinate:"u8), centerCoordinate);
         private static class Cache_VisibleMapRect { internal static nint Value; }
         public MapKit.MKMapRect VisibleMapRect() =>
             PommeAppKitDispatch.msg_nint_nint_MapKit_MKMapRect(Handle, ObjCRuntime.Selector(ref Cache_VisibleMapRect.Value, Native.Library, "visibleMapRect"u8));
@@ -2477,8 +2477,8 @@ public static unsafe partial class MapKit
         public bool IsUpdating() =>
             PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsUpdating.Value, Native.Library, "isUpdating"u8));
         private static class Cache_Location { internal static nint Value; }
-        public _LocationEssentials.CLLocation Location() =>
-            new _LocationEssentials.CLLocation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
+        public CoreLocation.CLLocation Location() =>
+            new CoreLocation.CLLocation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
         private static class Cache_Heading { internal static nint Value; }
         public CoreLocation.CLHeading Heading() =>
             new CoreLocation.CLHeading(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Heading.Value, Native.Library, "heading"u8)));
@@ -2670,7 +2670,7 @@ public static unsafe partial class MapKit
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MKReverseGeocodingRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         private static class Cache_InitWithLocation { internal static nint Value; }
-        public MKReverseGeocodingRequest InitWithLocation(_LocationEssentials.CLLocation location) =>
+        public MKReverseGeocodingRequest InitWithLocation(CoreLocation.CLLocation location) =>
             new MKReverseGeocodingRequest(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocation.Value, Native.Library, "initWithLocation:"u8), location.Handle));
         private static class Cache_GetMapItemsWithCompletionHandler { internal static nint Value; }
         public void GetMapItemsWithCompletionHandler(nint completionHandler) =>
@@ -2685,8 +2685,8 @@ public static unsafe partial class MapKit
         public bool IsLoading() =>
             PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsLoading.Value, Native.Library, "isLoading"u8));
         private static class Cache_Location { internal static nint Value; }
-        public _LocationEssentials.CLLocation Location() =>
-            new _LocationEssentials.CLLocation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
+        public CoreLocation.CLLocation Location() =>
+            new CoreLocation.CLLocation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
         private static class Cache_PreferredLocale { internal static nint Value; }
         public Foundation.NSLocale PreferredLocale() =>
             new Foundation.NSLocale(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PreferredLocale.Value, Native.Library, "preferredLocale"u8)));
@@ -3529,8 +3529,8 @@ public static unsafe partial class MapKit
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static MKLookAroundSceneRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         private static class Cache_InitWithCoordinate { internal static nint Value; }
-        public MKLookAroundSceneRequest InitWithCoordinate(_LocationEssentials.CLLocationCoordinate2D coordinate) =>
-            new MKLookAroundSceneRequest(PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinate.Value, Native.Library, "initWithCoordinate:"u8), coordinate));
+        public MKLookAroundSceneRequest InitWithCoordinate(CoreLocation.CLLocationCoordinate2D coordinate) =>
+            new MKLookAroundSceneRequest(PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinate.Value, Native.Library, "initWithCoordinate:"u8), coordinate));
         private static class Cache_InitWithMapItem { internal static nint Value; }
         public MKLookAroundSceneRequest InitWithMapItem(MapKit.MKMapItem mapItem) =>
             new MKLookAroundSceneRequest(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithMapItem.Value, Native.Library, "initWithMapItem:"u8), mapItem.Handle));
@@ -3541,8 +3541,8 @@ public static unsafe partial class MapKit
         public void Cancel() =>
             PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
         private static class Cache_Coordinate { internal static nint Value; }
-        public _LocationEssentials.CLLocationCoordinate2D Coordinate() =>
-            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_Coordinate.Value, Native.Library, "coordinate"u8));
+        public CoreLocation.CLLocationCoordinate2D Coordinate() =>
+            PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_Coordinate.Value, Native.Library, "coordinate"u8));
         private static class Cache_MapItem { internal static nint Value; }
         public MapKit.MKMapItem MapItem() =>
             new MapKit.MKMapItem(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MapItem.Value, Native.Library, "mapItem"u8)));
@@ -3972,14 +3972,14 @@ public static unsafe partial class MapKit
         public static ObjCRuntime.ObjCClass ClassStatic => Foundation.NSValue.ClassStatic;
         public Foundation.NSValue Receiver => new(Handle);
         private static class Cache_ValueWithMKCoordinate { internal static nint Value; }
-        public static Foundation.NSValue ValueWithMKCoordinate(_LocationEssentials.CLLocationCoordinate2D coordinate) =>
-            new Foundation.NSValue(PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValueWithMKCoordinate.Value, Native.Library, "valueWithMKCoordinate:"u8), coordinate));
+        public static Foundation.NSValue ValueWithMKCoordinate(CoreLocation.CLLocationCoordinate2D coordinate) =>
+            new Foundation.NSValue(PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValueWithMKCoordinate.Value, Native.Library, "valueWithMKCoordinate:"u8), coordinate));
         private static class Cache_ValueWithMKCoordinateSpan { internal static nint Value; }
         public static Foundation.NSValue ValueWithMKCoordinateSpan(MapKit.MKCoordinateSpan span) =>
             new Foundation.NSValue(PommeAppKitDispatch.msg_nint_nint_MapKit_MKCoordinateSpan_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValueWithMKCoordinateSpan.Value, Native.Library, "valueWithMKCoordinateSpan:"u8), span));
         private static class Cache_MKCoordinateValue { internal static nint Value; }
-        public _LocationEssentials.CLLocationCoordinate2D MKCoordinateValue() =>
-            PommeAppKitDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_MKCoordinateValue.Value, Native.Library, "MKCoordinateValue"u8));
+        public CoreLocation.CLLocationCoordinate2D MKCoordinateValue() =>
+            PommeAppKitDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_MKCoordinateValue.Value, Native.Library, "MKCoordinateValue"u8));
         private static class Cache_MKCoordinateSpanValue { internal static nint Value; }
         public MapKit.MKCoordinateSpan MKCoordinateSpanValue() =>
             PommeAppKitDispatch.msg_nint_nint_MapKit_MKCoordinateSpan(Handle, ObjCRuntime.Selector(ref Cache_MKCoordinateSpanValue.Value, Native.Library, "MKCoordinateSpanValue"u8));
@@ -4006,14 +4006,14 @@ public static unsafe partial class MapKit
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetMapItem.Value, Native.Library, "setMapItem:"u8), mapItem.Handle);
     }
     private static class Cache_MKCoordinateRegionMakeWithDistance { internal static nint Value; }
-    public static MapKit.MKCoordinateRegion MKCoordinateRegionMakeWithDistance(_LocationEssentials.CLLocationCoordinate2D centerCoordinate, double latitudinalMeters, double longitudinalMeters) =>
-        PommeAppKitDispatch.call__LocationEssentials_CLLocationCoordinate2D_double_double_MapKit_MKCoordinateRegion(ObjCRuntime.Export(ref Cache_MKCoordinateRegionMakeWithDistance.Value, Native.Library, "MKCoordinateRegionMakeWithDistance"), centerCoordinate, latitudinalMeters, longitudinalMeters, "MKCoordinateRegionMakeWithDistance");
+    public static MapKit.MKCoordinateRegion MKCoordinateRegionMakeWithDistance(CoreLocation.CLLocationCoordinate2D centerCoordinate, double latitudinalMeters, double longitudinalMeters) =>
+        PommeAppKitDispatch.call_CoreLocation_CLLocationCoordinate2D_double_double_MapKit_MKCoordinateRegion(ObjCRuntime.Export(ref Cache_MKCoordinateRegionMakeWithDistance.Value, Native.Library, "MKCoordinateRegionMakeWithDistance"), centerCoordinate, latitudinalMeters, longitudinalMeters, "MKCoordinateRegionMakeWithDistance");
     private static class Cache_MKMapPointForCoordinate { internal static nint Value; }
-    public static MapKit.MKMapPoint MKMapPointForCoordinate(_LocationEssentials.CLLocationCoordinate2D coordinate) =>
-        PommeAppKitDispatch.call__LocationEssentials_CLLocationCoordinate2D_MapKit_MKMapPoint(ObjCRuntime.Export(ref Cache_MKMapPointForCoordinate.Value, Native.Library, "MKMapPointForCoordinate"), coordinate, "MKMapPointForCoordinate");
+    public static MapKit.MKMapPoint MKMapPointForCoordinate(CoreLocation.CLLocationCoordinate2D coordinate) =>
+        PommeAppKitDispatch.call_CoreLocation_CLLocationCoordinate2D_MapKit_MKMapPoint(ObjCRuntime.Export(ref Cache_MKMapPointForCoordinate.Value, Native.Library, "MKMapPointForCoordinate"), coordinate, "MKMapPointForCoordinate");
     private static class Cache_MKCoordinateForMapPoint { internal static nint Value; }
-    public static _LocationEssentials.CLLocationCoordinate2D MKCoordinateForMapPoint(MapKit.MKMapPoint mapPoint) =>
-        PommeAppKitDispatch.call_MapKit_MKMapPoint__LocationEssentials_CLLocationCoordinate2D(ObjCRuntime.Export(ref Cache_MKCoordinateForMapPoint.Value, Native.Library, "MKCoordinateForMapPoint"), mapPoint, "MKCoordinateForMapPoint");
+    public static CoreLocation.CLLocationCoordinate2D MKCoordinateForMapPoint(MapKit.MKMapPoint mapPoint) =>
+        PommeAppKitDispatch.call_MapKit_MKMapPoint_CoreLocation_CLLocationCoordinate2D(ObjCRuntime.Export(ref Cache_MKCoordinateForMapPoint.Value, Native.Library, "MKCoordinateForMapPoint"), mapPoint, "MKCoordinateForMapPoint");
     private static class Cache_MKMetersPerMapPointAtLatitude { internal static nint Value; }
     public static double MKMetersPerMapPointAtLatitude(double latitude) =>
         PommeAppKitDispatch.call_double_double(ObjCRuntime.Export(ref Cache_MKMetersPerMapPointAtLatitude.Value, Native.Library, "MKMetersPerMapPointAtLatitude"), latitude, "MKMetersPerMapPointAtLatitude");

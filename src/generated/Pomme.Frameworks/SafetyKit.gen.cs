@@ -34,8 +34,8 @@ public static unsafe partial class SafetyKit
         public SafetyKit.SACrashDetectionEventResponse Response() =>
             (SafetyKit.SACrashDetectionEventResponse)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Response.Value, Native.Library, "response"u8));
         private static class Cache_Location { internal static nint Value; }
-        public _LocationEssentials.CLLocation Location() =>
-            new _LocationEssentials.CLLocation(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
+        public CoreLocation.CLLocation Location() =>
+            new CoreLocation.CLLocation(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
     }
     public readonly partial struct SACrashDetectionManager(nint handle) : ObjCRuntime.IObjCObject, IEquatable<SACrashDetectionManager>
     {

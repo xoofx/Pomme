@@ -189,7 +189,7 @@ public static unsafe partial class ScriptingBridge
         private static class Cache_Protocol { internal static nint Value; }
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SBApplicationDelegate"u8);
         private static class Cache_EventDidFailWithError { internal static nint Value; }
-        public ObjCRuntime.ObjCObject EventDidFailWithError(CoreServices.AEDesc* @event, Foundation.NSError error) =>
+        public ObjCRuntime.ObjCObject EventDidFailWithError(Foundation.AEDesc* @event, Foundation.NSError error) =>
             new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EventDidFailWithError.Value, Native.Library, "eventDidFail:withError:"u8), @event, error.Handle));
     }
 }

@@ -9,13 +9,13 @@ public static unsafe partial class OpenCL
     internal const string OpenCLLibraryName = "/System/Library/Frameworks/OpenCL.framework/OpenCL";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(OpenCLLibraryName); }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
-    public partial struct _cl_image_format
+    public partial struct cl_image_format
     {
         [FieldOffset(0)] public uint image_channel_order;
         [FieldOffset(4)] public uint image_channel_data_type;
     }
     [StructLayout(LayoutKind.Explicit, Size = 72, Pack = 8)]
-    public partial struct _cl_image_desc
+    public partial struct cl_image_desc
     {
         [FieldOffset(0)] public uint image_type;
         [FieldOffset(8)] public nuint image_width;
@@ -29,13 +29,13 @@ public static unsafe partial class OpenCL
         [FieldOffset(64)] public void* buffer;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct _cl_buffer_region
+    public partial struct cl_buffer_region
     {
         [FieldOffset(0)] public nuint origin;
         [FieldOffset(8)] public nuint size;
     }
     [StructLayout(LayoutKind.Explicit, Size = 80, Pack = 8)]
-    public partial struct _cl_ndrange
+    public partial struct cl_ndrange
     {
         [FieldOffset(0)] public nuint work_dim;
         [System.Runtime.CompilerServices.InlineArray(3)]
@@ -124,7 +124,7 @@ public static unsafe partial class OpenCL
     public static void* clCreateSubBuffer(void* arg0, ulong arg1, uint arg2, void* arg3, int* arg4) =>
         PommeFrameworksDispatch.call_ptr_ulong_uint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateSubBuffer.Value, Native.Library, "clCreateSubBuffer"), arg0, arg1, arg2, arg3, arg4, "clCreateSubBuffer");
     private static class Cache_clCreateImage { internal static nint Value; }
-    public static void* clCreateImage(void* arg0, ulong arg1, OpenCL._cl_image_format* arg2, OpenCL._cl_image_desc* arg3, void* arg4, int* arg5) =>
+    public static void* clCreateImage(void* arg0, ulong arg1, OpenCL.cl_image_format* arg2, OpenCL.cl_image_desc* arg3, void* arg4, int* arg5) =>
         PommeFrameworksDispatch.call_ptr_ulong_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateImage.Value, Native.Library, "clCreateImage"), arg0, arg1, arg2, arg3, arg4, arg5, "clCreateImage");
     private static class Cache_clRetainMemObject { internal static nint Value; }
     public static int clRetainMemObject(void* arg0) =>
@@ -133,7 +133,7 @@ public static unsafe partial class OpenCL
     public static int clReleaseMemObject(void* arg0) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_clReleaseMemObject.Value, Native.Library, "clReleaseMemObject"), arg0, "clReleaseMemObject");
     private static class Cache_clGetSupportedImageFormats { internal static nint Value; }
-    public static int clGetSupportedImageFormats(void* arg0, ulong arg1, uint arg2, uint arg3, OpenCL._cl_image_format* arg4, uint* arg5) =>
+    public static int clGetSupportedImageFormats(void* arg0, ulong arg1, uint arg2, uint arg3, OpenCL.cl_image_format* arg4, uint* arg5) =>
         PommeFrameworksDispatch.call_ptr_ulong_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_clGetSupportedImageFormats.Value, Native.Library, "clGetSupportedImageFormats"), arg0, arg1, arg2, arg3, arg4, arg5, "clGetSupportedImageFormats");
     private static class Cache_clGetMemObjectInfo { internal static nint Value; }
     public static int clGetMemObjectInfo(void* arg0, uint arg1, nuint arg2, void* arg3, nuint* arg4) =>
@@ -313,10 +313,10 @@ public static unsafe partial class OpenCL
     public static void* clGetExtensionFunctionAddressForPlatform(void* arg0, sbyte* arg1) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clGetExtensionFunctionAddressForPlatform.Value, Native.Library, "clGetExtensionFunctionAddressForPlatform"), arg0, arg1, "clGetExtensionFunctionAddressForPlatform");
     private static class Cache_clCreateImage2D { internal static nint Value; }
-    public static void* clCreateImage2D(void* arg0, ulong arg1, OpenCL._cl_image_format* arg2, nuint arg3, nuint arg4, nuint arg5, void* arg6, int* arg7) =>
+    public static void* clCreateImage2D(void* arg0, ulong arg1, OpenCL.cl_image_format* arg2, nuint arg3, nuint arg4, nuint arg5, void* arg6, int* arg7) =>
         PommeFrameworksDispatch.call_ptr_ulong_ptr_nuint_nuint_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateImage2D.Value, Native.Library, "clCreateImage2D"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, "clCreateImage2D");
     private static class Cache_clCreateImage3D { internal static nint Value; }
-    public static void* clCreateImage3D(void* arg0, ulong arg1, OpenCL._cl_image_format* arg2, nuint arg3, nuint arg4, nuint arg5, nuint arg6, nuint arg7, void* arg8, int* arg9) =>
+    public static void* clCreateImage3D(void* arg0, ulong arg1, OpenCL.cl_image_format* arg2, nuint arg3, nuint arg4, nuint arg5, nuint arg6, nuint arg7, void* arg8, int* arg9) =>
         PommeFrameworksDispatch.call_ptr_ulong_ptr_nuint_nuint_nuint_nuint_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateImage3D.Value, Native.Library, "clCreateImage3D"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, "clCreateImage3D");
     private static class Cache_clEnqueueMarker { internal static nint Value; }
     public static int clEnqueueMarker(void* arg0, void** arg1) =>
@@ -367,10 +367,10 @@ public static unsafe partial class OpenCL
     public static void* clCreateEventFromGLsyncKHR(void* arg0, void* arg1, int* arg2) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateEventFromGLsyncKHR.Value, Native.Library, "clCreateEventFromGLsyncKHR"), arg0, arg1, arg2, "clCreateEventFromGLsyncKHR");
     private static class Cache_clCreateImageFromIOSurface2DAPPLE { internal static nint Value; }
-    public static void* clCreateImageFromIOSurface2DAPPLE(void* arg0, ulong arg1, OpenCL._cl_image_format* arg2, nuint arg3, nuint arg4, CoreGraphics.IOSurfaceRef arg5, int* arg6) =>
+    public static void* clCreateImageFromIOSurface2DAPPLE(void* arg0, ulong arg1, OpenCL.cl_image_format* arg2, nuint arg3, nuint arg4, CoreGraphics.IOSurfaceRef arg5, int* arg6) =>
         PommeFrameworksDispatch.call_ptr_ulong_ptr_nuint_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateImageFromIOSurface2DAPPLE.Value, Native.Library, "clCreateImageFromIOSurface2DAPPLE"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, "clCreateImageFromIOSurface2DAPPLE");
     private static class Cache_clCreateImageFromIOSurfaceWithPropertiesAPPLE { internal static nint Value; }
-    public static void* clCreateImageFromIOSurfaceWithPropertiesAPPLE(void* arg0, ulong arg1, OpenCL._cl_image_format* arg2, OpenCL._cl_image_desc* arg3, long* arg4, int* arg5) =>
+    public static void* clCreateImageFromIOSurfaceWithPropertiesAPPLE(void* arg0, ulong arg1, OpenCL.cl_image_format* arg2, OpenCL.cl_image_desc* arg3, long* arg4, int* arg5) =>
         PommeFrameworksDispatch.call_ptr_ulong_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateImageFromIOSurfaceWithPropertiesAPPLE.Value, Native.Library, "clCreateImageFromIOSurfaceWithPropertiesAPPLE"), arg0, arg1, arg2, arg3, arg4, arg5, "clCreateImageFromIOSurfaceWithPropertiesAPPLE");
     private static class Cache_clSetMemObjectDestructorAPPLE { internal static nint Value; }
     public static int clSetMemObjectDestructorAPPLE(void* arg0, void* arg1, void* arg2) =>
@@ -421,7 +421,7 @@ public static unsafe partial class OpenCL
     public static void gcl_free(void* ptr) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_gcl_free.Value, Native.Library, "gcl_free"), ptr, "gcl_free");
     private static class Cache_gcl_create_image { internal static nint Value; }
-    public static void* gcl_create_image(OpenCL._cl_image_format* image_format, nuint image_width, nuint image_height, nuint image_depth, CoreGraphics.IOSurfaceRef io_surface) =>
+    public static void* gcl_create_image(OpenCL.cl_image_format* image_format, nuint image_width, nuint image_height, nuint image_depth, CoreGraphics.IOSurfaceRef io_surface) =>
         PommeFrameworksDispatch.call_ptr_nuint_nuint_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_gcl_create_image.Value, Native.Library, "gcl_create_image"), image_format, image_width, image_height, image_depth, io_surface, "gcl_create_image");
     private static class Cache_gcl_retain_image { internal static nint Value; }
     public static void gcl_retain_image(void* image) =>
@@ -430,7 +430,7 @@ public static unsafe partial class OpenCL
     public static void gcl_release_image(void* image) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_gcl_release_image.Value, Native.Library, "gcl_release_image"), image, "gcl_release_image");
     private static class Cache_gcl_get_supported_image_formats { internal static nint Value; }
-    public static void gcl_get_supported_image_formats(void* device_id, uint image_type, uint num_entries, OpenCL._cl_image_format* image_formats, uint* num_image_formats) =>
+    public static void gcl_get_supported_image_formats(void* device_id, uint image_type, uint num_entries, OpenCL.cl_image_format* image_formats, uint* num_image_formats) =>
         PommeFrameworksDispatch.call_ptr_uint_uint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_gcl_get_supported_image_formats.Value, Native.Library, "gcl_get_supported_image_formats"), device_id, image_type, num_entries, image_formats, num_image_formats, "gcl_get_supported_image_formats");
     private static class Cache_gcl_memcpy { internal static nint Value; }
     public static void gcl_memcpy(void* dst, void* src, nuint size) =>

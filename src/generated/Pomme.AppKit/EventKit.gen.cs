@@ -156,10 +156,10 @@ public static unsafe partial class EventKit
         public void SetTitle(Foundation.NSString title) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTitle.Value, Native.Library, "setTitle:"u8), title.Handle);
         private static class Cache_GeoLocation { internal static nint Value; }
-        public _LocationEssentials.CLLocation GeoLocation() =>
-            new _LocationEssentials.CLLocation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GeoLocation.Value, Native.Library, "geoLocation"u8)));
+        public CoreLocation.CLLocation GeoLocation() =>
+            new CoreLocation.CLLocation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GeoLocation.Value, Native.Library, "geoLocation"u8)));
         private static class Cache_SetGeoLocation { internal static nint Value; }
-        public void SetGeoLocation(_LocationEssentials.CLLocation geoLocation) =>
+        public void SetGeoLocation(CoreLocation.CLLocation geoLocation) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetGeoLocation.Value, Native.Library, "setGeoLocation:"u8), geoLocation.Handle);
         private static class Cache_Radius { internal static nint Value; }
         public double Radius() =>

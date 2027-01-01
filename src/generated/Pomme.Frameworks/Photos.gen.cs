@@ -518,8 +518,8 @@ public static unsafe partial class Photos
         public Foundation.NSDate AddedDate() =>
             new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AddedDate.Value, Native.Library, "addedDate"u8)));
         private static class Cache_Location { internal static nint Value; }
-        public _LocationEssentials.CLLocation Location() =>
-            new _LocationEssentials.CLLocation(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
+        public CoreLocation.CLLocation Location() =>
+            new CoreLocation.CLLocation(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
         private static class Cache_Duration { internal static nint Value; }
         public double Duration() =>
             PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Duration.Value, Native.Library, "duration"u8));
@@ -613,8 +613,8 @@ public static unsafe partial class Photos
         public Foundation.NSDate EndDate() =>
             new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_EndDate.Value, Native.Library, "endDate"u8)));
         private static class Cache_ApproximateLocation { internal static nint Value; }
-        public _LocationEssentials.CLLocation ApproximateLocation() =>
-            new _LocationEssentials.CLLocation(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ApproximateLocation.Value, Native.Library, "approximateLocation"u8)));
+        public CoreLocation.CLLocation ApproximateLocation() =>
+            new CoreLocation.CLLocation(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ApproximateLocation.Value, Native.Library, "approximateLocation"u8)));
         private static class Cache_LocalizedLocationNames { internal static nint Value; }
         public Foundation.NSArray LocalizedLocationNames() =>
             new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedLocationNames.Value, Native.Library, "localizedLocationNames"u8)));
@@ -907,8 +907,8 @@ public static unsafe partial class Photos
         public Foundation.NSDate CreationDate() =>
             new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CreationDate.Value, Native.Library, "creationDate"u8)));
         private static class Cache_Location { internal static nint Value; }
-        public _LocationEssentials.CLLocation Location() =>
-            new _LocationEssentials.CLLocation(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
+        public CoreLocation.CLLocation Location() =>
+            new CoreLocation.CLLocation(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
         private static class Cache_ContentType { internal static nint Value; }
         public UniformTypeIdentifiers.UTType ContentType() =>
             new UniformTypeIdentifiers.UTType(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ContentType.Value, Native.Library, "contentType"u8)));
@@ -1021,10 +1021,10 @@ public static unsafe partial class Photos
         public void SetCreationDate(Foundation.NSDate creationDate) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCreationDate.Value, Native.Library, "setCreationDate:"u8), creationDate.Handle);
         private static class Cache_Location { internal static nint Value; }
-        public _LocationEssentials.CLLocation Location() =>
-            new _LocationEssentials.CLLocation(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
+        public CoreLocation.CLLocation Location() =>
+            new CoreLocation.CLLocation(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
         private static class Cache_SetLocation { internal static nint Value; }
-        public void SetLocation(_LocationEssentials.CLLocation location) =>
+        public void SetLocation(CoreLocation.CLLocation location) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocation.Value, Native.Library, "setLocation:"u8), location.Handle);
         private static class Cache_IsFavorite { internal static nint Value; }
         public bool IsFavorite() =>

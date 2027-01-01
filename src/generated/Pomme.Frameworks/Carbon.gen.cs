@@ -6587,7 +6587,7 @@ public static unsafe partial class Carbon
     public static int CopyThemeIdentifier(CoreFoundation.CFStringRef* outIdentifier) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CopyThemeIdentifier.Value, Native.Library, "CopyThemeIdentifier"), outIdentifier, "CopyThemeIdentifier");
     private static class Cache_AESend { internal static nint Value; }
-    public static short AESend(CoreServices.AEDesc* theAppleEvent, CoreServices.AEDesc* reply, int sendMode, short sendPriority, int timeOutInTicks, void* idleProc, void* filterProc) =>
+    public static short AESend(Foundation.AEDesc* theAppleEvent, Foundation.AEDesc* reply, int sendMode, short sendPriority, int timeOutInTicks, void* idleProc, void* filterProc) =>
         PommeFrameworksDispatch.call_ptr_ptr_int_short_int_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AESend.Value, Native.Library, "AESend"), theAppleEvent, reply, sendMode, sendPriority, timeOutInTicks, idleProc, filterProc, "AESend");
     private static class Cache_AEProcessAppleEvent { internal static nint Value; }
     public static short AEProcessAppleEvent(void* theEventRecord) =>
@@ -6596,7 +6596,7 @@ public static unsafe partial class Carbon
     public static int AEProcessEvent(Carbon.EventRef inEvent) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_AEProcessEvent.Value, Native.Library, "AEProcessEvent"), inEvent, "AEProcessEvent");
     private static class Cache_AEResetTimer { internal static nint Value; }
-    public static short AEResetTimer(CoreServices.AEDesc* reply) =>
+    public static short AEResetTimer(Foundation.AEDesc* reply) =>
         PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_AEResetTimer.Value, Native.Library, "AEResetTimer"), reply, "AEResetTimer");
     private static class Cache_AEGetInteractionAllowed { internal static nint Value; }
     public static short AEGetInteractionAllowed(sbyte* level) =>
@@ -6608,16 +6608,16 @@ public static unsafe partial class Carbon
     public static short AEInteractWithUser(int timeOutInTicks, Carbon.NMRec* nmReqPtr, void* idleProc) =>
         PommeFrameworksDispatch.call_int_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AEInteractWithUser.Value, Native.Library, "AEInteractWithUser"), timeOutInTicks, nmReqPtr, idleProc, "AEInteractWithUser");
     private static class Cache_AESuspendTheCurrentEvent { internal static nint Value; }
-    public static short AESuspendTheCurrentEvent(CoreServices.AEDesc* theAppleEvent) =>
+    public static short AESuspendTheCurrentEvent(Foundation.AEDesc* theAppleEvent) =>
         PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_AESuspendTheCurrentEvent.Value, Native.Library, "AESuspendTheCurrentEvent"), theAppleEvent, "AESuspendTheCurrentEvent");
     private static class Cache_AEResumeTheCurrentEvent { internal static nint Value; }
-    public static short AEResumeTheCurrentEvent(CoreServices.AEDesc* theAppleEvent, CoreServices.AEDesc* reply, void* dispatcher, void* handlerRefcon) =>
+    public static short AEResumeTheCurrentEvent(Foundation.AEDesc* theAppleEvent, Foundation.AEDesc* reply, void* dispatcher, void* handlerRefcon) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AEResumeTheCurrentEvent.Value, Native.Library, "AEResumeTheCurrentEvent"), theAppleEvent, reply, dispatcher, handlerRefcon, "AEResumeTheCurrentEvent");
     private static class Cache_AEGetTheCurrentEvent { internal static nint Value; }
-    public static short AEGetTheCurrentEvent(CoreServices.AEDesc* theAppleEvent) =>
+    public static short AEGetTheCurrentEvent(Foundation.AEDesc* theAppleEvent) =>
         PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_AEGetTheCurrentEvent.Value, Native.Library, "AEGetTheCurrentEvent"), theAppleEvent, "AEGetTheCurrentEvent");
     private static class Cache_AESetTheCurrentEvent { internal static nint Value; }
-    public static short AESetTheCurrentEvent(CoreServices.AEDesc* theAppleEvent) =>
+    public static short AESetTheCurrentEvent(Foundation.AEDesc* theAppleEvent) =>
         PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_AESetTheCurrentEvent.Value, Native.Library, "AESetTheCurrentEvent"), theAppleEvent, "AESetTheCurrentEvent");
     private static class Cache_TSMSetDocumentProperty { internal static nint Value; }
     public static int TSMSetDocumentProperty(void* docID, uint propertyTag, uint propertySize, void* propertyData) =>
@@ -6704,22 +6704,22 @@ public static unsafe partial class Carbon
     public static void DebugPrintEvent(Carbon.EventRef inEvent) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DebugPrintEvent.Value, Native.Library, "DebugPrintEvent"), inEvent, "DebugPrintEvent");
     private static class Cache_OSALoad { internal static nint Value; }
-    public static int OSALoad(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreServices.AEDesc* scriptData, int modeFlags, uint* resultingScriptID) =>
+    public static int OSALoad(CoreServices.ComponentInstanceRecord* scriptingComponent, Foundation.AEDesc* scriptData, int modeFlags, uint* resultingScriptID) =>
         PommeFrameworksDispatch.call_ptr_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_OSALoad.Value, Native.Library, "OSALoad"), scriptingComponent, scriptData, modeFlags, resultingScriptID, "OSALoad");
     private static class Cache_OSAStore { internal static nint Value; }
-    public static int OSAStore(CoreServices.ComponentInstanceRecord* scriptingComponent, uint scriptID, uint desiredType, int modeFlags, CoreServices.AEDesc* resultingScriptData) =>
+    public static int OSAStore(CoreServices.ComponentInstanceRecord* scriptingComponent, uint scriptID, uint desiredType, int modeFlags, Foundation.AEDesc* resultingScriptData) =>
         PommeFrameworksDispatch.call_ptr_uint_uint_int_ptr_int(ObjCRuntime.Export(ref Cache_OSAStore.Value, Native.Library, "OSAStore"), scriptingComponent, scriptID, desiredType, modeFlags, resultingScriptData, "OSAStore");
     private static class Cache_OSAExecute { internal static nint Value; }
     public static int OSAExecute(CoreServices.ComponentInstanceRecord* scriptingComponent, uint compiledScriptID, uint contextID, int modeFlags, uint* resultingScriptValueID) =>
         PommeFrameworksDispatch.call_ptr_uint_uint_int_ptr_int(ObjCRuntime.Export(ref Cache_OSAExecute.Value, Native.Library, "OSAExecute"), scriptingComponent, compiledScriptID, contextID, modeFlags, resultingScriptValueID, "OSAExecute");
     private static class Cache_OSADisplay { internal static nint Value; }
-    public static int OSADisplay(CoreServices.ComponentInstanceRecord* scriptingComponent, uint scriptValueID, uint desiredType, int modeFlags, CoreServices.AEDesc* resultingText) =>
+    public static int OSADisplay(CoreServices.ComponentInstanceRecord* scriptingComponent, uint scriptValueID, uint desiredType, int modeFlags, Foundation.AEDesc* resultingText) =>
         PommeFrameworksDispatch.call_ptr_uint_uint_int_ptr_int(ObjCRuntime.Export(ref Cache_OSADisplay.Value, Native.Library, "OSADisplay"), scriptingComponent, scriptValueID, desiredType, modeFlags, resultingText, "OSADisplay");
     private static class Cache_OSACopyDisplayString { internal static nint Value; }
     public static int OSACopyDisplayString(CoreServices.ComponentInstanceRecord* scriptingComponent, uint scriptID, int modeFlags, CoreFoundation.CFAttributedStringRef* result) =>
         PommeFrameworksDispatch.call_ptr_uint_int_ptr_int(ObjCRuntime.Export(ref Cache_OSACopyDisplayString.Value, Native.Library, "OSACopyDisplayString"), scriptingComponent, scriptID, modeFlags, result, "OSACopyDisplayString");
     private static class Cache_OSAScriptError { internal static nint Value; }
-    public static int OSAScriptError(CoreServices.ComponentInstanceRecord* scriptingComponent, uint selector, uint desiredType, CoreServices.AEDesc* resultingErrorDescription) =>
+    public static int OSAScriptError(CoreServices.ComponentInstanceRecord* scriptingComponent, uint selector, uint desiredType, Foundation.AEDesc* resultingErrorDescription) =>
         PommeFrameworksDispatch.call_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_OSAScriptError.Value, Native.Library, "OSAScriptError"), scriptingComponent, selector, desiredType, resultingErrorDescription, "OSAScriptError");
     private static class Cache_OSADispose { internal static nint Value; }
     public static int OSADispose(CoreServices.ComponentInstanceRecord* scriptingComponent, uint scriptID) =>
@@ -6737,10 +6737,10 @@ public static unsafe partial class Carbon
     public static int OSAGetActiveProc(CoreServices.ComponentInstanceRecord* scriptingComponent, void** activeProc, void** refCon) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OSAGetActiveProc.Value, Native.Library, "OSAGetActiveProc"), scriptingComponent, activeProc, refCon, "OSAGetActiveProc");
     private static class Cache_OSAScriptingComponentName { internal static nint Value; }
-    public static int OSAScriptingComponentName(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreServices.AEDesc* resultingScriptingComponentName) =>
+    public static int OSAScriptingComponentName(CoreServices.ComponentInstanceRecord* scriptingComponent, Foundation.AEDesc* resultingScriptingComponentName) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OSAScriptingComponentName.Value, Native.Library, "OSAScriptingComponentName"), scriptingComponent, resultingScriptingComponentName, "OSAScriptingComponentName");
     private static class Cache_OSACompile { internal static nint Value; }
-    public static int OSACompile(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreServices.AEDesc* sourceData, int modeFlags, uint* previousAndResultingScriptID) =>
+    public static int OSACompile(CoreServices.ComponentInstanceRecord* scriptingComponent, Foundation.AEDesc* sourceData, int modeFlags, uint* previousAndResultingScriptID) =>
         PommeFrameworksDispatch.call_ptr_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_OSACompile.Value, Native.Library, "OSACompile"), scriptingComponent, sourceData, modeFlags, previousAndResultingScriptID, "OSACompile");
     private static class Cache_OSACopyID { internal static nint Value; }
     public static int OSACopyID(CoreServices.ComponentInstanceRecord* scriptingComponent, uint fromID, uint* toID) =>
@@ -6749,16 +6749,16 @@ public static unsafe partial class Carbon
     public static int OSACopyScript(CoreServices.ComponentInstanceRecord* scriptingComponent, uint fromID, uint* toID) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_OSACopyScript.Value, Native.Library, "OSACopyScript"), scriptingComponent, fromID, toID, "OSACopyScript");
     private static class Cache_OSAGetSource { internal static nint Value; }
-    public static int OSAGetSource(CoreServices.ComponentInstanceRecord* scriptingComponent, uint scriptID, uint desiredType, CoreServices.AEDesc* resultingSourceData) =>
+    public static int OSAGetSource(CoreServices.ComponentInstanceRecord* scriptingComponent, uint scriptID, uint desiredType, Foundation.AEDesc* resultingSourceData) =>
         PommeFrameworksDispatch.call_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_OSAGetSource.Value, Native.Library, "OSAGetSource"), scriptingComponent, scriptID, desiredType, resultingSourceData, "OSAGetSource");
     private static class Cache_OSACopySourceString { internal static nint Value; }
     public static int OSACopySourceString(CoreServices.ComponentInstanceRecord* scriptingComponent, uint scriptID, int modeFlags, CoreFoundation.CFAttributedStringRef* result) =>
         PommeFrameworksDispatch.call_ptr_uint_int_ptr_int(ObjCRuntime.Export(ref Cache_OSACopySourceString.Value, Native.Library, "OSACopySourceString"), scriptingComponent, scriptID, modeFlags, result, "OSACopySourceString");
     private static class Cache_OSACoerceFromDesc { internal static nint Value; }
-    public static int OSACoerceFromDesc(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreServices.AEDesc* scriptData, int modeFlags, uint* resultingScriptID) =>
+    public static int OSACoerceFromDesc(CoreServices.ComponentInstanceRecord* scriptingComponent, Foundation.AEDesc* scriptData, int modeFlags, uint* resultingScriptID) =>
         PommeFrameworksDispatch.call_ptr_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_OSACoerceFromDesc.Value, Native.Library, "OSACoerceFromDesc"), scriptingComponent, scriptData, modeFlags, resultingScriptID, "OSACoerceFromDesc");
     private static class Cache_OSACoerceToDesc { internal static nint Value; }
-    public static int OSACoerceToDesc(CoreServices.ComponentInstanceRecord* scriptingComponent, uint scriptID, uint desiredType, int modeFlags, CoreServices.AEDesc* result) =>
+    public static int OSACoerceToDesc(CoreServices.ComponentInstanceRecord* scriptingComponent, uint scriptID, uint desiredType, int modeFlags, Foundation.AEDesc* result) =>
         PommeFrameworksDispatch.call_ptr_uint_uint_int_ptr_int(ObjCRuntime.Export(ref Cache_OSACoerceToDesc.Value, Native.Library, "OSACoerceToDesc"), scriptingComponent, scriptID, desiredType, modeFlags, result, "OSACoerceToDesc");
     private static class Cache_OSASetSendProc { internal static nint Value; }
     public static int OSASetSendProc(CoreServices.ComponentInstanceRecord* scriptingComponent, void* sendProc, void* refCon) =>
@@ -6773,7 +6773,7 @@ public static unsafe partial class Carbon
     public static int OSAGetCreateProc(CoreServices.ComponentInstanceRecord* scriptingComponent, void** createProc, void** refCon) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OSAGetCreateProc.Value, Native.Library, "OSAGetCreateProc"), scriptingComponent, createProc, refCon, "OSAGetCreateProc");
     private static class Cache_OSASetDefaultTarget { internal static nint Value; }
-    public static int OSASetDefaultTarget(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreServices.AEDesc* target) =>
+    public static int OSASetDefaultTarget(CoreServices.ComponentInstanceRecord* scriptingComponent, Foundation.AEDesc* target) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OSASetDefaultTarget.Value, Native.Library, "OSASetDefaultTarget"), scriptingComponent, target, "OSASetDefaultTarget");
     private static class Cache_OSAStartRecording { internal static nint Value; }
     public static int OSAStartRecording(CoreServices.ComponentInstanceRecord* scriptingComponent, uint* compiledScriptToModifyID) =>
@@ -6782,13 +6782,13 @@ public static unsafe partial class Carbon
     public static int OSAStopRecording(CoreServices.ComponentInstanceRecord* scriptingComponent, uint compiledScriptID) =>
         PommeFrameworksDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_OSAStopRecording.Value, Native.Library, "OSAStopRecording"), scriptingComponent, compiledScriptID, "OSAStopRecording");
     private static class Cache_OSALoadExecute { internal static nint Value; }
-    public static int OSALoadExecute(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreServices.AEDesc* scriptData, uint contextID, int modeFlags, uint* resultingScriptValueID) =>
+    public static int OSALoadExecute(CoreServices.ComponentInstanceRecord* scriptingComponent, Foundation.AEDesc* scriptData, uint contextID, int modeFlags, uint* resultingScriptValueID) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_int_ptr_int(ObjCRuntime.Export(ref Cache_OSALoadExecute.Value, Native.Library, "OSALoadExecute"), scriptingComponent, scriptData, contextID, modeFlags, resultingScriptValueID, "OSALoadExecute");
     private static class Cache_OSACompileExecute { internal static nint Value; }
-    public static int OSACompileExecute(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreServices.AEDesc* sourceData, uint contextID, int modeFlags, uint* resultingScriptValueID) =>
+    public static int OSACompileExecute(CoreServices.ComponentInstanceRecord* scriptingComponent, Foundation.AEDesc* sourceData, uint contextID, int modeFlags, uint* resultingScriptValueID) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_int_ptr_int(ObjCRuntime.Export(ref Cache_OSACompileExecute.Value, Native.Library, "OSACompileExecute"), scriptingComponent, sourceData, contextID, modeFlags, resultingScriptValueID, "OSACompileExecute");
     private static class Cache_OSADoScript { internal static nint Value; }
-    public static int OSADoScript(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreServices.AEDesc* sourceData, uint contextID, uint desiredType, int modeFlags, CoreServices.AEDesc* resultingText) =>
+    public static int OSADoScript(CoreServices.ComponentInstanceRecord* scriptingComponent, Foundation.AEDesc* sourceData, uint contextID, uint desiredType, int modeFlags, Foundation.AEDesc* resultingText) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_uint_int_ptr_int(ObjCRuntime.Export(ref Cache_OSADoScript.Value, Native.Library, "OSADoScript"), scriptingComponent, sourceData, contextID, desiredType, modeFlags, resultingText, "OSADoScript");
     private static class Cache_OSASetCurrentDialect { internal static nint Value; }
     public static int OSASetCurrentDialect(CoreServices.ComponentInstanceRecord* scriptingComponent, short dialectCode) =>
@@ -6797,13 +6797,13 @@ public static unsafe partial class Carbon
     public static int OSAGetCurrentDialect(CoreServices.ComponentInstanceRecord* scriptingComponent, short* resultingDialectCode) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OSAGetCurrentDialect.Value, Native.Library, "OSAGetCurrentDialect"), scriptingComponent, resultingDialectCode, "OSAGetCurrentDialect");
     private static class Cache_OSAAvailableDialects { internal static nint Value; }
-    public static int OSAAvailableDialects(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreServices.AEDesc* resultingDialectInfoList) =>
+    public static int OSAAvailableDialects(CoreServices.ComponentInstanceRecord* scriptingComponent, Foundation.AEDesc* resultingDialectInfoList) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OSAAvailableDialects.Value, Native.Library, "OSAAvailableDialects"), scriptingComponent, resultingDialectInfoList, "OSAAvailableDialects");
     private static class Cache_OSAGetDialectInfo { internal static nint Value; }
-    public static int OSAGetDialectInfo(CoreServices.ComponentInstanceRecord* scriptingComponent, short dialectCode, uint selector, CoreServices.AEDesc* resultingDialectInfo) =>
+    public static int OSAGetDialectInfo(CoreServices.ComponentInstanceRecord* scriptingComponent, short dialectCode, uint selector, Foundation.AEDesc* resultingDialectInfo) =>
         PommeFrameworksDispatch.call_ptr_short_uint_ptr_int(ObjCRuntime.Export(ref Cache_OSAGetDialectInfo.Value, Native.Library, "OSAGetDialectInfo"), scriptingComponent, dialectCode, selector, resultingDialectInfo, "OSAGetDialectInfo");
     private static class Cache_OSAAvailableDialectCodeList { internal static nint Value; }
-    public static int OSAAvailableDialectCodeList(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreServices.AEDesc* resultingDialectCodeList) =>
+    public static int OSAAvailableDialectCodeList(CoreServices.ComponentInstanceRecord* scriptingComponent, Foundation.AEDesc* resultingDialectCodeList) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OSAAvailableDialectCodeList.Value, Native.Library, "OSAAvailableDialectCodeList"), scriptingComponent, resultingDialectCodeList, "OSAAvailableDialectCodeList");
     private static class Cache_OSASetResumeDispatchProc { internal static nint Value; }
     public static int OSASetResumeDispatchProc(CoreServices.ComponentInstanceRecord* scriptingComponent, void* resumeDispatchProc, void* refCon) =>
@@ -6812,31 +6812,31 @@ public static unsafe partial class Carbon
     public static int OSAGetResumeDispatchProc(CoreServices.ComponentInstanceRecord* scriptingComponent, void** resumeDispatchProc, void** refCon) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OSAGetResumeDispatchProc.Value, Native.Library, "OSAGetResumeDispatchProc"), scriptingComponent, resumeDispatchProc, refCon, "OSAGetResumeDispatchProc");
     private static class Cache_OSAExecuteEvent { internal static nint Value; }
-    public static int OSAExecuteEvent(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreServices.AEDesc* theAppleEvent, uint contextID, int modeFlags, uint* resultingScriptValueID) =>
+    public static int OSAExecuteEvent(CoreServices.ComponentInstanceRecord* scriptingComponent, Foundation.AEDesc* theAppleEvent, uint contextID, int modeFlags, uint* resultingScriptValueID) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_int_ptr_int(ObjCRuntime.Export(ref Cache_OSAExecuteEvent.Value, Native.Library, "OSAExecuteEvent"), scriptingComponent, theAppleEvent, contextID, modeFlags, resultingScriptValueID, "OSAExecuteEvent");
     private static class Cache_OSADoEvent { internal static nint Value; }
-    public static int OSADoEvent(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreServices.AEDesc* theAppleEvent, uint contextID, int modeFlags, CoreServices.AEDesc* reply) =>
+    public static int OSADoEvent(CoreServices.ComponentInstanceRecord* scriptingComponent, Foundation.AEDesc* theAppleEvent, uint contextID, int modeFlags, Foundation.AEDesc* reply) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_int_ptr_int(ObjCRuntime.Export(ref Cache_OSADoEvent.Value, Native.Library, "OSADoEvent"), scriptingComponent, theAppleEvent, contextID, modeFlags, reply, "OSADoEvent");
     private static class Cache_OSAMakeContext { internal static nint Value; }
-    public static int OSAMakeContext(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreServices.AEDesc* contextName, uint parentContext, uint* resultingContextID) =>
+    public static int OSAMakeContext(CoreServices.ComponentInstanceRecord* scriptingComponent, Foundation.AEDesc* contextName, uint parentContext, uint* resultingContextID) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_OSAMakeContext.Value, Native.Library, "OSAMakeContext"), scriptingComponent, contextName, parentContext, resultingContextID, "OSAMakeContext");
     private static class Cache_OSAGetScriptDataFromURL { internal static nint Value; }
-    public static int OSAGetScriptDataFromURL(CoreFoundation.CFURLRef scriptURL, byte* storable, int modeFlags, CoreServices.AEDesc* resultingScriptData) =>
+    public static int OSAGetScriptDataFromURL(CoreFoundation.CFURLRef scriptURL, byte* storable, int modeFlags, Foundation.AEDesc* resultingScriptData) =>
         PommeFrameworksDispatch.call_ptr_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_OSAGetScriptDataFromURL.Value, Native.Library, "OSAGetScriptDataFromURL"), scriptURL, storable, modeFlags, resultingScriptData, "OSAGetScriptDataFromURL");
     private static class Cache_OSALoadScriptData { internal static nint Value; }
-    public static int OSALoadScriptData(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreServices.AEDesc* scriptData, CoreFoundation.CFURLRef fromURL, int modeFlags, uint* resultingScriptID) =>
+    public static int OSALoadScriptData(CoreServices.ComponentInstanceRecord* scriptingComponent, Foundation.AEDesc* scriptData, CoreFoundation.CFURLRef fromURL, int modeFlags, uint* resultingScriptID) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_OSALoadScriptData.Value, Native.Library, "OSALoadScriptData"), scriptingComponent, scriptData, fromURL, modeFlags, resultingScriptID, "OSALoadScriptData");
     private static class Cache_OSALoadFile { internal static nint Value; }
-    public static int OSALoadFile(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreServices.FSRef* scriptFile, byte* storable, int modeFlags, uint* resultingScriptID) =>
+    public static int OSALoadFile(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreFoundation.FSRef* scriptFile, byte* storable, int modeFlags, uint* resultingScriptID) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_OSALoadFile.Value, Native.Library, "OSALoadFile"), scriptingComponent, scriptFile, storable, modeFlags, resultingScriptID, "OSALoadFile");
     private static class Cache_OSAStoreFile { internal static nint Value; }
-    public static int OSAStoreFile(CoreServices.ComponentInstanceRecord* scriptingComponent, uint scriptID, uint desiredType, int modeFlags, CoreServices.FSRef* scriptFile) =>
+    public static int OSAStoreFile(CoreServices.ComponentInstanceRecord* scriptingComponent, uint scriptID, uint desiredType, int modeFlags, CoreFoundation.FSRef* scriptFile) =>
         PommeFrameworksDispatch.call_ptr_uint_uint_int_ptr_int(ObjCRuntime.Export(ref Cache_OSAStoreFile.Value, Native.Library, "OSAStoreFile"), scriptingComponent, scriptID, desiredType, modeFlags, scriptFile, "OSAStoreFile");
     private static class Cache_OSALoadExecuteFile { internal static nint Value; }
-    public static int OSALoadExecuteFile(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreServices.FSRef* scriptFile, uint contextID, int modeFlags, uint* resultingScriptValueID) =>
+    public static int OSALoadExecuteFile(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreFoundation.FSRef* scriptFile, uint contextID, int modeFlags, uint* resultingScriptValueID) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_int_ptr_int(ObjCRuntime.Export(ref Cache_OSALoadExecuteFile.Value, Native.Library, "OSALoadExecuteFile"), scriptingComponent, scriptFile, contextID, modeFlags, resultingScriptValueID, "OSALoadExecuteFile");
     private static class Cache_OSADoScriptFile { internal static nint Value; }
-    public static int OSADoScriptFile(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreServices.FSRef* scriptFile, uint contextID, uint desiredType, int modeFlags, CoreServices.AEDesc* resultingText) =>
+    public static int OSADoScriptFile(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreFoundation.FSRef* scriptFile, uint contextID, uint desiredType, int modeFlags, Foundation.AEDesc* resultingText) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_uint_int_ptr_int(ObjCRuntime.Export(ref Cache_OSADoScriptFile.Value, Native.Library, "OSADoScriptFile"), scriptingComponent, scriptFile, contextID, desiredType, modeFlags, resultingText, "OSADoScriptFile");
     private static class Cache_OSAGetStorageType { internal static nint Value; }
     public static short OSAGetStorageType(void** scriptData, uint* dscType) =>
@@ -6857,7 +6857,7 @@ public static unsafe partial class Carbon
     public static int OSAGetScriptingComponent(CoreServices.ComponentInstanceRecord* genericScriptingComponent, uint scriptingSubType, CoreServices.ComponentInstanceRecord** scriptingInstance) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_OSAGetScriptingComponent.Value, Native.Library, "OSAGetScriptingComponent"), genericScriptingComponent, scriptingSubType, scriptingInstance, "OSAGetScriptingComponent");
     private static class Cache_OSAGetScriptingComponentFromStored { internal static nint Value; }
-    public static int OSAGetScriptingComponentFromStored(CoreServices.ComponentInstanceRecord* genericScriptingComponent, CoreServices.AEDesc* scriptData, uint* scriptingSubType) =>
+    public static int OSAGetScriptingComponentFromStored(CoreServices.ComponentInstanceRecord* genericScriptingComponent, Foundation.AEDesc* scriptData, uint* scriptingSubType) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OSAGetScriptingComponentFromStored.Value, Native.Library, "OSAGetScriptingComponentFromStored"), genericScriptingComponent, scriptData, scriptingSubType, "OSAGetScriptingComponentFromStored");
     private static class Cache_OSAGenericToRealID { internal static nint Value; }
     public static int OSAGenericToRealID(CoreServices.ComponentInstanceRecord* genericScriptingComponent, uint* theScriptID, CoreServices.ComponentInstanceRecord** theExactComponent) =>
@@ -6881,31 +6881,31 @@ public static unsafe partial class Carbon
     public static int ASSetSourceAttributes(CoreServices.ComponentInstanceRecord* scriptingComponent, CoreFoundation.CFArrayRef sourceAttributes) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ASSetSourceAttributes.Value, Native.Library, "ASSetSourceAttributes"), scriptingComponent, sourceAttributes, "ASSetSourceAttributes");
     private static class Cache_ASGetSourceStyleNames { internal static nint Value; }
-    public static int ASGetSourceStyleNames(CoreServices.ComponentInstanceRecord* scriptingComponent, int modeFlags, CoreServices.AEDesc* resultingSourceStyleNamesList) =>
+    public static int ASGetSourceStyleNames(CoreServices.ComponentInstanceRecord* scriptingComponent, int modeFlags, Foundation.AEDesc* resultingSourceStyleNamesList) =>
         PommeFrameworksDispatch.call_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_ASGetSourceStyleNames.Value, Native.Library, "ASGetSourceStyleNames"), scriptingComponent, modeFlags, resultingSourceStyleNamesList, "ASGetSourceStyleNames");
     private static class Cache_OSASetProperty { internal static nint Value; }
-    public static int OSASetProperty(CoreServices.ComponentInstanceRecord* scriptingComponent, int modeFlags, uint contextID, CoreServices.AEDesc* variableName, uint scriptValueID) =>
+    public static int OSASetProperty(CoreServices.ComponentInstanceRecord* scriptingComponent, int modeFlags, uint contextID, Foundation.AEDesc* variableName, uint scriptValueID) =>
         PommeFrameworksDispatch.call_ptr_int_uint_ptr_uint_int(ObjCRuntime.Export(ref Cache_OSASetProperty.Value, Native.Library, "OSASetProperty"), scriptingComponent, modeFlags, contextID, variableName, scriptValueID, "OSASetProperty");
     private static class Cache_OSAGetProperty { internal static nint Value; }
-    public static int OSAGetProperty(CoreServices.ComponentInstanceRecord* scriptingComponent, int modeFlags, uint contextID, CoreServices.AEDesc* variableName, uint* resultingScriptValueID) =>
+    public static int OSAGetProperty(CoreServices.ComponentInstanceRecord* scriptingComponent, int modeFlags, uint contextID, Foundation.AEDesc* variableName, uint* resultingScriptValueID) =>
         PommeFrameworksDispatch.call_ptr_int_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OSAGetProperty.Value, Native.Library, "OSAGetProperty"), scriptingComponent, modeFlags, contextID, variableName, resultingScriptValueID, "OSAGetProperty");
     private static class Cache_OSAGetPropertyNames { internal static nint Value; }
-    public static int OSAGetPropertyNames(CoreServices.ComponentInstanceRecord* scriptingComponent, int modeFlags, uint contextID, CoreServices.AEDesc* resultingPropertyNames) =>
+    public static int OSAGetPropertyNames(CoreServices.ComponentInstanceRecord* scriptingComponent, int modeFlags, uint contextID, Foundation.AEDesc* resultingPropertyNames) =>
         PommeFrameworksDispatch.call_ptr_int_uint_ptr_int(ObjCRuntime.Export(ref Cache_OSAGetPropertyNames.Value, Native.Library, "OSAGetPropertyNames"), scriptingComponent, modeFlags, contextID, resultingPropertyNames, "OSAGetPropertyNames");
     private static class Cache_OSASetHandler { internal static nint Value; }
-    public static int OSASetHandler(CoreServices.ComponentInstanceRecord* scriptingComponent, int modeFlags, uint contextID, CoreServices.AEDesc* handlerName, uint compiledScriptID) =>
+    public static int OSASetHandler(CoreServices.ComponentInstanceRecord* scriptingComponent, int modeFlags, uint contextID, Foundation.AEDesc* handlerName, uint compiledScriptID) =>
         PommeFrameworksDispatch.call_ptr_int_uint_ptr_uint_int(ObjCRuntime.Export(ref Cache_OSASetHandler.Value, Native.Library, "OSASetHandler"), scriptingComponent, modeFlags, contextID, handlerName, compiledScriptID, "OSASetHandler");
     private static class Cache_OSAGetHandler { internal static nint Value; }
-    public static int OSAGetHandler(CoreServices.ComponentInstanceRecord* scriptingComponent, int modeFlags, uint contextID, CoreServices.AEDesc* handlerName, uint* resultingCompiledScriptID) =>
+    public static int OSAGetHandler(CoreServices.ComponentInstanceRecord* scriptingComponent, int modeFlags, uint contextID, Foundation.AEDesc* handlerName, uint* resultingCompiledScriptID) =>
         PommeFrameworksDispatch.call_ptr_int_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OSAGetHandler.Value, Native.Library, "OSAGetHandler"), scriptingComponent, modeFlags, contextID, handlerName, resultingCompiledScriptID, "OSAGetHandler");
     private static class Cache_OSAGetHandlerNames { internal static nint Value; }
-    public static int OSAGetHandlerNames(CoreServices.ComponentInstanceRecord* scriptingComponent, int modeFlags, uint contextID, CoreServices.AEDesc* resultingHandlerNames) =>
+    public static int OSAGetHandlerNames(CoreServices.ComponentInstanceRecord* scriptingComponent, int modeFlags, uint contextID, Foundation.AEDesc* resultingHandlerNames) =>
         PommeFrameworksDispatch.call_ptr_int_uint_ptr_int(ObjCRuntime.Export(ref Cache_OSAGetHandlerNames.Value, Native.Library, "OSAGetHandlerNames"), scriptingComponent, modeFlags, contextID, resultingHandlerNames, "OSAGetHandlerNames");
     private static class Cache_OSAGetSysTerminology { internal static nint Value; }
-    public static int OSAGetSysTerminology(CoreServices.ComponentInstanceRecord* scriptingComponent, int modeFlags, short terminologyID, CoreServices.AEDesc* terminologyList) =>
+    public static int OSAGetSysTerminology(CoreServices.ComponentInstanceRecord* scriptingComponent, int modeFlags, short terminologyID, Foundation.AEDesc* terminologyList) =>
         PommeFrameworksDispatch.call_ptr_int_short_ptr_int(ObjCRuntime.Export(ref Cache_OSAGetSysTerminology.Value, Native.Library, "OSAGetSysTerminology"), scriptingComponent, modeFlags, terminologyID, terminologyList, "OSAGetSysTerminology");
     private static class Cache_OSACopyScriptingDefinition { internal static nint Value; }
-    public static int OSACopyScriptingDefinition(CoreServices.FSRef* @ref, int modeFlags, CoreFoundation.CFDataRef* sdef) =>
+    public static int OSACopyScriptingDefinition(CoreFoundation.FSRef* @ref, int modeFlags, CoreFoundation.CFDataRef* sdef) =>
         PommeFrameworksDispatch.call_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_OSACopyScriptingDefinition.Value, Native.Library, "OSACopyScriptingDefinition"), @ref, modeFlags, sdef, "OSACopyScriptingDefinition");
     private static class Cache_OSACopyScriptingDefinitionFromURL { internal static nint Value; }
     public static int OSACopyScriptingDefinitionFromURL(CoreFoundation.CFURLRef url, int modeFlags, CoreFoundation.CFDataRef* sdef) =>
@@ -7172,7 +7172,7 @@ public static unsafe partial class Carbon
     public static int InvokeURLSystemEventUPP(void* userContext, void* @event, void* userUPP) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_InvokeURLSystemEventUPP.Value, Native.Library, "InvokeURLSystemEventUPP"), userContext, @event, userUPP, "InvokeURLSystemEventUPP");
     private static class Cache_SecChooseIdentity { internal static nint Value; }
-    public static int SecChooseIdentity(CoreFoundation.CFStringRef displayInfo, CoreFoundation.CFArrayRef identities, Security.SecIdentityRef* identityRef) =>
+    public static int SecChooseIdentity(CoreFoundation.CFStringRef displayInfo, CoreFoundation.CFArrayRef identities, Foundation.SecIdentityRef* identityRef) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecChooseIdentity.Value, Native.Library, "SecChooseIdentity"), displayInfo, identities, identityRef, "SecChooseIdentity");
     private static class Cache_SecChooseIdentityAsSheet { internal static nint Value; }
     public static int SecChooseIdentityAsSheet(void* parentWindow, Carbon.EventTargetRef inTarget, CoreFoundation.CFStringRef displayInfo, CoreFoundation.CFArrayRef identities) =>
@@ -7184,10 +7184,10 @@ public static unsafe partial class Carbon
     public static int SecDisplayCertificateGroup(void* certificates, CoreFoundation.CFArrayRef keychainList) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecDisplayCertificateGroup.Value, Native.Library, "SecDisplayCertificateGroup"), certificates, keychainList, "SecDisplayCertificateGroup");
     private static class Cache_SecEditTrust { internal static nint Value; }
-    public static int SecEditTrust(CoreFoundation.CFStringRef displayInfo, Security.SecTrustRef trust) =>
+    public static int SecEditTrust(CoreFoundation.CFStringRef displayInfo, Foundation.SecTrustRef trust) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecEditTrust.Value, Native.Library, "SecEditTrust"), displayInfo, trust, "SecEditTrust");
     private static class Cache_SecEditTrustAsSheet { internal static nint Value; }
-    public static int SecEditTrustAsSheet(void* parentWindow, Carbon.EventTargetRef inTarget, CoreFoundation.CFStringRef displayInfo, Security.SecTrustRef trust) =>
+    public static int SecEditTrustAsSheet(void* parentWindow, Carbon.EventTargetRef inTarget, CoreFoundation.CFStringRef displayInfo, Foundation.SecTrustRef trust) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecEditTrustAsSheet.Value, Native.Library, "SecEditTrustAsSheet"), parentWindow, inTarget, displayInfo, trust, "SecEditTrustAsSheet");
     private static class Cache_AHSearch { internal static nint Value; }
     public static int AHSearch(CoreFoundation.CFStringRef bookname, CoreFoundation.CFStringRef query) =>
@@ -7202,7 +7202,7 @@ public static unsafe partial class Carbon
     public static int AHLookupAnchor(CoreFoundation.CFStringRef bookname, CoreFoundation.CFStringRef anchor) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AHLookupAnchor.Value, Native.Library, "AHLookupAnchor"), bookname, anchor, "AHLookupAnchor");
     private static class Cache_AHRegisterHelpBook { internal static nint Value; }
-    public static int AHRegisterHelpBook(CoreServices.FSRef* appBundleRef) =>
+    public static int AHRegisterHelpBook(CoreFoundation.FSRef* appBundleRef) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_AHRegisterHelpBook.Value, Native.Library, "AHRegisterHelpBook"), appBundleRef, "AHRegisterHelpBook");
     private static class Cache_AHRegisterHelpBookWithURL { internal static nint Value; }
     public static int AHRegisterHelpBookWithURL(CoreFoundation.CFURLRef applicationURL) =>

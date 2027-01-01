@@ -110,11 +110,11 @@ _Static_assert(offsetof(Pomme_AVFAudio_AVAudio3DAngularOrientation, f_roll) == 8
 typedef struct {
     double f_start;
     double f_length;
-} Pomme_AVFAudio__AVBeatRange;
+} Pomme_AVFAudio_AVBeatRange;
 #pragma pack(pop)
-_Static_assert(sizeof(Pomme_AVFAudio__AVBeatRange) == 16 && _Alignof(Pomme_AVFAudio__AVBeatRange) == 8, "Pomme_AVFAudio__AVBeatRange");
-_Static_assert(offsetof(Pomme_AVFAudio__AVBeatRange, f_start) == 0, "Pomme_AVFAudio__AVBeatRange.start");
-_Static_assert(offsetof(Pomme_AVFAudio__AVBeatRange, f_length) == 8, "Pomme_AVFAudio__AVBeatRange.length");
+_Static_assert(sizeof(Pomme_AVFAudio_AVBeatRange) == 16 && _Alignof(Pomme_AVFAudio_AVBeatRange) == 8, "Pomme_AVFAudio_AVBeatRange");
+_Static_assert(offsetof(Pomme_AVFAudio_AVBeatRange, f_start) == 0, "Pomme_AVFAudio_AVBeatRange.start");
+_Static_assert(offsetof(Pomme_AVFAudio_AVBeatRange, f_length) == 8, "Pomme_AVFAudio_AVBeatRange.length");
 #pragma pack(push, 8)
 typedef struct {
     uintptr_t f_location;
@@ -614,11 +614,11 @@ _Static_assert(offsetof(Pomme_CoreGraphics_CGColorDataFormat, f_decode) == 48, "
 typedef struct {
     double f_latitude;
     double f_longitude;
-} Pomme__LocationEssentials_CLLocationCoordinate2D;
+} Pomme_CoreLocation_CLLocationCoordinate2D;
 #pragma pack(pop)
-_Static_assert(sizeof(Pomme__LocationEssentials_CLLocationCoordinate2D) == 16 && _Alignof(Pomme__LocationEssentials_CLLocationCoordinate2D) == 8, "Pomme__LocationEssentials_CLLocationCoordinate2D");
-_Static_assert(offsetof(Pomme__LocationEssentials_CLLocationCoordinate2D, f_latitude) == 0, "Pomme__LocationEssentials_CLLocationCoordinate2D.latitude");
-_Static_assert(offsetof(Pomme__LocationEssentials_CLLocationCoordinate2D, f_longitude) == 8, "Pomme__LocationEssentials_CLLocationCoordinate2D.longitude");
+_Static_assert(sizeof(Pomme_CoreLocation_CLLocationCoordinate2D) == 16 && _Alignof(Pomme_CoreLocation_CLLocationCoordinate2D) == 8, "Pomme_CoreLocation_CLLocationCoordinate2D");
+_Static_assert(offsetof(Pomme_CoreLocation_CLLocationCoordinate2D, f_latitude) == 0, "Pomme_CoreLocation_CLLocationCoordinate2D.latitude");
+_Static_assert(offsetof(Pomme_CoreLocation_CLLocationCoordinate2D, f_longitude) == 8, "Pomme_CoreLocation_CLLocationCoordinate2D.longitude");
 #pragma pack(push, 1)
 typedef struct {
     uint8_t f_sysExIDByte[3];
@@ -857,12 +857,12 @@ typedef struct {
     uint32_t f_type;
     int32_t f_size;
     uint8_t f_normalized;
-} Pomme_GLKit__GLKVertexAttributeParameters;
+} Pomme_GLKit_GLKVertexAttributeParameters;
 #pragma pack(pop)
-_Static_assert(sizeof(Pomme_GLKit__GLKVertexAttributeParameters) == 12 && _Alignof(Pomme_GLKit__GLKVertexAttributeParameters) == 4, "Pomme_GLKit__GLKVertexAttributeParameters");
-_Static_assert(offsetof(Pomme_GLKit__GLKVertexAttributeParameters, f_type) == 0, "Pomme_GLKit__GLKVertexAttributeParameters.type");
-_Static_assert(offsetof(Pomme_GLKit__GLKVertexAttributeParameters, f_size) == 4, "Pomme_GLKit__GLKVertexAttributeParameters.size");
-_Static_assert(offsetof(Pomme_GLKit__GLKVertexAttributeParameters, f_normalized) == 8, "Pomme_GLKit__GLKVertexAttributeParameters.normalized");
+_Static_assert(sizeof(Pomme_GLKit_GLKVertexAttributeParameters) == 12 && _Alignof(Pomme_GLKit_GLKVertexAttributeParameters) == 4, "Pomme_GLKit_GLKVertexAttributeParameters");
+_Static_assert(offsetof(Pomme_GLKit_GLKVertexAttributeParameters, f_type) == 0, "Pomme_GLKit_GLKVertexAttributeParameters.type");
+_Static_assert(offsetof(Pomme_GLKit_GLKVertexAttributeParameters, f_size) == 4, "Pomme_GLKit_GLKVertexAttributeParameters.size");
+_Static_assert(offsetof(Pomme_GLKit_GLKVertexAttributeParameters, f_normalized) == 8, "Pomme_GLKit_GLKVertexAttributeParameters.normalized");
 #pragma pack(push, 4)
 typedef struct {
     float f_x;
@@ -974,7 +974,7 @@ _Static_assert(offsetof(Pomme_MapKit_MKCoordinateSpan, f_latitudeDelta) == 0, "P
 _Static_assert(offsetof(Pomme_MapKit_MKCoordinateSpan, f_longitudeDelta) == 8, "Pomme_MapKit_MKCoordinateSpan.longitudeDelta");
 #pragma pack(push, 8)
 typedef struct {
-    Pomme__LocationEssentials_CLLocationCoordinate2D f_center;
+    Pomme_CoreLocation_CLLocationCoordinate2D f_center;
     Pomme_MapKit_MKCoordinateSpan f_span;
 } Pomme_MapKit_MKCoordinateRegion;
 #pragma pack(pop)
@@ -1764,6 +1764,24 @@ POMME_EXPORT PommeError *pomme_v1_call_CoreFoundation_CGSize_ptr(void *target, P
         *result = ((void * (*)(Pomme_CoreFoundation_CGSize))target)(a0);
     );
 }
+POMME_EXPORT PommeError *pomme_v1_call_CoreLocation_CLLocationCoordinate2D_MapKit_MKMapPoint(void *target, Pomme_CoreLocation_CLLocationCoordinate2D a0, Pomme_MapKit_MKMapPoint *result)
+{
+    POMME_PROTECT(
+        *result = ((Pomme_MapKit_MKMapPoint (*)(Pomme_CoreLocation_CLLocationCoordinate2D))target)(a0);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_call_CoreLocation_CLLocationCoordinate2D_bool(void *target, Pomme_CoreLocation_CLLocationCoordinate2D a0, _Bool *result)
+{
+    POMME_PROTECT(
+        *result = ((_Bool (*)(Pomme_CoreLocation_CLLocationCoordinate2D))target)(a0);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_call_CoreLocation_CLLocationCoordinate2D_double_double_MapKit_MKCoordinateRegion(void *target, Pomme_CoreLocation_CLLocationCoordinate2D a0, double a1, double a2, Pomme_MapKit_MKCoordinateRegion *result)
+{
+    POMME_PROTECT(
+        *result = ((Pomme_MapKit_MKCoordinateRegion (*)(Pomme_CoreLocation_CLLocationCoordinate2D, double, double))target)(a0, a1, a2);
+    );
+}
 POMME_EXPORT PommeError *pomme_v1_call_CoreMedia_CMTag_CoreMedia_CMTag_byte(void *target, Pomme_CoreMedia_CMTag a0, Pomme_CoreMedia_CMTag a1, uint8_t *result)
 {
     POMME_PROTECT(
@@ -2016,16 +2034,16 @@ POMME_EXPORT PommeError *pomme_v1_call_GameController_GCPoint2_nint(void *target
         *result = ((intptr_t (*)(Pomme_GameController_GCPoint2))target)(a0);
     );
 }
+POMME_EXPORT PommeError *pomme_v1_call_MapKit_MKMapPoint_CoreLocation_CLLocationCoordinate2D(void *target, Pomme_MapKit_MKMapPoint a0, Pomme_CoreLocation_CLLocationCoordinate2D *result)
+{
+    POMME_PROTECT(
+        *result = ((Pomme_CoreLocation_CLLocationCoordinate2D (*)(Pomme_MapKit_MKMapPoint))target)(a0);
+    );
+}
 POMME_EXPORT PommeError *pomme_v1_call_MapKit_MKMapPoint_MapKit_MKMapPoint_double(void *target, Pomme_MapKit_MKMapPoint a0, Pomme_MapKit_MKMapPoint a1, double *result)
 {
     POMME_PROTECT(
         *result = ((double (*)(Pomme_MapKit_MKMapPoint, Pomme_MapKit_MKMapPoint))target)(a0, a1);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call_MapKit_MKMapPoint__LocationEssentials_CLLocationCoordinate2D(void *target, Pomme_MapKit_MKMapPoint a0, Pomme__LocationEssentials_CLLocationCoordinate2D *result)
-{
-    POMME_PROTECT(
-        *result = ((Pomme__LocationEssentials_CLLocationCoordinate2D (*)(Pomme_MapKit_MKMapPoint))target)(a0);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_MapKit_MKMapRect_MapKit_MKCoordinateRegion(void *target, Pomme_MapKit_MKMapRect a0, Pomme_MapKit_MKCoordinateRegion *result)
@@ -2214,24 +2232,6 @@ POMME_EXPORT PommeError *pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_uint_
         *result = ((int32_t (*)(Pomme_Security_cssm_dl_db_handle, uint32_t, void *, uint32_t, void *, uint32_t, void *))target)(a0, a1, a2, a3, a4, a5, a6);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call__LocationEssentials_CLLocationCoordinate2D_MapKit_MKMapPoint(void *target, Pomme__LocationEssentials_CLLocationCoordinate2D a0, Pomme_MapKit_MKMapPoint *result)
-{
-    POMME_PROTECT(
-        *result = ((Pomme_MapKit_MKMapPoint (*)(Pomme__LocationEssentials_CLLocationCoordinate2D))target)(a0);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call__LocationEssentials_CLLocationCoordinate2D_bool(void *target, Pomme__LocationEssentials_CLLocationCoordinate2D a0, _Bool *result)
-{
-    POMME_PROTECT(
-        *result = ((_Bool (*)(Pomme__LocationEssentials_CLLocationCoordinate2D))target)(a0);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_call__LocationEssentials_CLLocationCoordinate2D_double_double_MapKit_MKCoordinateRegion(void *target, Pomme__LocationEssentials_CLLocationCoordinate2D a0, double a1, double a2, Pomme_MapKit_MKCoordinateRegion *result)
-{
-    POMME_PROTECT(
-        *result = ((Pomme_MapKit_MKCoordinateRegion (*)(Pomme__LocationEssentials_CLLocationCoordinate2D, double, double))target)(a0, a1, a2);
-    );
-}
 POMME_EXPORT PommeError *pomme_v1_call_bool(void *target, _Bool *result)
 {
     POMME_PROTECT(
@@ -2400,10 +2400,10 @@ POMME_EXPORT PommeError *pomme_v1_call_double_double_CoreFoundation_CGAffineTran
         *result = ((Pomme_CoreFoundation_CGAffineTransform (*)(double, double))target)(a0, a1);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_double_double__LocationEssentials_CLLocationCoordinate2D(void *target, double a0, double a1, Pomme__LocationEssentials_CLLocationCoordinate2D *result)
+POMME_EXPORT PommeError *pomme_v1_call_double_double_CoreLocation_CLLocationCoordinate2D(void *target, double a0, double a1, Pomme_CoreLocation_CLLocationCoordinate2D *result)
 {
     POMME_PROTECT(
-        *result = ((Pomme__LocationEssentials_CLLocationCoordinate2D (*)(double, double))target)(a0, a1);
+        *result = ((Pomme_CoreLocation_CLLocationCoordinate2D (*)(double, double))target)(a0, a1);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_double_double_double(void *target, double a0, double a1, double *result)
@@ -14868,10 +14868,10 @@ POMME_EXPORT PommeError *pomme_v1_call_ulong_CoreMedia_CMTime(void *target, uint
         *result = ((Pomme_CoreMedia_CMTime (*)(uint64_t))target)(a0);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_ulong_GLKit__GLKVertexAttributeParameters(void *target, uint64_t a0, Pomme_GLKit__GLKVertexAttributeParameters *result)
+POMME_EXPORT PommeError *pomme_v1_call_ulong_GLKit_GLKVertexAttributeParameters(void *target, uint64_t a0, Pomme_GLKit_GLKVertexAttributeParameters *result)
 {
     POMME_PROTECT(
-        *result = ((Pomme_GLKit__GLKVertexAttributeParameters (*)(uint64_t))target)(a0);
+        *result = ((Pomme_GLKit_GLKVertexAttributeParameters (*)(uint64_t))target)(a0);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_ulong_bool_int(void *target, uint64_t a0, _Bool a1, int32_t *result)
@@ -16013,35 +16013,35 @@ POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_AVFAudio_AVAudioVoiceProcessingO
         ((void (*)(id, SEL, Pomme_AVFAudio_AVAudioVoiceProcessingOtherAudioDuckingConfiguration))objc_msgSend)(a0, a1, a2);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_AVFAudio__AVBeatRange(id a0, SEL a1, Pomme_AVFAudio__AVBeatRange *result)
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_AVFAudio_AVBeatRange(id a0, SEL a1, Pomme_AVFAudio_AVBeatRange *result)
 {
     POMME_PROTECT(
-        if (!a0) { *result = (Pomme_AVFAudio__AVBeatRange){0}; return NULL; }
-        *result = ((Pomme_AVFAudio__AVBeatRange (*)(id, SEL))objc_msgSend)(a0, a1);
+        if (!a0) { *result = (Pomme_AVFAudio_AVBeatRange){0}; return NULL; }
+        *result = ((Pomme_AVFAudio_AVBeatRange (*)(id, SEL))objc_msgSend)(a0, a1);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_AVFAudio__AVBeatRange_double_void(id a0, SEL a1, Pomme_AVFAudio__AVBeatRange a2, double a3)
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_AVFAudio_AVBeatRange_double_void(id a0, SEL a1, Pomme_AVFAudio_AVBeatRange a2, double a3)
 {
     POMME_PROTECT(
-        ((void (*)(id, SEL, Pomme_AVFAudio__AVBeatRange, double))objc_msgSend)(a0, a1, a2, a3);
+        ((void (*)(id, SEL, Pomme_AVFAudio_AVBeatRange, double))objc_msgSend)(a0, a1, a2, a3);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_AVFAudio__AVBeatRange_nint_double_void(id a0, SEL a1, Pomme_AVFAudio__AVBeatRange a2, intptr_t a3, double a4)
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_AVFAudio_AVBeatRange_nint_double_void(id a0, SEL a1, Pomme_AVFAudio_AVBeatRange a2, intptr_t a3, double a4)
 {
     POMME_PROTECT(
-        ((void (*)(id, SEL, Pomme_AVFAudio__AVBeatRange, intptr_t, double))objc_msgSend)(a0, a1, a2, a3, a4);
+        ((void (*)(id, SEL, Pomme_AVFAudio_AVBeatRange, intptr_t, double))objc_msgSend)(a0, a1, a2, a3, a4);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_AVFAudio__AVBeatRange_nint_void(id a0, SEL a1, Pomme_AVFAudio__AVBeatRange a2, intptr_t a3)
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_AVFAudio_AVBeatRange_nint_void(id a0, SEL a1, Pomme_AVFAudio_AVBeatRange a2, intptr_t a3)
 {
     POMME_PROTECT(
-        ((void (*)(id, SEL, Pomme_AVFAudio__AVBeatRange, intptr_t))objc_msgSend)(a0, a1, a2, a3);
+        ((void (*)(id, SEL, Pomme_AVFAudio_AVBeatRange, intptr_t))objc_msgSend)(a0, a1, a2, a3);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_AVFAudio__AVBeatRange_void(id a0, SEL a1, Pomme_AVFAudio__AVBeatRange a2)
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_AVFAudio_AVBeatRange_void(id a0, SEL a1, Pomme_AVFAudio_AVBeatRange a2)
 {
     POMME_PROTECT(
-        ((void (*)(id, SEL, Pomme_AVFAudio__AVBeatRange))objc_msgSend)(a0, a1, a2);
+        ((void (*)(id, SEL, Pomme_AVFAudio_AVBeatRange))objc_msgSend)(a0, a1, a2);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_AVFoundation_AVCaptionPoint(id a0, SEL a1, Pomme_AVFoundation_AVCaptionPoint *result)
@@ -16482,11 +16482,11 @@ POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreFoundation_CGPoint_nint_Core
         *result = ((Pomme_CoreFoundation_CGPoint (*)(id, SEL, Pomme_CoreFoundation_CGPoint, intptr_t))objc_msgSend)(a0, a1, a2, a3);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreFoundation_CGPoint_nint__LocationEssentials_CLLocationCoordinate2D(id a0, SEL a1, Pomme_CoreFoundation_CGPoint a2, intptr_t a3, Pomme__LocationEssentials_CLLocationCoordinate2D *result)
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreFoundation_CGPoint_nint_CoreLocation_CLLocationCoordinate2D(id a0, SEL a1, Pomme_CoreFoundation_CGPoint a2, intptr_t a3, Pomme_CoreLocation_CLLocationCoordinate2D *result)
 {
     POMME_PROTECT(
-        if (!a0) { *result = (Pomme__LocationEssentials_CLLocationCoordinate2D){0}; return NULL; }
-        *result = ((Pomme__LocationEssentials_CLLocationCoordinate2D (*)(id, SEL, Pomme_CoreFoundation_CGPoint, intptr_t))objc_msgSend)(a0, a1, a2, a3);
+        if (!a0) { *result = (Pomme_CoreLocation_CLLocationCoordinate2D){0}; return NULL; }
+        *result = ((Pomme_CoreLocation_CLLocationCoordinate2D (*)(id, SEL, Pomme_CoreFoundation_CGPoint, intptr_t))objc_msgSend)(a0, a1, a2, a3);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreFoundation_CGPoint_nint_bool(id a0, SEL a1, Pomme_CoreFoundation_CGPoint a2, intptr_t a3, _Bool *result)
@@ -17231,6 +17231,111 @@ POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreFoundation_CGVector_void(id 
 {
     POMME_PROTECT(
         ((void (*)(id, SEL, Pomme_CoreFoundation_CGVector))objc_msgSend)(a0, a1, a2);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D(id a0, SEL a1, Pomme_CoreLocation_CLLocationCoordinate2D *result)
+{
+    POMME_PROTECT(
+        if (!a0) { *result = (Pomme_CoreLocation_CLLocationCoordinate2D){0}; return NULL; }
+        *result = ((Pomme_CoreLocation_CLLocationCoordinate2D (*)(id, SEL))objc_msgSend)(a0, a1);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_CoreFoundation_CGPoint(id a0, SEL a1, Pomme_CoreLocation_CLLocationCoordinate2D a2, Pomme_CoreFoundation_CGPoint *result)
+{
+    POMME_PROTECT(
+        if (!a0) { *result = (Pomme_CoreFoundation_CGPoint){0}; return NULL; }
+        *result = ((Pomme_CoreFoundation_CGPoint (*)(id, SEL, Pomme_CoreLocation_CLLocationCoordinate2D))objc_msgSend)(a0, a1, a2);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_CoreLocation_CLLocationCoordinate2D_double_nint(id a0, SEL a1, Pomme_CoreLocation_CLLocationCoordinate2D a2, Pomme_CoreLocation_CLLocationCoordinate2D a3, double a4, intptr_t *result)
+{
+    POMME_PROTECT(
+        *result = ((intptr_t (*)(id, SEL, Pomme_CoreLocation_CLLocationCoordinate2D, Pomme_CoreLocation_CLLocationCoordinate2D, double))objc_msgSend)(a0, a1, a2, a3, a4);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_bool(id a0, SEL a1, Pomme_CoreLocation_CLLocationCoordinate2D a2, _Bool *result)
+{
+    POMME_PROTECT(
+        *result = ((_Bool (*)(id, SEL, Pomme_CoreLocation_CLLocationCoordinate2D))objc_msgSend)(a0, a1, a2);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_bool_void(id a0, SEL a1, Pomme_CoreLocation_CLLocationCoordinate2D a2, _Bool a3)
+{
+    POMME_PROTECT(
+        ((void (*)(id, SEL, Pomme_CoreLocation_CLLocationCoordinate2D, _Bool))objc_msgSend)(a0, a1, a2, a3);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_double_double_double_double_nint_nint(id a0, SEL a1, Pomme_CoreLocation_CLLocationCoordinate2D a2, double a3, double a4, double a5, double a6, double a7, double a8, double a9, intptr_t a10, intptr_t *result)
+{
+    POMME_PROTECT(
+        *result = ((intptr_t (*)(id, SEL, Pomme_CoreLocation_CLLocationCoordinate2D, double, double, double, double, double, double, double, intptr_t))objc_msgSend)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_double_double_double_double_nint_nint_nint(id a0, SEL a1, Pomme_CoreLocation_CLLocationCoordinate2D a2, double a3, double a4, double a5, double a6, double a7, double a8, double a9, intptr_t a10, intptr_t a11, intptr_t *result)
+{
+    POMME_PROTECT(
+        *result = ((intptr_t (*)(id, SEL, Pomme_CoreLocation_CLLocationCoordinate2D, double, double, double, double, double, double, double, intptr_t, intptr_t))objc_msgSend)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_double_double_nint_nint(id a0, SEL a1, Pomme_CoreLocation_CLLocationCoordinate2D a2, double a3, double a4, double a5, double a6, double a7, intptr_t a8, intptr_t *result)
+{
+    POMME_PROTECT(
+        *result = ((intptr_t (*)(id, SEL, Pomme_CoreLocation_CLLocationCoordinate2D, double, double, double, double, double, intptr_t))objc_msgSend)(a0, a1, a2, a3, a4, a5, a6, a7, a8);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_nint(id a0, SEL a1, Pomme_CoreLocation_CLLocationCoordinate2D a2, double a3, double a4, double a5, intptr_t *result)
+{
+    POMME_PROTECT(
+        *result = ((intptr_t (*)(id, SEL, Pomme_CoreLocation_CLLocationCoordinate2D, double, double, double))objc_msgSend)(a0, a1, a2, a3, a4, a5);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_nint_nint(id a0, SEL a1, Pomme_CoreLocation_CLLocationCoordinate2D a2, double a3, double a4, double a5, intptr_t a6, intptr_t *result)
+{
+    POMME_PROTECT(
+        *result = ((intptr_t (*)(id, SEL, Pomme_CoreLocation_CLLocationCoordinate2D, double, double, double, intptr_t))objc_msgSend)(a0, a1, a2, a3, a4, a5, a6);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_nint(id a0, SEL a1, Pomme_CoreLocation_CLLocationCoordinate2D a2, double a3, intptr_t *result)
+{
+    POMME_PROTECT(
+        *result = ((intptr_t (*)(id, SEL, Pomme_CoreLocation_CLLocationCoordinate2D, double))objc_msgSend)(a0, a1, a2, a3);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_nint_nint(id a0, SEL a1, Pomme_CoreLocation_CLLocationCoordinate2D a2, double a3, intptr_t a4, intptr_t *result)
+{
+    POMME_PROTECT(
+        *result = ((intptr_t (*)(id, SEL, Pomme_CoreLocation_CLLocationCoordinate2D, double, intptr_t))objc_msgSend)(a0, a1, a2, a3, a4);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint(id a0, SEL a1, Pomme_CoreLocation_CLLocationCoordinate2D a2, intptr_t *result)
+{
+    POMME_PROTECT(
+        *result = ((intptr_t (*)(id, SEL, Pomme_CoreLocation_CLLocationCoordinate2D))objc_msgSend)(a0, a1, a2);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint_CoreFoundation_CGPoint(id a0, SEL a1, Pomme_CoreLocation_CLLocationCoordinate2D a2, intptr_t a3, Pomme_CoreFoundation_CGPoint *result)
+{
+    POMME_PROTECT(
+        if (!a0) { *result = (Pomme_CoreFoundation_CGPoint){0}; return NULL; }
+        *result = ((Pomme_CoreFoundation_CGPoint (*)(id, SEL, Pomme_CoreLocation_CLLocationCoordinate2D, intptr_t))objc_msgSend)(a0, a1, a2, a3);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint_nint(id a0, SEL a1, Pomme_CoreLocation_CLLocationCoordinate2D a2, intptr_t a3, intptr_t *result)
+{
+    POMME_PROTECT(
+        *result = ((intptr_t (*)(id, SEL, Pomme_CoreLocation_CLLocationCoordinate2D, intptr_t))objc_msgSend)(a0, a1, a2, a3);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint_nint_nint(id a0, SEL a1, Pomme_CoreLocation_CLLocationCoordinate2D a2, intptr_t a3, intptr_t a4, intptr_t *result)
+{
+    POMME_PROTECT(
+        *result = ((intptr_t (*)(id, SEL, Pomme_CoreLocation_CLLocationCoordinate2D, intptr_t, intptr_t))objc_msgSend)(a0, a1, a2, a3, a4);
+    );
+}
+POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_void(id a0, SEL a1, Pomme_CoreLocation_CLLocationCoordinate2D a2)
+{
+    POMME_PROTECT(
+        ((void (*)(id, SEL, Pomme_CoreLocation_CLLocationCoordinate2D))objc_msgSend)(a0, a1, a2);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_CoreMIDI_MIDI2DeviceManufacturer(id a0, SEL a1, Pomme_CoreMIDI_MIDI2DeviceManufacturer *result)
@@ -18533,111 +18638,6 @@ POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_SensorKit_SRAmbientLightChromati
     POMME_PROTECT(
         if (!a0) { *result = (Pomme_SensorKit_SRAmbientLightChromaticity){0}; return NULL; }
         *result = ((Pomme_SensorKit_SRAmbientLightChromaticity (*)(id, SEL))objc_msgSend)(a0, a1);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(id a0, SEL a1, Pomme__LocationEssentials_CLLocationCoordinate2D *result)
-{
-    POMME_PROTECT(
-        if (!a0) { *result = (Pomme__LocationEssentials_CLLocationCoordinate2D){0}; return NULL; }
-        *result = ((Pomme__LocationEssentials_CLLocationCoordinate2D (*)(id, SEL))objc_msgSend)(a0, a1);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_CoreFoundation_CGPoint(id a0, SEL a1, Pomme__LocationEssentials_CLLocationCoordinate2D a2, Pomme_CoreFoundation_CGPoint *result)
-{
-    POMME_PROTECT(
-        if (!a0) { *result = (Pomme_CoreFoundation_CGPoint){0}; return NULL; }
-        *result = ((Pomme_CoreFoundation_CGPoint (*)(id, SEL, Pomme__LocationEssentials_CLLocationCoordinate2D))objc_msgSend)(a0, a1, a2);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D__LocationEssentials_CLLocationCoordinate2D_double_nint(id a0, SEL a1, Pomme__LocationEssentials_CLLocationCoordinate2D a2, Pomme__LocationEssentials_CLLocationCoordinate2D a3, double a4, intptr_t *result)
-{
-    POMME_PROTECT(
-        *result = ((intptr_t (*)(id, SEL, Pomme__LocationEssentials_CLLocationCoordinate2D, Pomme__LocationEssentials_CLLocationCoordinate2D, double))objc_msgSend)(a0, a1, a2, a3, a4);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_bool(id a0, SEL a1, Pomme__LocationEssentials_CLLocationCoordinate2D a2, _Bool *result)
-{
-    POMME_PROTECT(
-        *result = ((_Bool (*)(id, SEL, Pomme__LocationEssentials_CLLocationCoordinate2D))objc_msgSend)(a0, a1, a2);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_bool_void(id a0, SEL a1, Pomme__LocationEssentials_CLLocationCoordinate2D a2, _Bool a3)
-{
-    POMME_PROTECT(
-        ((void (*)(id, SEL, Pomme__LocationEssentials_CLLocationCoordinate2D, _Bool))objc_msgSend)(a0, a1, a2, a3);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_double_double_double_double_nint_nint(id a0, SEL a1, Pomme__LocationEssentials_CLLocationCoordinate2D a2, double a3, double a4, double a5, double a6, double a7, double a8, double a9, intptr_t a10, intptr_t *result)
-{
-    POMME_PROTECT(
-        *result = ((intptr_t (*)(id, SEL, Pomme__LocationEssentials_CLLocationCoordinate2D, double, double, double, double, double, double, double, intptr_t))objc_msgSend)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_double_double_double_double_nint_nint_nint(id a0, SEL a1, Pomme__LocationEssentials_CLLocationCoordinate2D a2, double a3, double a4, double a5, double a6, double a7, double a8, double a9, intptr_t a10, intptr_t a11, intptr_t *result)
-{
-    POMME_PROTECT(
-        *result = ((intptr_t (*)(id, SEL, Pomme__LocationEssentials_CLLocationCoordinate2D, double, double, double, double, double, double, double, intptr_t, intptr_t))objc_msgSend)(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_double_double_nint_nint(id a0, SEL a1, Pomme__LocationEssentials_CLLocationCoordinate2D a2, double a3, double a4, double a5, double a6, double a7, intptr_t a8, intptr_t *result)
-{
-    POMME_PROTECT(
-        *result = ((intptr_t (*)(id, SEL, Pomme__LocationEssentials_CLLocationCoordinate2D, double, double, double, double, double, intptr_t))objc_msgSend)(a0, a1, a2, a3, a4, a5, a6, a7, a8);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_nint(id a0, SEL a1, Pomme__LocationEssentials_CLLocationCoordinate2D a2, double a3, double a4, double a5, intptr_t *result)
-{
-    POMME_PROTECT(
-        *result = ((intptr_t (*)(id, SEL, Pomme__LocationEssentials_CLLocationCoordinate2D, double, double, double))objc_msgSend)(a0, a1, a2, a3, a4, a5);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_nint_nint(id a0, SEL a1, Pomme__LocationEssentials_CLLocationCoordinate2D a2, double a3, double a4, double a5, intptr_t a6, intptr_t *result)
-{
-    POMME_PROTECT(
-        *result = ((intptr_t (*)(id, SEL, Pomme__LocationEssentials_CLLocationCoordinate2D, double, double, double, intptr_t))objc_msgSend)(a0, a1, a2, a3, a4, a5, a6);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_nint(id a0, SEL a1, Pomme__LocationEssentials_CLLocationCoordinate2D a2, double a3, intptr_t *result)
-{
-    POMME_PROTECT(
-        *result = ((intptr_t (*)(id, SEL, Pomme__LocationEssentials_CLLocationCoordinate2D, double))objc_msgSend)(a0, a1, a2, a3);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_nint_nint(id a0, SEL a1, Pomme__LocationEssentials_CLLocationCoordinate2D a2, double a3, intptr_t a4, intptr_t *result)
-{
-    POMME_PROTECT(
-        *result = ((intptr_t (*)(id, SEL, Pomme__LocationEssentials_CLLocationCoordinate2D, double, intptr_t))objc_msgSend)(a0, a1, a2, a3, a4);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint(id a0, SEL a1, Pomme__LocationEssentials_CLLocationCoordinate2D a2, intptr_t *result)
-{
-    POMME_PROTECT(
-        *result = ((intptr_t (*)(id, SEL, Pomme__LocationEssentials_CLLocationCoordinate2D))objc_msgSend)(a0, a1, a2);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint_CoreFoundation_CGPoint(id a0, SEL a1, Pomme__LocationEssentials_CLLocationCoordinate2D a2, intptr_t a3, Pomme_CoreFoundation_CGPoint *result)
-{
-    POMME_PROTECT(
-        if (!a0) { *result = (Pomme_CoreFoundation_CGPoint){0}; return NULL; }
-        *result = ((Pomme_CoreFoundation_CGPoint (*)(id, SEL, Pomme__LocationEssentials_CLLocationCoordinate2D, intptr_t))objc_msgSend)(a0, a1, a2, a3);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint_nint(id a0, SEL a1, Pomme__LocationEssentials_CLLocationCoordinate2D a2, intptr_t a3, intptr_t *result)
-{
-    POMME_PROTECT(
-        *result = ((intptr_t (*)(id, SEL, Pomme__LocationEssentials_CLLocationCoordinate2D, intptr_t))objc_msgSend)(a0, a1, a2, a3);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint_nint_nint(id a0, SEL a1, Pomme__LocationEssentials_CLLocationCoordinate2D a2, intptr_t a3, intptr_t a4, intptr_t *result)
-{
-    POMME_PROTECT(
-        *result = ((intptr_t (*)(id, SEL, Pomme__LocationEssentials_CLLocationCoordinate2D, intptr_t, intptr_t))objc_msgSend)(a0, a1, a2, a3, a4);
-    );
-}
-POMME_EXPORT PommeError *pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_void(id a0, SEL a1, Pomme__LocationEssentials_CLLocationCoordinate2D a2)
-{
-    POMME_PROTECT(
-        ((void (*)(id, SEL, Pomme__LocationEssentials_CLLocationCoordinate2D))objc_msgSend)(a0, a1, a2);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_msg_nint_nint_bool(id a0, SEL a1, _Bool *result)

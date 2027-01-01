@@ -8,13 +8,6 @@ public static unsafe partial class CoreServices
 {
     internal const string CoreServicesLibraryName = "/System/Library/Frameworks/CoreServices.framework/CoreServices";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(CoreServicesLibraryName); }
-    [StructLayout(LayoutKind.Explicit, Size = 80, Pack = 1)]
-    public partial struct FSRef
-    {
-        [System.Runtime.CompilerServices.InlineArray(80)]
-        public struct Array_hidden { private byte _element0; }
-        [FieldOffset(0)] public Array_hidden hidden;
-    }
     [StructLayout(LayoutKind.Explicit, Size = 28, Pack = 2)]
     public partial struct CustomBadgeResource
     {
@@ -516,15 +509,15 @@ public static unsafe partial class CoreServices
         [FieldOffset(40)] public short reserved1;
         [FieldOffset(42)] public byte reserved2;
         [FieldOffset(43)] public byte reserved3;
-        [FieldOffset(44)] public CoreServices.FSRef* @ref;
+        [FieldOffset(44)] public CoreFoundation.FSRef* @ref;
         [FieldOffset(52)] public uint whichInfo;
         [FieldOffset(56)] public CoreServices.FSCatalogInfo* catInfo;
         [FieldOffset(64)] public ulong nameLength;
         [FieldOffset(72)] public ushort* name;
         [FieldOffset(80)] public uint ioDirID;
         [FieldOffset(84)] public CoreServices.FSSpec* spec;
-        [FieldOffset(92)] public CoreServices.FSRef* parentRef;
-        [FieldOffset(100)] public CoreServices.FSRef* newRef;
+        [FieldOffset(92)] public CoreFoundation.FSRef* parentRef;
+        [FieldOffset(100)] public CoreFoundation.FSRef* newRef;
         [FieldOffset(108)] public uint textEncodingHint;
         [FieldOffset(112)] public void* outName;
     }
@@ -537,7 +530,7 @@ public static unsafe partial class CoreServices
         [FieldOffset(12)] public sbyte* ioCmdAddr;
         [FieldOffset(20)] public void* ioCompletion;
         [FieldOffset(28)] public short ioResult;
-        [FieldOffset(30)] public CoreServices.FSRef* parentRef;
+        [FieldOffset(30)] public CoreFoundation.FSRef* parentRef;
         [FieldOffset(38)] public ulong nameLength;
         [FieldOffset(46)] public ushort* name;
         [FieldOffset(54)] public uint whichInfo;
@@ -547,7 +540,7 @@ public static unsafe partial class CoreServices
         [FieldOffset(82)] public sbyte permissions;
         [FieldOffset(83)] public byte reserved1;
         [FieldOffset(84)] public int forkRefNum;
-        [FieldOffset(88)] public CoreServices.FSRef* newRef;
+        [FieldOffset(88)] public CoreFoundation.FSRef* newRef;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 2)]
     public partial struct FSSearchParams
@@ -572,12 +565,12 @@ public static unsafe partial class CoreServices
         [FieldOffset(31)] public byte reserved;
         [FieldOffset(32)] public uint iteratorFlags;
         [FieldOffset(36)] public void* iterator;
-        [FieldOffset(44)] public CoreServices.FSRef* container;
+        [FieldOffset(44)] public CoreFoundation.FSRef* container;
         [FieldOffset(52)] public ulong maximumItems;
         [FieldOffset(60)] public ulong actualItems;
         [FieldOffset(68)] public uint whichInfo;
         [FieldOffset(72)] public CoreServices.FSCatalogInfo* catalogInfo;
-        [FieldOffset(80)] public CoreServices.FSRef* refs;
+        [FieldOffset(80)] public CoreFoundation.FSRef* refs;
         [FieldOffset(88)] public CoreServices.FSSpec* specs;
         [FieldOffset(96)] public void* names;
         [FieldOffset(104)] public CoreServices.FSSearchParams* searchParams;
@@ -596,7 +589,7 @@ public static unsafe partial class CoreServices
         [FieldOffset(40)] public int forkRefNum;
         [FieldOffset(44)] public byte reserved3;
         [FieldOffset(45)] public sbyte permissions;
-        [FieldOffset(46)] public CoreServices.FSRef* @ref;
+        [FieldOffset(46)] public CoreFoundation.FSRef* @ref;
         [FieldOffset(54)] public sbyte* buffer;
         [FieldOffset(62)] public uint requestCount;
         [FieldOffset(66)] public uint actualCount;
@@ -636,7 +629,7 @@ public static unsafe partial class CoreServices
         [FieldOffset(34)] public short volumeRefNum;
         [FieldOffset(36)] public int iterator;
         [FieldOffset(40)] public short actualRefNum;
-        [FieldOffset(42)] public CoreServices.FSRef* @ref;
+        [FieldOffset(42)] public CoreFoundation.FSRef* @ref;
         [FieldOffset(50)] public CoreServices.FSForkInfo* forkInfo;
         [FieldOffset(58)] public void* forkName;
     }
@@ -697,7 +690,7 @@ public static unsafe partial class CoreServices
         [FieldOffset(44)] public uint whichInfo;
         [FieldOffset(48)] public CoreServices.FSVolumeInfo* volumeInfo;
         [FieldOffset(56)] public void* volumeName;
-        [FieldOffset(64)] public CoreServices.FSRef* @ref;
+        [FieldOffset(64)] public CoreFoundation.FSRef* @ref;
     }
     [StructLayout(LayoutKind.Explicit, Size = 44, Pack = 2)]
     public partial struct GetVolParmsInfoBuffer
@@ -1623,17 +1616,11 @@ public static unsafe partial class CoreServices
         [FieldOffset(144)] public void* PluginGetTextEncodingInternetName;
         [FieldOffset(152)] public void* PluginGetTextEncodingFromInternetName;
     }
-    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
-    public partial struct AEDesc
-    {
-        [FieldOffset(0)] public uint descriptorType;
-        [FieldOffset(4)] public void** dataHandle;
-    }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
     public partial struct AEKeyDesc
     {
         [FieldOffset(0)] public uint descKey;
-        [FieldOffset(4)] public CoreServices.AEDesc descContent;
+        [FieldOffset(4)] public Foundation.AEDesc descContent;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 2)]
     public partial struct AERemoteProcessResolverContext
@@ -1648,7 +1635,7 @@ public static unsafe partial class CoreServices
     public partial struct ccntTokenRecord
     {
         [FieldOffset(0)] public uint tokenClass;
-        [FieldOffset(4)] public CoreServices.AEDesc token;
+        [FieldOffset(4)] public Foundation.AEDesc token;
     }
     [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
     public partial struct TextRange
@@ -1786,17 +1773,17 @@ public static unsafe partial class CoreServices
     {
         [FieldOffset(0)] public CoreFoundation.CFURLRef appURL;
         [FieldOffset(8)] public CoreFoundation.CFArrayRef itemURLs;
-        [FieldOffset(16)] public CoreServices.AEDesc* passThruParams;
+        [FieldOffset(16)] public Foundation.AEDesc* passThruParams;
         [FieldOffset(24)] public CoreServices.LSLaunchFlags launchFlags;
         [FieldOffset(28)] public void* asyncRefCon;
     }
     [StructLayout(LayoutKind.Explicit, Size = 44, Pack = 2)]
     public partial struct LSLaunchFSRefSpec
     {
-        [FieldOffset(0)] public CoreServices.FSRef* appRef;
+        [FieldOffset(0)] public CoreFoundation.FSRef* appRef;
         [FieldOffset(8)] public ulong numDocs;
-        [FieldOffset(16)] public CoreServices.FSRef* itemRefs;
-        [FieldOffset(24)] public CoreServices.AEDesc* passThruParams;
+        [FieldOffset(16)] public CoreFoundation.FSRef* itemRefs;
+        [FieldOffset(24)] public Foundation.AEDesc* passThruParams;
         [FieldOffset(32)] public CoreServices.LSLaunchFlags launchFlags;
         [FieldOffset(36)] public void* asyncRefCon;
     }
@@ -1805,11 +1792,11 @@ public static unsafe partial class CoreServices
     {
         [FieldOffset(0)] public long version;
         [FieldOffset(8)] public CoreServices.LSLaunchFlags flags;
-        [FieldOffset(12)] public CoreServices.FSRef* application;
+        [FieldOffset(12)] public CoreFoundation.FSRef* application;
         [FieldOffset(20)] public void* asyncLaunchRefCon;
         [FieldOffset(28)] public CoreFoundation.CFDictionaryRef environment;
         [FieldOffset(36)] public CoreFoundation.CFArrayRef argv;
-        [FieldOffset(44)] public CoreServices.AEDesc* initialEvent;
+        [FieldOffset(44)] public Foundation.AEDesc* initialEvent;
     }
     [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 8)]
     public partial struct MDQueryBatchingParams
@@ -9552,3997 +9539,3997 @@ public static unsafe partial class CoreServices
     public const uint kLSSharedFileListDoNotMountVolumes = unchecked((uint)2);
     private static class Cache_FixRatio { internal static nint Value; }
     public static int FixRatio(short numer, short denom) =>
-        PommeDispatch.call_short_short_int(ObjCRuntime.Export(ref Cache_FixRatio.Value, Native.Library, "FixRatio"), numer, denom, "FixRatio");
+        PommeCoreServicesDispatch.call_short_short_int(ObjCRuntime.Export(ref Cache_FixRatio.Value, Native.Library, "FixRatio"), numer, denom, "FixRatio");
     private static class Cache_FixMul { internal static nint Value; }
     public static int FixMul(int a, int b) =>
-        PommeDispatch.call_int_int_int(ObjCRuntime.Export(ref Cache_FixMul.Value, Native.Library, "FixMul"), a, b, "FixMul");
+        PommeCoreServicesDispatch.call_int_int_int(ObjCRuntime.Export(ref Cache_FixMul.Value, Native.Library, "FixMul"), a, b, "FixMul");
     private static class Cache_FixRound { internal static nint Value; }
     public static short FixRound(int x) =>
-        PommeDispatch.call_int_short(ObjCRuntime.Export(ref Cache_FixRound.Value, Native.Library, "FixRound"), x, "FixRound");
+        PommeCoreServicesDispatch.call_int_short(ObjCRuntime.Export(ref Cache_FixRound.Value, Native.Library, "FixRound"), x, "FixRound");
     private static class Cache_Fix2Frac { internal static nint Value; }
     public static int Fix2Frac(int x) =>
-        PommeDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Fix2Frac.Value, Native.Library, "Fix2Frac"), x, "Fix2Frac");
+        PommeCoreServicesDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Fix2Frac.Value, Native.Library, "Fix2Frac"), x, "Fix2Frac");
     private static class Cache_Fix2Long { internal static nint Value; }
     public static int Fix2Long(int x) =>
-        PommeDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Fix2Long.Value, Native.Library, "Fix2Long"), x, "Fix2Long");
+        PommeCoreServicesDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Fix2Long.Value, Native.Library, "Fix2Long"), x, "Fix2Long");
     private static class Cache_Long2Fix { internal static nint Value; }
     public static int Long2Fix(int x) =>
-        PommeDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Long2Fix.Value, Native.Library, "Long2Fix"), x, "Long2Fix");
+        PommeCoreServicesDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Long2Fix.Value, Native.Library, "Long2Fix"), x, "Long2Fix");
     private static class Cache_Frac2Fix { internal static nint Value; }
     public static int Frac2Fix(int x) =>
-        PommeDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Frac2Fix.Value, Native.Library, "Frac2Fix"), x, "Frac2Fix");
+        PommeCoreServicesDispatch.call_int_int(ObjCRuntime.Export(ref Cache_Frac2Fix.Value, Native.Library, "Frac2Fix"), x, "Frac2Fix");
     private static class Cache_FracMul { internal static nint Value; }
     public static int FracMul(int x, int y) =>
-        PommeDispatch.call_int_int_int(ObjCRuntime.Export(ref Cache_FracMul.Value, Native.Library, "FracMul"), x, y, "FracMul");
+        PommeCoreServicesDispatch.call_int_int_int(ObjCRuntime.Export(ref Cache_FracMul.Value, Native.Library, "FracMul"), x, y, "FracMul");
     private static class Cache_FixDiv { internal static nint Value; }
     public static int FixDiv(int x, int y) =>
-        PommeDispatch.call_int_int_int(ObjCRuntime.Export(ref Cache_FixDiv.Value, Native.Library, "FixDiv"), x, y, "FixDiv");
+        PommeCoreServicesDispatch.call_int_int_int(ObjCRuntime.Export(ref Cache_FixDiv.Value, Native.Library, "FixDiv"), x, y, "FixDiv");
     private static class Cache_FracDiv { internal static nint Value; }
     public static int FracDiv(int x, int y) =>
-        PommeDispatch.call_int_int_int(ObjCRuntime.Export(ref Cache_FracDiv.Value, Native.Library, "FracDiv"), x, y, "FracDiv");
+        PommeCoreServicesDispatch.call_int_int_int(ObjCRuntime.Export(ref Cache_FracDiv.Value, Native.Library, "FracDiv"), x, y, "FracDiv");
     private static class Cache_FracSqrt { internal static nint Value; }
     public static int FracSqrt(int x) =>
-        PommeDispatch.call_int_int(ObjCRuntime.Export(ref Cache_FracSqrt.Value, Native.Library, "FracSqrt"), x, "FracSqrt");
+        PommeCoreServicesDispatch.call_int_int(ObjCRuntime.Export(ref Cache_FracSqrt.Value, Native.Library, "FracSqrt"), x, "FracSqrt");
     private static class Cache_FracSin { internal static nint Value; }
     public static int FracSin(int x) =>
-        PommeDispatch.call_int_int(ObjCRuntime.Export(ref Cache_FracSin.Value, Native.Library, "FracSin"), x, "FracSin");
+        PommeCoreServicesDispatch.call_int_int(ObjCRuntime.Export(ref Cache_FracSin.Value, Native.Library, "FracSin"), x, "FracSin");
     private static class Cache_FracCos { internal static nint Value; }
     public static int FracCos(int x) =>
-        PommeDispatch.call_int_int(ObjCRuntime.Export(ref Cache_FracCos.Value, Native.Library, "FracCos"), x, "FracCos");
+        PommeCoreServicesDispatch.call_int_int(ObjCRuntime.Export(ref Cache_FracCos.Value, Native.Library, "FracCos"), x, "FracCos");
     private static class Cache_FixATan2 { internal static nint Value; }
     public static int FixATan2(int x, int y) =>
-        PommeDispatch.call_int_int_int(ObjCRuntime.Export(ref Cache_FixATan2.Value, Native.Library, "FixATan2"), x, y, "FixATan2");
+        PommeCoreServicesDispatch.call_int_int_int(ObjCRuntime.Export(ref Cache_FixATan2.Value, Native.Library, "FixATan2"), x, y, "FixATan2");
     private static class Cache_Frac2X { internal static nint Value; }
     public static double Frac2X(int x) =>
-        PommeDispatch.call_int_double(ObjCRuntime.Export(ref Cache_Frac2X.Value, Native.Library, "Frac2X"), x, "Frac2X");
+        PommeCoreServicesDispatch.call_int_double(ObjCRuntime.Export(ref Cache_Frac2X.Value, Native.Library, "Frac2X"), x, "Frac2X");
     private static class Cache_Fix2X { internal static nint Value; }
     public static double Fix2X(int x) =>
-        PommeDispatch.call_int_double(ObjCRuntime.Export(ref Cache_Fix2X.Value, Native.Library, "Fix2X"), x, "Fix2X");
+        PommeCoreServicesDispatch.call_int_double(ObjCRuntime.Export(ref Cache_Fix2X.Value, Native.Library, "Fix2X"), x, "Fix2X");
     private static class Cache_X2Fix { internal static nint Value; }
     public static int X2Fix(double x) =>
-        PommeDispatch.call_double_int(ObjCRuntime.Export(ref Cache_X2Fix.Value, Native.Library, "X2Fix"), x, "X2Fix");
+        PommeCoreServicesDispatch.call_double_int(ObjCRuntime.Export(ref Cache_X2Fix.Value, Native.Library, "X2Fix"), x, "X2Fix");
     private static class Cache_X2Frac { internal static nint Value; }
     public static int X2Frac(double x) =>
-        PommeDispatch.call_double_int(ObjCRuntime.Export(ref Cache_X2Frac.Value, Native.Library, "X2Frac"), x, "X2Frac");
+        PommeCoreServicesDispatch.call_double_int(ObjCRuntime.Export(ref Cache_X2Frac.Value, Native.Library, "X2Frac"), x, "X2Frac");
     private static class Cache_WideCompare { internal static nint Value; }
     public static short WideCompare(void* target, void* source) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_WideCompare.Value, Native.Library, "WideCompare"), target, source, "WideCompare");
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_WideCompare.Value, Native.Library, "WideCompare"), target, source, "WideCompare");
     private static class Cache_WideAdd { internal static nint Value; }
     public static void* WideAdd(void* target, void* source) =>
-        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WideAdd.Value, Native.Library, "WideAdd"), target, source, "WideAdd");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WideAdd.Value, Native.Library, "WideAdd"), target, source, "WideAdd");
     private static class Cache_WideSubtract { internal static nint Value; }
     public static void* WideSubtract(void* target, void* source) =>
-        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WideSubtract.Value, Native.Library, "WideSubtract"), target, source, "WideSubtract");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WideSubtract.Value, Native.Library, "WideSubtract"), target, source, "WideSubtract");
     private static class Cache_WideNegate { internal static nint Value; }
     public static void* WideNegate(void* target) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_WideNegate.Value, Native.Library, "WideNegate"), target, "WideNegate");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_WideNegate.Value, Native.Library, "WideNegate"), target, "WideNegate");
     private static class Cache_WideShift { internal static nint Value; }
     public static void* WideShift(void* target, int shift) =>
-        PommeDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_WideShift.Value, Native.Library, "WideShift"), target, shift, "WideShift");
+        PommeCoreServicesDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_WideShift.Value, Native.Library, "WideShift"), target, shift, "WideShift");
     private static class Cache_WideSquareRoot { internal static nint Value; }
     public static uint WideSquareRoot(void* source) =>
-        PommeDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_WideSquareRoot.Value, Native.Library, "WideSquareRoot"), source, "WideSquareRoot");
+        PommeCoreServicesDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_WideSquareRoot.Value, Native.Library, "WideSquareRoot"), source, "WideSquareRoot");
     private static class Cache_WideMultiply { internal static nint Value; }
     public static void* WideMultiply(int multiplicand, int multiplier, void* target) =>
-        PommeDispatch.call_int_int_ptr_ptr(ObjCRuntime.Export(ref Cache_WideMultiply.Value, Native.Library, "WideMultiply"), multiplicand, multiplier, target, "WideMultiply");
+        PommeCoreServicesDispatch.call_int_int_ptr_ptr(ObjCRuntime.Export(ref Cache_WideMultiply.Value, Native.Library, "WideMultiply"), multiplicand, multiplier, target, "WideMultiply");
     private static class Cache_WideDivide { internal static nint Value; }
     public static int WideDivide(void* dividend, int divisor, int* remainder) =>
-        PommeDispatch.call_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_WideDivide.Value, Native.Library, "WideDivide"), dividend, divisor, remainder, "WideDivide");
+        PommeCoreServicesDispatch.call_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_WideDivide.Value, Native.Library, "WideDivide"), dividend, divisor, remainder, "WideDivide");
     private static class Cache_WideWideDivide { internal static nint Value; }
     public static void* WideWideDivide(void* dividend, int divisor, int* remainder) =>
-        PommeDispatch.call_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_WideWideDivide.Value, Native.Library, "WideWideDivide"), dividend, divisor, remainder, "WideWideDivide");
+        PommeCoreServicesDispatch.call_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_WideWideDivide.Value, Native.Library, "WideWideDivide"), dividend, divisor, remainder, "WideWideDivide");
     private static class Cache_WideBitShift { internal static nint Value; }
     public static void* WideBitShift(void* target, int shift) =>
-        PommeDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_WideBitShift.Value, Native.Library, "WideBitShift"), target, shift, "WideBitShift");
+        PommeCoreServicesDispatch.call_ptr_int_ptr(ObjCRuntime.Export(ref Cache_WideBitShift.Value, Native.Library, "WideBitShift"), target, shift, "WideBitShift");
     private static class Cache_UnsignedFixedMulDiv { internal static nint Value; }
     public static uint UnsignedFixedMulDiv(uint value, uint multiplier, uint divisor) =>
-        PommeDispatch.call_uint_uint_uint_uint(ObjCRuntime.Export(ref Cache_UnsignedFixedMulDiv.Value, Native.Library, "UnsignedFixedMulDiv"), value, multiplier, divisor, "UnsignedFixedMulDiv");
+        PommeCoreServicesDispatch.call_uint_uint_uint_uint(ObjCRuntime.Export(ref Cache_UnsignedFixedMulDiv.Value, Native.Library, "UnsignedFixedMulDiv"), value, multiplier, divisor, "UnsignedFixedMulDiv");
     private static class Cache_GetScriptManagerVariable { internal static nint Value; }
     public static long GetScriptManagerVariable(short selector) =>
-        PommeDispatch.call_short_long(ObjCRuntime.Export(ref Cache_GetScriptManagerVariable.Value, Native.Library, "GetScriptManagerVariable"), selector, "GetScriptManagerVariable");
+        PommeCoreServicesDispatch.call_short_long(ObjCRuntime.Export(ref Cache_GetScriptManagerVariable.Value, Native.Library, "GetScriptManagerVariable"), selector, "GetScriptManagerVariable");
     private static class Cache_SetScriptManagerVariable { internal static nint Value; }
     public static short SetScriptManagerVariable(short selector, long param) =>
-        PommeDispatch.call_short_long_short(ObjCRuntime.Export(ref Cache_SetScriptManagerVariable.Value, Native.Library, "SetScriptManagerVariable"), selector, param, "SetScriptManagerVariable");
+        PommeCoreServicesDispatch.call_short_long_short(ObjCRuntime.Export(ref Cache_SetScriptManagerVariable.Value, Native.Library, "SetScriptManagerVariable"), selector, param, "SetScriptManagerVariable");
     private static class Cache_SysError { internal static nint Value; }
     public static void SysError(short errorCode) =>
-        PommeDispatch.call_short_void(ObjCRuntime.Export(ref Cache_SysError.Value, Native.Library, "SysError"), errorCode, "SysError");
+        PommeCoreServicesDispatch.call_short_void(ObjCRuntime.Export(ref Cache_SysError.Value, Native.Library, "SysError"), errorCode, "SysError");
     private static class Cache_CreateTextEncoding { internal static nint Value; }
     public static uint CreateTextEncoding(uint encodingBase, uint encodingVariant, uint encodingFormat) =>
-        PommeDispatch.call_uint_uint_uint_uint(ObjCRuntime.Export(ref Cache_CreateTextEncoding.Value, Native.Library, "CreateTextEncoding"), encodingBase, encodingVariant, encodingFormat, "CreateTextEncoding");
+        PommeCoreServicesDispatch.call_uint_uint_uint_uint(ObjCRuntime.Export(ref Cache_CreateTextEncoding.Value, Native.Library, "CreateTextEncoding"), encodingBase, encodingVariant, encodingFormat, "CreateTextEncoding");
     private static class Cache_GetTextEncodingBase { internal static nint Value; }
     public static uint GetTextEncodingBase(uint encoding) =>
-        PommeDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_GetTextEncodingBase.Value, Native.Library, "GetTextEncodingBase"), encoding, "GetTextEncodingBase");
+        PommeCoreServicesDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_GetTextEncodingBase.Value, Native.Library, "GetTextEncodingBase"), encoding, "GetTextEncodingBase");
     private static class Cache_GetTextEncodingVariant { internal static nint Value; }
     public static uint GetTextEncodingVariant(uint encoding) =>
-        PommeDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_GetTextEncodingVariant.Value, Native.Library, "GetTextEncodingVariant"), encoding, "GetTextEncodingVariant");
+        PommeCoreServicesDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_GetTextEncodingVariant.Value, Native.Library, "GetTextEncodingVariant"), encoding, "GetTextEncodingVariant");
     private static class Cache_GetTextEncodingFormat { internal static nint Value; }
     public static uint GetTextEncodingFormat(uint encoding) =>
-        PommeDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_GetTextEncodingFormat.Value, Native.Library, "GetTextEncodingFormat"), encoding, "GetTextEncodingFormat");
+        PommeCoreServicesDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_GetTextEncodingFormat.Value, Native.Library, "GetTextEncodingFormat"), encoding, "GetTextEncodingFormat");
     private static class Cache_ResolveDefaultTextEncoding { internal static nint Value; }
     public static uint ResolveDefaultTextEncoding(uint encoding) =>
-        PommeDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_ResolveDefaultTextEncoding.Value, Native.Library, "ResolveDefaultTextEncoding"), encoding, "ResolveDefaultTextEncoding");
+        PommeCoreServicesDispatch.call_uint_uint(ObjCRuntime.Export(ref Cache_ResolveDefaultTextEncoding.Value, Native.Library, "ResolveDefaultTextEncoding"), encoding, "ResolveDefaultTextEncoding");
     private static class Cache_GetTextEncodingName { internal static nint Value; }
     public static int GetTextEncodingName(uint iEncoding, uint iNamePartSelector, short iPreferredRegion, uint iPreferredEncoding, ulong iOutputBufLen, ulong* oNameLength, short* oActualRegion, uint* oActualEncoding, byte* oEncodingName) =>
-        PommeDispatch.call_uint_uint_short_uint_ulong_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_GetTextEncodingName.Value, Native.Library, "GetTextEncodingName"), iEncoding, iNamePartSelector, iPreferredRegion, iPreferredEncoding, iOutputBufLen, oNameLength, oActualRegion, oActualEncoding, oEncodingName, "GetTextEncodingName");
+        PommeCoreServicesDispatch.call_uint_uint_short_uint_ulong_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_GetTextEncodingName.Value, Native.Library, "GetTextEncodingName"), iEncoding, iNamePartSelector, iPreferredRegion, iPreferredEncoding, iOutputBufLen, oNameLength, oActualRegion, oActualEncoding, oEncodingName, "GetTextEncodingName");
     private static class Cache_TECGetInfo { internal static nint Value; }
     public static int TECGetInfo(CoreServices.TECInfo*** tecInfo) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_TECGetInfo.Value, Native.Library, "TECGetInfo"), tecInfo, "TECGetInfo");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_TECGetInfo.Value, Native.Library, "TECGetInfo"), tecInfo, "TECGetInfo");
     private static class Cache_UpgradeScriptInfoToTextEncoding { internal static nint Value; }
     public static int UpgradeScriptInfoToTextEncoding(short iTextScriptID, short iTextLanguageID, short iRegionID, byte* iTextFontname, uint* oEncoding) =>
-        PommeDispatch.call_short_short_short_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UpgradeScriptInfoToTextEncoding.Value, Native.Library, "UpgradeScriptInfoToTextEncoding"), iTextScriptID, iTextLanguageID, iRegionID, iTextFontname, oEncoding, "UpgradeScriptInfoToTextEncoding");
+        PommeCoreServicesDispatch.call_short_short_short_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UpgradeScriptInfoToTextEncoding.Value, Native.Library, "UpgradeScriptInfoToTextEncoding"), iTextScriptID, iTextLanguageID, iRegionID, iTextFontname, oEncoding, "UpgradeScriptInfoToTextEncoding");
     private static class Cache_RevertTextEncodingToScriptInfo { internal static nint Value; }
     public static int RevertTextEncodingToScriptInfo(uint iEncoding, short* oTextScriptID, short* oTextLanguageID, byte* oTextFontname) =>
-        PommeDispatch.call_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_RevertTextEncodingToScriptInfo.Value, Native.Library, "RevertTextEncodingToScriptInfo"), iEncoding, oTextScriptID, oTextLanguageID, oTextFontname, "RevertTextEncodingToScriptInfo");
+        PommeCoreServicesDispatch.call_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_RevertTextEncodingToScriptInfo.Value, Native.Library, "RevertTextEncodingToScriptInfo"), iEncoding, oTextScriptID, oTextLanguageID, oTextFontname, "RevertTextEncodingToScriptInfo");
     private static class Cache_GetTextEncodingFromScriptInfo { internal static nint Value; }
     public static int GetTextEncodingFromScriptInfo(short iTextScriptID, short iTextLanguageID, short iTextRegionID, uint* oEncoding) =>
-        PommeDispatch.call_short_short_short_ptr_int(ObjCRuntime.Export(ref Cache_GetTextEncodingFromScriptInfo.Value, Native.Library, "GetTextEncodingFromScriptInfo"), iTextScriptID, iTextLanguageID, iTextRegionID, oEncoding, "GetTextEncodingFromScriptInfo");
+        PommeCoreServicesDispatch.call_short_short_short_ptr_int(ObjCRuntime.Export(ref Cache_GetTextEncodingFromScriptInfo.Value, Native.Library, "GetTextEncodingFromScriptInfo"), iTextScriptID, iTextLanguageID, iTextRegionID, oEncoding, "GetTextEncodingFromScriptInfo");
     private static class Cache_GetScriptInfoFromTextEncoding { internal static nint Value; }
     public static int GetScriptInfoFromTextEncoding(uint iEncoding, short* oTextScriptID, short* oTextLanguageID) =>
-        PommeDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_GetScriptInfoFromTextEncoding.Value, Native.Library, "GetScriptInfoFromTextEncoding"), iEncoding, oTextScriptID, oTextLanguageID, "GetScriptInfoFromTextEncoding");
+        PommeCoreServicesDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_GetScriptInfoFromTextEncoding.Value, Native.Library, "GetScriptInfoFromTextEncoding"), iEncoding, oTextScriptID, oTextLanguageID, "GetScriptInfoFromTextEncoding");
     private static class Cache_NearestMacTextEncodings { internal static nint Value; }
     public static int NearestMacTextEncodings(uint generalEncoding, uint* bestMacEncoding, uint* alternateMacEncoding) =>
-        PommeDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_NearestMacTextEncodings.Value, Native.Library, "NearestMacTextEncodings"), generalEncoding, bestMacEncoding, alternateMacEncoding, "NearestMacTextEncodings");
+        PommeCoreServicesDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_NearestMacTextEncodings.Value, Native.Library, "NearestMacTextEncodings"), generalEncoding, bestMacEncoding, alternateMacEncoding, "NearestMacTextEncodings");
     private static class Cache_UCGetCharProperty { internal static nint Value; }
     public static int UCGetCharProperty(ushort* charPtr, ulong textLength, int propType, uint* propValue) =>
-        PommeDispatch.call_ptr_ulong_int_ptr_int(ObjCRuntime.Export(ref Cache_UCGetCharProperty.Value, Native.Library, "UCGetCharProperty"), charPtr, textLength, propType, propValue, "UCGetCharProperty");
+        PommeCoreServicesDispatch.call_ptr_ulong_int_ptr_int(ObjCRuntime.Export(ref Cache_UCGetCharProperty.Value, Native.Library, "UCGetCharProperty"), charPtr, textLength, propType, propValue, "UCGetCharProperty");
     private static class Cache_NewCollectionFlattenUPP { internal static nint Value; }
     public static void* NewCollectionFlattenUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewCollectionFlattenUPP.Value, Native.Library, "NewCollectionFlattenUPP"), userRoutine, "NewCollectionFlattenUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewCollectionFlattenUPP.Value, Native.Library, "NewCollectionFlattenUPP"), userRoutine, "NewCollectionFlattenUPP");
     private static class Cache_NewCollectionExceptionUPP { internal static nint Value; }
     public static void* NewCollectionExceptionUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewCollectionExceptionUPP.Value, Native.Library, "NewCollectionExceptionUPP"), userRoutine, "NewCollectionExceptionUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewCollectionExceptionUPP.Value, Native.Library, "NewCollectionExceptionUPP"), userRoutine, "NewCollectionExceptionUPP");
     private static class Cache_DisposeCollectionFlattenUPP { internal static nint Value; }
     public static void DisposeCollectionFlattenUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeCollectionFlattenUPP.Value, Native.Library, "DisposeCollectionFlattenUPP"), userUPP, "DisposeCollectionFlattenUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeCollectionFlattenUPP.Value, Native.Library, "DisposeCollectionFlattenUPP"), userUPP, "DisposeCollectionFlattenUPP");
     private static class Cache_DisposeCollectionExceptionUPP { internal static nint Value; }
     public static void DisposeCollectionExceptionUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeCollectionExceptionUPP.Value, Native.Library, "DisposeCollectionExceptionUPP"), userUPP, "DisposeCollectionExceptionUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeCollectionExceptionUPP.Value, Native.Library, "DisposeCollectionExceptionUPP"), userUPP, "DisposeCollectionExceptionUPP");
     private static class Cache_InvokeCollectionFlattenUPP { internal static nint Value; }
     public static short InvokeCollectionFlattenUPP(int size, void* data, void* refCon, void* userUPP) =>
-        PommeDispatch.call_int_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeCollectionFlattenUPP.Value, Native.Library, "InvokeCollectionFlattenUPP"), size, data, refCon, userUPP, "InvokeCollectionFlattenUPP");
+        PommeCoreServicesDispatch.call_int_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeCollectionFlattenUPP.Value, Native.Library, "InvokeCollectionFlattenUPP"), size, data, refCon, userUPP, "InvokeCollectionFlattenUPP");
     private static class Cache_InvokeCollectionExceptionUPP { internal static nint Value; }
     public static short InvokeCollectionExceptionUPP(void* c, short status, void* userUPP) =>
-        PommeDispatch.call_ptr_short_ptr_short(ObjCRuntime.Export(ref Cache_InvokeCollectionExceptionUPP.Value, Native.Library, "InvokeCollectionExceptionUPP"), c, status, userUPP, "InvokeCollectionExceptionUPP");
+        PommeCoreServicesDispatch.call_ptr_short_ptr_short(ObjCRuntime.Export(ref Cache_InvokeCollectionExceptionUPP.Value, Native.Library, "InvokeCollectionExceptionUPP"), c, status, userUPP, "InvokeCollectionExceptionUPP");
     private static class Cache_NewCollection { internal static nint Value; }
     public static void* NewCollection() =>
-        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_NewCollection.Value, Native.Library, "NewCollection"), "NewCollection");
+        PommeCoreServicesDispatch.call_ptr(ObjCRuntime.Export(ref Cache_NewCollection.Value, Native.Library, "NewCollection"), "NewCollection");
     private static class Cache_DisposeCollection { internal static nint Value; }
     public static void DisposeCollection(void* c) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeCollection.Value, Native.Library, "DisposeCollection"), c, "DisposeCollection");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeCollection.Value, Native.Library, "DisposeCollection"), c, "DisposeCollection");
     private static class Cache_CloneCollection { internal static nint Value; }
     public static void* CloneCollection(void* c) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CloneCollection.Value, Native.Library, "CloneCollection"), c, "CloneCollection");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CloneCollection.Value, Native.Library, "CloneCollection"), c, "CloneCollection");
     private static class Cache_CountCollectionOwners { internal static nint Value; }
     public static int CountCollectionOwners(void* c) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CountCollectionOwners.Value, Native.Library, "CountCollectionOwners"), c, "CountCollectionOwners");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CountCollectionOwners.Value, Native.Library, "CountCollectionOwners"), c, "CountCollectionOwners");
     private static class Cache_RetainCollection { internal static nint Value; }
     public static int RetainCollection(void* c) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_RetainCollection.Value, Native.Library, "RetainCollection"), c, "RetainCollection");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_RetainCollection.Value, Native.Library, "RetainCollection"), c, "RetainCollection");
     private static class Cache_ReleaseCollection { internal static nint Value; }
     public static int ReleaseCollection(void* c) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_ReleaseCollection.Value, Native.Library, "ReleaseCollection"), c, "ReleaseCollection");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_ReleaseCollection.Value, Native.Library, "ReleaseCollection"), c, "ReleaseCollection");
     private static class Cache_GetCollectionRetainCount { internal static nint Value; }
     public static ulong GetCollectionRetainCount(void* c) =>
-        PommeDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_GetCollectionRetainCount.Value, Native.Library, "GetCollectionRetainCount"), c, "GetCollectionRetainCount");
+        PommeCoreServicesDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_GetCollectionRetainCount.Value, Native.Library, "GetCollectionRetainCount"), c, "GetCollectionRetainCount");
     private static class Cache_CopyCollection { internal static nint Value; }
     public static void* CopyCollection(void* srcCollection, void* dstCollection) =>
-        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CopyCollection.Value, Native.Library, "CopyCollection"), srcCollection, dstCollection, "CopyCollection");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CopyCollection.Value, Native.Library, "CopyCollection"), srcCollection, dstCollection, "CopyCollection");
     private static class Cache_GetCollectionDefaultAttributes { internal static nint Value; }
     public static int GetCollectionDefaultAttributes(void* c) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_GetCollectionDefaultAttributes.Value, Native.Library, "GetCollectionDefaultAttributes"), c, "GetCollectionDefaultAttributes");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_GetCollectionDefaultAttributes.Value, Native.Library, "GetCollectionDefaultAttributes"), c, "GetCollectionDefaultAttributes");
     private static class Cache_SetCollectionDefaultAttributes { internal static nint Value; }
     public static void SetCollectionDefaultAttributes(void* c, int whichAttributes, int newAttributes) =>
-        PommeDispatch.call_ptr_int_int_void(ObjCRuntime.Export(ref Cache_SetCollectionDefaultAttributes.Value, Native.Library, "SetCollectionDefaultAttributes"), c, whichAttributes, newAttributes, "SetCollectionDefaultAttributes");
+        PommeCoreServicesDispatch.call_ptr_int_int_void(ObjCRuntime.Export(ref Cache_SetCollectionDefaultAttributes.Value, Native.Library, "SetCollectionDefaultAttributes"), c, whichAttributes, newAttributes, "SetCollectionDefaultAttributes");
     private static class Cache_CountCollectionItems { internal static nint Value; }
     public static int CountCollectionItems(void* c) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CountCollectionItems.Value, Native.Library, "CountCollectionItems"), c, "CountCollectionItems");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CountCollectionItems.Value, Native.Library, "CountCollectionItems"), c, "CountCollectionItems");
     private static class Cache_AddCollectionItem { internal static nint Value; }
     public static short AddCollectionItem(void* c, uint tag, int id, int itemSize, void* itemData) =>
-        PommeDispatch.call_ptr_uint_int_int_ptr_short(ObjCRuntime.Export(ref Cache_AddCollectionItem.Value, Native.Library, "AddCollectionItem"), c, tag, id, itemSize, itemData, "AddCollectionItem");
+        PommeCoreServicesDispatch.call_ptr_uint_int_int_ptr_short(ObjCRuntime.Export(ref Cache_AddCollectionItem.Value, Native.Library, "AddCollectionItem"), c, tag, id, itemSize, itemData, "AddCollectionItem");
     private static class Cache_GetCollectionItem { internal static nint Value; }
     public static short GetCollectionItem(void* c, uint tag, int id, int* itemSize, void* itemData) =>
-        PommeDispatch.call_ptr_uint_int_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetCollectionItem.Value, Native.Library, "GetCollectionItem"), c, tag, id, itemSize, itemData, "GetCollectionItem");
+        PommeCoreServicesDispatch.call_ptr_uint_int_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetCollectionItem.Value, Native.Library, "GetCollectionItem"), c, tag, id, itemSize, itemData, "GetCollectionItem");
     private static class Cache_RemoveCollectionItem { internal static nint Value; }
     public static short RemoveCollectionItem(void* c, uint tag, int id) =>
-        PommeDispatch.call_ptr_uint_int_short(ObjCRuntime.Export(ref Cache_RemoveCollectionItem.Value, Native.Library, "RemoveCollectionItem"), c, tag, id, "RemoveCollectionItem");
+        PommeCoreServicesDispatch.call_ptr_uint_int_short(ObjCRuntime.Export(ref Cache_RemoveCollectionItem.Value, Native.Library, "RemoveCollectionItem"), c, tag, id, "RemoveCollectionItem");
     private static class Cache_SetCollectionItemInfo { internal static nint Value; }
     public static short SetCollectionItemInfo(void* c, uint tag, int id, int whichAttributes, int newAttributes) =>
-        PommeDispatch.call_ptr_uint_int_int_int_short(ObjCRuntime.Export(ref Cache_SetCollectionItemInfo.Value, Native.Library, "SetCollectionItemInfo"), c, tag, id, whichAttributes, newAttributes, "SetCollectionItemInfo");
+        PommeCoreServicesDispatch.call_ptr_uint_int_int_int_short(ObjCRuntime.Export(ref Cache_SetCollectionItemInfo.Value, Native.Library, "SetCollectionItemInfo"), c, tag, id, whichAttributes, newAttributes, "SetCollectionItemInfo");
     private static class Cache_GetCollectionItemInfo { internal static nint Value; }
     public static short GetCollectionItemInfo(void* c, uint tag, int id, int* itemIndex, int* itemSize, int* attributes) =>
-        PommeDispatch.call_ptr_uint_int_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetCollectionItemInfo.Value, Native.Library, "GetCollectionItemInfo"), c, tag, id, itemIndex, itemSize, attributes, "GetCollectionItemInfo");
+        PommeCoreServicesDispatch.call_ptr_uint_int_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetCollectionItemInfo.Value, Native.Library, "GetCollectionItemInfo"), c, tag, id, itemIndex, itemSize, attributes, "GetCollectionItemInfo");
     private static class Cache_ReplaceIndexedCollectionItem { internal static nint Value; }
     public static short ReplaceIndexedCollectionItem(void* c, int itemIndex, int itemSize, void* itemData) =>
-        PommeDispatch.call_ptr_int_int_ptr_short(ObjCRuntime.Export(ref Cache_ReplaceIndexedCollectionItem.Value, Native.Library, "ReplaceIndexedCollectionItem"), c, itemIndex, itemSize, itemData, "ReplaceIndexedCollectionItem");
+        PommeCoreServicesDispatch.call_ptr_int_int_ptr_short(ObjCRuntime.Export(ref Cache_ReplaceIndexedCollectionItem.Value, Native.Library, "ReplaceIndexedCollectionItem"), c, itemIndex, itemSize, itemData, "ReplaceIndexedCollectionItem");
     private static class Cache_GetIndexedCollectionItem { internal static nint Value; }
     public static short GetIndexedCollectionItem(void* c, int itemIndex, int* itemSize, void* itemData) =>
-        PommeDispatch.call_ptr_int_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetIndexedCollectionItem.Value, Native.Library, "GetIndexedCollectionItem"), c, itemIndex, itemSize, itemData, "GetIndexedCollectionItem");
+        PommeCoreServicesDispatch.call_ptr_int_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetIndexedCollectionItem.Value, Native.Library, "GetIndexedCollectionItem"), c, itemIndex, itemSize, itemData, "GetIndexedCollectionItem");
     private static class Cache_RemoveIndexedCollectionItem { internal static nint Value; }
     public static short RemoveIndexedCollectionItem(void* c, int itemIndex) =>
-        PommeDispatch.call_ptr_int_short(ObjCRuntime.Export(ref Cache_RemoveIndexedCollectionItem.Value, Native.Library, "RemoveIndexedCollectionItem"), c, itemIndex, "RemoveIndexedCollectionItem");
+        PommeCoreServicesDispatch.call_ptr_int_short(ObjCRuntime.Export(ref Cache_RemoveIndexedCollectionItem.Value, Native.Library, "RemoveIndexedCollectionItem"), c, itemIndex, "RemoveIndexedCollectionItem");
     private static class Cache_SetIndexedCollectionItemInfo { internal static nint Value; }
     public static short SetIndexedCollectionItemInfo(void* c, int itemIndex, int whichAttributes, int newAttributes) =>
-        PommeDispatch.call_ptr_int_int_int_short(ObjCRuntime.Export(ref Cache_SetIndexedCollectionItemInfo.Value, Native.Library, "SetIndexedCollectionItemInfo"), c, itemIndex, whichAttributes, newAttributes, "SetIndexedCollectionItemInfo");
+        PommeCoreServicesDispatch.call_ptr_int_int_int_short(ObjCRuntime.Export(ref Cache_SetIndexedCollectionItemInfo.Value, Native.Library, "SetIndexedCollectionItemInfo"), c, itemIndex, whichAttributes, newAttributes, "SetIndexedCollectionItemInfo");
     private static class Cache_GetIndexedCollectionItemInfo { internal static nint Value; }
     public static short GetIndexedCollectionItemInfo(void* c, int itemIndex, uint* tag, int* id, int* itemSize, int* attributes) =>
-        PommeDispatch.call_ptr_int_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetIndexedCollectionItemInfo.Value, Native.Library, "GetIndexedCollectionItemInfo"), c, itemIndex, tag, id, itemSize, attributes, "GetIndexedCollectionItemInfo");
+        PommeCoreServicesDispatch.call_ptr_int_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetIndexedCollectionItemInfo.Value, Native.Library, "GetIndexedCollectionItemInfo"), c, itemIndex, tag, id, itemSize, attributes, "GetIndexedCollectionItemInfo");
     private static class Cache_CollectionTagExists { internal static nint Value; }
     public static byte CollectionTagExists(void* c, uint tag) =>
-        PommeDispatch.call_ptr_uint_byte(ObjCRuntime.Export(ref Cache_CollectionTagExists.Value, Native.Library, "CollectionTagExists"), c, tag, "CollectionTagExists");
+        PommeCoreServicesDispatch.call_ptr_uint_byte(ObjCRuntime.Export(ref Cache_CollectionTagExists.Value, Native.Library, "CollectionTagExists"), c, tag, "CollectionTagExists");
     private static class Cache_CountCollectionTags { internal static nint Value; }
     public static int CountCollectionTags(void* c) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CountCollectionTags.Value, Native.Library, "CountCollectionTags"), c, "CountCollectionTags");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CountCollectionTags.Value, Native.Library, "CountCollectionTags"), c, "CountCollectionTags");
     private static class Cache_GetIndexedCollectionTag { internal static nint Value; }
     public static short GetIndexedCollectionTag(void* c, int tagIndex, uint* tag) =>
-        PommeDispatch.call_ptr_int_ptr_short(ObjCRuntime.Export(ref Cache_GetIndexedCollectionTag.Value, Native.Library, "GetIndexedCollectionTag"), c, tagIndex, tag, "GetIndexedCollectionTag");
+        PommeCoreServicesDispatch.call_ptr_int_ptr_short(ObjCRuntime.Export(ref Cache_GetIndexedCollectionTag.Value, Native.Library, "GetIndexedCollectionTag"), c, tagIndex, tag, "GetIndexedCollectionTag");
     private static class Cache_CountTaggedCollectionItems { internal static nint Value; }
     public static int CountTaggedCollectionItems(void* c, uint tag) =>
-        PommeDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_CountTaggedCollectionItems.Value, Native.Library, "CountTaggedCollectionItems"), c, tag, "CountTaggedCollectionItems");
+        PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_CountTaggedCollectionItems.Value, Native.Library, "CountTaggedCollectionItems"), c, tag, "CountTaggedCollectionItems");
     private static class Cache_GetTaggedCollectionItem { internal static nint Value; }
     public static short GetTaggedCollectionItem(void* c, uint tag, int whichItem, int* itemSize, void* itemData) =>
-        PommeDispatch.call_ptr_uint_int_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetTaggedCollectionItem.Value, Native.Library, "GetTaggedCollectionItem"), c, tag, whichItem, itemSize, itemData, "GetTaggedCollectionItem");
+        PommeCoreServicesDispatch.call_ptr_uint_int_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetTaggedCollectionItem.Value, Native.Library, "GetTaggedCollectionItem"), c, tag, whichItem, itemSize, itemData, "GetTaggedCollectionItem");
     private static class Cache_GetTaggedCollectionItemInfo { internal static nint Value; }
     public static short GetTaggedCollectionItemInfo(void* c, uint tag, int whichItem, int* id, int* itemIndex, int* itemSize, int* attributes) =>
-        PommeDispatch.call_ptr_uint_int_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetTaggedCollectionItemInfo.Value, Native.Library, "GetTaggedCollectionItemInfo"), c, tag, whichItem, id, itemIndex, itemSize, attributes, "GetTaggedCollectionItemInfo");
+        PommeCoreServicesDispatch.call_ptr_uint_int_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetTaggedCollectionItemInfo.Value, Native.Library, "GetTaggedCollectionItemInfo"), c, tag, whichItem, id, itemIndex, itemSize, attributes, "GetTaggedCollectionItemInfo");
     private static class Cache_PurgeCollection { internal static nint Value; }
     public static void PurgeCollection(void* c, int whichAttributes, int matchingAttributes) =>
-        PommeDispatch.call_ptr_int_int_void(ObjCRuntime.Export(ref Cache_PurgeCollection.Value, Native.Library, "PurgeCollection"), c, whichAttributes, matchingAttributes, "PurgeCollection");
+        PommeCoreServicesDispatch.call_ptr_int_int_void(ObjCRuntime.Export(ref Cache_PurgeCollection.Value, Native.Library, "PurgeCollection"), c, whichAttributes, matchingAttributes, "PurgeCollection");
     private static class Cache_PurgeCollectionTag { internal static nint Value; }
     public static void PurgeCollectionTag(void* c, uint tag) =>
-        PommeDispatch.call_ptr_uint_void(ObjCRuntime.Export(ref Cache_PurgeCollectionTag.Value, Native.Library, "PurgeCollectionTag"), c, tag, "PurgeCollectionTag");
+        PommeCoreServicesDispatch.call_ptr_uint_void(ObjCRuntime.Export(ref Cache_PurgeCollectionTag.Value, Native.Library, "PurgeCollectionTag"), c, tag, "PurgeCollectionTag");
     private static class Cache_EmptyCollection { internal static nint Value; }
     public static void EmptyCollection(void* c) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_EmptyCollection.Value, Native.Library, "EmptyCollection"), c, "EmptyCollection");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_EmptyCollection.Value, Native.Library, "EmptyCollection"), c, "EmptyCollection");
     private static class Cache_FlattenCollection { internal static nint Value; }
     public static short FlattenCollection(void* c, void* flattenProc, void* refCon) =>
-        PommeDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FlattenCollection.Value, Native.Library, "FlattenCollection"), c, flattenProc, refCon, "FlattenCollection");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FlattenCollection.Value, Native.Library, "FlattenCollection"), c, flattenProc, refCon, "FlattenCollection");
     private static class Cache_FlattenPartialCollection { internal static nint Value; }
     public static short FlattenPartialCollection(void* c, void* flattenProc, void* refCon, int whichAttributes, int matchingAttributes) =>
-        PommeDispatch.call_ptr_ptr_ptr_int_int_short(ObjCRuntime.Export(ref Cache_FlattenPartialCollection.Value, Native.Library, "FlattenPartialCollection"), c, flattenProc, refCon, whichAttributes, matchingAttributes, "FlattenPartialCollection");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_int_int_short(ObjCRuntime.Export(ref Cache_FlattenPartialCollection.Value, Native.Library, "FlattenPartialCollection"), c, flattenProc, refCon, whichAttributes, matchingAttributes, "FlattenPartialCollection");
     private static class Cache_UnflattenCollection { internal static nint Value; }
     public static short UnflattenCollection(void* c, void* flattenProc, void* refCon) =>
-        PommeDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_UnflattenCollection.Value, Native.Library, "UnflattenCollection"), c, flattenProc, refCon, "UnflattenCollection");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_UnflattenCollection.Value, Native.Library, "UnflattenCollection"), c, flattenProc, refCon, "UnflattenCollection");
     private static class Cache_GetCollectionExceptionProc { internal static nint Value; }
     public static void* GetCollectionExceptionProc(void* c) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_GetCollectionExceptionProc.Value, Native.Library, "GetCollectionExceptionProc"), c, "GetCollectionExceptionProc");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_GetCollectionExceptionProc.Value, Native.Library, "GetCollectionExceptionProc"), c, "GetCollectionExceptionProc");
     private static class Cache_SetCollectionExceptionProc { internal static nint Value; }
     public static void SetCollectionExceptionProc(void* c, void* exceptionProc) =>
-        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_SetCollectionExceptionProc.Value, Native.Library, "SetCollectionExceptionProc"), c, exceptionProc, "SetCollectionExceptionProc");
+        PommeCoreServicesDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_SetCollectionExceptionProc.Value, Native.Library, "SetCollectionExceptionProc"), c, exceptionProc, "SetCollectionExceptionProc");
     private static class Cache_GetNewCollection { internal static nint Value; }
     public static void* GetNewCollection(short collectionID) =>
-        PommeDispatch.call_short_ptr(ObjCRuntime.Export(ref Cache_GetNewCollection.Value, Native.Library, "GetNewCollection"), collectionID, "GetNewCollection");
+        PommeCoreServicesDispatch.call_short_ptr(ObjCRuntime.Export(ref Cache_GetNewCollection.Value, Native.Library, "GetNewCollection"), collectionID, "GetNewCollection");
     private static class Cache_AddCollectionItemHdl { internal static nint Value; }
     public static short AddCollectionItemHdl(void* aCollection, uint tag, int id, sbyte** itemData) =>
-        PommeDispatch.call_ptr_uint_int_ptr_short(ObjCRuntime.Export(ref Cache_AddCollectionItemHdl.Value, Native.Library, "AddCollectionItemHdl"), aCollection, tag, id, itemData, "AddCollectionItemHdl");
+        PommeCoreServicesDispatch.call_ptr_uint_int_ptr_short(ObjCRuntime.Export(ref Cache_AddCollectionItemHdl.Value, Native.Library, "AddCollectionItemHdl"), aCollection, tag, id, itemData, "AddCollectionItemHdl");
     private static class Cache_GetCollectionItemHdl { internal static nint Value; }
     public static short GetCollectionItemHdl(void* aCollection, uint tag, int id, sbyte** itemData) =>
-        PommeDispatch.call_ptr_uint_int_ptr_short(ObjCRuntime.Export(ref Cache_GetCollectionItemHdl.Value, Native.Library, "GetCollectionItemHdl"), aCollection, tag, id, itemData, "GetCollectionItemHdl");
+        PommeCoreServicesDispatch.call_ptr_uint_int_ptr_short(ObjCRuntime.Export(ref Cache_GetCollectionItemHdl.Value, Native.Library, "GetCollectionItemHdl"), aCollection, tag, id, itemData, "GetCollectionItemHdl");
     private static class Cache_ReplaceIndexedCollectionItemHdl { internal static nint Value; }
     public static short ReplaceIndexedCollectionItemHdl(void* aCollection, int itemIndex, sbyte** itemData) =>
-        PommeDispatch.call_ptr_int_ptr_short(ObjCRuntime.Export(ref Cache_ReplaceIndexedCollectionItemHdl.Value, Native.Library, "ReplaceIndexedCollectionItemHdl"), aCollection, itemIndex, itemData, "ReplaceIndexedCollectionItemHdl");
+        PommeCoreServicesDispatch.call_ptr_int_ptr_short(ObjCRuntime.Export(ref Cache_ReplaceIndexedCollectionItemHdl.Value, Native.Library, "ReplaceIndexedCollectionItemHdl"), aCollection, itemIndex, itemData, "ReplaceIndexedCollectionItemHdl");
     private static class Cache_GetIndexedCollectionItemHdl { internal static nint Value; }
     public static short GetIndexedCollectionItemHdl(void* aCollection, int itemIndex, sbyte** itemData) =>
-        PommeDispatch.call_ptr_int_ptr_short(ObjCRuntime.Export(ref Cache_GetIndexedCollectionItemHdl.Value, Native.Library, "GetIndexedCollectionItemHdl"), aCollection, itemIndex, itemData, "GetIndexedCollectionItemHdl");
+        PommeCoreServicesDispatch.call_ptr_int_ptr_short(ObjCRuntime.Export(ref Cache_GetIndexedCollectionItemHdl.Value, Native.Library, "GetIndexedCollectionItemHdl"), aCollection, itemIndex, itemData, "GetIndexedCollectionItemHdl");
     private static class Cache_FlattenCollectionToHdl { internal static nint Value; }
     public static short FlattenCollectionToHdl(void* aCollection, sbyte** flattened) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FlattenCollectionToHdl.Value, Native.Library, "FlattenCollectionToHdl"), aCollection, flattened, "FlattenCollectionToHdl");
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FlattenCollectionToHdl.Value, Native.Library, "FlattenCollectionToHdl"), aCollection, flattened, "FlattenCollectionToHdl");
     private static class Cache_UnflattenCollectionFromHdl { internal static nint Value; }
     public static short UnflattenCollectionFromHdl(void* aCollection, sbyte** flattened) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_UnflattenCollectionFromHdl.Value, Native.Library, "UnflattenCollectionFromHdl"), aCollection, flattened, "UnflattenCollectionFromHdl");
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_UnflattenCollectionFromHdl.Value, Native.Library, "UnflattenCollectionFromHdl"), aCollection, flattened, "UnflattenCollectionFromHdl");
     private static class Cache_CoreEndianInstallFlipper { internal static nint Value; }
     public static int CoreEndianInstallFlipper(uint dataDomain, uint dataType, void* proc, void* refcon) =>
-        PommeDispatch.call_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CoreEndianInstallFlipper.Value, Native.Library, "CoreEndianInstallFlipper"), dataDomain, dataType, proc, refcon, "CoreEndianInstallFlipper");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CoreEndianInstallFlipper.Value, Native.Library, "CoreEndianInstallFlipper"), dataDomain, dataType, proc, refcon, "CoreEndianInstallFlipper");
     private static class Cache_CoreEndianGetFlipper { internal static nint Value; }
     public static int CoreEndianGetFlipper(uint dataDomain, uint dataType, void** proc, void** refcon) =>
-        PommeDispatch.call_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CoreEndianGetFlipper.Value, Native.Library, "CoreEndianGetFlipper"), dataDomain, dataType, proc, refcon, "CoreEndianGetFlipper");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CoreEndianGetFlipper.Value, Native.Library, "CoreEndianGetFlipper"), dataDomain, dataType, proc, refcon, "CoreEndianGetFlipper");
     private static class Cache_CoreEndianFlipData { internal static nint Value; }
     public static int CoreEndianFlipData(uint dataDomain, uint dataType, short id, void* data, ulong dataLen, byte currentlyNative) =>
-        PommeDispatch.call_uint_uint_short_ptr_ulong_byte_int(ObjCRuntime.Export(ref Cache_CoreEndianFlipData.Value, Native.Library, "CoreEndianFlipData"), dataDomain, dataType, id, data, dataLen, currentlyNative, "CoreEndianFlipData");
+        PommeCoreServicesDispatch.call_uint_uint_short_ptr_ulong_byte_int(ObjCRuntime.Export(ref Cache_CoreEndianFlipData.Value, Native.Library, "CoreEndianFlipData"), dataDomain, dataType, id, data, dataLen, currentlyNative, "CoreEndianFlipData");
     private static class Cache_Gestalt { internal static nint Value; }
     public static short Gestalt(uint selector, int* response) =>
-        PommeDispatch.call_uint_ptr_short(ObjCRuntime.Export(ref Cache_Gestalt.Value, Native.Library, "Gestalt"), selector, response, "Gestalt");
+        PommeCoreServicesDispatch.call_uint_ptr_short(ObjCRuntime.Export(ref Cache_Gestalt.Value, Native.Library, "Gestalt"), selector, response, "Gestalt");
     private static class Cache_NewGestaltValue { internal static nint Value; }
     public static short NewGestaltValue(uint selector, int newValue) =>
-        PommeDispatch.call_uint_int_short(ObjCRuntime.Export(ref Cache_NewGestaltValue.Value, Native.Library, "NewGestaltValue"), selector, newValue, "NewGestaltValue");
+        PommeCoreServicesDispatch.call_uint_int_short(ObjCRuntime.Export(ref Cache_NewGestaltValue.Value, Native.Library, "NewGestaltValue"), selector, newValue, "NewGestaltValue");
     private static class Cache_ReplaceGestaltValue { internal static nint Value; }
     public static short ReplaceGestaltValue(uint selector, int replacementValue) =>
-        PommeDispatch.call_uint_int_short(ObjCRuntime.Export(ref Cache_ReplaceGestaltValue.Value, Native.Library, "ReplaceGestaltValue"), selector, replacementValue, "ReplaceGestaltValue");
+        PommeCoreServicesDispatch.call_uint_int_short(ObjCRuntime.Export(ref Cache_ReplaceGestaltValue.Value, Native.Library, "ReplaceGestaltValue"), selector, replacementValue, "ReplaceGestaltValue");
     private static class Cache_SetGestaltValue { internal static nint Value; }
     public static short SetGestaltValue(uint selector, int newValue) =>
-        PommeDispatch.call_uint_int_short(ObjCRuntime.Export(ref Cache_SetGestaltValue.Value, Native.Library, "SetGestaltValue"), selector, newValue, "SetGestaltValue");
+        PommeCoreServicesDispatch.call_uint_int_short(ObjCRuntime.Export(ref Cache_SetGestaltValue.Value, Native.Library, "SetGestaltValue"), selector, newValue, "SetGestaltValue");
     private static class Cache_DeleteGestaltValue { internal static nint Value; }
     public static short DeleteGestaltValue(uint selector) =>
-        PommeDispatch.call_uint_short(ObjCRuntime.Export(ref Cache_DeleteGestaltValue.Value, Native.Library, "DeleteGestaltValue"), selector, "DeleteGestaltValue");
+        PommeCoreServicesDispatch.call_uint_short(ObjCRuntime.Export(ref Cache_DeleteGestaltValue.Value, Native.Library, "DeleteGestaltValue"), selector, "DeleteGestaltValue");
     private static class Cache_NewSelectorFunctionUPP { internal static nint Value; }
     public static void* NewSelectorFunctionUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewSelectorFunctionUPP.Value, Native.Library, "NewSelectorFunctionUPP"), userRoutine, "NewSelectorFunctionUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewSelectorFunctionUPP.Value, Native.Library, "NewSelectorFunctionUPP"), userRoutine, "NewSelectorFunctionUPP");
     private static class Cache_DisposeSelectorFunctionUPP { internal static nint Value; }
     public static void DisposeSelectorFunctionUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeSelectorFunctionUPP.Value, Native.Library, "DisposeSelectorFunctionUPP"), userUPP, "DisposeSelectorFunctionUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeSelectorFunctionUPP.Value, Native.Library, "DisposeSelectorFunctionUPP"), userUPP, "DisposeSelectorFunctionUPP");
     private static class Cache_InvokeSelectorFunctionUPP { internal static nint Value; }
     public static short InvokeSelectorFunctionUPP(uint selector, int* response, void* userUPP) =>
-        PommeDispatch.call_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeSelectorFunctionUPP.Value, Native.Library, "InvokeSelectorFunctionUPP"), selector, response, userUPP, "InvokeSelectorFunctionUPP");
+        PommeCoreServicesDispatch.call_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeSelectorFunctionUPP.Value, Native.Library, "InvokeSelectorFunctionUPP"), selector, response, userUPP, "InvokeSelectorFunctionUPP");
     private static class Cache_MemError { internal static nint Value; }
     public static short MemError() =>
-        PommeDispatch.call_short(ObjCRuntime.Export(ref Cache_MemError.Value, Native.Library, "MemError"), "MemError");
+        PommeCoreServicesDispatch.call_short(ObjCRuntime.Export(ref Cache_MemError.Value, Native.Library, "MemError"), "MemError");
     private static class Cache_LMGetMemErr { internal static nint Value; }
     public static short LMGetMemErr() =>
-        PommeDispatch.call_short(ObjCRuntime.Export(ref Cache_LMGetMemErr.Value, Native.Library, "LMGetMemErr"), "LMGetMemErr");
+        PommeCoreServicesDispatch.call_short(ObjCRuntime.Export(ref Cache_LMGetMemErr.Value, Native.Library, "LMGetMemErr"), "LMGetMemErr");
     private static class Cache_LMSetMemErr { internal static nint Value; }
     public static void LMSetMemErr(short value) =>
-        PommeDispatch.call_short_void(ObjCRuntime.Export(ref Cache_LMSetMemErr.Value, Native.Library, "LMSetMemErr"), value, "LMSetMemErr");
+        PommeCoreServicesDispatch.call_short_void(ObjCRuntime.Export(ref Cache_LMSetMemErr.Value, Native.Library, "LMSetMemErr"), value, "LMSetMemErr");
     private static class Cache_NewHandle { internal static nint Value; }
     public static sbyte** NewHandle(long byteCount) =>
-        (sbyte**)PommeDispatch.call_long_ptr(ObjCRuntime.Export(ref Cache_NewHandle.Value, Native.Library, "NewHandle"), byteCount, "NewHandle");
+        (sbyte**)PommeCoreServicesDispatch.call_long_ptr(ObjCRuntime.Export(ref Cache_NewHandle.Value, Native.Library, "NewHandle"), byteCount, "NewHandle");
     private static class Cache_NewHandleClear { internal static nint Value; }
     public static sbyte** NewHandleClear(long byteCount) =>
-        (sbyte**)PommeDispatch.call_long_ptr(ObjCRuntime.Export(ref Cache_NewHandleClear.Value, Native.Library, "NewHandleClear"), byteCount, "NewHandleClear");
+        (sbyte**)PommeCoreServicesDispatch.call_long_ptr(ObjCRuntime.Export(ref Cache_NewHandleClear.Value, Native.Library, "NewHandleClear"), byteCount, "NewHandleClear");
     private static class Cache_RecoverHandle { internal static nint Value; }
     public static sbyte** RecoverHandle(sbyte* p) =>
-        (sbyte**)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_RecoverHandle.Value, Native.Library, "RecoverHandle"), p, "RecoverHandle");
+        (sbyte**)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_RecoverHandle.Value, Native.Library, "RecoverHandle"), p, "RecoverHandle");
     private static class Cache_NewPtr { internal static nint Value; }
     public static sbyte* NewPtr(long byteCount) =>
-        (sbyte*)PommeDispatch.call_long_ptr(ObjCRuntime.Export(ref Cache_NewPtr.Value, Native.Library, "NewPtr"), byteCount, "NewPtr");
+        (sbyte*)PommeCoreServicesDispatch.call_long_ptr(ObjCRuntime.Export(ref Cache_NewPtr.Value, Native.Library, "NewPtr"), byteCount, "NewPtr");
     private static class Cache_NewPtrClear { internal static nint Value; }
     public static sbyte* NewPtrClear(long byteCount) =>
-        (sbyte*)PommeDispatch.call_long_ptr(ObjCRuntime.Export(ref Cache_NewPtrClear.Value, Native.Library, "NewPtrClear"), byteCount, "NewPtrClear");
+        (sbyte*)PommeCoreServicesDispatch.call_long_ptr(ObjCRuntime.Export(ref Cache_NewPtrClear.Value, Native.Library, "NewPtrClear"), byteCount, "NewPtrClear");
     private static class Cache_NewEmptyHandle { internal static nint Value; }
     public static sbyte** NewEmptyHandle() =>
-        (sbyte**)PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_NewEmptyHandle.Value, Native.Library, "NewEmptyHandle"), "NewEmptyHandle");
+        (sbyte**)PommeCoreServicesDispatch.call_ptr(ObjCRuntime.Export(ref Cache_NewEmptyHandle.Value, Native.Library, "NewEmptyHandle"), "NewEmptyHandle");
     private static class Cache_HLock { internal static nint Value; }
     public static void HLock(sbyte** h) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_HLock.Value, Native.Library, "HLock"), h, "HLock");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_HLock.Value, Native.Library, "HLock"), h, "HLock");
     private static class Cache_HLockHi { internal static nint Value; }
     public static void HLockHi(sbyte** h) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_HLockHi.Value, Native.Library, "HLockHi"), h, "HLockHi");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_HLockHi.Value, Native.Library, "HLockHi"), h, "HLockHi");
     private static class Cache_HUnlock { internal static nint Value; }
     public static void HUnlock(sbyte** h) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_HUnlock.Value, Native.Library, "HUnlock"), h, "HUnlock");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_HUnlock.Value, Native.Library, "HUnlock"), h, "HUnlock");
     private static class Cache_TempNewHandle { internal static nint Value; }
     public static sbyte** TempNewHandle(long logicalSize, short* resultCode) =>
-        (sbyte**)PommeDispatch.call_long_ptr_ptr(ObjCRuntime.Export(ref Cache_TempNewHandle.Value, Native.Library, "TempNewHandle"), logicalSize, resultCode, "TempNewHandle");
+        (sbyte**)PommeCoreServicesDispatch.call_long_ptr_ptr(ObjCRuntime.Export(ref Cache_TempNewHandle.Value, Native.Library, "TempNewHandle"), logicalSize, resultCode, "TempNewHandle");
     private static class Cache_DisposePtr { internal static nint Value; }
     public static void DisposePtr(sbyte* p) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposePtr.Value, Native.Library, "DisposePtr"), p, "DisposePtr");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposePtr.Value, Native.Library, "DisposePtr"), p, "DisposePtr");
     private static class Cache_GetPtrSize { internal static nint Value; }
     public static long GetPtrSize(sbyte* p) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_GetPtrSize.Value, Native.Library, "GetPtrSize"), p, "GetPtrSize");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_GetPtrSize.Value, Native.Library, "GetPtrSize"), p, "GetPtrSize");
     private static class Cache_SetPtrSize { internal static nint Value; }
     public static void SetPtrSize(sbyte* p, long newSize) =>
-        PommeDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_SetPtrSize.Value, Native.Library, "SetPtrSize"), p, newSize, "SetPtrSize");
+        PommeCoreServicesDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_SetPtrSize.Value, Native.Library, "SetPtrSize"), p, newSize, "SetPtrSize");
     private static class Cache_DisposeHandle { internal static nint Value; }
     public static void DisposeHandle(sbyte** h) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeHandle.Value, Native.Library, "DisposeHandle"), h, "DisposeHandle");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeHandle.Value, Native.Library, "DisposeHandle"), h, "DisposeHandle");
     private static class Cache_SetHandleSize { internal static nint Value; }
     public static void SetHandleSize(sbyte** h, long newSize) =>
-        PommeDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_SetHandleSize.Value, Native.Library, "SetHandleSize"), h, newSize, "SetHandleSize");
+        PommeCoreServicesDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_SetHandleSize.Value, Native.Library, "SetHandleSize"), h, newSize, "SetHandleSize");
     private static class Cache_GetHandleSize { internal static nint Value; }
     public static long GetHandleSize(sbyte** h) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_GetHandleSize.Value, Native.Library, "GetHandleSize"), h, "GetHandleSize");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_GetHandleSize.Value, Native.Library, "GetHandleSize"), h, "GetHandleSize");
     private static class Cache_ReallocateHandle { internal static nint Value; }
     public static void ReallocateHandle(sbyte** h, long byteCount) =>
-        PommeDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_ReallocateHandle.Value, Native.Library, "ReallocateHandle"), h, byteCount, "ReallocateHandle");
+        PommeCoreServicesDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_ReallocateHandle.Value, Native.Library, "ReallocateHandle"), h, byteCount, "ReallocateHandle");
     private static class Cache_EmptyHandle { internal static nint Value; }
     public static void EmptyHandle(sbyte** h) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_EmptyHandle.Value, Native.Library, "EmptyHandle"), h, "EmptyHandle");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_EmptyHandle.Value, Native.Library, "EmptyHandle"), h, "EmptyHandle");
     private static class Cache_HSetRBit { internal static nint Value; }
     public static void HSetRBit(sbyte** h) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_HSetRBit.Value, Native.Library, "HSetRBit"), h, "HSetRBit");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_HSetRBit.Value, Native.Library, "HSetRBit"), h, "HSetRBit");
     private static class Cache_HClrRBit { internal static nint Value; }
     public static void HClrRBit(sbyte** h) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_HClrRBit.Value, Native.Library, "HClrRBit"), h, "HClrRBit");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_HClrRBit.Value, Native.Library, "HClrRBit"), h, "HClrRBit");
     private static class Cache_HGetState { internal static nint Value; }
     public static sbyte HGetState(sbyte** h) =>
-        PommeDispatch.call_ptr_sbyte(ObjCRuntime.Export(ref Cache_HGetState.Value, Native.Library, "HGetState"), h, "HGetState");
+        PommeCoreServicesDispatch.call_ptr_sbyte(ObjCRuntime.Export(ref Cache_HGetState.Value, Native.Library, "HGetState"), h, "HGetState");
     private static class Cache_HSetState { internal static nint Value; }
     public static void HSetState(sbyte** h, sbyte flags) =>
-        PommeDispatch.call_ptr_sbyte_void(ObjCRuntime.Export(ref Cache_HSetState.Value, Native.Library, "HSetState"), h, flags, "HSetState");
+        PommeCoreServicesDispatch.call_ptr_sbyte_void(ObjCRuntime.Export(ref Cache_HSetState.Value, Native.Library, "HSetState"), h, flags, "HSetState");
     private static class Cache_HandToHand { internal static nint Value; }
     public static short HandToHand(sbyte*** theHndl) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_HandToHand.Value, Native.Library, "HandToHand"), theHndl, "HandToHand");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_HandToHand.Value, Native.Library, "HandToHand"), theHndl, "HandToHand");
     private static class Cache_PtrToXHand { internal static nint Value; }
     public static short PtrToXHand(void* srcPtr, sbyte** dstHndl, long size) =>
-        PommeDispatch.call_ptr_ptr_long_short(ObjCRuntime.Export(ref Cache_PtrToXHand.Value, Native.Library, "PtrToXHand"), srcPtr, dstHndl, size, "PtrToXHand");
+        PommeCoreServicesDispatch.call_ptr_ptr_long_short(ObjCRuntime.Export(ref Cache_PtrToXHand.Value, Native.Library, "PtrToXHand"), srcPtr, dstHndl, size, "PtrToXHand");
     private static class Cache_PtrToHand { internal static nint Value; }
     public static short PtrToHand(void* srcPtr, sbyte*** dstHndl, long size) =>
-        PommeDispatch.call_ptr_ptr_long_short(ObjCRuntime.Export(ref Cache_PtrToHand.Value, Native.Library, "PtrToHand"), srcPtr, dstHndl, size, "PtrToHand");
+        PommeCoreServicesDispatch.call_ptr_ptr_long_short(ObjCRuntime.Export(ref Cache_PtrToHand.Value, Native.Library, "PtrToHand"), srcPtr, dstHndl, size, "PtrToHand");
     private static class Cache_HandAndHand { internal static nint Value; }
     public static short HandAndHand(sbyte** hand1, sbyte** hand2) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_HandAndHand.Value, Native.Library, "HandAndHand"), hand1, hand2, "HandAndHand");
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_HandAndHand.Value, Native.Library, "HandAndHand"), hand1, hand2, "HandAndHand");
     private static class Cache_PtrAndHand { internal static nint Value; }
     public static short PtrAndHand(void* ptr1, sbyte** hand2, long size) =>
-        PommeDispatch.call_ptr_ptr_long_short(ObjCRuntime.Export(ref Cache_PtrAndHand.Value, Native.Library, "PtrAndHand"), ptr1, hand2, size, "PtrAndHand");
+        PommeCoreServicesDispatch.call_ptr_ptr_long_short(ObjCRuntime.Export(ref Cache_PtrAndHand.Value, Native.Library, "PtrAndHand"), ptr1, hand2, size, "PtrAndHand");
     private static class Cache_IsHeapValid { internal static nint Value; }
     public static byte IsHeapValid() =>
-        PommeDispatch.call_byte(ObjCRuntime.Export(ref Cache_IsHeapValid.Value, Native.Library, "IsHeapValid"), "IsHeapValid");
+        PommeCoreServicesDispatch.call_byte(ObjCRuntime.Export(ref Cache_IsHeapValid.Value, Native.Library, "IsHeapValid"), "IsHeapValid");
     private static class Cache_IsHandleValid { internal static nint Value; }
     public static byte IsHandleValid(sbyte** h) =>
-        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_IsHandleValid.Value, Native.Library, "IsHandleValid"), h, "IsHandleValid");
+        PommeCoreServicesDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_IsHandleValid.Value, Native.Library, "IsHandleValid"), h, "IsHandleValid");
     private static class Cache_IsPointerValid { internal static nint Value; }
     public static byte IsPointerValid(sbyte* p) =>
-        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_IsPointerValid.Value, Native.Library, "IsPointerValid"), p, "IsPointerValid");
+        PommeCoreServicesDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_IsPointerValid.Value, Native.Library, "IsPointerValid"), p, "IsPointerValid");
     private static class Cache_S64Absolute { internal static nint Value; }
     public static long S64Absolute(long value) =>
-        PommeDispatch.call_long_long(ObjCRuntime.Export(ref Cache_S64Absolute.Value, Native.Library, "S64Absolute"), value, "S64Absolute");
+        PommeCoreServicesDispatch.call_long_long(ObjCRuntime.Export(ref Cache_S64Absolute.Value, Native.Library, "S64Absolute"), value, "S64Absolute");
     private static class Cache_U64Compare { internal static nint Value; }
     public static int U64Compare(ulong left, ulong right) =>
-        PommeDispatch.call_ulong_ulong_int(ObjCRuntime.Export(ref Cache_U64Compare.Value, Native.Library, "U64Compare"), left, right, "U64Compare");
+        PommeCoreServicesDispatch.call_ulong_ulong_int(ObjCRuntime.Export(ref Cache_U64Compare.Value, Native.Library, "U64Compare"), left, right, "U64Compare");
     private static class Cache_CSBackupSetItemExcluded { internal static nint Value; }
     public static int CSBackupSetItemExcluded(CoreFoundation.CFURLRef item, byte exclude, byte excludeByPath) =>
-        PommeDispatch.call_ptr_byte_byte_int(ObjCRuntime.Export(ref Cache_CSBackupSetItemExcluded.Value, Native.Library, "CSBackupSetItemExcluded"), item, exclude, excludeByPath, "CSBackupSetItemExcluded");
+        PommeCoreServicesDispatch.call_ptr_byte_byte_int(ObjCRuntime.Export(ref Cache_CSBackupSetItemExcluded.Value, Native.Library, "CSBackupSetItemExcluded"), item, exclude, excludeByPath, "CSBackupSetItemExcluded");
     private static class Cache_CSBackupIsItemExcluded { internal static nint Value; }
     public static byte CSBackupIsItemExcluded(CoreFoundation.CFURLRef item, byte* excludeByPath) =>
-        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CSBackupIsItemExcluded.Value, Native.Library, "CSBackupIsItemExcluded"), item, excludeByPath, "CSBackupIsItemExcluded");
+        PommeCoreServicesDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CSBackupIsItemExcluded.Value, Native.Library, "CSBackupIsItemExcluded"), item, excludeByPath, "CSBackupIsItemExcluded");
     private static class Cache_CSDiskSpaceStartRecovery { internal static nint Value; }
     public static void CSDiskSpaceStartRecovery(CoreFoundation.CFURLRef volumeURL, ulong bytesNeeded, int options, CoreFoundation.CFUUIDRef* outOperationUUID, ObjCRuntime.NSObject callbackQueue, nint callback) =>
-        PommeDispatch.call_ptr_ulong_int_ptr_nint_nint_void(ObjCRuntime.Export(ref Cache_CSDiskSpaceStartRecovery.Value, Native.Library, "CSDiskSpaceStartRecovery"), volumeURL, bytesNeeded, options, outOperationUUID, callbackQueue.Handle, callback, "CSDiskSpaceStartRecovery");
+        PommeCoreServicesDispatch.call_ptr_ulong_int_ptr_nint_nint_void(ObjCRuntime.Export(ref Cache_CSDiskSpaceStartRecovery.Value, Native.Library, "CSDiskSpaceStartRecovery"), volumeURL, bytesNeeded, options, outOperationUUID, callbackQueue.Handle, callback, "CSDiskSpaceStartRecovery");
     private static class Cache_CSDiskSpaceCancelRecovery { internal static nint Value; }
     public static void CSDiskSpaceCancelRecovery(CoreFoundation.CFUUIDRef operationUUID) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CSDiskSpaceCancelRecovery.Value, Native.Library, "CSDiskSpaceCancelRecovery"), operationUUID, "CSDiskSpaceCancelRecovery");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CSDiskSpaceCancelRecovery.Value, Native.Library, "CSDiskSpaceCancelRecovery"), operationUUID, "CSDiskSpaceCancelRecovery");
     private static class Cache_CSDiskSpaceGetRecoveryEstimate { internal static nint Value; }
     public static ulong CSDiskSpaceGetRecoveryEstimate(CoreFoundation.CFURLRef volumeURL) =>
-        PommeDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_CSDiskSpaceGetRecoveryEstimate.Value, Native.Library, "CSDiskSpaceGetRecoveryEstimate"), volumeURL, "CSDiskSpaceGetRecoveryEstimate");
+        PommeCoreServicesDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_CSDiskSpaceGetRecoveryEstimate.Value, Native.Library, "CSDiskSpaceGetRecoveryEstimate"), volumeURL, "CSDiskSpaceGetRecoveryEstimate");
     private static class Cache_UCConvertUTCDateTimeToCFAbsoluteTime { internal static nint Value; }
     public static int UCConvertUTCDateTimeToCFAbsoluteTime(CoreServices.UTCDateTime* iUTCDate, double* oCFTime) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCConvertUTCDateTimeToCFAbsoluteTime.Value, Native.Library, "UCConvertUTCDateTimeToCFAbsoluteTime"), iUTCDate, oCFTime, "UCConvertUTCDateTimeToCFAbsoluteTime");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCConvertUTCDateTimeToCFAbsoluteTime.Value, Native.Library, "UCConvertUTCDateTimeToCFAbsoluteTime"), iUTCDate, oCFTime, "UCConvertUTCDateTimeToCFAbsoluteTime");
     private static class Cache_UCConvertSecondsToCFAbsoluteTime { internal static nint Value; }
     public static int UCConvertSecondsToCFAbsoluteTime(uint iSeconds, double* oCFTime) =>
-        PommeDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_UCConvertSecondsToCFAbsoluteTime.Value, Native.Library, "UCConvertSecondsToCFAbsoluteTime"), iSeconds, oCFTime, "UCConvertSecondsToCFAbsoluteTime");
+        PommeCoreServicesDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_UCConvertSecondsToCFAbsoluteTime.Value, Native.Library, "UCConvertSecondsToCFAbsoluteTime"), iSeconds, oCFTime, "UCConvertSecondsToCFAbsoluteTime");
     private static class Cache_UCConvertLongDateTimeToCFAbsoluteTime { internal static nint Value; }
     public static int UCConvertLongDateTimeToCFAbsoluteTime(long iLongTime, double* oCFTime) =>
-        PommeDispatch.call_long_ptr_int(ObjCRuntime.Export(ref Cache_UCConvertLongDateTimeToCFAbsoluteTime.Value, Native.Library, "UCConvertLongDateTimeToCFAbsoluteTime"), iLongTime, oCFTime, "UCConvertLongDateTimeToCFAbsoluteTime");
+        PommeCoreServicesDispatch.call_long_ptr_int(ObjCRuntime.Export(ref Cache_UCConvertLongDateTimeToCFAbsoluteTime.Value, Native.Library, "UCConvertLongDateTimeToCFAbsoluteTime"), iLongTime, oCFTime, "UCConvertLongDateTimeToCFAbsoluteTime");
     private static class Cache_UCConvertCFAbsoluteTimeToUTCDateTime { internal static nint Value; }
     public static int UCConvertCFAbsoluteTimeToUTCDateTime(double iCFTime, CoreServices.UTCDateTime* oUTCDate) =>
-        PommeDispatch.call_double_ptr_int(ObjCRuntime.Export(ref Cache_UCConvertCFAbsoluteTimeToUTCDateTime.Value, Native.Library, "UCConvertCFAbsoluteTimeToUTCDateTime"), iCFTime, oUTCDate, "UCConvertCFAbsoluteTimeToUTCDateTime");
+        PommeCoreServicesDispatch.call_double_ptr_int(ObjCRuntime.Export(ref Cache_UCConvertCFAbsoluteTimeToUTCDateTime.Value, Native.Library, "UCConvertCFAbsoluteTimeToUTCDateTime"), iCFTime, oUTCDate, "UCConvertCFAbsoluteTimeToUTCDateTime");
     private static class Cache_UCConvertCFAbsoluteTimeToSeconds { internal static nint Value; }
     public static int UCConvertCFAbsoluteTimeToSeconds(double iCFTime, uint* oSeconds) =>
-        PommeDispatch.call_double_ptr_int(ObjCRuntime.Export(ref Cache_UCConvertCFAbsoluteTimeToSeconds.Value, Native.Library, "UCConvertCFAbsoluteTimeToSeconds"), iCFTime, oSeconds, "UCConvertCFAbsoluteTimeToSeconds");
+        PommeCoreServicesDispatch.call_double_ptr_int(ObjCRuntime.Export(ref Cache_UCConvertCFAbsoluteTimeToSeconds.Value, Native.Library, "UCConvertCFAbsoluteTimeToSeconds"), iCFTime, oSeconds, "UCConvertCFAbsoluteTimeToSeconds");
     private static class Cache_UCConvertCFAbsoluteTimeToLongDateTime { internal static nint Value; }
     public static int UCConvertCFAbsoluteTimeToLongDateTime(double iCFTime, long* oLongDate) =>
-        PommeDispatch.call_double_ptr_int(ObjCRuntime.Export(ref Cache_UCConvertCFAbsoluteTimeToLongDateTime.Value, Native.Library, "UCConvertCFAbsoluteTimeToLongDateTime"), iCFTime, oLongDate, "UCConvertCFAbsoluteTimeToLongDateTime");
+        PommeCoreServicesDispatch.call_double_ptr_int(ObjCRuntime.Export(ref Cache_UCConvertCFAbsoluteTimeToLongDateTime.Value, Native.Library, "UCConvertCFAbsoluteTimeToLongDateTime"), iCFTime, oLongDate, "UCConvertCFAbsoluteTimeToLongDateTime");
     private static class Cache_IsMetric { internal static nint Value; }
     public static byte IsMetric() =>
-        PommeDispatch.call_byte(ObjCRuntime.Export(ref Cache_IsMetric.Value, Native.Library, "IsMetric"), "IsMetric");
+        PommeCoreServicesDispatch.call_byte(ObjCRuntime.Export(ref Cache_IsMetric.Value, Native.Library, "IsMetric"), "IsMetric");
     private static class Cache_Delay { internal static nint Value; }
     public static void Delay(ulong numTicks, ulong* finalTicks) =>
-        PommeDispatch.call_ulong_ptr_void(ObjCRuntime.Export(ref Cache_Delay.Value, Native.Library, "Delay"), numTicks, finalTicks, "Delay");
+        PommeCoreServicesDispatch.call_ulong_ptr_void(ObjCRuntime.Export(ref Cache_Delay.Value, Native.Library, "Delay"), numTicks, finalTicks, "Delay");
     private static class Cache_Enqueue { internal static nint Value; }
     public static void Enqueue(CoreServices.QElem* qElement, CoreServices.QHdr* qHeader) =>
-        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Enqueue.Value, Native.Library, "Enqueue"), qElement, qHeader, "Enqueue");
+        PommeCoreServicesDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_Enqueue.Value, Native.Library, "Enqueue"), qElement, qHeader, "Enqueue");
     private static class Cache_Dequeue { internal static nint Value; }
     public static short Dequeue(CoreServices.QElem* qElement, CoreServices.QHdr* qHeader) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_Dequeue.Value, Native.Library, "Dequeue"), qElement, qHeader, "Dequeue");
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_Dequeue.Value, Native.Library, "Dequeue"), qElement, qHeader, "Dequeue");
     private static class Cache_ReadLocation { internal static nint Value; }
     public static void ReadLocation(void* loc) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_ReadLocation.Value, Native.Library, "ReadLocation"), loc, "ReadLocation");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_ReadLocation.Value, Native.Library, "ReadLocation"), loc, "ReadLocation");
     private static class Cache_TickCount { internal static nint Value; }
     public static uint TickCount() =>
-        PommeDispatch.call_uint(ObjCRuntime.Export(ref Cache_TickCount.Value, Native.Library, "TickCount"), "TickCount");
+        PommeCoreServicesDispatch.call_uint(ObjCRuntime.Export(ref Cache_TickCount.Value, Native.Library, "TickCount"), "TickCount");
     private static class Cache_CSCopyUserName { internal static nint Value; }
     public static CoreFoundation.CFStringRef CSCopyUserName(byte useShortName) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_byte_ptr(ObjCRuntime.Export(ref Cache_CSCopyUserName.Value, Native.Library, "CSCopyUserName"), useShortName, "CSCopyUserName");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_byte_ptr(ObjCRuntime.Export(ref Cache_CSCopyUserName.Value, Native.Library, "CSCopyUserName"), useShortName, "CSCopyUserName");
     private static class Cache_CSCopyMachineName { internal static nint Value; }
     public static CoreFoundation.CFStringRef CSCopyMachineName() =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CSCopyMachineName.Value, Native.Library, "CSCopyMachineName"), "CSCopyMachineName");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CSCopyMachineName.Value, Native.Library, "CSCopyMachineName"), "CSCopyMachineName");
     private static class Cache_NewDeferredTaskUPP { internal static nint Value; }
     public static void* NewDeferredTaskUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewDeferredTaskUPP.Value, Native.Library, "NewDeferredTaskUPP"), userRoutine, "NewDeferredTaskUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewDeferredTaskUPP.Value, Native.Library, "NewDeferredTaskUPP"), userRoutine, "NewDeferredTaskUPP");
     private static class Cache_DisposeDeferredTaskUPP { internal static nint Value; }
     public static void DisposeDeferredTaskUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeDeferredTaskUPP.Value, Native.Library, "DisposeDeferredTaskUPP"), userUPP, "DisposeDeferredTaskUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeDeferredTaskUPP.Value, Native.Library, "DisposeDeferredTaskUPP"), userUPP, "DisposeDeferredTaskUPP");
     private static class Cache_InvokeDeferredTaskUPP { internal static nint Value; }
     public static void InvokeDeferredTaskUPP(long dtParam, void* userUPP) =>
-        PommeDispatch.call_long_ptr_void(ObjCRuntime.Export(ref Cache_InvokeDeferredTaskUPP.Value, Native.Library, "InvokeDeferredTaskUPP"), dtParam, userUPP, "InvokeDeferredTaskUPP");
+        PommeCoreServicesDispatch.call_long_ptr_void(ObjCRuntime.Export(ref Cache_InvokeDeferredTaskUPP.Value, Native.Library, "InvokeDeferredTaskUPP"), dtParam, userUPP, "InvokeDeferredTaskUPP");
     private static class Cache_NewIOCompletionUPP { internal static nint Value; }
     public static void* NewIOCompletionUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewIOCompletionUPP.Value, Native.Library, "NewIOCompletionUPP"), userRoutine, "NewIOCompletionUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewIOCompletionUPP.Value, Native.Library, "NewIOCompletionUPP"), userRoutine, "NewIOCompletionUPP");
     private static class Cache_DisposeIOCompletionUPP { internal static nint Value; }
     public static void DisposeIOCompletionUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeIOCompletionUPP.Value, Native.Library, "DisposeIOCompletionUPP"), userUPP, "DisposeIOCompletionUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeIOCompletionUPP.Value, Native.Library, "DisposeIOCompletionUPP"), userUPP, "DisposeIOCompletionUPP");
     private static class Cache_InvokeIOCompletionUPP { internal static nint Value; }
     public static void InvokeIOCompletionUPP(void* paramBlock, void* userUPP) =>
-        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_InvokeIOCompletionUPP.Value, Native.Library, "InvokeIOCompletionUPP"), paramBlock, userUPP, "InvokeIOCompletionUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_InvokeIOCompletionUPP.Value, Native.Library, "InvokeIOCompletionUPP"), paramBlock, userUPP, "InvokeIOCompletionUPP");
     private static class Cache_FSMakeFSRefUnicode { internal static nint Value; }
-    public static short FSMakeFSRefUnicode(CoreServices.FSRef* parentRef, ulong nameLength, ushort* name, uint textEncodingHint, CoreServices.FSRef* newRef) =>
-        PommeDispatch.call_ptr_ulong_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_FSMakeFSRefUnicode.Value, Native.Library, "FSMakeFSRefUnicode"), parentRef, nameLength, name, textEncodingHint, newRef, "FSMakeFSRefUnicode");
+    public static short FSMakeFSRefUnicode(CoreFoundation.FSRef* parentRef, ulong nameLength, ushort* name, uint textEncodingHint, CoreFoundation.FSRef* newRef) =>
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_FSMakeFSRefUnicode.Value, Native.Library, "FSMakeFSRefUnicode"), parentRef, nameLength, name, textEncodingHint, newRef, "FSMakeFSRefUnicode");
     private static class Cache_PBMakeFSRefUnicodeSync { internal static nint Value; }
     public static short PBMakeFSRefUnicodeSync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBMakeFSRefUnicodeSync.Value, Native.Library, "PBMakeFSRefUnicodeSync"), paramBlock, "PBMakeFSRefUnicodeSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBMakeFSRefUnicodeSync.Value, Native.Library, "PBMakeFSRefUnicodeSync"), paramBlock, "PBMakeFSRefUnicodeSync");
     private static class Cache_PBMakeFSRefUnicodeAsync { internal static nint Value; }
     public static void PBMakeFSRefUnicodeAsync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBMakeFSRefUnicodeAsync.Value, Native.Library, "PBMakeFSRefUnicodeAsync"), paramBlock, "PBMakeFSRefUnicodeAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBMakeFSRefUnicodeAsync.Value, Native.Library, "PBMakeFSRefUnicodeAsync"), paramBlock, "PBMakeFSRefUnicodeAsync");
     private static class Cache_FSCompareFSRefs { internal static nint Value; }
-    public static short FSCompareFSRefs(CoreServices.FSRef* ref1, CoreServices.FSRef* ref2) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSCompareFSRefs.Value, Native.Library, "FSCompareFSRefs"), ref1, ref2, "FSCompareFSRefs");
+    public static short FSCompareFSRefs(CoreFoundation.FSRef* ref1, CoreFoundation.FSRef* ref2) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSCompareFSRefs.Value, Native.Library, "FSCompareFSRefs"), ref1, ref2, "FSCompareFSRefs");
     private static class Cache_PBCompareFSRefsSync { internal static nint Value; }
     public static short PBCompareFSRefsSync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBCompareFSRefsSync.Value, Native.Library, "PBCompareFSRefsSync"), paramBlock, "PBCompareFSRefsSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBCompareFSRefsSync.Value, Native.Library, "PBCompareFSRefsSync"), paramBlock, "PBCompareFSRefsSync");
     private static class Cache_PBCompareFSRefsAsync { internal static nint Value; }
     public static void PBCompareFSRefsAsync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBCompareFSRefsAsync.Value, Native.Library, "PBCompareFSRefsAsync"), paramBlock, "PBCompareFSRefsAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBCompareFSRefsAsync.Value, Native.Library, "PBCompareFSRefsAsync"), paramBlock, "PBCompareFSRefsAsync");
     private static class Cache_FSCreateFileUnicode { internal static nint Value; }
-    public static short FSCreateFileUnicode(CoreServices.FSRef* parentRef, ulong nameLength, ushort* name, uint whichInfo, CoreServices.FSCatalogInfo* catalogInfo, CoreServices.FSRef* newRef, CoreServices.FSSpec* newSpec) =>
-        PommeDispatch.call_ptr_ulong_ptr_uint_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSCreateFileUnicode.Value, Native.Library, "FSCreateFileUnicode"), parentRef, nameLength, name, whichInfo, catalogInfo, newRef, newSpec, "FSCreateFileUnicode");
+    public static short FSCreateFileUnicode(CoreFoundation.FSRef* parentRef, ulong nameLength, ushort* name, uint whichInfo, CoreServices.FSCatalogInfo* catalogInfo, CoreFoundation.FSRef* newRef, CoreServices.FSSpec* newSpec) =>
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_uint_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSCreateFileUnicode.Value, Native.Library, "FSCreateFileUnicode"), parentRef, nameLength, name, whichInfo, catalogInfo, newRef, newSpec, "FSCreateFileUnicode");
     private static class Cache_PBCreateFileUnicodeSync { internal static nint Value; }
     public static short PBCreateFileUnicodeSync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBCreateFileUnicodeSync.Value, Native.Library, "PBCreateFileUnicodeSync"), paramBlock, "PBCreateFileUnicodeSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBCreateFileUnicodeSync.Value, Native.Library, "PBCreateFileUnicodeSync"), paramBlock, "PBCreateFileUnicodeSync");
     private static class Cache_PBCreateFileUnicodeAsync { internal static nint Value; }
     public static void PBCreateFileUnicodeAsync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBCreateFileUnicodeAsync.Value, Native.Library, "PBCreateFileUnicodeAsync"), paramBlock, "PBCreateFileUnicodeAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBCreateFileUnicodeAsync.Value, Native.Library, "PBCreateFileUnicodeAsync"), paramBlock, "PBCreateFileUnicodeAsync");
     private static class Cache_FSCreateDirectoryUnicode { internal static nint Value; }
-    public static short FSCreateDirectoryUnicode(CoreServices.FSRef* parentRef, ulong nameLength, ushort* name, uint whichInfo, CoreServices.FSCatalogInfo* catalogInfo, CoreServices.FSRef* newRef, CoreServices.FSSpec* newSpec, uint* newDirID) =>
-        PommeDispatch.call_ptr_ulong_ptr_uint_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSCreateDirectoryUnicode.Value, Native.Library, "FSCreateDirectoryUnicode"), parentRef, nameLength, name, whichInfo, catalogInfo, newRef, newSpec, newDirID, "FSCreateDirectoryUnicode");
+    public static short FSCreateDirectoryUnicode(CoreFoundation.FSRef* parentRef, ulong nameLength, ushort* name, uint whichInfo, CoreServices.FSCatalogInfo* catalogInfo, CoreFoundation.FSRef* newRef, CoreServices.FSSpec* newSpec, uint* newDirID) =>
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_uint_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSCreateDirectoryUnicode.Value, Native.Library, "FSCreateDirectoryUnicode"), parentRef, nameLength, name, whichInfo, catalogInfo, newRef, newSpec, newDirID, "FSCreateDirectoryUnicode");
     private static class Cache_PBCreateDirectoryUnicodeSync { internal static nint Value; }
     public static short PBCreateDirectoryUnicodeSync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBCreateDirectoryUnicodeSync.Value, Native.Library, "PBCreateDirectoryUnicodeSync"), paramBlock, "PBCreateDirectoryUnicodeSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBCreateDirectoryUnicodeSync.Value, Native.Library, "PBCreateDirectoryUnicodeSync"), paramBlock, "PBCreateDirectoryUnicodeSync");
     private static class Cache_PBCreateDirectoryUnicodeAsync { internal static nint Value; }
     public static void PBCreateDirectoryUnicodeAsync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBCreateDirectoryUnicodeAsync.Value, Native.Library, "PBCreateDirectoryUnicodeAsync"), paramBlock, "PBCreateDirectoryUnicodeAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBCreateDirectoryUnicodeAsync.Value, Native.Library, "PBCreateDirectoryUnicodeAsync"), paramBlock, "PBCreateDirectoryUnicodeAsync");
     private static class Cache_FSDeleteObject { internal static nint Value; }
-    public static short FSDeleteObject(CoreServices.FSRef* @ref) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_FSDeleteObject.Value, Native.Library, "FSDeleteObject"), @ref, "FSDeleteObject");
+    public static short FSDeleteObject(CoreFoundation.FSRef* @ref) =>
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_FSDeleteObject.Value, Native.Library, "FSDeleteObject"), @ref, "FSDeleteObject");
     private static class Cache_PBDeleteObjectSync { internal static nint Value; }
     public static short PBDeleteObjectSync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBDeleteObjectSync.Value, Native.Library, "PBDeleteObjectSync"), paramBlock, "PBDeleteObjectSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBDeleteObjectSync.Value, Native.Library, "PBDeleteObjectSync"), paramBlock, "PBDeleteObjectSync");
     private static class Cache_PBDeleteObjectAsync { internal static nint Value; }
     public static void PBDeleteObjectAsync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBDeleteObjectAsync.Value, Native.Library, "PBDeleteObjectAsync"), paramBlock, "PBDeleteObjectAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBDeleteObjectAsync.Value, Native.Library, "PBDeleteObjectAsync"), paramBlock, "PBDeleteObjectAsync");
     private static class Cache_FSUnlinkObject { internal static nint Value; }
-    public static short FSUnlinkObject(CoreServices.FSRef* @ref) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_FSUnlinkObject.Value, Native.Library, "FSUnlinkObject"), @ref, "FSUnlinkObject");
+    public static short FSUnlinkObject(CoreFoundation.FSRef* @ref) =>
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_FSUnlinkObject.Value, Native.Library, "FSUnlinkObject"), @ref, "FSUnlinkObject");
     private static class Cache_PBUnlinkObjectSync { internal static nint Value; }
     public static short PBUnlinkObjectSync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBUnlinkObjectSync.Value, Native.Library, "PBUnlinkObjectSync"), paramBlock, "PBUnlinkObjectSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBUnlinkObjectSync.Value, Native.Library, "PBUnlinkObjectSync"), paramBlock, "PBUnlinkObjectSync");
     private static class Cache_PBUnlinkObjectAsync { internal static nint Value; }
     public static void PBUnlinkObjectAsync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBUnlinkObjectAsync.Value, Native.Library, "PBUnlinkObjectAsync"), paramBlock, "PBUnlinkObjectAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBUnlinkObjectAsync.Value, Native.Library, "PBUnlinkObjectAsync"), paramBlock, "PBUnlinkObjectAsync");
     private static class Cache_FSMoveObject { internal static nint Value; }
-    public static short FSMoveObject(CoreServices.FSRef* @ref, CoreServices.FSRef* destDirectory, CoreServices.FSRef* newRef) =>
-        PommeDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSMoveObject.Value, Native.Library, "FSMoveObject"), @ref, destDirectory, newRef, "FSMoveObject");
+    public static short FSMoveObject(CoreFoundation.FSRef* @ref, CoreFoundation.FSRef* destDirectory, CoreFoundation.FSRef* newRef) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSMoveObject.Value, Native.Library, "FSMoveObject"), @ref, destDirectory, newRef, "FSMoveObject");
     private static class Cache_PBMoveObjectSync { internal static nint Value; }
     public static short PBMoveObjectSync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBMoveObjectSync.Value, Native.Library, "PBMoveObjectSync"), paramBlock, "PBMoveObjectSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBMoveObjectSync.Value, Native.Library, "PBMoveObjectSync"), paramBlock, "PBMoveObjectSync");
     private static class Cache_PBMoveObjectAsync { internal static nint Value; }
     public static void PBMoveObjectAsync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBMoveObjectAsync.Value, Native.Library, "PBMoveObjectAsync"), paramBlock, "PBMoveObjectAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBMoveObjectAsync.Value, Native.Library, "PBMoveObjectAsync"), paramBlock, "PBMoveObjectAsync");
     private static class Cache_FSExchangeObjects { internal static nint Value; }
-    public static short FSExchangeObjects(CoreServices.FSRef* @ref, CoreServices.FSRef* destRef) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSExchangeObjects.Value, Native.Library, "FSExchangeObjects"), @ref, destRef, "FSExchangeObjects");
+    public static short FSExchangeObjects(CoreFoundation.FSRef* @ref, CoreFoundation.FSRef* destRef) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSExchangeObjects.Value, Native.Library, "FSExchangeObjects"), @ref, destRef, "FSExchangeObjects");
     private static class Cache_PBExchangeObjectsSync { internal static nint Value; }
     public static short PBExchangeObjectsSync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBExchangeObjectsSync.Value, Native.Library, "PBExchangeObjectsSync"), paramBlock, "PBExchangeObjectsSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBExchangeObjectsSync.Value, Native.Library, "PBExchangeObjectsSync"), paramBlock, "PBExchangeObjectsSync");
     private static class Cache_PBExchangeObjectsAsync { internal static nint Value; }
     public static void PBExchangeObjectsAsync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBExchangeObjectsAsync.Value, Native.Library, "PBExchangeObjectsAsync"), paramBlock, "PBExchangeObjectsAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBExchangeObjectsAsync.Value, Native.Library, "PBExchangeObjectsAsync"), paramBlock, "PBExchangeObjectsAsync");
     private static class Cache_FSReplaceObject { internal static nint Value; }
-    public static int FSReplaceObject(CoreServices.FSRef* originalObject, CoreServices.FSRef* replacementObject, CoreFoundation.CFStringRef newName, CoreFoundation.CFStringRef temporaryName, CoreServices.FSRef* temporaryDirectory, uint flags, CoreServices.FSRef* resultObject) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_FSReplaceObject.Value, Native.Library, "FSReplaceObject"), originalObject, replacementObject, newName, temporaryName, temporaryDirectory, flags, resultObject, "FSReplaceObject");
+    public static int FSReplaceObject(CoreFoundation.FSRef* originalObject, CoreFoundation.FSRef* replacementObject, CoreFoundation.CFStringRef newName, CoreFoundation.CFStringRef temporaryName, CoreFoundation.FSRef* temporaryDirectory, uint flags, CoreFoundation.FSRef* resultObject) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_FSReplaceObject.Value, Native.Library, "FSReplaceObject"), originalObject, replacementObject, newName, temporaryName, temporaryDirectory, flags, resultObject, "FSReplaceObject");
     private static class Cache_FSPathReplaceObject { internal static nint Value; }
     public static int FSPathReplaceObject(sbyte* originalObjectPath, sbyte* replacementObjectPath, CoreFoundation.CFStringRef newName, CoreFoundation.CFStringRef temporaryName, sbyte* temporaryDirectoryPath, uint flags) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSPathReplaceObject.Value, Native.Library, "FSPathReplaceObject"), originalObjectPath, replacementObjectPath, newName, temporaryName, temporaryDirectoryPath, flags, "FSPathReplaceObject");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSPathReplaceObject.Value, Native.Library, "FSPathReplaceObject"), originalObjectPath, replacementObjectPath, newName, temporaryName, temporaryDirectoryPath, flags, "FSPathReplaceObject");
     private static class Cache_FSGetTemporaryDirectoryForReplaceObject { internal static nint Value; }
-    public static int FSGetTemporaryDirectoryForReplaceObject(CoreServices.FSRef* originalObject, CoreServices.FSRef* temporaryDirectory, uint flags) =>
-        PommeDispatch.call_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSGetTemporaryDirectoryForReplaceObject.Value, Native.Library, "FSGetTemporaryDirectoryForReplaceObject"), originalObject, temporaryDirectory, flags, "FSGetTemporaryDirectoryForReplaceObject");
+    public static int FSGetTemporaryDirectoryForReplaceObject(CoreFoundation.FSRef* originalObject, CoreFoundation.FSRef* temporaryDirectory, uint flags) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSGetTemporaryDirectoryForReplaceObject.Value, Native.Library, "FSGetTemporaryDirectoryForReplaceObject"), originalObject, temporaryDirectory, flags, "FSGetTemporaryDirectoryForReplaceObject");
     private static class Cache_FSPathGetTemporaryDirectoryForReplaceObject { internal static nint Value; }
     public static int FSPathGetTemporaryDirectoryForReplaceObject(sbyte* originalObjectPath, sbyte* temporaryDirectoryPath, uint maxPathSize, uint flags) =>
-        PommeDispatch.call_ptr_ptr_uint_uint_int(ObjCRuntime.Export(ref Cache_FSPathGetTemporaryDirectoryForReplaceObject.Value, Native.Library, "FSPathGetTemporaryDirectoryForReplaceObject"), originalObjectPath, temporaryDirectoryPath, maxPathSize, flags, "FSPathGetTemporaryDirectoryForReplaceObject");
+        PommeCoreServicesDispatch.call_ptr_ptr_uint_uint_int(ObjCRuntime.Export(ref Cache_FSPathGetTemporaryDirectoryForReplaceObject.Value, Native.Library, "FSPathGetTemporaryDirectoryForReplaceObject"), originalObjectPath, temporaryDirectoryPath, maxPathSize, flags, "FSPathGetTemporaryDirectoryForReplaceObject");
     private static class Cache_FSRenameUnicode { internal static nint Value; }
-    public static short FSRenameUnicode(CoreServices.FSRef* @ref, ulong nameLength, ushort* name, uint textEncodingHint, CoreServices.FSRef* newRef) =>
-        PommeDispatch.call_ptr_ulong_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_FSRenameUnicode.Value, Native.Library, "FSRenameUnicode"), @ref, nameLength, name, textEncodingHint, newRef, "FSRenameUnicode");
+    public static short FSRenameUnicode(CoreFoundation.FSRef* @ref, ulong nameLength, ushort* name, uint textEncodingHint, CoreFoundation.FSRef* newRef) =>
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_FSRenameUnicode.Value, Native.Library, "FSRenameUnicode"), @ref, nameLength, name, textEncodingHint, newRef, "FSRenameUnicode");
     private static class Cache_PBRenameUnicodeSync { internal static nint Value; }
     public static short PBRenameUnicodeSync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBRenameUnicodeSync.Value, Native.Library, "PBRenameUnicodeSync"), paramBlock, "PBRenameUnicodeSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBRenameUnicodeSync.Value, Native.Library, "PBRenameUnicodeSync"), paramBlock, "PBRenameUnicodeSync");
     private static class Cache_PBRenameUnicodeAsync { internal static nint Value; }
     public static void PBRenameUnicodeAsync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBRenameUnicodeAsync.Value, Native.Library, "PBRenameUnicodeAsync"), paramBlock, "PBRenameUnicodeAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBRenameUnicodeAsync.Value, Native.Library, "PBRenameUnicodeAsync"), paramBlock, "PBRenameUnicodeAsync");
     private static class Cache_FSGetCatalogInfo { internal static nint Value; }
-    public static short FSGetCatalogInfo(CoreServices.FSRef* @ref, uint whichInfo, CoreServices.FSCatalogInfo* catalogInfo, void* outName, CoreServices.FSSpec* fsSpec, CoreServices.FSRef* parentRef) =>
-        PommeDispatch.call_ptr_uint_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSGetCatalogInfo.Value, Native.Library, "FSGetCatalogInfo"), @ref, whichInfo, catalogInfo, outName, fsSpec, parentRef, "FSGetCatalogInfo");
+    public static short FSGetCatalogInfo(CoreFoundation.FSRef* @ref, uint whichInfo, CoreServices.FSCatalogInfo* catalogInfo, void* outName, CoreServices.FSSpec* fsSpec, CoreFoundation.FSRef* parentRef) =>
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSGetCatalogInfo.Value, Native.Library, "FSGetCatalogInfo"), @ref, whichInfo, catalogInfo, outName, fsSpec, parentRef, "FSGetCatalogInfo");
     private static class Cache_PBGetCatalogInfoSync { internal static nint Value; }
     public static short PBGetCatalogInfoSync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBGetCatalogInfoSync.Value, Native.Library, "PBGetCatalogInfoSync"), paramBlock, "PBGetCatalogInfoSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBGetCatalogInfoSync.Value, Native.Library, "PBGetCatalogInfoSync"), paramBlock, "PBGetCatalogInfoSync");
     private static class Cache_PBGetCatalogInfoAsync { internal static nint Value; }
     public static void PBGetCatalogInfoAsync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBGetCatalogInfoAsync.Value, Native.Library, "PBGetCatalogInfoAsync"), paramBlock, "PBGetCatalogInfoAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBGetCatalogInfoAsync.Value, Native.Library, "PBGetCatalogInfoAsync"), paramBlock, "PBGetCatalogInfoAsync");
     private static class Cache_FSSetCatalogInfo { internal static nint Value; }
-    public static short FSSetCatalogInfo(CoreServices.FSRef* @ref, uint whichInfo, CoreServices.FSCatalogInfo* catalogInfo) =>
-        PommeDispatch.call_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_FSSetCatalogInfo.Value, Native.Library, "FSSetCatalogInfo"), @ref, whichInfo, catalogInfo, "FSSetCatalogInfo");
+    public static short FSSetCatalogInfo(CoreFoundation.FSRef* @ref, uint whichInfo, CoreServices.FSCatalogInfo* catalogInfo) =>
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_FSSetCatalogInfo.Value, Native.Library, "FSSetCatalogInfo"), @ref, whichInfo, catalogInfo, "FSSetCatalogInfo");
     private static class Cache_PBSetCatalogInfoSync { internal static nint Value; }
     public static short PBSetCatalogInfoSync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBSetCatalogInfoSync.Value, Native.Library, "PBSetCatalogInfoSync"), paramBlock, "PBSetCatalogInfoSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBSetCatalogInfoSync.Value, Native.Library, "PBSetCatalogInfoSync"), paramBlock, "PBSetCatalogInfoSync");
     private static class Cache_PBSetCatalogInfoAsync { internal static nint Value; }
     public static void PBSetCatalogInfoAsync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBSetCatalogInfoAsync.Value, Native.Library, "PBSetCatalogInfoAsync"), paramBlock, "PBSetCatalogInfoAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBSetCatalogInfoAsync.Value, Native.Library, "PBSetCatalogInfoAsync"), paramBlock, "PBSetCatalogInfoAsync");
     private static class Cache_FSOpenIterator { internal static nint Value; }
-    public static short FSOpenIterator(CoreServices.FSRef* container, uint iteratorFlags, void** iterator) =>
-        PommeDispatch.call_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_FSOpenIterator.Value, Native.Library, "FSOpenIterator"), container, iteratorFlags, iterator, "FSOpenIterator");
+    public static short FSOpenIterator(CoreFoundation.FSRef* container, uint iteratorFlags, void** iterator) =>
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_FSOpenIterator.Value, Native.Library, "FSOpenIterator"), container, iteratorFlags, iterator, "FSOpenIterator");
     private static class Cache_PBOpenIteratorSync { internal static nint Value; }
     public static short PBOpenIteratorSync(CoreServices.FSCatalogBulkParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBOpenIteratorSync.Value, Native.Library, "PBOpenIteratorSync"), paramBlock, "PBOpenIteratorSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBOpenIteratorSync.Value, Native.Library, "PBOpenIteratorSync"), paramBlock, "PBOpenIteratorSync");
     private static class Cache_PBOpenIteratorAsync { internal static nint Value; }
     public static void PBOpenIteratorAsync(CoreServices.FSCatalogBulkParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBOpenIteratorAsync.Value, Native.Library, "PBOpenIteratorAsync"), paramBlock, "PBOpenIteratorAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBOpenIteratorAsync.Value, Native.Library, "PBOpenIteratorAsync"), paramBlock, "PBOpenIteratorAsync");
     private static class Cache_FSCloseIterator { internal static nint Value; }
     public static short FSCloseIterator(void* iterator) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_FSCloseIterator.Value, Native.Library, "FSCloseIterator"), iterator, "FSCloseIterator");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_FSCloseIterator.Value, Native.Library, "FSCloseIterator"), iterator, "FSCloseIterator");
     private static class Cache_PBCloseIteratorSync { internal static nint Value; }
     public static short PBCloseIteratorSync(CoreServices.FSCatalogBulkParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBCloseIteratorSync.Value, Native.Library, "PBCloseIteratorSync"), paramBlock, "PBCloseIteratorSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBCloseIteratorSync.Value, Native.Library, "PBCloseIteratorSync"), paramBlock, "PBCloseIteratorSync");
     private static class Cache_PBCloseIteratorAsync { internal static nint Value; }
     public static void PBCloseIteratorAsync(CoreServices.FSCatalogBulkParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBCloseIteratorAsync.Value, Native.Library, "PBCloseIteratorAsync"), paramBlock, "PBCloseIteratorAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBCloseIteratorAsync.Value, Native.Library, "PBCloseIteratorAsync"), paramBlock, "PBCloseIteratorAsync");
     private static class Cache_FSGetCatalogInfoBulk { internal static nint Value; }
-    public static short FSGetCatalogInfoBulk(void* iterator, ulong maximumObjects, ulong* actualObjects, byte* containerChanged, uint whichInfo, CoreServices.FSCatalogInfo* catalogInfos, CoreServices.FSRef* refs, CoreServices.FSSpec* specs, void* names) =>
-        PommeDispatch.call_ptr_ulong_ptr_ptr_uint_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSGetCatalogInfoBulk.Value, Native.Library, "FSGetCatalogInfoBulk"), iterator, maximumObjects, actualObjects, containerChanged, whichInfo, catalogInfos, refs, specs, names, "FSGetCatalogInfoBulk");
+    public static short FSGetCatalogInfoBulk(void* iterator, ulong maximumObjects, ulong* actualObjects, byte* containerChanged, uint whichInfo, CoreServices.FSCatalogInfo* catalogInfos, CoreFoundation.FSRef* refs, CoreServices.FSSpec* specs, void* names) =>
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_ptr_uint_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSGetCatalogInfoBulk.Value, Native.Library, "FSGetCatalogInfoBulk"), iterator, maximumObjects, actualObjects, containerChanged, whichInfo, catalogInfos, refs, specs, names, "FSGetCatalogInfoBulk");
     private static class Cache_PBGetCatalogInfoBulkSync { internal static nint Value; }
     public static short PBGetCatalogInfoBulkSync(CoreServices.FSCatalogBulkParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBGetCatalogInfoBulkSync.Value, Native.Library, "PBGetCatalogInfoBulkSync"), paramBlock, "PBGetCatalogInfoBulkSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBGetCatalogInfoBulkSync.Value, Native.Library, "PBGetCatalogInfoBulkSync"), paramBlock, "PBGetCatalogInfoBulkSync");
     private static class Cache_PBGetCatalogInfoBulkAsync { internal static nint Value; }
     public static void PBGetCatalogInfoBulkAsync(CoreServices.FSCatalogBulkParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBGetCatalogInfoBulkAsync.Value, Native.Library, "PBGetCatalogInfoBulkAsync"), paramBlock, "PBGetCatalogInfoBulkAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBGetCatalogInfoBulkAsync.Value, Native.Library, "PBGetCatalogInfoBulkAsync"), paramBlock, "PBGetCatalogInfoBulkAsync");
     private static class Cache_FSCatalogSearch { internal static nint Value; }
-    public static short FSCatalogSearch(void* iterator, CoreServices.FSSearchParams* searchCriteria, ulong maximumObjects, ulong* actualObjects, byte* containerChanged, uint whichInfo, CoreServices.FSCatalogInfo* catalogInfos, CoreServices.FSRef* refs, CoreServices.FSSpec* specs, void* names) =>
-        PommeDispatch.call_ptr_ptr_ulong_ptr_ptr_uint_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSCatalogSearch.Value, Native.Library, "FSCatalogSearch"), iterator, searchCriteria, maximumObjects, actualObjects, containerChanged, whichInfo, catalogInfos, refs, specs, names, "FSCatalogSearch");
+    public static short FSCatalogSearch(void* iterator, CoreServices.FSSearchParams* searchCriteria, ulong maximumObjects, ulong* actualObjects, byte* containerChanged, uint whichInfo, CoreServices.FSCatalogInfo* catalogInfos, CoreFoundation.FSRef* refs, CoreServices.FSSpec* specs, void* names) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ulong_ptr_ptr_uint_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSCatalogSearch.Value, Native.Library, "FSCatalogSearch"), iterator, searchCriteria, maximumObjects, actualObjects, containerChanged, whichInfo, catalogInfos, refs, specs, names, "FSCatalogSearch");
     private static class Cache_PBCatalogSearchSync { internal static nint Value; }
     public static short PBCatalogSearchSync(CoreServices.FSCatalogBulkParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBCatalogSearchSync.Value, Native.Library, "PBCatalogSearchSync"), paramBlock, "PBCatalogSearchSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBCatalogSearchSync.Value, Native.Library, "PBCatalogSearchSync"), paramBlock, "PBCatalogSearchSync");
     private static class Cache_PBCatalogSearchAsync { internal static nint Value; }
     public static void PBCatalogSearchAsync(CoreServices.FSCatalogBulkParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBCatalogSearchAsync.Value, Native.Library, "PBCatalogSearchAsync"), paramBlock, "PBCatalogSearchAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBCatalogSearchAsync.Value, Native.Library, "PBCatalogSearchAsync"), paramBlock, "PBCatalogSearchAsync");
     private static class Cache_FSCreateFileAndOpenForkUnicode { internal static nint Value; }
-    public static int FSCreateFileAndOpenForkUnicode(CoreServices.FSRef* parentRef, ulong nameLength, ushort* name, uint whichInfo, CoreServices.FSCatalogInfo* catalogInfo, ulong forkNameLength, ushort* forkName, sbyte permissions, int* forkRefNum, CoreServices.FSRef* newRef) =>
-        PommeDispatch.call_ptr_ulong_ptr_uint_ptr_ulong_ptr_sbyte_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSCreateFileAndOpenForkUnicode.Value, Native.Library, "FSCreateFileAndOpenForkUnicode"), parentRef, nameLength, name, whichInfo, catalogInfo, forkNameLength, forkName, permissions, forkRefNum, newRef, "FSCreateFileAndOpenForkUnicode");
+    public static int FSCreateFileAndOpenForkUnicode(CoreFoundation.FSRef* parentRef, ulong nameLength, ushort* name, uint whichInfo, CoreServices.FSCatalogInfo* catalogInfo, ulong forkNameLength, ushort* forkName, sbyte permissions, int* forkRefNum, CoreFoundation.FSRef* newRef) =>
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_uint_ptr_ulong_ptr_sbyte_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSCreateFileAndOpenForkUnicode.Value, Native.Library, "FSCreateFileAndOpenForkUnicode"), parentRef, nameLength, name, whichInfo, catalogInfo, forkNameLength, forkName, permissions, forkRefNum, newRef, "FSCreateFileAndOpenForkUnicode");
     private static class Cache_PBCreateFileAndOpenForkUnicodeSync { internal static nint Value; }
     public static int PBCreateFileAndOpenForkUnicodeSync(CoreServices.FSRefForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBCreateFileAndOpenForkUnicodeSync.Value, Native.Library, "PBCreateFileAndOpenForkUnicodeSync"), paramBlock, "PBCreateFileAndOpenForkUnicodeSync");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBCreateFileAndOpenForkUnicodeSync.Value, Native.Library, "PBCreateFileAndOpenForkUnicodeSync"), paramBlock, "PBCreateFileAndOpenForkUnicodeSync");
     private static class Cache_PBCreateFileAndOpenForkUnicodeAsync { internal static nint Value; }
     public static void PBCreateFileAndOpenForkUnicodeAsync(CoreServices.FSRefForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBCreateFileAndOpenForkUnicodeAsync.Value, Native.Library, "PBCreateFileAndOpenForkUnicodeAsync"), paramBlock, "PBCreateFileAndOpenForkUnicodeAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBCreateFileAndOpenForkUnicodeAsync.Value, Native.Library, "PBCreateFileAndOpenForkUnicodeAsync"), paramBlock, "PBCreateFileAndOpenForkUnicodeAsync");
     private static class Cache_FSCreateFork { internal static nint Value; }
-    public static short FSCreateFork(CoreServices.FSRef* @ref, ulong forkNameLength, ushort* forkName) =>
-        PommeDispatch.call_ptr_ulong_ptr_short(ObjCRuntime.Export(ref Cache_FSCreateFork.Value, Native.Library, "FSCreateFork"), @ref, forkNameLength, forkName, "FSCreateFork");
+    public static short FSCreateFork(CoreFoundation.FSRef* @ref, ulong forkNameLength, ushort* forkName) =>
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_short(ObjCRuntime.Export(ref Cache_FSCreateFork.Value, Native.Library, "FSCreateFork"), @ref, forkNameLength, forkName, "FSCreateFork");
     private static class Cache_PBCreateForkSync { internal static nint Value; }
     public static short PBCreateForkSync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBCreateForkSync.Value, Native.Library, "PBCreateForkSync"), paramBlock, "PBCreateForkSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBCreateForkSync.Value, Native.Library, "PBCreateForkSync"), paramBlock, "PBCreateForkSync");
     private static class Cache_PBCreateForkAsync { internal static nint Value; }
     public static void PBCreateForkAsync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBCreateForkAsync.Value, Native.Library, "PBCreateForkAsync"), paramBlock, "PBCreateForkAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBCreateForkAsync.Value, Native.Library, "PBCreateForkAsync"), paramBlock, "PBCreateForkAsync");
     private static class Cache_FSDeleteFork { internal static nint Value; }
-    public static short FSDeleteFork(CoreServices.FSRef* @ref, ulong forkNameLength, ushort* forkName) =>
-        PommeDispatch.call_ptr_ulong_ptr_short(ObjCRuntime.Export(ref Cache_FSDeleteFork.Value, Native.Library, "FSDeleteFork"), @ref, forkNameLength, forkName, "FSDeleteFork");
+    public static short FSDeleteFork(CoreFoundation.FSRef* @ref, ulong forkNameLength, ushort* forkName) =>
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_short(ObjCRuntime.Export(ref Cache_FSDeleteFork.Value, Native.Library, "FSDeleteFork"), @ref, forkNameLength, forkName, "FSDeleteFork");
     private static class Cache_PBDeleteForkSync { internal static nint Value; }
     public static short PBDeleteForkSync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBDeleteForkSync.Value, Native.Library, "PBDeleteForkSync"), paramBlock, "PBDeleteForkSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBDeleteForkSync.Value, Native.Library, "PBDeleteForkSync"), paramBlock, "PBDeleteForkSync");
     private static class Cache_PBDeleteForkAsync { internal static nint Value; }
     public static void PBDeleteForkAsync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBDeleteForkAsync.Value, Native.Library, "PBDeleteForkAsync"), paramBlock, "PBDeleteForkAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBDeleteForkAsync.Value, Native.Library, "PBDeleteForkAsync"), paramBlock, "PBDeleteForkAsync");
     private static class Cache_FSIterateForks { internal static nint Value; }
-    public static short FSIterateForks(CoreServices.FSRef* @ref, CoreServices.CatPositionRec* forkIterator, void* forkName, long* forkSize, ulong* forkPhysicalSize) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSIterateForks.Value, Native.Library, "FSIterateForks"), @ref, forkIterator, forkName, forkSize, forkPhysicalSize, "FSIterateForks");
+    public static short FSIterateForks(CoreFoundation.FSRef* @ref, CoreServices.CatPositionRec* forkIterator, void* forkName, long* forkSize, ulong* forkPhysicalSize) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSIterateForks.Value, Native.Library, "FSIterateForks"), @ref, forkIterator, forkName, forkSize, forkPhysicalSize, "FSIterateForks");
     private static class Cache_PBIterateForksSync { internal static nint Value; }
     public static short PBIterateForksSync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBIterateForksSync.Value, Native.Library, "PBIterateForksSync"), paramBlock, "PBIterateForksSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBIterateForksSync.Value, Native.Library, "PBIterateForksSync"), paramBlock, "PBIterateForksSync");
     private static class Cache_PBIterateForksAsync { internal static nint Value; }
     public static void PBIterateForksAsync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBIterateForksAsync.Value, Native.Library, "PBIterateForksAsync"), paramBlock, "PBIterateForksAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBIterateForksAsync.Value, Native.Library, "PBIterateForksAsync"), paramBlock, "PBIterateForksAsync");
     private static class Cache_FSOpenFork { internal static nint Value; }
-    public static short FSOpenFork(CoreServices.FSRef* @ref, ulong forkNameLength, ushort* forkName, sbyte permissions, int* forkRefNum) =>
-        PommeDispatch.call_ptr_ulong_ptr_sbyte_ptr_short(ObjCRuntime.Export(ref Cache_FSOpenFork.Value, Native.Library, "FSOpenFork"), @ref, forkNameLength, forkName, permissions, forkRefNum, "FSOpenFork");
+    public static short FSOpenFork(CoreFoundation.FSRef* @ref, ulong forkNameLength, ushort* forkName, sbyte permissions, int* forkRefNum) =>
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_sbyte_ptr_short(ObjCRuntime.Export(ref Cache_FSOpenFork.Value, Native.Library, "FSOpenFork"), @ref, forkNameLength, forkName, permissions, forkRefNum, "FSOpenFork");
     private static class Cache_PBOpenForkSync { internal static nint Value; }
     public static short PBOpenForkSync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBOpenForkSync.Value, Native.Library, "PBOpenForkSync"), paramBlock, "PBOpenForkSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBOpenForkSync.Value, Native.Library, "PBOpenForkSync"), paramBlock, "PBOpenForkSync");
     private static class Cache_PBOpenForkAsync { internal static nint Value; }
     public static void PBOpenForkAsync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBOpenForkAsync.Value, Native.Library, "PBOpenForkAsync"), paramBlock, "PBOpenForkAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBOpenForkAsync.Value, Native.Library, "PBOpenForkAsync"), paramBlock, "PBOpenForkAsync");
     private static class Cache_FSReadFork { internal static nint Value; }
     public static short FSReadFork(int forkRefNum, ushort positionMode, long positionOffset, ulong requestCount, void* buffer, ulong* actualCount) =>
-        PommeDispatch.call_int_ushort_long_ulong_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSReadFork.Value, Native.Library, "FSReadFork"), forkRefNum, positionMode, positionOffset, requestCount, buffer, actualCount, "FSReadFork");
+        PommeCoreServicesDispatch.call_int_ushort_long_ulong_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSReadFork.Value, Native.Library, "FSReadFork"), forkRefNum, positionMode, positionOffset, requestCount, buffer, actualCount, "FSReadFork");
     private static class Cache_PBReadForkSync { internal static nint Value; }
     public static short PBReadForkSync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBReadForkSync.Value, Native.Library, "PBReadForkSync"), paramBlock, "PBReadForkSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBReadForkSync.Value, Native.Library, "PBReadForkSync"), paramBlock, "PBReadForkSync");
     private static class Cache_PBReadForkAsync { internal static nint Value; }
     public static void PBReadForkAsync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBReadForkAsync.Value, Native.Library, "PBReadForkAsync"), paramBlock, "PBReadForkAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBReadForkAsync.Value, Native.Library, "PBReadForkAsync"), paramBlock, "PBReadForkAsync");
     private static class Cache_FSWriteFork { internal static nint Value; }
     public static short FSWriteFork(int forkRefNum, ushort positionMode, long positionOffset, ulong requestCount, void* buffer, ulong* actualCount) =>
-        PommeDispatch.call_int_ushort_long_ulong_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSWriteFork.Value, Native.Library, "FSWriteFork"), forkRefNum, positionMode, positionOffset, requestCount, buffer, actualCount, "FSWriteFork");
+        PommeCoreServicesDispatch.call_int_ushort_long_ulong_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSWriteFork.Value, Native.Library, "FSWriteFork"), forkRefNum, positionMode, positionOffset, requestCount, buffer, actualCount, "FSWriteFork");
     private static class Cache_PBWriteForkSync { internal static nint Value; }
     public static short PBWriteForkSync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBWriteForkSync.Value, Native.Library, "PBWriteForkSync"), paramBlock, "PBWriteForkSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBWriteForkSync.Value, Native.Library, "PBWriteForkSync"), paramBlock, "PBWriteForkSync");
     private static class Cache_PBWriteForkAsync { internal static nint Value; }
     public static void PBWriteForkAsync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBWriteForkAsync.Value, Native.Library, "PBWriteForkAsync"), paramBlock, "PBWriteForkAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBWriteForkAsync.Value, Native.Library, "PBWriteForkAsync"), paramBlock, "PBWriteForkAsync");
     private static class Cache_FSGetForkPosition { internal static nint Value; }
     public static short FSGetForkPosition(int forkRefNum, long* position) =>
-        PommeDispatch.call_int_ptr_short(ObjCRuntime.Export(ref Cache_FSGetForkPosition.Value, Native.Library, "FSGetForkPosition"), forkRefNum, position, "FSGetForkPosition");
+        PommeCoreServicesDispatch.call_int_ptr_short(ObjCRuntime.Export(ref Cache_FSGetForkPosition.Value, Native.Library, "FSGetForkPosition"), forkRefNum, position, "FSGetForkPosition");
     private static class Cache_PBGetForkPositionSync { internal static nint Value; }
     public static short PBGetForkPositionSync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBGetForkPositionSync.Value, Native.Library, "PBGetForkPositionSync"), paramBlock, "PBGetForkPositionSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBGetForkPositionSync.Value, Native.Library, "PBGetForkPositionSync"), paramBlock, "PBGetForkPositionSync");
     private static class Cache_PBGetForkPositionAsync { internal static nint Value; }
     public static void PBGetForkPositionAsync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBGetForkPositionAsync.Value, Native.Library, "PBGetForkPositionAsync"), paramBlock, "PBGetForkPositionAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBGetForkPositionAsync.Value, Native.Library, "PBGetForkPositionAsync"), paramBlock, "PBGetForkPositionAsync");
     private static class Cache_FSSetForkPosition { internal static nint Value; }
     public static short FSSetForkPosition(int forkRefNum, ushort positionMode, long positionOffset) =>
-        PommeDispatch.call_int_ushort_long_short(ObjCRuntime.Export(ref Cache_FSSetForkPosition.Value, Native.Library, "FSSetForkPosition"), forkRefNum, positionMode, positionOffset, "FSSetForkPosition");
+        PommeCoreServicesDispatch.call_int_ushort_long_short(ObjCRuntime.Export(ref Cache_FSSetForkPosition.Value, Native.Library, "FSSetForkPosition"), forkRefNum, positionMode, positionOffset, "FSSetForkPosition");
     private static class Cache_PBSetForkPositionSync { internal static nint Value; }
     public static short PBSetForkPositionSync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBSetForkPositionSync.Value, Native.Library, "PBSetForkPositionSync"), paramBlock, "PBSetForkPositionSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBSetForkPositionSync.Value, Native.Library, "PBSetForkPositionSync"), paramBlock, "PBSetForkPositionSync");
     private static class Cache_PBSetForkPositionAsync { internal static nint Value; }
     public static void PBSetForkPositionAsync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBSetForkPositionAsync.Value, Native.Library, "PBSetForkPositionAsync"), paramBlock, "PBSetForkPositionAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBSetForkPositionAsync.Value, Native.Library, "PBSetForkPositionAsync"), paramBlock, "PBSetForkPositionAsync");
     private static class Cache_FSGetForkSize { internal static nint Value; }
     public static short FSGetForkSize(int forkRefNum, long* forkSize) =>
-        PommeDispatch.call_int_ptr_short(ObjCRuntime.Export(ref Cache_FSGetForkSize.Value, Native.Library, "FSGetForkSize"), forkRefNum, forkSize, "FSGetForkSize");
+        PommeCoreServicesDispatch.call_int_ptr_short(ObjCRuntime.Export(ref Cache_FSGetForkSize.Value, Native.Library, "FSGetForkSize"), forkRefNum, forkSize, "FSGetForkSize");
     private static class Cache_PBGetForkSizeSync { internal static nint Value; }
     public static short PBGetForkSizeSync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBGetForkSizeSync.Value, Native.Library, "PBGetForkSizeSync"), paramBlock, "PBGetForkSizeSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBGetForkSizeSync.Value, Native.Library, "PBGetForkSizeSync"), paramBlock, "PBGetForkSizeSync");
     private static class Cache_PBGetForkSizeAsync { internal static nint Value; }
     public static void PBGetForkSizeAsync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBGetForkSizeAsync.Value, Native.Library, "PBGetForkSizeAsync"), paramBlock, "PBGetForkSizeAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBGetForkSizeAsync.Value, Native.Library, "PBGetForkSizeAsync"), paramBlock, "PBGetForkSizeAsync");
     private static class Cache_FSSetForkSize { internal static nint Value; }
     public static short FSSetForkSize(int forkRefNum, ushort positionMode, long positionOffset) =>
-        PommeDispatch.call_int_ushort_long_short(ObjCRuntime.Export(ref Cache_FSSetForkSize.Value, Native.Library, "FSSetForkSize"), forkRefNum, positionMode, positionOffset, "FSSetForkSize");
+        PommeCoreServicesDispatch.call_int_ushort_long_short(ObjCRuntime.Export(ref Cache_FSSetForkSize.Value, Native.Library, "FSSetForkSize"), forkRefNum, positionMode, positionOffset, "FSSetForkSize");
     private static class Cache_PBSetForkSizeSync { internal static nint Value; }
     public static short PBSetForkSizeSync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBSetForkSizeSync.Value, Native.Library, "PBSetForkSizeSync"), paramBlock, "PBSetForkSizeSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBSetForkSizeSync.Value, Native.Library, "PBSetForkSizeSync"), paramBlock, "PBSetForkSizeSync");
     private static class Cache_PBSetForkSizeAsync { internal static nint Value; }
     public static void PBSetForkSizeAsync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBSetForkSizeAsync.Value, Native.Library, "PBSetForkSizeAsync"), paramBlock, "PBSetForkSizeAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBSetForkSizeAsync.Value, Native.Library, "PBSetForkSizeAsync"), paramBlock, "PBSetForkSizeAsync");
     private static class Cache_FSAllocateFork { internal static nint Value; }
     public static short FSAllocateFork(int forkRefNum, ushort flags, ushort positionMode, long positionOffset, ulong requestCount, ulong* actualCount) =>
-        PommeDispatch.call_int_ushort_ushort_long_ulong_ptr_short(ObjCRuntime.Export(ref Cache_FSAllocateFork.Value, Native.Library, "FSAllocateFork"), forkRefNum, flags, positionMode, positionOffset, requestCount, actualCount, "FSAllocateFork");
+        PommeCoreServicesDispatch.call_int_ushort_ushort_long_ulong_ptr_short(ObjCRuntime.Export(ref Cache_FSAllocateFork.Value, Native.Library, "FSAllocateFork"), forkRefNum, flags, positionMode, positionOffset, requestCount, actualCount, "FSAllocateFork");
     private static class Cache_PBAllocateForkSync { internal static nint Value; }
     public static short PBAllocateForkSync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBAllocateForkSync.Value, Native.Library, "PBAllocateForkSync"), paramBlock, "PBAllocateForkSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBAllocateForkSync.Value, Native.Library, "PBAllocateForkSync"), paramBlock, "PBAllocateForkSync");
     private static class Cache_PBAllocateForkAsync { internal static nint Value; }
     public static void PBAllocateForkAsync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBAllocateForkAsync.Value, Native.Library, "PBAllocateForkAsync"), paramBlock, "PBAllocateForkAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBAllocateForkAsync.Value, Native.Library, "PBAllocateForkAsync"), paramBlock, "PBAllocateForkAsync");
     private static class Cache_FSFlushFork { internal static nint Value; }
     public static short FSFlushFork(int forkRefNum) =>
-        PommeDispatch.call_int_short(ObjCRuntime.Export(ref Cache_FSFlushFork.Value, Native.Library, "FSFlushFork"), forkRefNum, "FSFlushFork");
+        PommeCoreServicesDispatch.call_int_short(ObjCRuntime.Export(ref Cache_FSFlushFork.Value, Native.Library, "FSFlushFork"), forkRefNum, "FSFlushFork");
     private static class Cache_PBFlushForkSync { internal static nint Value; }
     public static short PBFlushForkSync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBFlushForkSync.Value, Native.Library, "PBFlushForkSync"), paramBlock, "PBFlushForkSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBFlushForkSync.Value, Native.Library, "PBFlushForkSync"), paramBlock, "PBFlushForkSync");
     private static class Cache_PBFlushForkAsync { internal static nint Value; }
     public static void PBFlushForkAsync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBFlushForkAsync.Value, Native.Library, "PBFlushForkAsync"), paramBlock, "PBFlushForkAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBFlushForkAsync.Value, Native.Library, "PBFlushForkAsync"), paramBlock, "PBFlushForkAsync");
     private static class Cache_FSCloseFork { internal static nint Value; }
     public static short FSCloseFork(int forkRefNum) =>
-        PommeDispatch.call_int_short(ObjCRuntime.Export(ref Cache_FSCloseFork.Value, Native.Library, "FSCloseFork"), forkRefNum, "FSCloseFork");
+        PommeCoreServicesDispatch.call_int_short(ObjCRuntime.Export(ref Cache_FSCloseFork.Value, Native.Library, "FSCloseFork"), forkRefNum, "FSCloseFork");
     private static class Cache_PBCloseForkSync { internal static nint Value; }
     public static short PBCloseForkSync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBCloseForkSync.Value, Native.Library, "PBCloseForkSync"), paramBlock, "PBCloseForkSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBCloseForkSync.Value, Native.Library, "PBCloseForkSync"), paramBlock, "PBCloseForkSync");
     private static class Cache_PBCloseForkAsync { internal static nint Value; }
     public static void PBCloseForkAsync(CoreServices.FSForkIOParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBCloseForkAsync.Value, Native.Library, "PBCloseForkAsync"), paramBlock, "PBCloseForkAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBCloseForkAsync.Value, Native.Library, "PBCloseForkAsync"), paramBlock, "PBCloseForkAsync");
     private static class Cache_FSGetForkCBInfo { internal static nint Value; }
-    public static short FSGetForkCBInfo(int desiredRefNum, short volume, short* iterator, int* actualRefNum, CoreServices.FSForkInfo* forkInfo, CoreServices.FSRef* @ref, void* outForkName) =>
-        PommeDispatch.call_int_short_ptr_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSGetForkCBInfo.Value, Native.Library, "FSGetForkCBInfo"), desiredRefNum, volume, iterator, actualRefNum, forkInfo, @ref, outForkName, "FSGetForkCBInfo");
+    public static short FSGetForkCBInfo(int desiredRefNum, short volume, short* iterator, int* actualRefNum, CoreServices.FSForkInfo* forkInfo, CoreFoundation.FSRef* @ref, void* outForkName) =>
+        PommeCoreServicesDispatch.call_int_short_ptr_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSGetForkCBInfo.Value, Native.Library, "FSGetForkCBInfo"), desiredRefNum, volume, iterator, actualRefNum, forkInfo, @ref, outForkName, "FSGetForkCBInfo");
     private static class Cache_PBGetForkCBInfoSync { internal static nint Value; }
     public static short PBGetForkCBInfoSync(CoreServices.FSForkCBInfoParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBGetForkCBInfoSync.Value, Native.Library, "PBGetForkCBInfoSync"), paramBlock, "PBGetForkCBInfoSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBGetForkCBInfoSync.Value, Native.Library, "PBGetForkCBInfoSync"), paramBlock, "PBGetForkCBInfoSync");
     private static class Cache_PBGetForkCBInfoAsync { internal static nint Value; }
     public static void PBGetForkCBInfoAsync(CoreServices.FSForkCBInfoParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBGetForkCBInfoAsync.Value, Native.Library, "PBGetForkCBInfoAsync"), paramBlock, "PBGetForkCBInfoAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBGetForkCBInfoAsync.Value, Native.Library, "PBGetForkCBInfoAsync"), paramBlock, "PBGetForkCBInfoAsync");
     private static class Cache_FSLockRange { internal static nint Value; }
     public static int FSLockRange(int forkRefNum, ushort positionMode, long positionOffset, ulong requestCount, ulong* rangeStart) =>
-        PommeDispatch.call_int_ushort_long_ulong_ptr_int(ObjCRuntime.Export(ref Cache_FSLockRange.Value, Native.Library, "FSLockRange"), forkRefNum, positionMode, positionOffset, requestCount, rangeStart, "FSLockRange");
+        PommeCoreServicesDispatch.call_int_ushort_long_ulong_ptr_int(ObjCRuntime.Export(ref Cache_FSLockRange.Value, Native.Library, "FSLockRange"), forkRefNum, positionMode, positionOffset, requestCount, rangeStart, "FSLockRange");
     private static class Cache_PBXLockRangeSync { internal static nint Value; }
     public static int PBXLockRangeSync(CoreServices.FSRangeLockParam* paramBlock) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBXLockRangeSync.Value, Native.Library, "PBXLockRangeSync"), paramBlock, "PBXLockRangeSync");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBXLockRangeSync.Value, Native.Library, "PBXLockRangeSync"), paramBlock, "PBXLockRangeSync");
     private static class Cache_PBXLockRangeAsync { internal static nint Value; }
     public static int PBXLockRangeAsync(CoreServices.FSRangeLockParam* paramBlock) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBXLockRangeAsync.Value, Native.Library, "PBXLockRangeAsync"), paramBlock, "PBXLockRangeAsync");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBXLockRangeAsync.Value, Native.Library, "PBXLockRangeAsync"), paramBlock, "PBXLockRangeAsync");
     private static class Cache_FSUnlockRange { internal static nint Value; }
     public static int FSUnlockRange(int forkRefNum, ushort positionMode, long positionOffset, ulong requestCount, ulong* rangeStart) =>
-        PommeDispatch.call_int_ushort_long_ulong_ptr_int(ObjCRuntime.Export(ref Cache_FSUnlockRange.Value, Native.Library, "FSUnlockRange"), forkRefNum, positionMode, positionOffset, requestCount, rangeStart, "FSUnlockRange");
+        PommeCoreServicesDispatch.call_int_ushort_long_ulong_ptr_int(ObjCRuntime.Export(ref Cache_FSUnlockRange.Value, Native.Library, "FSUnlockRange"), forkRefNum, positionMode, positionOffset, requestCount, rangeStart, "FSUnlockRange");
     private static class Cache_PBXUnlockRangeSync { internal static nint Value; }
     public static int PBXUnlockRangeSync(CoreServices.FSRangeLockParam* paramBlock) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBXUnlockRangeSync.Value, Native.Library, "PBXUnlockRangeSync"), paramBlock, "PBXUnlockRangeSync");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBXUnlockRangeSync.Value, Native.Library, "PBXUnlockRangeSync"), paramBlock, "PBXUnlockRangeSync");
     private static class Cache_PBXUnlockRangeAsync { internal static nint Value; }
     public static int PBXUnlockRangeAsync(CoreServices.FSRangeLockParam* paramBlock) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBXUnlockRangeAsync.Value, Native.Library, "PBXUnlockRangeAsync"), paramBlock, "PBXUnlockRangeAsync");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBXUnlockRangeAsync.Value, Native.Library, "PBXUnlockRangeAsync"), paramBlock, "PBXUnlockRangeAsync");
     private static class Cache_FSGetVolumeInfo { internal static nint Value; }
-    public static short FSGetVolumeInfo(short volume, ulong volumeIndex, short* actualVolume, uint whichInfo, CoreServices.FSVolumeInfo* info, void* volumeName, CoreServices.FSRef* rootDirectory) =>
-        PommeDispatch.call_short_ulong_ptr_uint_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSGetVolumeInfo.Value, Native.Library, "FSGetVolumeInfo"), volume, volumeIndex, actualVolume, whichInfo, info, volumeName, rootDirectory, "FSGetVolumeInfo");
+    public static short FSGetVolumeInfo(short volume, ulong volumeIndex, short* actualVolume, uint whichInfo, CoreServices.FSVolumeInfo* info, void* volumeName, CoreFoundation.FSRef* rootDirectory) =>
+        PommeCoreServicesDispatch.call_short_ulong_ptr_uint_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSGetVolumeInfo.Value, Native.Library, "FSGetVolumeInfo"), volume, volumeIndex, actualVolume, whichInfo, info, volumeName, rootDirectory, "FSGetVolumeInfo");
     private static class Cache_PBGetVolumeInfoSync { internal static nint Value; }
     public static short PBGetVolumeInfoSync(CoreServices.FSVolumeInfoParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBGetVolumeInfoSync.Value, Native.Library, "PBGetVolumeInfoSync"), paramBlock, "PBGetVolumeInfoSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBGetVolumeInfoSync.Value, Native.Library, "PBGetVolumeInfoSync"), paramBlock, "PBGetVolumeInfoSync");
     private static class Cache_PBGetVolumeInfoAsync { internal static nint Value; }
     public static void PBGetVolumeInfoAsync(CoreServices.FSVolumeInfoParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBGetVolumeInfoAsync.Value, Native.Library, "PBGetVolumeInfoAsync"), paramBlock, "PBGetVolumeInfoAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBGetVolumeInfoAsync.Value, Native.Library, "PBGetVolumeInfoAsync"), paramBlock, "PBGetVolumeInfoAsync");
     private static class Cache_FSSetVolumeInfo { internal static nint Value; }
     public static short FSSetVolumeInfo(short volume, uint whichInfo, CoreServices.FSVolumeInfo* info) =>
-        PommeDispatch.call_short_uint_ptr_short(ObjCRuntime.Export(ref Cache_FSSetVolumeInfo.Value, Native.Library, "FSSetVolumeInfo"), volume, whichInfo, info, "FSSetVolumeInfo");
+        PommeCoreServicesDispatch.call_short_uint_ptr_short(ObjCRuntime.Export(ref Cache_FSSetVolumeInfo.Value, Native.Library, "FSSetVolumeInfo"), volume, whichInfo, info, "FSSetVolumeInfo");
     private static class Cache_PBSetVolumeInfoSync { internal static nint Value; }
     public static short PBSetVolumeInfoSync(CoreServices.FSVolumeInfoParam* paramBlock) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBSetVolumeInfoSync.Value, Native.Library, "PBSetVolumeInfoSync"), paramBlock, "PBSetVolumeInfoSync");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PBSetVolumeInfoSync.Value, Native.Library, "PBSetVolumeInfoSync"), paramBlock, "PBSetVolumeInfoSync");
     private static class Cache_PBSetVolumeInfoAsync { internal static nint Value; }
     public static void PBSetVolumeInfoAsync(CoreServices.FSVolumeInfoParam* paramBlock) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBSetVolumeInfoAsync.Value, Native.Library, "PBSetVolumeInfoAsync"), paramBlock, "PBSetVolumeInfoAsync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_PBSetVolumeInfoAsync.Value, Native.Library, "PBSetVolumeInfoAsync"), paramBlock, "PBSetVolumeInfoAsync");
     private static class Cache_FSGetDataForkName { internal static nint Value; }
     public static short FSGetDataForkName(void* dataForkName) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_FSGetDataForkName.Value, Native.Library, "FSGetDataForkName"), dataForkName, "FSGetDataForkName");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_FSGetDataForkName.Value, Native.Library, "FSGetDataForkName"), dataForkName, "FSGetDataForkName");
     private static class Cache_FSGetResourceForkName { internal static nint Value; }
     public static short FSGetResourceForkName(void* resourceForkName) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_FSGetResourceForkName.Value, Native.Library, "FSGetResourceForkName"), resourceForkName, "FSGetResourceForkName");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_FSGetResourceForkName.Value, Native.Library, "FSGetResourceForkName"), resourceForkName, "FSGetResourceForkName");
     private static class Cache_FSRefMakePath { internal static nint Value; }
-    public static int FSRefMakePath(CoreServices.FSRef* @ref, byte* path, uint pathBufferSize) =>
-        PommeDispatch.call_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSRefMakePath.Value, Native.Library, "FSRefMakePath"), @ref, path, pathBufferSize, "FSRefMakePath");
+    public static int FSRefMakePath(CoreFoundation.FSRef* @ref, byte* path, uint pathBufferSize) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSRefMakePath.Value, Native.Library, "FSRefMakePath"), @ref, path, pathBufferSize, "FSRefMakePath");
     private static class Cache_FSPathMakeRef { internal static nint Value; }
-    public static int FSPathMakeRef(byte* path, CoreServices.FSRef* @ref, byte* isDirectory) =>
-        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSPathMakeRef.Value, Native.Library, "FSPathMakeRef"), path, @ref, isDirectory, "FSPathMakeRef");
+    public static int FSPathMakeRef(byte* path, CoreFoundation.FSRef* @ref, byte* isDirectory) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSPathMakeRef.Value, Native.Library, "FSPathMakeRef"), path, @ref, isDirectory, "FSPathMakeRef");
     private static class Cache_FSPathMakeRefWithOptions { internal static nint Value; }
-    public static int FSPathMakeRefWithOptions(byte* path, uint options, CoreServices.FSRef* @ref, byte* isDirectory) =>
-        PommeDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSPathMakeRefWithOptions.Value, Native.Library, "FSPathMakeRefWithOptions"), path, options, @ref, isDirectory, "FSPathMakeRefWithOptions");
+    public static int FSPathMakeRefWithOptions(byte* path, uint options, CoreFoundation.FSRef* @ref, byte* isDirectory) =>
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSPathMakeRefWithOptions.Value, Native.Library, "FSPathMakeRefWithOptions"), path, options, @ref, isDirectory, "FSPathMakeRefWithOptions");
     private static class Cache_FSIsFSRefValid { internal static nint Value; }
-    public static byte FSIsFSRefValid(CoreServices.FSRef* @ref) =>
-        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_FSIsFSRefValid.Value, Native.Library, "FSIsFSRefValid"), @ref, "FSIsFSRefValid");
+    public static byte FSIsFSRefValid(CoreFoundation.FSRef* @ref) =>
+        PommeCoreServicesDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_FSIsFSRefValid.Value, Native.Library, "FSIsFSRefValid"), @ref, "FSIsFSRefValid");
     private static class Cache_FNNotify { internal static nint Value; }
-    public static int FNNotify(CoreServices.FSRef* @ref, uint message, uint flags) =>
-        PommeDispatch.call_ptr_uint_uint_int(ObjCRuntime.Export(ref Cache_FNNotify.Value, Native.Library, "FNNotify"), @ref, message, flags, "FNNotify");
+    public static int FNNotify(CoreFoundation.FSRef* @ref, uint message, uint flags) =>
+        PommeCoreServicesDispatch.call_ptr_uint_uint_int(ObjCRuntime.Export(ref Cache_FNNotify.Value, Native.Library, "FNNotify"), @ref, message, flags, "FNNotify");
     private static class Cache_FNNotifyByPath { internal static nint Value; }
     public static int FNNotifyByPath(byte* path, uint message, uint flags) =>
-        PommeDispatch.call_ptr_uint_uint_int(ObjCRuntime.Export(ref Cache_FNNotifyByPath.Value, Native.Library, "FNNotifyByPath"), path, message, flags, "FNNotifyByPath");
+        PommeCoreServicesDispatch.call_ptr_uint_uint_int(ObjCRuntime.Export(ref Cache_FNNotifyByPath.Value, Native.Library, "FNNotifyByPath"), path, message, flags, "FNNotifyByPath");
     private static class Cache_FNNotifyAll { internal static nint Value; }
     public static int FNNotifyAll(uint message, uint flags) =>
-        PommeDispatch.call_uint_uint_int(ObjCRuntime.Export(ref Cache_FNNotifyAll.Value, Native.Library, "FNNotifyAll"), message, flags, "FNNotifyAll");
+        PommeCoreServicesDispatch.call_uint_uint_int(ObjCRuntime.Export(ref Cache_FNNotifyAll.Value, Native.Library, "FNNotifyAll"), message, flags, "FNNotifyAll");
     private static class Cache_NewFNSubscriptionUPP { internal static nint Value; }
     public static void* NewFNSubscriptionUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewFNSubscriptionUPP.Value, Native.Library, "NewFNSubscriptionUPP"), userRoutine, "NewFNSubscriptionUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewFNSubscriptionUPP.Value, Native.Library, "NewFNSubscriptionUPP"), userRoutine, "NewFNSubscriptionUPP");
     private static class Cache_DisposeFNSubscriptionUPP { internal static nint Value; }
     public static void DisposeFNSubscriptionUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeFNSubscriptionUPP.Value, Native.Library, "DisposeFNSubscriptionUPP"), userUPP, "DisposeFNSubscriptionUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeFNSubscriptionUPP.Value, Native.Library, "DisposeFNSubscriptionUPP"), userUPP, "DisposeFNSubscriptionUPP");
     private static class Cache_InvokeFNSubscriptionUPP { internal static nint Value; }
     public static void InvokeFNSubscriptionUPP(uint message, uint flags, void* refcon, CoreServices.FNSubscriptionRef subscription, void* userUPP) =>
-        PommeDispatch.call_uint_uint_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_InvokeFNSubscriptionUPP.Value, Native.Library, "InvokeFNSubscriptionUPP"), message, flags, refcon, subscription, userUPP, "InvokeFNSubscriptionUPP");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_InvokeFNSubscriptionUPP.Value, Native.Library, "InvokeFNSubscriptionUPP"), message, flags, refcon, subscription, userUPP, "InvokeFNSubscriptionUPP");
     private static class Cache_FNSubscribe { internal static nint Value; }
-    public static int FNSubscribe(CoreServices.FSRef* directoryRef, void* callback, void* refcon, uint flags, CoreServices.FNSubscriptionRef* subscription) =>
-        PommeDispatch.call_ptr_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_FNSubscribe.Value, Native.Library, "FNSubscribe"), directoryRef, callback, refcon, flags, subscription, "FNSubscribe");
+    public static int FNSubscribe(CoreFoundation.FSRef* directoryRef, void* callback, void* refcon, uint flags, CoreServices.FNSubscriptionRef* subscription) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_FNSubscribe.Value, Native.Library, "FNSubscribe"), directoryRef, callback, refcon, flags, subscription, "FNSubscribe");
     private static class Cache_FNSubscribeByPath { internal static nint Value; }
     public static int FNSubscribeByPath(byte* directoryPath, void* callback, void* refcon, uint flags, CoreServices.FNSubscriptionRef* subscription) =>
-        PommeDispatch.call_ptr_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_FNSubscribeByPath.Value, Native.Library, "FNSubscribeByPath"), directoryPath, callback, refcon, flags, subscription, "FNSubscribeByPath");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_FNSubscribeByPath.Value, Native.Library, "FNSubscribeByPath"), directoryPath, callback, refcon, flags, subscription, "FNSubscribeByPath");
     private static class Cache_FNUnsubscribe { internal static nint Value; }
     public static int FNUnsubscribe(CoreServices.FNSubscriptionRef subscription) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_FNUnsubscribe.Value, Native.Library, "FNUnsubscribe"), subscription, "FNUnsubscribe");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_FNUnsubscribe.Value, Native.Library, "FNUnsubscribe"), subscription, "FNUnsubscribe");
     private static class Cache_FNGetDirectoryForSubscription { internal static nint Value; }
-    public static int FNGetDirectoryForSubscription(CoreServices.FNSubscriptionRef subscription, CoreServices.FSRef* @ref) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FNGetDirectoryForSubscription.Value, Native.Library, "FNGetDirectoryForSubscription"), subscription, @ref, "FNGetDirectoryForSubscription");
+    public static int FNGetDirectoryForSubscription(CoreServices.FNSubscriptionRef subscription, CoreFoundation.FSRef* @ref) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FNGetDirectoryForSubscription.Value, Native.Library, "FNGetDirectoryForSubscription"), subscription, @ref, "FNGetDirectoryForSubscription");
     private static class Cache_NewFSVolumeMountUPP { internal static nint Value; }
     public static void* NewFSVolumeMountUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewFSVolumeMountUPP.Value, Native.Library, "NewFSVolumeMountUPP"), userRoutine, "NewFSVolumeMountUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewFSVolumeMountUPP.Value, Native.Library, "NewFSVolumeMountUPP"), userRoutine, "NewFSVolumeMountUPP");
     private static class Cache_NewFSVolumeUnmountUPP { internal static nint Value; }
     public static void* NewFSVolumeUnmountUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewFSVolumeUnmountUPP.Value, Native.Library, "NewFSVolumeUnmountUPP"), userRoutine, "NewFSVolumeUnmountUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewFSVolumeUnmountUPP.Value, Native.Library, "NewFSVolumeUnmountUPP"), userRoutine, "NewFSVolumeUnmountUPP");
     private static class Cache_NewFSVolumeEjectUPP { internal static nint Value; }
     public static void* NewFSVolumeEjectUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewFSVolumeEjectUPP.Value, Native.Library, "NewFSVolumeEjectUPP"), userRoutine, "NewFSVolumeEjectUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewFSVolumeEjectUPP.Value, Native.Library, "NewFSVolumeEjectUPP"), userRoutine, "NewFSVolumeEjectUPP");
     private static class Cache_DisposeFSVolumeMountUPP { internal static nint Value; }
     public static void DisposeFSVolumeMountUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeFSVolumeMountUPP.Value, Native.Library, "DisposeFSVolumeMountUPP"), userUPP, "DisposeFSVolumeMountUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeFSVolumeMountUPP.Value, Native.Library, "DisposeFSVolumeMountUPP"), userUPP, "DisposeFSVolumeMountUPP");
     private static class Cache_DisposeFSVolumeUnmountUPP { internal static nint Value; }
     public static void DisposeFSVolumeUnmountUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeFSVolumeUnmountUPP.Value, Native.Library, "DisposeFSVolumeUnmountUPP"), userUPP, "DisposeFSVolumeUnmountUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeFSVolumeUnmountUPP.Value, Native.Library, "DisposeFSVolumeUnmountUPP"), userUPP, "DisposeFSVolumeUnmountUPP");
     private static class Cache_DisposeFSVolumeEjectUPP { internal static nint Value; }
     public static void DisposeFSVolumeEjectUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeFSVolumeEjectUPP.Value, Native.Library, "DisposeFSVolumeEjectUPP"), userUPP, "DisposeFSVolumeEjectUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeFSVolumeEjectUPP.Value, Native.Library, "DisposeFSVolumeEjectUPP"), userUPP, "DisposeFSVolumeEjectUPP");
     private static class Cache_InvokeFSVolumeMountUPP { internal static nint Value; }
     public static void InvokeFSVolumeMountUPP(void* volumeOp, void* clientData, int err, short mountedVolumeRefNum, void* userUPP) =>
-        PommeDispatch.call_ptr_ptr_int_short_ptr_void(ObjCRuntime.Export(ref Cache_InvokeFSVolumeMountUPP.Value, Native.Library, "InvokeFSVolumeMountUPP"), volumeOp, clientData, err, mountedVolumeRefNum, userUPP, "InvokeFSVolumeMountUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr_int_short_ptr_void(ObjCRuntime.Export(ref Cache_InvokeFSVolumeMountUPP.Value, Native.Library, "InvokeFSVolumeMountUPP"), volumeOp, clientData, err, mountedVolumeRefNum, userUPP, "InvokeFSVolumeMountUPP");
     private static class Cache_InvokeFSVolumeUnmountUPP { internal static nint Value; }
     public static void InvokeFSVolumeUnmountUPP(void* volumeOp, void* clientData, int err, short volumeRefNum, int dissenter, void* userUPP) =>
-        PommeDispatch.call_ptr_ptr_int_short_int_ptr_void(ObjCRuntime.Export(ref Cache_InvokeFSVolumeUnmountUPP.Value, Native.Library, "InvokeFSVolumeUnmountUPP"), volumeOp, clientData, err, volumeRefNum, dissenter, userUPP, "InvokeFSVolumeUnmountUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr_int_short_int_ptr_void(ObjCRuntime.Export(ref Cache_InvokeFSVolumeUnmountUPP.Value, Native.Library, "InvokeFSVolumeUnmountUPP"), volumeOp, clientData, err, volumeRefNum, dissenter, userUPP, "InvokeFSVolumeUnmountUPP");
     private static class Cache_InvokeFSVolumeEjectUPP { internal static nint Value; }
     public static void InvokeFSVolumeEjectUPP(void* volumeOp, void* clientData, int err, short volumeRefNum, int dissenter, void* userUPP) =>
-        PommeDispatch.call_ptr_ptr_int_short_int_ptr_void(ObjCRuntime.Export(ref Cache_InvokeFSVolumeEjectUPP.Value, Native.Library, "InvokeFSVolumeEjectUPP"), volumeOp, clientData, err, volumeRefNum, dissenter, userUPP, "InvokeFSVolumeEjectUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr_int_short_int_ptr_void(ObjCRuntime.Export(ref Cache_InvokeFSVolumeEjectUPP.Value, Native.Library, "InvokeFSVolumeEjectUPP"), volumeOp, clientData, err, volumeRefNum, dissenter, userUPP, "InvokeFSVolumeEjectUPP");
     private static class Cache_FSCreateVolumeOperation { internal static nint Value; }
     public static int FSCreateVolumeOperation(void** volumeOp) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_FSCreateVolumeOperation.Value, Native.Library, "FSCreateVolumeOperation"), volumeOp, "FSCreateVolumeOperation");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_FSCreateVolumeOperation.Value, Native.Library, "FSCreateVolumeOperation"), volumeOp, "FSCreateVolumeOperation");
     private static class Cache_FSDisposeVolumeOperation { internal static nint Value; }
     public static int FSDisposeVolumeOperation(void* volumeOp) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_FSDisposeVolumeOperation.Value, Native.Library, "FSDisposeVolumeOperation"), volumeOp, "FSDisposeVolumeOperation");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_FSDisposeVolumeOperation.Value, Native.Library, "FSDisposeVolumeOperation"), volumeOp, "FSDisposeVolumeOperation");
     private static class Cache_FSMountLocalVolumeSync { internal static nint Value; }
     public static int FSMountLocalVolumeSync(CoreFoundation.CFStringRef diskID, CoreFoundation.CFURLRef mountDir, short* mountedVolumeRefNum, uint flags) =>
-        PommeDispatch.call_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSMountLocalVolumeSync.Value, Native.Library, "FSMountLocalVolumeSync"), diskID, mountDir, mountedVolumeRefNum, flags, "FSMountLocalVolumeSync");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSMountLocalVolumeSync.Value, Native.Library, "FSMountLocalVolumeSync"), diskID, mountDir, mountedVolumeRefNum, flags, "FSMountLocalVolumeSync");
     private static class Cache_FSMountLocalVolumeAsync { internal static nint Value; }
     public static int FSMountLocalVolumeAsync(CoreFoundation.CFStringRef diskID, CoreFoundation.CFURLRef mountDir, void* volumeOp, void* clientData, uint flags, void* callback, CoreFoundation.CFRunLoopRef runloop, CoreFoundation.CFStringRef runloopMode) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSMountLocalVolumeAsync.Value, Native.Library, "FSMountLocalVolumeAsync"), diskID, mountDir, volumeOp, clientData, flags, callback, runloop, runloopMode, "FSMountLocalVolumeAsync");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSMountLocalVolumeAsync.Value, Native.Library, "FSMountLocalVolumeAsync"), diskID, mountDir, volumeOp, clientData, flags, callback, runloop, runloopMode, "FSMountLocalVolumeAsync");
     private static class Cache_FSMountServerVolumeSync { internal static nint Value; }
     public static int FSMountServerVolumeSync(CoreFoundation.CFURLRef url, CoreFoundation.CFURLRef mountDir, CoreFoundation.CFStringRef user, CoreFoundation.CFStringRef password, short* mountedVolumeRefNum, uint flags) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSMountServerVolumeSync.Value, Native.Library, "FSMountServerVolumeSync"), url, mountDir, user, password, mountedVolumeRefNum, flags, "FSMountServerVolumeSync");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSMountServerVolumeSync.Value, Native.Library, "FSMountServerVolumeSync"), url, mountDir, user, password, mountedVolumeRefNum, flags, "FSMountServerVolumeSync");
     private static class Cache_FSMountServerVolumeAsync { internal static nint Value; }
     public static int FSMountServerVolumeAsync(CoreFoundation.CFURLRef url, CoreFoundation.CFURLRef mountDir, CoreFoundation.CFStringRef user, CoreFoundation.CFStringRef password, void* volumeOp, void* clientData, uint flags, void* callback, CoreFoundation.CFRunLoopRef runloop, CoreFoundation.CFStringRef runloopMode) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSMountServerVolumeAsync.Value, Native.Library, "FSMountServerVolumeAsync"), url, mountDir, user, password, volumeOp, clientData, flags, callback, runloop, runloopMode, "FSMountServerVolumeAsync");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSMountServerVolumeAsync.Value, Native.Library, "FSMountServerVolumeAsync"), url, mountDir, user, password, volumeOp, clientData, flags, callback, runloop, runloopMode, "FSMountServerVolumeAsync");
     private static class Cache_FSGetAsyncMountStatus { internal static nint Value; }
     public static int FSGetAsyncMountStatus(void* volumeOp, uint* status, int* volumeOpStatus, short* mountedVolumeRefNum, void** clientData) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSGetAsyncMountStatus.Value, Native.Library, "FSGetAsyncMountStatus"), volumeOp, status, volumeOpStatus, mountedVolumeRefNum, clientData, "FSGetAsyncMountStatus");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSGetAsyncMountStatus.Value, Native.Library, "FSGetAsyncMountStatus"), volumeOp, status, volumeOpStatus, mountedVolumeRefNum, clientData, "FSGetAsyncMountStatus");
     private static class Cache_FSUnmountVolumeSync { internal static nint Value; }
     public static int FSUnmountVolumeSync(short vRefNum, uint flags, int* dissenter) =>
-        PommeDispatch.call_short_uint_ptr_int(ObjCRuntime.Export(ref Cache_FSUnmountVolumeSync.Value, Native.Library, "FSUnmountVolumeSync"), vRefNum, flags, dissenter, "FSUnmountVolumeSync");
+        PommeCoreServicesDispatch.call_short_uint_ptr_int(ObjCRuntime.Export(ref Cache_FSUnmountVolumeSync.Value, Native.Library, "FSUnmountVolumeSync"), vRefNum, flags, dissenter, "FSUnmountVolumeSync");
     private static class Cache_FSUnmountVolumeAsync { internal static nint Value; }
     public static int FSUnmountVolumeAsync(short vRefNum, uint flags, void* volumeOp, void* clientData, void* callback, CoreFoundation.CFRunLoopRef runloop, CoreFoundation.CFStringRef runloopMode) =>
-        PommeDispatch.call_short_uint_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSUnmountVolumeAsync.Value, Native.Library, "FSUnmountVolumeAsync"), vRefNum, flags, volumeOp, clientData, callback, runloop, runloopMode, "FSUnmountVolumeAsync");
+        PommeCoreServicesDispatch.call_short_uint_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSUnmountVolumeAsync.Value, Native.Library, "FSUnmountVolumeAsync"), vRefNum, flags, volumeOp, clientData, callback, runloop, runloopMode, "FSUnmountVolumeAsync");
     private static class Cache_FSGetAsyncUnmountStatus { internal static nint Value; }
     public static int FSGetAsyncUnmountStatus(void* volumeOp, uint* status, int* volumeOpStatus, short* volumeRefNum, int* dissenter, void** clientData) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSGetAsyncUnmountStatus.Value, Native.Library, "FSGetAsyncUnmountStatus"), volumeOp, status, volumeOpStatus, volumeRefNum, dissenter, clientData, "FSGetAsyncUnmountStatus");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSGetAsyncUnmountStatus.Value, Native.Library, "FSGetAsyncUnmountStatus"), volumeOp, status, volumeOpStatus, volumeRefNum, dissenter, clientData, "FSGetAsyncUnmountStatus");
     private static class Cache_FSCancelVolumeOperation { internal static nint Value; }
     public static int FSCancelVolumeOperation(void* volumeOp) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_FSCancelVolumeOperation.Value, Native.Library, "FSCancelVolumeOperation"), volumeOp, "FSCancelVolumeOperation");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_FSCancelVolumeOperation.Value, Native.Library, "FSCancelVolumeOperation"), volumeOp, "FSCancelVolumeOperation");
     private static class Cache_FSEjectVolumeSync { internal static nint Value; }
     public static int FSEjectVolumeSync(short vRefNum, uint flags, int* dissenter) =>
-        PommeDispatch.call_short_uint_ptr_int(ObjCRuntime.Export(ref Cache_FSEjectVolumeSync.Value, Native.Library, "FSEjectVolumeSync"), vRefNum, flags, dissenter, "FSEjectVolumeSync");
+        PommeCoreServicesDispatch.call_short_uint_ptr_int(ObjCRuntime.Export(ref Cache_FSEjectVolumeSync.Value, Native.Library, "FSEjectVolumeSync"), vRefNum, flags, dissenter, "FSEjectVolumeSync");
     private static class Cache_FSEjectVolumeAsync { internal static nint Value; }
     public static int FSEjectVolumeAsync(short vRefNum, uint flags, void* volumeOp, void* clientData, void* callback, CoreFoundation.CFRunLoopRef runloop, CoreFoundation.CFStringRef runloopMode) =>
-        PommeDispatch.call_short_uint_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSEjectVolumeAsync.Value, Native.Library, "FSEjectVolumeAsync"), vRefNum, flags, volumeOp, clientData, callback, runloop, runloopMode, "FSEjectVolumeAsync");
+        PommeCoreServicesDispatch.call_short_uint_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSEjectVolumeAsync.Value, Native.Library, "FSEjectVolumeAsync"), vRefNum, flags, volumeOp, clientData, callback, runloop, runloopMode, "FSEjectVolumeAsync");
     private static class Cache_FSGetAsyncEjectStatus { internal static nint Value; }
     public static int FSGetAsyncEjectStatus(void* volumeOp, uint* status, int* volumeOpStatus, short* volumeRefNum, int* dissenter, void** clientData) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSGetAsyncEjectStatus.Value, Native.Library, "FSGetAsyncEjectStatus"), volumeOp, status, volumeOpStatus, volumeRefNum, dissenter, clientData, "FSGetAsyncEjectStatus");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSGetAsyncEjectStatus.Value, Native.Library, "FSGetAsyncEjectStatus"), volumeOp, status, volumeOpStatus, volumeRefNum, dissenter, clientData, "FSGetAsyncEjectStatus");
     private static class Cache_FSCopyDiskIDForVolume { internal static nint Value; }
     public static int FSCopyDiskIDForVolume(short vRefNum, CoreFoundation.CFStringRef* diskID) =>
-        PommeDispatch.call_short_ptr_int(ObjCRuntime.Export(ref Cache_FSCopyDiskIDForVolume.Value, Native.Library, "FSCopyDiskIDForVolume"), vRefNum, diskID, "FSCopyDiskIDForVolume");
+        PommeCoreServicesDispatch.call_short_ptr_int(ObjCRuntime.Export(ref Cache_FSCopyDiskIDForVolume.Value, Native.Library, "FSCopyDiskIDForVolume"), vRefNum, diskID, "FSCopyDiskIDForVolume");
     private static class Cache_FSCopyURLForVolume { internal static nint Value; }
     public static int FSCopyURLForVolume(short vRefNum, CoreFoundation.CFURLRef* url) =>
-        PommeDispatch.call_short_ptr_int(ObjCRuntime.Export(ref Cache_FSCopyURLForVolume.Value, Native.Library, "FSCopyURLForVolume"), vRefNum, url, "FSCopyURLForVolume");
+        PommeCoreServicesDispatch.call_short_ptr_int(ObjCRuntime.Export(ref Cache_FSCopyURLForVolume.Value, Native.Library, "FSCopyURLForVolume"), vRefNum, url, "FSCopyURLForVolume");
     private static class Cache_FSGetVolumeForDiskID { internal static nint Value; }
     public static int FSGetVolumeForDiskID(CoreFoundation.CFStringRef diskID, short* vRefNum) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSGetVolumeForDiskID.Value, Native.Library, "FSGetVolumeForDiskID"), diskID, vRefNum, "FSGetVolumeForDiskID");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSGetVolumeForDiskID.Value, Native.Library, "FSGetVolumeForDiskID"), diskID, vRefNum, "FSGetVolumeForDiskID");
     private static class Cache_FSCopyDADiskForVolume { internal static nint Value; }
     public static int FSCopyDADiskForVolume(short vRefNum, void** disk) =>
-        PommeDispatch.call_short_ptr_int(ObjCRuntime.Export(ref Cache_FSCopyDADiskForVolume.Value, Native.Library, "FSCopyDADiskForVolume"), vRefNum, disk, "FSCopyDADiskForVolume");
+        PommeCoreServicesDispatch.call_short_ptr_int(ObjCRuntime.Export(ref Cache_FSCopyDADiskForVolume.Value, Native.Library, "FSCopyDADiskForVolume"), vRefNum, disk, "FSCopyDADiskForVolume");
     private static class Cache_FSGetVolumeForDADisk { internal static nint Value; }
     public static int FSGetVolumeForDADisk(void* disk, short* vRefNum) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSGetVolumeForDADisk.Value, Native.Library, "FSGetVolumeForDADisk"), disk, vRefNum, "FSGetVolumeForDADisk");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSGetVolumeForDADisk.Value, Native.Library, "FSGetVolumeForDADisk"), disk, vRefNum, "FSGetVolumeForDADisk");
     private static class Cache_FSCopyObjectSync { internal static nint Value; }
-    public static int FSCopyObjectSync(CoreServices.FSRef* source, CoreServices.FSRef* destDir, CoreFoundation.CFStringRef destName, CoreServices.FSRef* target, uint options) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSCopyObjectSync.Value, Native.Library, "FSCopyObjectSync"), source, destDir, destName, target, options, "FSCopyObjectSync");
+    public static int FSCopyObjectSync(CoreFoundation.FSRef* source, CoreFoundation.FSRef* destDir, CoreFoundation.CFStringRef destName, CoreFoundation.FSRef* target, uint options) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSCopyObjectSync.Value, Native.Library, "FSCopyObjectSync"), source, destDir, destName, target, options, "FSCopyObjectSync");
     private static class Cache_FSMoveObjectSync { internal static nint Value; }
-    public static int FSMoveObjectSync(CoreServices.FSRef* source, CoreServices.FSRef* destDir, CoreFoundation.CFStringRef destName, CoreServices.FSRef* target, uint options) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSMoveObjectSync.Value, Native.Library, "FSMoveObjectSync"), source, destDir, destName, target, options, "FSMoveObjectSync");
+    public static int FSMoveObjectSync(CoreFoundation.FSRef* source, CoreFoundation.FSRef* destDir, CoreFoundation.CFStringRef destName, CoreFoundation.FSRef* target, uint options) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSMoveObjectSync.Value, Native.Library, "FSMoveObjectSync"), source, destDir, destName, target, options, "FSMoveObjectSync");
     private static class Cache_FSMoveObjectToTrashSync { internal static nint Value; }
-    public static int FSMoveObjectToTrashSync(CoreServices.FSRef* source, CoreServices.FSRef* target, uint options) =>
-        PommeDispatch.call_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSMoveObjectToTrashSync.Value, Native.Library, "FSMoveObjectToTrashSync"), source, target, options, "FSMoveObjectToTrashSync");
+    public static int FSMoveObjectToTrashSync(CoreFoundation.FSRef* source, CoreFoundation.FSRef* target, uint options) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSMoveObjectToTrashSync.Value, Native.Library, "FSMoveObjectToTrashSync"), source, target, options, "FSMoveObjectToTrashSync");
     private static class Cache_FSPathCopyObjectSync { internal static nint Value; }
     public static int FSPathCopyObjectSync(sbyte* sourcePath, sbyte* destDirPath, CoreFoundation.CFStringRef destName, sbyte** targetPath, uint options) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSPathCopyObjectSync.Value, Native.Library, "FSPathCopyObjectSync"), sourcePath, destDirPath, destName, targetPath, options, "FSPathCopyObjectSync");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSPathCopyObjectSync.Value, Native.Library, "FSPathCopyObjectSync"), sourcePath, destDirPath, destName, targetPath, options, "FSPathCopyObjectSync");
     private static class Cache_FSPathMoveObjectSync { internal static nint Value; }
     public static int FSPathMoveObjectSync(sbyte* sourcePath, sbyte* destDirPath, CoreFoundation.CFStringRef destName, sbyte** targetPath, uint options) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSPathMoveObjectSync.Value, Native.Library, "FSPathMoveObjectSync"), sourcePath, destDirPath, destName, targetPath, options, "FSPathMoveObjectSync");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSPathMoveObjectSync.Value, Native.Library, "FSPathMoveObjectSync"), sourcePath, destDirPath, destName, targetPath, options, "FSPathMoveObjectSync");
     private static class Cache_FSPathMoveObjectToTrashSync { internal static nint Value; }
     public static int FSPathMoveObjectToTrashSync(sbyte* sourcePath, sbyte** targetPath, uint options) =>
-        PommeDispatch.call_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSPathMoveObjectToTrashSync.Value, Native.Library, "FSPathMoveObjectToTrashSync"), sourcePath, targetPath, options, "FSPathMoveObjectToTrashSync");
+        PommeCoreServicesDispatch.call_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSPathMoveObjectToTrashSync.Value, Native.Library, "FSPathMoveObjectToTrashSync"), sourcePath, targetPath, options, "FSPathMoveObjectToTrashSync");
     private static class Cache_FSFileOperationGetTypeID { internal static nint Value; }
     public static ulong FSFileOperationGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_FSFileOperationGetTypeID.Value, Native.Library, "FSFileOperationGetTypeID"), "FSFileOperationGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_FSFileOperationGetTypeID.Value, Native.Library, "FSFileOperationGetTypeID"), "FSFileOperationGetTypeID");
     private static class Cache_FSFileOperationCreate { internal static nint Value; }
     public static CoreServices.FSFileOperationRef FSFileOperationCreate(CoreFoundation.CFAllocatorRef alloc) =>
-        (CoreServices.FSFileOperationRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_FSFileOperationCreate.Value, Native.Library, "FSFileOperationCreate"), alloc, "FSFileOperationCreate");
+        (CoreServices.FSFileOperationRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_FSFileOperationCreate.Value, Native.Library, "FSFileOperationCreate"), alloc, "FSFileOperationCreate");
     private static class Cache_FSFileOperationScheduleWithRunLoop { internal static nint Value; }
     public static int FSFileOperationScheduleWithRunLoop(CoreServices.FSFileOperationRef fileOp, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
-        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileOperationScheduleWithRunLoop.Value, Native.Library, "FSFileOperationScheduleWithRunLoop"), fileOp, runLoop, runLoopMode, "FSFileOperationScheduleWithRunLoop");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileOperationScheduleWithRunLoop.Value, Native.Library, "FSFileOperationScheduleWithRunLoop"), fileOp, runLoop, runLoopMode, "FSFileOperationScheduleWithRunLoop");
     private static class Cache_FSFileOperationUnscheduleFromRunLoop { internal static nint Value; }
     public static int FSFileOperationUnscheduleFromRunLoop(CoreServices.FSFileOperationRef fileOp, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
-        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileOperationUnscheduleFromRunLoop.Value, Native.Library, "FSFileOperationUnscheduleFromRunLoop"), fileOp, runLoop, runLoopMode, "FSFileOperationUnscheduleFromRunLoop");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileOperationUnscheduleFromRunLoop.Value, Native.Library, "FSFileOperationUnscheduleFromRunLoop"), fileOp, runLoop, runLoopMode, "FSFileOperationUnscheduleFromRunLoop");
     private static class Cache_FSCopyObjectAsync { internal static nint Value; }
-    public static int FSCopyObjectAsync(CoreServices.FSFileOperationRef fileOp, CoreServices.FSRef* source, CoreServices.FSRef* destDir, CoreFoundation.CFStringRef destName, uint flags, void* callback, double statusChangeInterval, CoreServices.FSFileOperationClientContext* clientContext) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_double_ptr_int(ObjCRuntime.Export(ref Cache_FSCopyObjectAsync.Value, Native.Library, "FSCopyObjectAsync"), fileOp, source, destDir, destName, flags, callback, statusChangeInterval, clientContext, "FSCopyObjectAsync");
+    public static int FSCopyObjectAsync(CoreServices.FSFileOperationRef fileOp, CoreFoundation.FSRef* source, CoreFoundation.FSRef* destDir, CoreFoundation.CFStringRef destName, uint flags, void* callback, double statusChangeInterval, CoreServices.FSFileOperationClientContext* clientContext) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_double_ptr_int(ObjCRuntime.Export(ref Cache_FSCopyObjectAsync.Value, Native.Library, "FSCopyObjectAsync"), fileOp, source, destDir, destName, flags, callback, statusChangeInterval, clientContext, "FSCopyObjectAsync");
     private static class Cache_FSMoveObjectAsync { internal static nint Value; }
-    public static int FSMoveObjectAsync(CoreServices.FSFileOperationRef fileOp, CoreServices.FSRef* source, CoreServices.FSRef* destDir, CoreFoundation.CFStringRef destName, uint flags, void* callback, double statusChangeInterval, CoreServices.FSFileOperationClientContext* clientContext) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_double_ptr_int(ObjCRuntime.Export(ref Cache_FSMoveObjectAsync.Value, Native.Library, "FSMoveObjectAsync"), fileOp, source, destDir, destName, flags, callback, statusChangeInterval, clientContext, "FSMoveObjectAsync");
+    public static int FSMoveObjectAsync(CoreServices.FSFileOperationRef fileOp, CoreFoundation.FSRef* source, CoreFoundation.FSRef* destDir, CoreFoundation.CFStringRef destName, uint flags, void* callback, double statusChangeInterval, CoreServices.FSFileOperationClientContext* clientContext) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_double_ptr_int(ObjCRuntime.Export(ref Cache_FSMoveObjectAsync.Value, Native.Library, "FSMoveObjectAsync"), fileOp, source, destDir, destName, flags, callback, statusChangeInterval, clientContext, "FSMoveObjectAsync");
     private static class Cache_FSMoveObjectToTrashAsync { internal static nint Value; }
-    public static int FSMoveObjectToTrashAsync(CoreServices.FSFileOperationRef fileOp, CoreServices.FSRef* source, uint flags, void* callback, double statusChangeInterval, CoreServices.FSFileOperationClientContext* clientContext) =>
-        PommeDispatch.call_ptr_ptr_uint_ptr_double_ptr_int(ObjCRuntime.Export(ref Cache_FSMoveObjectToTrashAsync.Value, Native.Library, "FSMoveObjectToTrashAsync"), fileOp, source, flags, callback, statusChangeInterval, clientContext, "FSMoveObjectToTrashAsync");
+    public static int FSMoveObjectToTrashAsync(CoreServices.FSFileOperationRef fileOp, CoreFoundation.FSRef* source, uint flags, void* callback, double statusChangeInterval, CoreServices.FSFileOperationClientContext* clientContext) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_uint_ptr_double_ptr_int(ObjCRuntime.Export(ref Cache_FSMoveObjectToTrashAsync.Value, Native.Library, "FSMoveObjectToTrashAsync"), fileOp, source, flags, callback, statusChangeInterval, clientContext, "FSMoveObjectToTrashAsync");
     private static class Cache_FSPathCopyObjectAsync { internal static nint Value; }
     public static int FSPathCopyObjectAsync(CoreServices.FSFileOperationRef fileOp, sbyte* sourcePath, sbyte* destDirPath, CoreFoundation.CFStringRef destName, uint flags, void* callback, double statusChangeInterval, CoreServices.FSFileOperationClientContext* clientContext) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_double_ptr_int(ObjCRuntime.Export(ref Cache_FSPathCopyObjectAsync.Value, Native.Library, "FSPathCopyObjectAsync"), fileOp, sourcePath, destDirPath, destName, flags, callback, statusChangeInterval, clientContext, "FSPathCopyObjectAsync");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_double_ptr_int(ObjCRuntime.Export(ref Cache_FSPathCopyObjectAsync.Value, Native.Library, "FSPathCopyObjectAsync"), fileOp, sourcePath, destDirPath, destName, flags, callback, statusChangeInterval, clientContext, "FSPathCopyObjectAsync");
     private static class Cache_FSPathMoveObjectAsync { internal static nint Value; }
     public static int FSPathMoveObjectAsync(CoreServices.FSFileOperationRef fileOp, sbyte* sourcePath, sbyte* destDirPath, CoreFoundation.CFStringRef destName, uint flags, void* callback, double statusChangeInterval, CoreServices.FSFileOperationClientContext* clientContext) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_double_ptr_int(ObjCRuntime.Export(ref Cache_FSPathMoveObjectAsync.Value, Native.Library, "FSPathMoveObjectAsync"), fileOp, sourcePath, destDirPath, destName, flags, callback, statusChangeInterval, clientContext, "FSPathMoveObjectAsync");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_double_ptr_int(ObjCRuntime.Export(ref Cache_FSPathMoveObjectAsync.Value, Native.Library, "FSPathMoveObjectAsync"), fileOp, sourcePath, destDirPath, destName, flags, callback, statusChangeInterval, clientContext, "FSPathMoveObjectAsync");
     private static class Cache_FSPathMoveObjectToTrashAsync { internal static nint Value; }
     public static int FSPathMoveObjectToTrashAsync(CoreServices.FSFileOperationRef fileOp, sbyte* sourcePath, uint flags, void* callback, double statusChangeInterval, CoreServices.FSFileOperationClientContext* clientContext) =>
-        PommeDispatch.call_ptr_ptr_uint_ptr_double_ptr_int(ObjCRuntime.Export(ref Cache_FSPathMoveObjectToTrashAsync.Value, Native.Library, "FSPathMoveObjectToTrashAsync"), fileOp, sourcePath, flags, callback, statusChangeInterval, clientContext, "FSPathMoveObjectToTrashAsync");
+        PommeCoreServicesDispatch.call_ptr_ptr_uint_ptr_double_ptr_int(ObjCRuntime.Export(ref Cache_FSPathMoveObjectToTrashAsync.Value, Native.Library, "FSPathMoveObjectToTrashAsync"), fileOp, sourcePath, flags, callback, statusChangeInterval, clientContext, "FSPathMoveObjectToTrashAsync");
     private static class Cache_FSFileOperationCancel { internal static nint Value; }
     public static int FSFileOperationCancel(CoreServices.FSFileOperationRef fileOp) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_FSFileOperationCancel.Value, Native.Library, "FSFileOperationCancel"), fileOp, "FSFileOperationCancel");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_FSFileOperationCancel.Value, Native.Library, "FSFileOperationCancel"), fileOp, "FSFileOperationCancel");
     private static class Cache_FSFileOperationCopyStatus { internal static nint Value; }
-    public static int FSFileOperationCopyStatus(CoreServices.FSFileOperationRef fileOp, CoreServices.FSRef* currentItem, uint* stage, int* error, CoreFoundation.CFDictionaryRef* statusDictionary, void** info) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileOperationCopyStatus.Value, Native.Library, "FSFileOperationCopyStatus"), fileOp, currentItem, stage, error, statusDictionary, info, "FSFileOperationCopyStatus");
+    public static int FSFileOperationCopyStatus(CoreServices.FSFileOperationRef fileOp, CoreFoundation.FSRef* currentItem, uint* stage, int* error, CoreFoundation.CFDictionaryRef* statusDictionary, void** info) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileOperationCopyStatus.Value, Native.Library, "FSFileOperationCopyStatus"), fileOp, currentItem, stage, error, statusDictionary, info, "FSFileOperationCopyStatus");
     private static class Cache_FSPathFileOperationCopyStatus { internal static nint Value; }
     public static int FSPathFileOperationCopyStatus(CoreServices.FSFileOperationRef fileOp, sbyte** currentItem, uint* stage, int* error, CoreFoundation.CFDictionaryRef* statusDictionary, void** info) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSPathFileOperationCopyStatus.Value, Native.Library, "FSPathFileOperationCopyStatus"), fileOp, currentItem, stage, error, statusDictionary, info, "FSPathFileOperationCopyStatus");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSPathFileOperationCopyStatus.Value, Native.Library, "FSPathFileOperationCopyStatus"), fileOp, currentItem, stage, error, statusDictionary, info, "FSPathFileOperationCopyStatus");
     private static class Cache_FSCreateStringFromHFSUniStr { internal static nint Value; }
     public static CoreFoundation.CFStringRef FSCreateStringFromHFSUniStr(CoreFoundation.CFAllocatorRef alloc, void* uniStr) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_FSCreateStringFromHFSUniStr.Value, Native.Library, "FSCreateStringFromHFSUniStr"), alloc, uniStr, "FSCreateStringFromHFSUniStr");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_FSCreateStringFromHFSUniStr.Value, Native.Library, "FSCreateStringFromHFSUniStr"), alloc, uniStr, "FSCreateStringFromHFSUniStr");
     private static class Cache_FSGetHFSUniStrFromString { internal static nint Value; }
     public static int FSGetHFSUniStrFromString(CoreFoundation.CFStringRef theString, void* uniStr) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSGetHFSUniStrFromString.Value, Native.Library, "FSGetHFSUniStrFromString"), theString, uniStr, "FSGetHFSUniStrFromString");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSGetHFSUniStrFromString.Value, Native.Library, "FSGetHFSUniStrFromString"), theString, uniStr, "FSGetHFSUniStrFromString");
     private static class Cache_FSFileSecurityGetTypeID { internal static nint Value; }
     public static ulong FSFileSecurityGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_FSFileSecurityGetTypeID.Value, Native.Library, "FSFileSecurityGetTypeID"), "FSFileSecurityGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_FSFileSecurityGetTypeID.Value, Native.Library, "FSFileSecurityGetTypeID"), "FSFileSecurityGetTypeID");
     private static class Cache_FSFileSecurityCreate { internal static nint Value; }
     public static CoreServices.FSFileSecurityRef FSFileSecurityCreate(CoreFoundation.CFAllocatorRef alloc) =>
-        (CoreServices.FSFileSecurityRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_FSFileSecurityCreate.Value, Native.Library, "FSFileSecurityCreate"), alloc, "FSFileSecurityCreate");
+        (CoreServices.FSFileSecurityRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_FSFileSecurityCreate.Value, Native.Library, "FSFileSecurityCreate"), alloc, "FSFileSecurityCreate");
     private static class Cache_FSFileSecurityCreateWithFSPermissionInfo { internal static nint Value; }
     public static CoreServices.FSFileSecurityRef FSFileSecurityCreateWithFSPermissionInfo(CoreFoundation.CFAllocatorRef alloc, CoreServices.FSPermissionInfo* permissions) =>
-        (CoreServices.FSFileSecurityRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_FSFileSecurityCreateWithFSPermissionInfo.Value, Native.Library, "FSFileSecurityCreateWithFSPermissionInfo"), alloc, permissions, "FSFileSecurityCreateWithFSPermissionInfo");
+        (CoreServices.FSFileSecurityRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_FSFileSecurityCreateWithFSPermissionInfo.Value, Native.Library, "FSFileSecurityCreateWithFSPermissionInfo"), alloc, permissions, "FSFileSecurityCreateWithFSPermissionInfo");
     private static class Cache_FSFileSecurityRefCreateCopy { internal static nint Value; }
     public static CoreServices.FSFileSecurityRef FSFileSecurityRefCreateCopy(CoreFoundation.CFAllocatorRef alloc, CoreServices.FSFileSecurityRef fileSec) =>
-        (CoreServices.FSFileSecurityRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_FSFileSecurityRefCreateCopy.Value, Native.Library, "FSFileSecurityRefCreateCopy"), alloc, fileSec, "FSFileSecurityRefCreateCopy");
+        (CoreServices.FSFileSecurityRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_FSFileSecurityRefCreateCopy.Value, Native.Library, "FSFileSecurityRefCreateCopy"), alloc, fileSec, "FSFileSecurityRefCreateCopy");
     private static class Cache_FSFileSecurityGetOwnerUUID { internal static nint Value; }
     public static int FSFileSecurityGetOwnerUUID(CoreServices.FSFileSecurityRef fileSec, CoreFoundation.CFUUIDBytes* owner) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileSecurityGetOwnerUUID.Value, Native.Library, "FSFileSecurityGetOwnerUUID"), fileSec, owner, "FSFileSecurityGetOwnerUUID");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileSecurityGetOwnerUUID.Value, Native.Library, "FSFileSecurityGetOwnerUUID"), fileSec, owner, "FSFileSecurityGetOwnerUUID");
     private static class Cache_FSFileSecuritySetOwnerUUID { internal static nint Value; }
     public static int FSFileSecuritySetOwnerUUID(CoreServices.FSFileSecurityRef fileSec, CoreFoundation.CFUUIDBytes* owner) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileSecuritySetOwnerUUID.Value, Native.Library, "FSFileSecuritySetOwnerUUID"), fileSec, owner, "FSFileSecuritySetOwnerUUID");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileSecuritySetOwnerUUID.Value, Native.Library, "FSFileSecuritySetOwnerUUID"), fileSec, owner, "FSFileSecuritySetOwnerUUID");
     private static class Cache_FSFileSecurityGetGroupUUID { internal static nint Value; }
     public static int FSFileSecurityGetGroupUUID(CoreServices.FSFileSecurityRef fileSec, CoreFoundation.CFUUIDBytes* group) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileSecurityGetGroupUUID.Value, Native.Library, "FSFileSecurityGetGroupUUID"), fileSec, group, "FSFileSecurityGetGroupUUID");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileSecurityGetGroupUUID.Value, Native.Library, "FSFileSecurityGetGroupUUID"), fileSec, group, "FSFileSecurityGetGroupUUID");
     private static class Cache_FSFileSecuritySetGroupUUID { internal static nint Value; }
     public static int FSFileSecuritySetGroupUUID(CoreServices.FSFileSecurityRef fileSec, CoreFoundation.CFUUIDBytes* group) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileSecuritySetGroupUUID.Value, Native.Library, "FSFileSecuritySetGroupUUID"), fileSec, group, "FSFileSecuritySetGroupUUID");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileSecuritySetGroupUUID.Value, Native.Library, "FSFileSecuritySetGroupUUID"), fileSec, group, "FSFileSecuritySetGroupUUID");
     private static class Cache_FSFileSecurityCopyAccessControlList { internal static nint Value; }
     public static int FSFileSecurityCopyAccessControlList(CoreServices.FSFileSecurityRef fileSec, void** accessControlList) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileSecurityCopyAccessControlList.Value, Native.Library, "FSFileSecurityCopyAccessControlList"), fileSec, accessControlList, "FSFileSecurityCopyAccessControlList");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileSecurityCopyAccessControlList.Value, Native.Library, "FSFileSecurityCopyAccessControlList"), fileSec, accessControlList, "FSFileSecurityCopyAccessControlList");
     private static class Cache_FSFileSecuritySetAccessControlList { internal static nint Value; }
     public static int FSFileSecuritySetAccessControlList(CoreServices.FSFileSecurityRef fileSec, void* accessControlList) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileSecuritySetAccessControlList.Value, Native.Library, "FSFileSecuritySetAccessControlList"), fileSec, accessControlList, "FSFileSecuritySetAccessControlList");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileSecuritySetAccessControlList.Value, Native.Library, "FSFileSecuritySetAccessControlList"), fileSec, accessControlList, "FSFileSecuritySetAccessControlList");
     private static class Cache_FSFileSecurityGetOwner { internal static nint Value; }
     public static int FSFileSecurityGetOwner(CoreServices.FSFileSecurityRef fileSec, uint* owner) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileSecurityGetOwner.Value, Native.Library, "FSFileSecurityGetOwner"), fileSec, owner, "FSFileSecurityGetOwner");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileSecurityGetOwner.Value, Native.Library, "FSFileSecurityGetOwner"), fileSec, owner, "FSFileSecurityGetOwner");
     private static class Cache_FSFileSecuritySetOwner { internal static nint Value; }
     public static int FSFileSecuritySetOwner(CoreServices.FSFileSecurityRef fileSec, uint owner) =>
-        PommeDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSFileSecuritySetOwner.Value, Native.Library, "FSFileSecuritySetOwner"), fileSec, owner, "FSFileSecuritySetOwner");
+        PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSFileSecuritySetOwner.Value, Native.Library, "FSFileSecuritySetOwner"), fileSec, owner, "FSFileSecuritySetOwner");
     private static class Cache_FSFileSecurityGetGroup { internal static nint Value; }
     public static int FSFileSecurityGetGroup(CoreServices.FSFileSecurityRef fileSec, uint* group) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileSecurityGetGroup.Value, Native.Library, "FSFileSecurityGetGroup"), fileSec, group, "FSFileSecurityGetGroup");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileSecurityGetGroup.Value, Native.Library, "FSFileSecurityGetGroup"), fileSec, group, "FSFileSecurityGetGroup");
     private static class Cache_FSFileSecuritySetGroup { internal static nint Value; }
     public static int FSFileSecuritySetGroup(CoreServices.FSFileSecurityRef fileSec, uint group) =>
-        PommeDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSFileSecuritySetGroup.Value, Native.Library, "FSFileSecuritySetGroup"), fileSec, group, "FSFileSecuritySetGroup");
+        PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_FSFileSecuritySetGroup.Value, Native.Library, "FSFileSecuritySetGroup"), fileSec, group, "FSFileSecuritySetGroup");
     private static class Cache_FSFileSecurityGetMode { internal static nint Value; }
     public static int FSFileSecurityGetMode(CoreServices.FSFileSecurityRef fileSec, ushort* mode) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileSecurityGetMode.Value, Native.Library, "FSFileSecurityGetMode"), fileSec, mode, "FSFileSecurityGetMode");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSFileSecurityGetMode.Value, Native.Library, "FSFileSecurityGetMode"), fileSec, mode, "FSFileSecurityGetMode");
     private static class Cache_FSFileSecuritySetMode { internal static nint Value; }
     public static int FSFileSecuritySetMode(CoreServices.FSFileSecurityRef fileSec, ushort mode) =>
-        PommeDispatch.call_ptr_ushort_int(ObjCRuntime.Export(ref Cache_FSFileSecuritySetMode.Value, Native.Library, "FSFileSecuritySetMode"), fileSec, mode, "FSFileSecuritySetMode");
+        PommeCoreServicesDispatch.call_ptr_ushort_int(ObjCRuntime.Export(ref Cache_FSFileSecuritySetMode.Value, Native.Library, "FSFileSecuritySetMode"), fileSec, mode, "FSFileSecuritySetMode");
     private static class Cache_FSGetVolumeParms { internal static nint Value; }
     public static int FSGetVolumeParms(short volume, CoreServices.GetVolParmsInfoBuffer* buffer, ulong bufferSize) =>
-        PommeDispatch.call_short_ptr_ulong_int(ObjCRuntime.Export(ref Cache_FSGetVolumeParms.Value, Native.Library, "FSGetVolumeParms"), volume, buffer, bufferSize, "FSGetVolumeParms");
+        PommeCoreServicesDispatch.call_short_ptr_ulong_int(ObjCRuntime.Export(ref Cache_FSGetVolumeParms.Value, Native.Library, "FSGetVolumeParms"), volume, buffer, bufferSize, "FSGetVolumeParms");
     private static class Cache_FSGetVolumeMountInfoSize { internal static nint Value; }
     public static int FSGetVolumeMountInfoSize(short volume, ulong* size) =>
-        PommeDispatch.call_short_ptr_int(ObjCRuntime.Export(ref Cache_FSGetVolumeMountInfoSize.Value, Native.Library, "FSGetVolumeMountInfoSize"), volume, size, "FSGetVolumeMountInfoSize");
+        PommeCoreServicesDispatch.call_short_ptr_int(ObjCRuntime.Export(ref Cache_FSGetVolumeMountInfoSize.Value, Native.Library, "FSGetVolumeMountInfoSize"), volume, size, "FSGetVolumeMountInfoSize");
     private static class Cache_FSGetVolumeMountInfo { internal static nint Value; }
     public static int FSGetVolumeMountInfo(short volume, byte* buffer, ulong bufferSize, ulong* actualSize) =>
-        PommeDispatch.call_short_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_FSGetVolumeMountInfo.Value, Native.Library, "FSGetVolumeMountInfo"), volume, buffer, bufferSize, actualSize, "FSGetVolumeMountInfo");
+        PommeCoreServicesDispatch.call_short_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_FSGetVolumeMountInfo.Value, Native.Library, "FSGetVolumeMountInfo"), volume, buffer, bufferSize, actualSize, "FSGetVolumeMountInfo");
     private static class Cache_FSVolumeMount { internal static nint Value; }
     public static int FSVolumeMount(byte* buffer, short* mountedVolume) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSVolumeMount.Value, Native.Library, "FSVolumeMount"), buffer, mountedVolume, "FSVolumeMount");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSVolumeMount.Value, Native.Library, "FSVolumeMount"), buffer, mountedVolume, "FSVolumeMount");
     private static class Cache_FSFlushVolume { internal static nint Value; }
     public static int FSFlushVolume(short vRefNum) =>
-        PommeDispatch.call_short_int(ObjCRuntime.Export(ref Cache_FSFlushVolume.Value, Native.Library, "FSFlushVolume"), vRefNum, "FSFlushVolume");
+        PommeCoreServicesDispatch.call_short_int(ObjCRuntime.Export(ref Cache_FSFlushVolume.Value, Native.Library, "FSFlushVolume"), vRefNum, "FSFlushVolume");
     private static class Cache_PBFlushVolumeSync { internal static nint Value; }
     public static int PBFlushVolumeSync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBFlushVolumeSync.Value, Native.Library, "PBFlushVolumeSync"), paramBlock, "PBFlushVolumeSync");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBFlushVolumeSync.Value, Native.Library, "PBFlushVolumeSync"), paramBlock, "PBFlushVolumeSync");
     private static class Cache_PBFlushVolumeAsync { internal static nint Value; }
     public static int PBFlushVolumeAsync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBFlushVolumeAsync.Value, Native.Library, "PBFlushVolumeAsync"), paramBlock, "PBFlushVolumeAsync");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBFlushVolumeAsync.Value, Native.Library, "PBFlushVolumeAsync"), paramBlock, "PBFlushVolumeAsync");
     private static class Cache_PBFSCopyFileSync { internal static nint Value; }
     public static int PBFSCopyFileSync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBFSCopyFileSync.Value, Native.Library, "PBFSCopyFileSync"), paramBlock, "PBFSCopyFileSync");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBFSCopyFileSync.Value, Native.Library, "PBFSCopyFileSync"), paramBlock, "PBFSCopyFileSync");
     private static class Cache_PBFSCopyFileAsync { internal static nint Value; }
     public static int PBFSCopyFileAsync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBFSCopyFileAsync.Value, Native.Library, "PBFSCopyFileAsync"), paramBlock, "PBFSCopyFileAsync");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBFSCopyFileAsync.Value, Native.Library, "PBFSCopyFileAsync"), paramBlock, "PBFSCopyFileAsync");
     private static class Cache_FSResolveNodeID { internal static nint Value; }
-    public static int FSResolveNodeID(short volume, uint nodeID, CoreServices.FSRef* newRef) =>
-        PommeDispatch.call_short_uint_ptr_int(ObjCRuntime.Export(ref Cache_FSResolveNodeID.Value, Native.Library, "FSResolveNodeID"), volume, nodeID, newRef, "FSResolveNodeID");
+    public static int FSResolveNodeID(short volume, uint nodeID, CoreFoundation.FSRef* newRef) =>
+        PommeCoreServicesDispatch.call_short_uint_ptr_int(ObjCRuntime.Export(ref Cache_FSResolveNodeID.Value, Native.Library, "FSResolveNodeID"), volume, nodeID, newRef, "FSResolveNodeID");
     private static class Cache_PBFSResolveNodeIDSync { internal static nint Value; }
     public static int PBFSResolveNodeIDSync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBFSResolveNodeIDSync.Value, Native.Library, "PBFSResolveNodeIDSync"), paramBlock, "PBFSResolveNodeIDSync");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBFSResolveNodeIDSync.Value, Native.Library, "PBFSResolveNodeIDSync"), paramBlock, "PBFSResolveNodeIDSync");
     private static class Cache_PBFSResolveNodeIDAsync { internal static nint Value; }
     public static int PBFSResolveNodeIDAsync(CoreServices.FSRefParam* paramBlock) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBFSResolveNodeIDAsync.Value, Native.Library, "PBFSResolveNodeIDAsync"), paramBlock, "PBFSResolveNodeIDAsync");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PBFSResolveNodeIDAsync.Value, Native.Library, "PBFSResolveNodeIDAsync"), paramBlock, "PBFSResolveNodeIDAsync");
     private static class Cache_NewResErrUPP { internal static nint Value; }
     public static void* NewResErrUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewResErrUPP.Value, Native.Library, "NewResErrUPP"), userRoutine, "NewResErrUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewResErrUPP.Value, Native.Library, "NewResErrUPP"), userRoutine, "NewResErrUPP");
     private static class Cache_DisposeResErrUPP { internal static nint Value; }
     public static void DisposeResErrUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeResErrUPP.Value, Native.Library, "DisposeResErrUPP"), userUPP, "DisposeResErrUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeResErrUPP.Value, Native.Library, "DisposeResErrUPP"), userUPP, "DisposeResErrUPP");
     private static class Cache_InvokeResErrUPP { internal static nint Value; }
     public static void InvokeResErrUPP(short thErr, void* userUPP) =>
-        PommeDispatch.call_short_ptr_void(ObjCRuntime.Export(ref Cache_InvokeResErrUPP.Value, Native.Library, "InvokeResErrUPP"), thErr, userUPP, "InvokeResErrUPP");
+        PommeCoreServicesDispatch.call_short_ptr_void(ObjCRuntime.Export(ref Cache_InvokeResErrUPP.Value, Native.Library, "InvokeResErrUPP"), thErr, userUPP, "InvokeResErrUPP");
     private static class Cache_CloseResFile { internal static nint Value; }
     public static void CloseResFile(int refNum) =>
-        PommeDispatch.call_int_void(ObjCRuntime.Export(ref Cache_CloseResFile.Value, Native.Library, "CloseResFile"), refNum, "CloseResFile");
+        PommeCoreServicesDispatch.call_int_void(ObjCRuntime.Export(ref Cache_CloseResFile.Value, Native.Library, "CloseResFile"), refNum, "CloseResFile");
     private static class Cache_ResError { internal static nint Value; }
     public static short ResError() =>
-        PommeDispatch.call_short(ObjCRuntime.Export(ref Cache_ResError.Value, Native.Library, "ResError"), "ResError");
+        PommeCoreServicesDispatch.call_short(ObjCRuntime.Export(ref Cache_ResError.Value, Native.Library, "ResError"), "ResError");
     private static class Cache_CurResFile { internal static nint Value; }
     public static int CurResFile() =>
-        PommeDispatch.call_int(ObjCRuntime.Export(ref Cache_CurResFile.Value, Native.Library, "CurResFile"), "CurResFile");
+        PommeCoreServicesDispatch.call_int(ObjCRuntime.Export(ref Cache_CurResFile.Value, Native.Library, "CurResFile"), "CurResFile");
     private static class Cache_HomeResFile { internal static nint Value; }
     public static int HomeResFile(sbyte** theResource) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_HomeResFile.Value, Native.Library, "HomeResFile"), theResource, "HomeResFile");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_HomeResFile.Value, Native.Library, "HomeResFile"), theResource, "HomeResFile");
     private static class Cache_UseResFile { internal static nint Value; }
     public static void UseResFile(int refNum) =>
-        PommeDispatch.call_int_void(ObjCRuntime.Export(ref Cache_UseResFile.Value, Native.Library, "UseResFile"), refNum, "UseResFile");
+        PommeCoreServicesDispatch.call_int_void(ObjCRuntime.Export(ref Cache_UseResFile.Value, Native.Library, "UseResFile"), refNum, "UseResFile");
     private static class Cache_CountTypes { internal static nint Value; }
     public static short CountTypes() =>
-        PommeDispatch.call_short(ObjCRuntime.Export(ref Cache_CountTypes.Value, Native.Library, "CountTypes"), "CountTypes");
+        PommeCoreServicesDispatch.call_short(ObjCRuntime.Export(ref Cache_CountTypes.Value, Native.Library, "CountTypes"), "CountTypes");
     private static class Cache_Count1Types { internal static nint Value; }
     public static short Count1Types() =>
-        PommeDispatch.call_short(ObjCRuntime.Export(ref Cache_Count1Types.Value, Native.Library, "Count1Types"), "Count1Types");
+        PommeCoreServicesDispatch.call_short(ObjCRuntime.Export(ref Cache_Count1Types.Value, Native.Library, "Count1Types"), "Count1Types");
     private static class Cache_GetIndType { internal static nint Value; }
     public static void GetIndType(uint* theType, short itemIndex) =>
-        PommeDispatch.call_ptr_short_void(ObjCRuntime.Export(ref Cache_GetIndType.Value, Native.Library, "GetIndType"), theType, itemIndex, "GetIndType");
+        PommeCoreServicesDispatch.call_ptr_short_void(ObjCRuntime.Export(ref Cache_GetIndType.Value, Native.Library, "GetIndType"), theType, itemIndex, "GetIndType");
     private static class Cache_Get1IndType { internal static nint Value; }
     public static void Get1IndType(uint* theType, short itemIndex) =>
-        PommeDispatch.call_ptr_short_void(ObjCRuntime.Export(ref Cache_Get1IndType.Value, Native.Library, "Get1IndType"), theType, itemIndex, "Get1IndType");
+        PommeCoreServicesDispatch.call_ptr_short_void(ObjCRuntime.Export(ref Cache_Get1IndType.Value, Native.Library, "Get1IndType"), theType, itemIndex, "Get1IndType");
     private static class Cache_SetResLoad { internal static nint Value; }
     public static void SetResLoad(byte load) =>
-        PommeDispatch.call_byte_void(ObjCRuntime.Export(ref Cache_SetResLoad.Value, Native.Library, "SetResLoad"), load, "SetResLoad");
+        PommeCoreServicesDispatch.call_byte_void(ObjCRuntime.Export(ref Cache_SetResLoad.Value, Native.Library, "SetResLoad"), load, "SetResLoad");
     private static class Cache_CountResources { internal static nint Value; }
     public static short CountResources(uint theType) =>
-        PommeDispatch.call_uint_short(ObjCRuntime.Export(ref Cache_CountResources.Value, Native.Library, "CountResources"), theType, "CountResources");
+        PommeCoreServicesDispatch.call_uint_short(ObjCRuntime.Export(ref Cache_CountResources.Value, Native.Library, "CountResources"), theType, "CountResources");
     private static class Cache_Count1Resources { internal static nint Value; }
     public static short Count1Resources(uint theType) =>
-        PommeDispatch.call_uint_short(ObjCRuntime.Export(ref Cache_Count1Resources.Value, Native.Library, "Count1Resources"), theType, "Count1Resources");
+        PommeCoreServicesDispatch.call_uint_short(ObjCRuntime.Export(ref Cache_Count1Resources.Value, Native.Library, "Count1Resources"), theType, "Count1Resources");
     private static class Cache_GetIndResource { internal static nint Value; }
     public static sbyte** GetIndResource(uint theType, short itemIndex) =>
-        (sbyte**)PommeDispatch.call_uint_short_ptr(ObjCRuntime.Export(ref Cache_GetIndResource.Value, Native.Library, "GetIndResource"), theType, itemIndex, "GetIndResource");
+        (sbyte**)PommeCoreServicesDispatch.call_uint_short_ptr(ObjCRuntime.Export(ref Cache_GetIndResource.Value, Native.Library, "GetIndResource"), theType, itemIndex, "GetIndResource");
     private static class Cache_Get1IndResource { internal static nint Value; }
     public static sbyte** Get1IndResource(uint theType, short itemIndex) =>
-        (sbyte**)PommeDispatch.call_uint_short_ptr(ObjCRuntime.Export(ref Cache_Get1IndResource.Value, Native.Library, "Get1IndResource"), theType, itemIndex, "Get1IndResource");
+        (sbyte**)PommeCoreServicesDispatch.call_uint_short_ptr(ObjCRuntime.Export(ref Cache_Get1IndResource.Value, Native.Library, "Get1IndResource"), theType, itemIndex, "Get1IndResource");
     private static class Cache_GetResource { internal static nint Value; }
     public static sbyte** GetResource(uint theType, short theID) =>
-        (sbyte**)PommeDispatch.call_uint_short_ptr(ObjCRuntime.Export(ref Cache_GetResource.Value, Native.Library, "GetResource"), theType, theID, "GetResource");
+        (sbyte**)PommeCoreServicesDispatch.call_uint_short_ptr(ObjCRuntime.Export(ref Cache_GetResource.Value, Native.Library, "GetResource"), theType, theID, "GetResource");
     private static class Cache_Get1Resource { internal static nint Value; }
     public static sbyte** Get1Resource(uint theType, short theID) =>
-        (sbyte**)PommeDispatch.call_uint_short_ptr(ObjCRuntime.Export(ref Cache_Get1Resource.Value, Native.Library, "Get1Resource"), theType, theID, "Get1Resource");
+        (sbyte**)PommeCoreServicesDispatch.call_uint_short_ptr(ObjCRuntime.Export(ref Cache_Get1Resource.Value, Native.Library, "Get1Resource"), theType, theID, "Get1Resource");
     private static class Cache_GetNamedResource { internal static nint Value; }
     public static sbyte** GetNamedResource(uint theType, byte* name) =>
-        (sbyte**)PommeDispatch.call_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_GetNamedResource.Value, Native.Library, "GetNamedResource"), theType, name, "GetNamedResource");
+        (sbyte**)PommeCoreServicesDispatch.call_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_GetNamedResource.Value, Native.Library, "GetNamedResource"), theType, name, "GetNamedResource");
     private static class Cache_Get1NamedResource { internal static nint Value; }
     public static sbyte** Get1NamedResource(uint theType, byte* name) =>
-        (sbyte**)PommeDispatch.call_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_Get1NamedResource.Value, Native.Library, "Get1NamedResource"), theType, name, "Get1NamedResource");
+        (sbyte**)PommeCoreServicesDispatch.call_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_Get1NamedResource.Value, Native.Library, "Get1NamedResource"), theType, name, "Get1NamedResource");
     private static class Cache_LoadResource { internal static nint Value; }
     public static void LoadResource(sbyte** theResource) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_LoadResource.Value, Native.Library, "LoadResource"), theResource, "LoadResource");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_LoadResource.Value, Native.Library, "LoadResource"), theResource, "LoadResource");
     private static class Cache_ReleaseResource { internal static nint Value; }
     public static void ReleaseResource(sbyte** theResource) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_ReleaseResource.Value, Native.Library, "ReleaseResource"), theResource, "ReleaseResource");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_ReleaseResource.Value, Native.Library, "ReleaseResource"), theResource, "ReleaseResource");
     private static class Cache_DetachResource { internal static nint Value; }
     public static void DetachResource(sbyte** theResource) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DetachResource.Value, Native.Library, "DetachResource"), theResource, "DetachResource");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DetachResource.Value, Native.Library, "DetachResource"), theResource, "DetachResource");
     private static class Cache_UniqueID { internal static nint Value; }
     public static short UniqueID(uint theType) =>
-        PommeDispatch.call_uint_short(ObjCRuntime.Export(ref Cache_UniqueID.Value, Native.Library, "UniqueID"), theType, "UniqueID");
+        PommeCoreServicesDispatch.call_uint_short(ObjCRuntime.Export(ref Cache_UniqueID.Value, Native.Library, "UniqueID"), theType, "UniqueID");
     private static class Cache_Unique1ID { internal static nint Value; }
     public static short Unique1ID(uint theType) =>
-        PommeDispatch.call_uint_short(ObjCRuntime.Export(ref Cache_Unique1ID.Value, Native.Library, "Unique1ID"), theType, "Unique1ID");
+        PommeCoreServicesDispatch.call_uint_short(ObjCRuntime.Export(ref Cache_Unique1ID.Value, Native.Library, "Unique1ID"), theType, "Unique1ID");
     private static class Cache_GetResAttrs { internal static nint Value; }
     public static short GetResAttrs(sbyte** theResource) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_GetResAttrs.Value, Native.Library, "GetResAttrs"), theResource, "GetResAttrs");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_GetResAttrs.Value, Native.Library, "GetResAttrs"), theResource, "GetResAttrs");
     private static class Cache_GetResInfo { internal static nint Value; }
     public static void GetResInfo(sbyte** theResource, short* theID, uint* theType, byte* name) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_GetResInfo.Value, Native.Library, "GetResInfo"), theResource, theID, theType, name, "GetResInfo");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_GetResInfo.Value, Native.Library, "GetResInfo"), theResource, theID, theType, name, "GetResInfo");
     private static class Cache_SetResInfo { internal static nint Value; }
     public static void SetResInfo(sbyte** theResource, short theID, byte* name) =>
-        PommeDispatch.call_ptr_short_ptr_void(ObjCRuntime.Export(ref Cache_SetResInfo.Value, Native.Library, "SetResInfo"), theResource, theID, name, "SetResInfo");
+        PommeCoreServicesDispatch.call_ptr_short_ptr_void(ObjCRuntime.Export(ref Cache_SetResInfo.Value, Native.Library, "SetResInfo"), theResource, theID, name, "SetResInfo");
     private static class Cache_AddResource { internal static nint Value; }
     public static void AddResource(sbyte** theData, uint theType, short theID, byte* name) =>
-        PommeDispatch.call_ptr_uint_short_ptr_void(ObjCRuntime.Export(ref Cache_AddResource.Value, Native.Library, "AddResource"), theData, theType, theID, name, "AddResource");
+        PommeCoreServicesDispatch.call_ptr_uint_short_ptr_void(ObjCRuntime.Export(ref Cache_AddResource.Value, Native.Library, "AddResource"), theData, theType, theID, name, "AddResource");
     private static class Cache_GetResourceSizeOnDisk { internal static nint Value; }
     public static long GetResourceSizeOnDisk(sbyte** theResource) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_GetResourceSizeOnDisk.Value, Native.Library, "GetResourceSizeOnDisk"), theResource, "GetResourceSizeOnDisk");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_GetResourceSizeOnDisk.Value, Native.Library, "GetResourceSizeOnDisk"), theResource, "GetResourceSizeOnDisk");
     private static class Cache_GetMaxResourceSize { internal static nint Value; }
     public static long GetMaxResourceSize(sbyte** theResource) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_GetMaxResourceSize.Value, Native.Library, "GetMaxResourceSize"), theResource, "GetMaxResourceSize");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_GetMaxResourceSize.Value, Native.Library, "GetMaxResourceSize"), theResource, "GetMaxResourceSize");
     private static class Cache_SetResAttrs { internal static nint Value; }
     public static void SetResAttrs(sbyte** theResource, short attrs) =>
-        PommeDispatch.call_ptr_short_void(ObjCRuntime.Export(ref Cache_SetResAttrs.Value, Native.Library, "SetResAttrs"), theResource, attrs, "SetResAttrs");
+        PommeCoreServicesDispatch.call_ptr_short_void(ObjCRuntime.Export(ref Cache_SetResAttrs.Value, Native.Library, "SetResAttrs"), theResource, attrs, "SetResAttrs");
     private static class Cache_ChangedResource { internal static nint Value; }
     public static void ChangedResource(sbyte** theResource) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_ChangedResource.Value, Native.Library, "ChangedResource"), theResource, "ChangedResource");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_ChangedResource.Value, Native.Library, "ChangedResource"), theResource, "ChangedResource");
     private static class Cache_RemoveResource { internal static nint Value; }
     public static void RemoveResource(sbyte** theResource) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_RemoveResource.Value, Native.Library, "RemoveResource"), theResource, "RemoveResource");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_RemoveResource.Value, Native.Library, "RemoveResource"), theResource, "RemoveResource");
     private static class Cache_UpdateResFile { internal static nint Value; }
     public static void UpdateResFile(int refNum) =>
-        PommeDispatch.call_int_void(ObjCRuntime.Export(ref Cache_UpdateResFile.Value, Native.Library, "UpdateResFile"), refNum, "UpdateResFile");
+        PommeCoreServicesDispatch.call_int_void(ObjCRuntime.Export(ref Cache_UpdateResFile.Value, Native.Library, "UpdateResFile"), refNum, "UpdateResFile");
     private static class Cache_WriteResource { internal static nint Value; }
     public static void WriteResource(sbyte** theResource) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_WriteResource.Value, Native.Library, "WriteResource"), theResource, "WriteResource");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_WriteResource.Value, Native.Library, "WriteResource"), theResource, "WriteResource");
     private static class Cache_SetResPurge { internal static nint Value; }
     public static void SetResPurge(byte install) =>
-        PommeDispatch.call_byte_void(ObjCRuntime.Export(ref Cache_SetResPurge.Value, Native.Library, "SetResPurge"), install, "SetResPurge");
+        PommeCoreServicesDispatch.call_byte_void(ObjCRuntime.Export(ref Cache_SetResPurge.Value, Native.Library, "SetResPurge"), install, "SetResPurge");
     private static class Cache_GetResFileAttrs { internal static nint Value; }
     public static short GetResFileAttrs(int refNum) =>
-        PommeDispatch.call_int_short(ObjCRuntime.Export(ref Cache_GetResFileAttrs.Value, Native.Library, "GetResFileAttrs"), refNum, "GetResFileAttrs");
+        PommeCoreServicesDispatch.call_int_short(ObjCRuntime.Export(ref Cache_GetResFileAttrs.Value, Native.Library, "GetResFileAttrs"), refNum, "GetResFileAttrs");
     private static class Cache_SetResFileAttrs { internal static nint Value; }
     public static void SetResFileAttrs(int refNum, short attrs) =>
-        PommeDispatch.call_int_short_void(ObjCRuntime.Export(ref Cache_SetResFileAttrs.Value, Native.Library, "SetResFileAttrs"), refNum, attrs, "SetResFileAttrs");
+        PommeCoreServicesDispatch.call_int_short_void(ObjCRuntime.Export(ref Cache_SetResFileAttrs.Value, Native.Library, "SetResFileAttrs"), refNum, attrs, "SetResFileAttrs");
     private static class Cache_ReadPartialResource { internal static nint Value; }
     public static void ReadPartialResource(sbyte** theResource, long offset, void* buffer, long count) =>
-        PommeDispatch.call_ptr_long_ptr_long_void(ObjCRuntime.Export(ref Cache_ReadPartialResource.Value, Native.Library, "ReadPartialResource"), theResource, offset, buffer, count, "ReadPartialResource");
+        PommeCoreServicesDispatch.call_ptr_long_ptr_long_void(ObjCRuntime.Export(ref Cache_ReadPartialResource.Value, Native.Library, "ReadPartialResource"), theResource, offset, buffer, count, "ReadPartialResource");
     private static class Cache_WritePartialResource { internal static nint Value; }
     public static void WritePartialResource(sbyte** theResource, long offset, void* buffer, long count) =>
-        PommeDispatch.call_ptr_long_ptr_long_void(ObjCRuntime.Export(ref Cache_WritePartialResource.Value, Native.Library, "WritePartialResource"), theResource, offset, buffer, count, "WritePartialResource");
+        PommeCoreServicesDispatch.call_ptr_long_ptr_long_void(ObjCRuntime.Export(ref Cache_WritePartialResource.Value, Native.Library, "WritePartialResource"), theResource, offset, buffer, count, "WritePartialResource");
     private static class Cache_SetResourceSize { internal static nint Value; }
     public static void SetResourceSize(sbyte** theResource, long newSize) =>
-        PommeDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_SetResourceSize.Value, Native.Library, "SetResourceSize"), theResource, newSize, "SetResourceSize");
+        PommeCoreServicesDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_SetResourceSize.Value, Native.Library, "SetResourceSize"), theResource, newSize, "SetResourceSize");
     private static class Cache_GetNextFOND { internal static nint Value; }
     public static sbyte** GetNextFOND(sbyte** fondHandle) =>
-        (sbyte**)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_GetNextFOND.Value, Native.Library, "GetNextFOND"), fondHandle, "GetNextFOND");
+        (sbyte**)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_GetNextFOND.Value, Native.Library, "GetNextFOND"), fondHandle, "GetNextFOND");
     private static class Cache_InsertResourceFile { internal static nint Value; }
     public static short InsertResourceFile(int refNum, short where) =>
-        PommeDispatch.call_int_short_short(ObjCRuntime.Export(ref Cache_InsertResourceFile.Value, Native.Library, "InsertResourceFile"), refNum, where, "InsertResourceFile");
+        PommeCoreServicesDispatch.call_int_short_short(ObjCRuntime.Export(ref Cache_InsertResourceFile.Value, Native.Library, "InsertResourceFile"), refNum, where, "InsertResourceFile");
     private static class Cache_DetachResourceFile { internal static nint Value; }
     public static short DetachResourceFile(int refNum) =>
-        PommeDispatch.call_int_short(ObjCRuntime.Export(ref Cache_DetachResourceFile.Value, Native.Library, "DetachResourceFile"), refNum, "DetachResourceFile");
+        PommeCoreServicesDispatch.call_int_short(ObjCRuntime.Export(ref Cache_DetachResourceFile.Value, Native.Library, "DetachResourceFile"), refNum, "DetachResourceFile");
     private static class Cache_GetTopResourceFile { internal static nint Value; }
     public static short GetTopResourceFile(int* refNum) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_GetTopResourceFile.Value, Native.Library, "GetTopResourceFile"), refNum, "GetTopResourceFile");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_GetTopResourceFile.Value, Native.Library, "GetTopResourceFile"), refNum, "GetTopResourceFile");
     private static class Cache_GetNextResourceFile { internal static nint Value; }
     public static short GetNextResourceFile(int curRefNum, int* nextRefNum) =>
-        PommeDispatch.call_int_ptr_short(ObjCRuntime.Export(ref Cache_GetNextResourceFile.Value, Native.Library, "GetNextResourceFile"), curRefNum, nextRefNum, "GetNextResourceFile");
+        PommeCoreServicesDispatch.call_int_ptr_short(ObjCRuntime.Export(ref Cache_GetNextResourceFile.Value, Native.Library, "GetNextResourceFile"), curRefNum, nextRefNum, "GetNextResourceFile");
     private static class Cache_FSOpenResFile { internal static nint Value; }
-    public static int FSOpenResFile(CoreServices.FSRef* @ref, sbyte permission) =>
-        PommeDispatch.call_ptr_sbyte_int(ObjCRuntime.Export(ref Cache_FSOpenResFile.Value, Native.Library, "FSOpenResFile"), @ref, permission, "FSOpenResFile");
+    public static int FSOpenResFile(CoreFoundation.FSRef* @ref, sbyte permission) =>
+        PommeCoreServicesDispatch.call_ptr_sbyte_int(ObjCRuntime.Export(ref Cache_FSOpenResFile.Value, Native.Library, "FSOpenResFile"), @ref, permission, "FSOpenResFile");
     private static class Cache_FSCreateResFile { internal static nint Value; }
-    public static void FSCreateResFile(CoreServices.FSRef* parentRef, ulong nameLength, ushort* name, uint whichInfo, CoreServices.FSCatalogInfo* catalogInfo, CoreServices.FSRef* newRef, CoreServices.FSSpec* newSpec) =>
-        PommeDispatch.call_ptr_ulong_ptr_uint_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_FSCreateResFile.Value, Native.Library, "FSCreateResFile"), parentRef, nameLength, name, whichInfo, catalogInfo, newRef, newSpec, "FSCreateResFile");
+    public static void FSCreateResFile(CoreFoundation.FSRef* parentRef, ulong nameLength, ushort* name, uint whichInfo, CoreServices.FSCatalogInfo* catalogInfo, CoreFoundation.FSRef* newRef, CoreServices.FSSpec* newSpec) =>
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_uint_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_FSCreateResFile.Value, Native.Library, "FSCreateResFile"), parentRef, nameLength, name, whichInfo, catalogInfo, newRef, newSpec, "FSCreateResFile");
     private static class Cache_FSResourceFileAlreadyOpen { internal static nint Value; }
-    public static byte FSResourceFileAlreadyOpen(CoreServices.FSRef* resourceFileRef, byte* inChain, int* refNum) =>
-        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_FSResourceFileAlreadyOpen.Value, Native.Library, "FSResourceFileAlreadyOpen"), resourceFileRef, inChain, refNum, "FSResourceFileAlreadyOpen");
+    public static byte FSResourceFileAlreadyOpen(CoreFoundation.FSRef* resourceFileRef, byte* inChain, int* refNum) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_FSResourceFileAlreadyOpen.Value, Native.Library, "FSResourceFileAlreadyOpen"), resourceFileRef, inChain, refNum, "FSResourceFileAlreadyOpen");
     private static class Cache_FSOpenOrphanResFile { internal static nint Value; }
-    public static short FSOpenOrphanResFile(CoreServices.FSRef* @ref, sbyte permission, int* refNum) =>
-        PommeDispatch.call_ptr_sbyte_ptr_short(ObjCRuntime.Export(ref Cache_FSOpenOrphanResFile.Value, Native.Library, "FSOpenOrphanResFile"), @ref, permission, refNum, "FSOpenOrphanResFile");
+    public static short FSOpenOrphanResFile(CoreFoundation.FSRef* @ref, sbyte permission, int* refNum) =>
+        PommeCoreServicesDispatch.call_ptr_sbyte_ptr_short(ObjCRuntime.Export(ref Cache_FSOpenOrphanResFile.Value, Native.Library, "FSOpenOrphanResFile"), @ref, permission, refNum, "FSOpenOrphanResFile");
     private static class Cache_FSCreateResourceFile { internal static nint Value; }
-    public static short FSCreateResourceFile(CoreServices.FSRef* parentRef, ulong nameLength, ushort* name, uint whichInfo, CoreServices.FSCatalogInfo* catalogInfo, ulong forkNameLength, ushort* forkName, CoreServices.FSRef* newRef, CoreServices.FSSpec* newSpec) =>
-        PommeDispatch.call_ptr_ulong_ptr_uint_ptr_ulong_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSCreateResourceFile.Value, Native.Library, "FSCreateResourceFile"), parentRef, nameLength, name, whichInfo, catalogInfo, forkNameLength, forkName, newRef, newSpec, "FSCreateResourceFile");
+    public static short FSCreateResourceFile(CoreFoundation.FSRef* parentRef, ulong nameLength, ushort* name, uint whichInfo, CoreServices.FSCatalogInfo* catalogInfo, ulong forkNameLength, ushort* forkName, CoreFoundation.FSRef* newRef, CoreServices.FSSpec* newSpec) =>
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_uint_ptr_ulong_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSCreateResourceFile.Value, Native.Library, "FSCreateResourceFile"), parentRef, nameLength, name, whichInfo, catalogInfo, forkNameLength, forkName, newRef, newSpec, "FSCreateResourceFile");
     private static class Cache_FSCreateResourceFork { internal static nint Value; }
-    public static short FSCreateResourceFork(CoreServices.FSRef* @ref, ulong forkNameLength, ushort* forkName, uint flags) =>
-        PommeDispatch.call_ptr_ulong_ptr_uint_short(ObjCRuntime.Export(ref Cache_FSCreateResourceFork.Value, Native.Library, "FSCreateResourceFork"), @ref, forkNameLength, forkName, flags, "FSCreateResourceFork");
+    public static short FSCreateResourceFork(CoreFoundation.FSRef* @ref, ulong forkNameLength, ushort* forkName, uint flags) =>
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_uint_short(ObjCRuntime.Export(ref Cache_FSCreateResourceFork.Value, Native.Library, "FSCreateResourceFork"), @ref, forkNameLength, forkName, flags, "FSCreateResourceFork");
     private static class Cache_FSOpenResourceFile { internal static nint Value; }
-    public static short FSOpenResourceFile(CoreServices.FSRef* @ref, ulong forkNameLength, ushort* forkName, sbyte permissions, int* refNum) =>
-        PommeDispatch.call_ptr_ulong_ptr_sbyte_ptr_short(ObjCRuntime.Export(ref Cache_FSOpenResourceFile.Value, Native.Library, "FSOpenResourceFile"), @ref, forkNameLength, forkName, permissions, refNum, "FSOpenResourceFile");
+    public static short FSOpenResourceFile(CoreFoundation.FSRef* @ref, ulong forkNameLength, ushort* forkName, sbyte permissions, int* refNum) =>
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_sbyte_ptr_short(ObjCRuntime.Export(ref Cache_FSOpenResourceFile.Value, Native.Library, "FSOpenResourceFile"), @ref, forkNameLength, forkName, permissions, refNum, "FSOpenResourceFile");
     private static class Cache_CSSetComponentsThreadMode { internal static nint Value; }
     public static void CSSetComponentsThreadMode(uint mode) =>
-        PommeDispatch.call_uint_void(ObjCRuntime.Export(ref Cache_CSSetComponentsThreadMode.Value, Native.Library, "CSSetComponentsThreadMode"), mode, "CSSetComponentsThreadMode");
+        PommeCoreServicesDispatch.call_uint_void(ObjCRuntime.Export(ref Cache_CSSetComponentsThreadMode.Value, Native.Library, "CSSetComponentsThreadMode"), mode, "CSSetComponentsThreadMode");
     private static class Cache_CSGetComponentsThreadMode { internal static nint Value; }
     public static uint CSGetComponentsThreadMode() =>
-        PommeDispatch.call_uint(ObjCRuntime.Export(ref Cache_CSGetComponentsThreadMode.Value, Native.Library, "CSGetComponentsThreadMode"), "CSGetComponentsThreadMode");
+        PommeCoreServicesDispatch.call_uint(ObjCRuntime.Export(ref Cache_CSGetComponentsThreadMode.Value, Native.Library, "CSGetComponentsThreadMode"), "CSGetComponentsThreadMode");
     private static class Cache_NewComponentFunctionUPP { internal static nint Value; }
     public static void* NewComponentFunctionUPP(void* userRoutine, ulong procInfo) =>
-        PommeDispatch.call_ptr_ulong_ptr(ObjCRuntime.Export(ref Cache_NewComponentFunctionUPP.Value, Native.Library, "NewComponentFunctionUPP"), userRoutine, procInfo, "NewComponentFunctionUPP");
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr(ObjCRuntime.Export(ref Cache_NewComponentFunctionUPP.Value, Native.Library, "NewComponentFunctionUPP"), userRoutine, procInfo, "NewComponentFunctionUPP");
     private static class Cache_DisposeComponentFunctionUPP { internal static nint Value; }
     public static void DisposeComponentFunctionUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeComponentFunctionUPP.Value, Native.Library, "DisposeComponentFunctionUPP"), userUPP, "DisposeComponentFunctionUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeComponentFunctionUPP.Value, Native.Library, "DisposeComponentFunctionUPP"), userUPP, "DisposeComponentFunctionUPP");
     private static class Cache_RegisterComponent { internal static nint Value; }
     public static CoreServices.ComponentRecord* RegisterComponent(CoreServices.ComponentDescription* cd, void* componentEntryPoint, short global, sbyte** componentName, sbyte** componentInfo, sbyte** componentIcon) =>
-        (CoreServices.ComponentRecord*)PommeDispatch.call_ptr_ptr_short_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_RegisterComponent.Value, Native.Library, "RegisterComponent"), cd, componentEntryPoint, global, componentName, componentInfo, componentIcon, "RegisterComponent");
+        (CoreServices.ComponentRecord*)PommeCoreServicesDispatch.call_ptr_ptr_short_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_RegisterComponent.Value, Native.Library, "RegisterComponent"), cd, componentEntryPoint, global, componentName, componentInfo, componentIcon, "RegisterComponent");
     private static class Cache_RegisterComponentResource { internal static nint Value; }
     public static CoreServices.ComponentRecord* RegisterComponentResource(CoreServices.ComponentResource** cr, short global) =>
-        (CoreServices.ComponentRecord*)PommeDispatch.call_ptr_short_ptr(ObjCRuntime.Export(ref Cache_RegisterComponentResource.Value, Native.Library, "RegisterComponentResource"), cr, global, "RegisterComponentResource");
+        (CoreServices.ComponentRecord*)PommeCoreServicesDispatch.call_ptr_short_ptr(ObjCRuntime.Export(ref Cache_RegisterComponentResource.Value, Native.Library, "RegisterComponentResource"), cr, global, "RegisterComponentResource");
     private static class Cache_UnregisterComponent { internal static nint Value; }
     public static short UnregisterComponent(CoreServices.ComponentRecord* aComponent) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_UnregisterComponent.Value, Native.Library, "UnregisterComponent"), aComponent, "UnregisterComponent");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_UnregisterComponent.Value, Native.Library, "UnregisterComponent"), aComponent, "UnregisterComponent");
     private static class Cache_FindNextComponent { internal static nint Value; }
     public static CoreServices.ComponentRecord* FindNextComponent(CoreServices.ComponentRecord* aComponent, CoreServices.ComponentDescription* looking) =>
-        (CoreServices.ComponentRecord*)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_FindNextComponent.Value, Native.Library, "FindNextComponent"), aComponent, looking, "FindNextComponent");
+        (CoreServices.ComponentRecord*)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_FindNextComponent.Value, Native.Library, "FindNextComponent"), aComponent, looking, "FindNextComponent");
     private static class Cache_CountComponents { internal static nint Value; }
     public static long CountComponents(CoreServices.ComponentDescription* looking) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CountComponents.Value, Native.Library, "CountComponents"), looking, "CountComponents");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CountComponents.Value, Native.Library, "CountComponents"), looking, "CountComponents");
     private static class Cache_GetComponentInfo { internal static nint Value; }
     public static short GetComponentInfo(CoreServices.ComponentRecord* aComponent, CoreServices.ComponentDescription* cd, sbyte** componentName, sbyte** componentInfo, sbyte** componentIcon) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetComponentInfo.Value, Native.Library, "GetComponentInfo"), aComponent, cd, componentName, componentInfo, componentIcon, "GetComponentInfo");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetComponentInfo.Value, Native.Library, "GetComponentInfo"), aComponent, cd, componentName, componentInfo, componentIcon, "GetComponentInfo");
     private static class Cache_GetComponentListModSeed { internal static nint Value; }
     public static int GetComponentListModSeed() =>
-        PommeDispatch.call_int(ObjCRuntime.Export(ref Cache_GetComponentListModSeed.Value, Native.Library, "GetComponentListModSeed"), "GetComponentListModSeed");
+        PommeCoreServicesDispatch.call_int(ObjCRuntime.Export(ref Cache_GetComponentListModSeed.Value, Native.Library, "GetComponentListModSeed"), "GetComponentListModSeed");
     private static class Cache_GetComponentTypeModSeed { internal static nint Value; }
     public static int GetComponentTypeModSeed(uint componentType) =>
-        PommeDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_GetComponentTypeModSeed.Value, Native.Library, "GetComponentTypeModSeed"), componentType, "GetComponentTypeModSeed");
+        PommeCoreServicesDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_GetComponentTypeModSeed.Value, Native.Library, "GetComponentTypeModSeed"), componentType, "GetComponentTypeModSeed");
     private static class Cache_OpenAComponent { internal static nint Value; }
     public static short OpenAComponent(CoreServices.ComponentRecord* aComponent, CoreServices.ComponentInstanceRecord** ci) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_OpenAComponent.Value, Native.Library, "OpenAComponent"), aComponent, ci, "OpenAComponent");
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_OpenAComponent.Value, Native.Library, "OpenAComponent"), aComponent, ci, "OpenAComponent");
     private static class Cache_OpenComponent { internal static nint Value; }
     public static CoreServices.ComponentInstanceRecord* OpenComponent(CoreServices.ComponentRecord* aComponent) =>
-        (CoreServices.ComponentInstanceRecord*)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_OpenComponent.Value, Native.Library, "OpenComponent"), aComponent, "OpenComponent");
+        (CoreServices.ComponentInstanceRecord*)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_OpenComponent.Value, Native.Library, "OpenComponent"), aComponent, "OpenComponent");
     private static class Cache_CloseComponent { internal static nint Value; }
     public static short CloseComponent(CoreServices.ComponentInstanceRecord* aComponentInstance) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_CloseComponent.Value, Native.Library, "CloseComponent"), aComponentInstance, "CloseComponent");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_CloseComponent.Value, Native.Library, "CloseComponent"), aComponentInstance, "CloseComponent");
     private static class Cache_GetComponentInstanceError { internal static nint Value; }
     public static short GetComponentInstanceError(CoreServices.ComponentInstanceRecord* aComponentInstance) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_GetComponentInstanceError.Value, Native.Library, "GetComponentInstanceError"), aComponentInstance, "GetComponentInstanceError");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_GetComponentInstanceError.Value, Native.Library, "GetComponentInstanceError"), aComponentInstance, "GetComponentInstanceError");
     private static class Cache_ResolveComponentAlias { internal static nint Value; }
     public static CoreServices.ComponentRecord* ResolveComponentAlias(CoreServices.ComponentRecord* aComponent) =>
-        (CoreServices.ComponentRecord*)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ResolveComponentAlias.Value, Native.Library, "ResolveComponentAlias"), aComponent, "ResolveComponentAlias");
+        (CoreServices.ComponentRecord*)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ResolveComponentAlias.Value, Native.Library, "ResolveComponentAlias"), aComponent, "ResolveComponentAlias");
     private static class Cache_GetComponentPublicResource { internal static nint Value; }
     public static short GetComponentPublicResource(CoreServices.ComponentRecord* aComponent, uint resourceType, short resourceID, sbyte*** theResource) =>
-        PommeDispatch.call_ptr_uint_short_ptr_short(ObjCRuntime.Export(ref Cache_GetComponentPublicResource.Value, Native.Library, "GetComponentPublicResource"), aComponent, resourceType, resourceID, theResource, "GetComponentPublicResource");
+        PommeCoreServicesDispatch.call_ptr_uint_short_ptr_short(ObjCRuntime.Export(ref Cache_GetComponentPublicResource.Value, Native.Library, "GetComponentPublicResource"), aComponent, resourceType, resourceID, theResource, "GetComponentPublicResource");
     private static class Cache_GetComponentPublicResourceList { internal static nint Value; }
     public static short GetComponentPublicResourceList(uint resourceType, short resourceID, int flags, CoreServices.ComponentDescription* cd, void* missingProc, void* refCon, void* atomContainerPtr) =>
-        PommeDispatch.call_uint_short_int_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetComponentPublicResourceList.Value, Native.Library, "GetComponentPublicResourceList"), resourceType, resourceID, flags, cd, missingProc, refCon, atomContainerPtr, "GetComponentPublicResourceList");
+        PommeCoreServicesDispatch.call_uint_short_int_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetComponentPublicResourceList.Value, Native.Library, "GetComponentPublicResourceList"), resourceType, resourceID, flags, cd, missingProc, refCon, atomContainerPtr, "GetComponentPublicResourceList");
     private static class Cache_GetComponentPublicIndString { internal static nint Value; }
     public static short GetComponentPublicIndString(CoreServices.ComponentRecord* aComponent, byte* theString, short strListID, short index) =>
-        PommeDispatch.call_ptr_ptr_short_short_short(ObjCRuntime.Export(ref Cache_GetComponentPublicIndString.Value, Native.Library, "GetComponentPublicIndString"), aComponent, theString, strListID, index, "GetComponentPublicIndString");
+        PommeCoreServicesDispatch.call_ptr_ptr_short_short_short(ObjCRuntime.Export(ref Cache_GetComponentPublicIndString.Value, Native.Library, "GetComponentPublicIndString"), aComponent, theString, strListID, index, "GetComponentPublicIndString");
     private static class Cache_SetComponentInstanceError { internal static nint Value; }
     public static void SetComponentInstanceError(CoreServices.ComponentInstanceRecord* aComponentInstance, short theError) =>
-        PommeDispatch.call_ptr_short_void(ObjCRuntime.Export(ref Cache_SetComponentInstanceError.Value, Native.Library, "SetComponentInstanceError"), aComponentInstance, theError, "SetComponentInstanceError");
+        PommeCoreServicesDispatch.call_ptr_short_void(ObjCRuntime.Export(ref Cache_SetComponentInstanceError.Value, Native.Library, "SetComponentInstanceError"), aComponentInstance, theError, "SetComponentInstanceError");
     private static class Cache_GetComponentRefcon { internal static nint Value; }
     public static long GetComponentRefcon(CoreServices.ComponentRecord* aComponent) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_GetComponentRefcon.Value, Native.Library, "GetComponentRefcon"), aComponent, "GetComponentRefcon");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_GetComponentRefcon.Value, Native.Library, "GetComponentRefcon"), aComponent, "GetComponentRefcon");
     private static class Cache_SetComponentRefcon { internal static nint Value; }
     public static void SetComponentRefcon(CoreServices.ComponentRecord* aComponent, long theRefcon) =>
-        PommeDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_SetComponentRefcon.Value, Native.Library, "SetComponentRefcon"), aComponent, theRefcon, "SetComponentRefcon");
+        PommeCoreServicesDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_SetComponentRefcon.Value, Native.Library, "SetComponentRefcon"), aComponent, theRefcon, "SetComponentRefcon");
     private static class Cache_OpenComponentResFile { internal static nint Value; }
     public static int OpenComponentResFile(CoreServices.ComponentRecord* aComponent) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_OpenComponentResFile.Value, Native.Library, "OpenComponentResFile"), aComponent, "OpenComponentResFile");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_OpenComponentResFile.Value, Native.Library, "OpenComponentResFile"), aComponent, "OpenComponentResFile");
     private static class Cache_OpenAComponentResFile { internal static nint Value; }
     public static short OpenAComponentResFile(CoreServices.ComponentRecord* aComponent, int* resRef) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_OpenAComponentResFile.Value, Native.Library, "OpenAComponentResFile"), aComponent, resRef, "OpenAComponentResFile");
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_OpenAComponentResFile.Value, Native.Library, "OpenAComponentResFile"), aComponent, resRef, "OpenAComponentResFile");
     private static class Cache_CloseComponentResFile { internal static nint Value; }
     public static short CloseComponentResFile(int refnum) =>
-        PommeDispatch.call_int_short(ObjCRuntime.Export(ref Cache_CloseComponentResFile.Value, Native.Library, "CloseComponentResFile"), refnum, "CloseComponentResFile");
+        PommeCoreServicesDispatch.call_int_short(ObjCRuntime.Export(ref Cache_CloseComponentResFile.Value, Native.Library, "CloseComponentResFile"), refnum, "CloseComponentResFile");
     private static class Cache_GetComponentResource { internal static nint Value; }
     public static short GetComponentResource(CoreServices.ComponentRecord* aComponent, uint resType, short resID, sbyte*** theResource) =>
-        PommeDispatch.call_ptr_uint_short_ptr_short(ObjCRuntime.Export(ref Cache_GetComponentResource.Value, Native.Library, "GetComponentResource"), aComponent, resType, resID, theResource, "GetComponentResource");
+        PommeCoreServicesDispatch.call_ptr_uint_short_ptr_short(ObjCRuntime.Export(ref Cache_GetComponentResource.Value, Native.Library, "GetComponentResource"), aComponent, resType, resID, theResource, "GetComponentResource");
     private static class Cache_GetComponentIndString { internal static nint Value; }
     public static short GetComponentIndString(CoreServices.ComponentRecord* aComponent, byte* theString, short strListID, short index) =>
-        PommeDispatch.call_ptr_ptr_short_short_short(ObjCRuntime.Export(ref Cache_GetComponentIndString.Value, Native.Library, "GetComponentIndString"), aComponent, theString, strListID, index, "GetComponentIndString");
+        PommeCoreServicesDispatch.call_ptr_ptr_short_short_short(ObjCRuntime.Export(ref Cache_GetComponentIndString.Value, Native.Library, "GetComponentIndString"), aComponent, theString, strListID, index, "GetComponentIndString");
     private static class Cache_GetComponentInstanceStorage { internal static nint Value; }
     public static sbyte** GetComponentInstanceStorage(CoreServices.ComponentInstanceRecord* aComponentInstance) =>
-        (sbyte**)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_GetComponentInstanceStorage.Value, Native.Library, "GetComponentInstanceStorage"), aComponentInstance, "GetComponentInstanceStorage");
+        (sbyte**)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_GetComponentInstanceStorage.Value, Native.Library, "GetComponentInstanceStorage"), aComponentInstance, "GetComponentInstanceStorage");
     private static class Cache_SetComponentInstanceStorage { internal static nint Value; }
     public static void SetComponentInstanceStorage(CoreServices.ComponentInstanceRecord* aComponentInstance, sbyte** theStorage) =>
-        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_SetComponentInstanceStorage.Value, Native.Library, "SetComponentInstanceStorage"), aComponentInstance, theStorage, "SetComponentInstanceStorage");
+        PommeCoreServicesDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_SetComponentInstanceStorage.Value, Native.Library, "SetComponentInstanceStorage"), aComponentInstance, theStorage, "SetComponentInstanceStorage");
     private static class Cache_CountComponentInstances { internal static nint Value; }
     public static long CountComponentInstances(CoreServices.ComponentRecord* aComponent) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CountComponentInstances.Value, Native.Library, "CountComponentInstances"), aComponent, "CountComponentInstances");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CountComponentInstances.Value, Native.Library, "CountComponentInstances"), aComponent, "CountComponentInstances");
     private static class Cache_CallComponentFunction { internal static nint Value; }
     public static int CallComponentFunction(CoreServices.ComponentParameters* @params, void* func) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentFunction.Value, Native.Library, "CallComponentFunction"), @params, func, "CallComponentFunction");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentFunction.Value, Native.Library, "CallComponentFunction"), @params, func, "CallComponentFunction");
     private static class Cache_CallComponentFunctionWithStorage { internal static nint Value; }
     public static int CallComponentFunctionWithStorage(sbyte** storage, CoreServices.ComponentParameters* @params, void* func) =>
-        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentFunctionWithStorage.Value, Native.Library, "CallComponentFunctionWithStorage"), storage, @params, func, "CallComponentFunctionWithStorage");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentFunctionWithStorage.Value, Native.Library, "CallComponentFunctionWithStorage"), storage, @params, func, "CallComponentFunctionWithStorage");
     private static class Cache_CallComponentFunctionWithStorageProcInfo { internal static nint Value; }
     public static int CallComponentFunctionWithStorageProcInfo(sbyte** storage, CoreServices.ComponentParameters* @params, void* func, ulong funcProcInfo) =>
-        PommeDispatch.call_ptr_ptr_ptr_ulong_int(ObjCRuntime.Export(ref Cache_CallComponentFunctionWithStorageProcInfo.Value, Native.Library, "CallComponentFunctionWithStorageProcInfo"), storage, @params, func, funcProcInfo, "CallComponentFunctionWithStorageProcInfo");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ulong_int(ObjCRuntime.Export(ref Cache_CallComponentFunctionWithStorageProcInfo.Value, Native.Library, "CallComponentFunctionWithStorageProcInfo"), storage, @params, func, funcProcInfo, "CallComponentFunctionWithStorageProcInfo");
     private static class Cache_DelegateComponentCall { internal static nint Value; }
     public static int DelegateComponentCall(CoreServices.ComponentParameters* originalParams, CoreServices.ComponentInstanceRecord* ci) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DelegateComponentCall.Value, Native.Library, "DelegateComponentCall"), originalParams, ci, "DelegateComponentCall");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DelegateComponentCall.Value, Native.Library, "DelegateComponentCall"), originalParams, ci, "DelegateComponentCall");
     private static class Cache_SetDefaultComponent { internal static nint Value; }
     public static short SetDefaultComponent(CoreServices.ComponentRecord* aComponent, short flags) =>
-        PommeDispatch.call_ptr_short_short(ObjCRuntime.Export(ref Cache_SetDefaultComponent.Value, Native.Library, "SetDefaultComponent"), aComponent, flags, "SetDefaultComponent");
+        PommeCoreServicesDispatch.call_ptr_short_short(ObjCRuntime.Export(ref Cache_SetDefaultComponent.Value, Native.Library, "SetDefaultComponent"), aComponent, flags, "SetDefaultComponent");
     private static class Cache_OpenDefaultComponent { internal static nint Value; }
     public static CoreServices.ComponentInstanceRecord* OpenDefaultComponent(uint componentType, uint componentSubType) =>
-        (CoreServices.ComponentInstanceRecord*)PommeDispatch.call_uint_uint_ptr(ObjCRuntime.Export(ref Cache_OpenDefaultComponent.Value, Native.Library, "OpenDefaultComponent"), componentType, componentSubType, "OpenDefaultComponent");
+        (CoreServices.ComponentInstanceRecord*)PommeCoreServicesDispatch.call_uint_uint_ptr(ObjCRuntime.Export(ref Cache_OpenDefaultComponent.Value, Native.Library, "OpenDefaultComponent"), componentType, componentSubType, "OpenDefaultComponent");
     private static class Cache_OpenADefaultComponent { internal static nint Value; }
     public static short OpenADefaultComponent(uint componentType, uint componentSubType, CoreServices.ComponentInstanceRecord** ci) =>
-        PommeDispatch.call_uint_uint_ptr_short(ObjCRuntime.Export(ref Cache_OpenADefaultComponent.Value, Native.Library, "OpenADefaultComponent"), componentType, componentSubType, ci, "OpenADefaultComponent");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_short(ObjCRuntime.Export(ref Cache_OpenADefaultComponent.Value, Native.Library, "OpenADefaultComponent"), componentType, componentSubType, ci, "OpenADefaultComponent");
     private static class Cache_CaptureComponent { internal static nint Value; }
     public static CoreServices.ComponentRecord* CaptureComponent(CoreServices.ComponentRecord* capturedComponent, CoreServices.ComponentRecord* capturingComponent) =>
-        (CoreServices.ComponentRecord*)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CaptureComponent.Value, Native.Library, "CaptureComponent"), capturedComponent, capturingComponent, "CaptureComponent");
+        (CoreServices.ComponentRecord*)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CaptureComponent.Value, Native.Library, "CaptureComponent"), capturedComponent, capturingComponent, "CaptureComponent");
     private static class Cache_UncaptureComponent { internal static nint Value; }
     public static short UncaptureComponent(CoreServices.ComponentRecord* aComponent) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_UncaptureComponent.Value, Native.Library, "UncaptureComponent"), aComponent, "UncaptureComponent");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_UncaptureComponent.Value, Native.Library, "UncaptureComponent"), aComponent, "UncaptureComponent");
     private static class Cache_RegisterComponentResourceFile { internal static nint Value; }
     public static int RegisterComponentResourceFile(short resRefNum, short global) =>
-        PommeDispatch.call_short_short_int(ObjCRuntime.Export(ref Cache_RegisterComponentResourceFile.Value, Native.Library, "RegisterComponentResourceFile"), resRefNum, global, "RegisterComponentResourceFile");
+        PommeCoreServicesDispatch.call_short_short_int(ObjCRuntime.Export(ref Cache_RegisterComponentResourceFile.Value, Native.Library, "RegisterComponentResourceFile"), resRefNum, global, "RegisterComponentResourceFile");
     private static class Cache_RegisterComponentFileRef { internal static nint Value; }
-    public static short RegisterComponentFileRef(CoreServices.FSRef* @ref, short global) =>
-        PommeDispatch.call_ptr_short_short(ObjCRuntime.Export(ref Cache_RegisterComponentFileRef.Value, Native.Library, "RegisterComponentFileRef"), @ref, global, "RegisterComponentFileRef");
+    public static short RegisterComponentFileRef(CoreFoundation.FSRef* @ref, short global) =>
+        PommeCoreServicesDispatch.call_ptr_short_short(ObjCRuntime.Export(ref Cache_RegisterComponentFileRef.Value, Native.Library, "RegisterComponentFileRef"), @ref, global, "RegisterComponentFileRef");
     private static class Cache_RegisterComponentFileRefEntries { internal static nint Value; }
-    public static short RegisterComponentFileRefEntries(CoreServices.FSRef* @ref, short global, CoreServices.ComponentDescription* toRegister, uint registerCount) =>
-        PommeDispatch.call_ptr_short_ptr_uint_short(ObjCRuntime.Export(ref Cache_RegisterComponentFileRefEntries.Value, Native.Library, "RegisterComponentFileRefEntries"), @ref, global, toRegister, registerCount, "RegisterComponentFileRefEntries");
+    public static short RegisterComponentFileRefEntries(CoreFoundation.FSRef* @ref, short global, CoreServices.ComponentDescription* toRegister, uint registerCount) =>
+        PommeCoreServicesDispatch.call_ptr_short_ptr_uint_short(ObjCRuntime.Export(ref Cache_RegisterComponentFileRefEntries.Value, Native.Library, "RegisterComponentFileRefEntries"), @ref, global, toRegister, registerCount, "RegisterComponentFileRefEntries");
     private static class Cache_CallComponentOpen { internal static nint Value; }
     public static int CallComponentOpen(CoreServices.ComponentInstanceRecord* ci, CoreServices.ComponentInstanceRecord* self) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentOpen.Value, Native.Library, "CallComponentOpen"), ci, self, "CallComponentOpen");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentOpen.Value, Native.Library, "CallComponentOpen"), ci, self, "CallComponentOpen");
     private static class Cache_CallComponentClose { internal static nint Value; }
     public static int CallComponentClose(CoreServices.ComponentInstanceRecord* ci, CoreServices.ComponentInstanceRecord* self) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentClose.Value, Native.Library, "CallComponentClose"), ci, self, "CallComponentClose");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentClose.Value, Native.Library, "CallComponentClose"), ci, self, "CallComponentClose");
     private static class Cache_CallComponentCanDo { internal static nint Value; }
     public static int CallComponentCanDo(CoreServices.ComponentInstanceRecord* ci, short ftnNumber) =>
-        PommeDispatch.call_ptr_short_int(ObjCRuntime.Export(ref Cache_CallComponentCanDo.Value, Native.Library, "CallComponentCanDo"), ci, ftnNumber, "CallComponentCanDo");
+        PommeCoreServicesDispatch.call_ptr_short_int(ObjCRuntime.Export(ref Cache_CallComponentCanDo.Value, Native.Library, "CallComponentCanDo"), ci, ftnNumber, "CallComponentCanDo");
     private static class Cache_CallComponentVersion { internal static nint Value; }
     public static int CallComponentVersion(CoreServices.ComponentInstanceRecord* ci) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentVersion.Value, Native.Library, "CallComponentVersion"), ci, "CallComponentVersion");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentVersion.Value, Native.Library, "CallComponentVersion"), ci, "CallComponentVersion");
     private static class Cache_CallComponentRegister { internal static nint Value; }
     public static int CallComponentRegister(CoreServices.ComponentInstanceRecord* ci) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentRegister.Value, Native.Library, "CallComponentRegister"), ci, "CallComponentRegister");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentRegister.Value, Native.Library, "CallComponentRegister"), ci, "CallComponentRegister");
     private static class Cache_CallComponentTarget { internal static nint Value; }
     public static int CallComponentTarget(CoreServices.ComponentInstanceRecord* ci, CoreServices.ComponentInstanceRecord* target) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentTarget.Value, Native.Library, "CallComponentTarget"), ci, target, "CallComponentTarget");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentTarget.Value, Native.Library, "CallComponentTarget"), ci, target, "CallComponentTarget");
     private static class Cache_CallComponentUnregister { internal static nint Value; }
     public static int CallComponentUnregister(CoreServices.ComponentInstanceRecord* ci) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentUnregister.Value, Native.Library, "CallComponentUnregister"), ci, "CallComponentUnregister");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentUnregister.Value, Native.Library, "CallComponentUnregister"), ci, "CallComponentUnregister");
     private static class Cache_CallComponentGetMPWorkFunction { internal static nint Value; }
     public static int CallComponentGetMPWorkFunction(CoreServices.ComponentInstanceRecord* ci, void** workFunction, void** refCon) =>
-        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentGetMPWorkFunction.Value, Native.Library, "CallComponentGetMPWorkFunction"), ci, workFunction, refCon, "CallComponentGetMPWorkFunction");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentGetMPWorkFunction.Value, Native.Library, "CallComponentGetMPWorkFunction"), ci, workFunction, refCon, "CallComponentGetMPWorkFunction");
     private static class Cache_CallComponentGetPublicResource { internal static nint Value; }
     public static int CallComponentGetPublicResource(CoreServices.ComponentInstanceRecord* ci, uint resourceType, short resourceID, sbyte*** resource) =>
-        PommeDispatch.call_ptr_uint_short_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentGetPublicResource.Value, Native.Library, "CallComponentGetPublicResource"), ci, resourceType, resourceID, resource, "CallComponentGetPublicResource");
+        PommeCoreServicesDispatch.call_ptr_uint_short_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentGetPublicResource.Value, Native.Library, "CallComponentGetPublicResource"), ci, resourceType, resourceID, resource, "CallComponentGetPublicResource");
     private static class Cache_CallComponentDispatch { internal static nint Value; }
     public static int CallComponentDispatch(CoreServices.ComponentParameters* cp) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentDispatch.Value, Native.Library, "CallComponentDispatch"), cp, "CallComponentDispatch");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CallComponentDispatch.Value, Native.Library, "CallComponentDispatch"), cp, "CallComponentDispatch");
     private static class Cache_NewComponentMPWorkFunctionUPP { internal static nint Value; }
     public static void* NewComponentMPWorkFunctionUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewComponentMPWorkFunctionUPP.Value, Native.Library, "NewComponentMPWorkFunctionUPP"), userRoutine, "NewComponentMPWorkFunctionUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewComponentMPWorkFunctionUPP.Value, Native.Library, "NewComponentMPWorkFunctionUPP"), userRoutine, "NewComponentMPWorkFunctionUPP");
     private static class Cache_NewComponentRoutineUPP { internal static nint Value; }
     public static void* NewComponentRoutineUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewComponentRoutineUPP.Value, Native.Library, "NewComponentRoutineUPP"), userRoutine, "NewComponentRoutineUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewComponentRoutineUPP.Value, Native.Library, "NewComponentRoutineUPP"), userRoutine, "NewComponentRoutineUPP");
     private static class Cache_NewGetMissingComponentResourceUPP { internal static nint Value; }
     public static void* NewGetMissingComponentResourceUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewGetMissingComponentResourceUPP.Value, Native.Library, "NewGetMissingComponentResourceUPP"), userRoutine, "NewGetMissingComponentResourceUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewGetMissingComponentResourceUPP.Value, Native.Library, "NewGetMissingComponentResourceUPP"), userRoutine, "NewGetMissingComponentResourceUPP");
     private static class Cache_DisposeComponentMPWorkFunctionUPP { internal static nint Value; }
     public static void DisposeComponentMPWorkFunctionUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeComponentMPWorkFunctionUPP.Value, Native.Library, "DisposeComponentMPWorkFunctionUPP"), userUPP, "DisposeComponentMPWorkFunctionUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeComponentMPWorkFunctionUPP.Value, Native.Library, "DisposeComponentMPWorkFunctionUPP"), userUPP, "DisposeComponentMPWorkFunctionUPP");
     private static class Cache_DisposeComponentRoutineUPP { internal static nint Value; }
     public static void DisposeComponentRoutineUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeComponentRoutineUPP.Value, Native.Library, "DisposeComponentRoutineUPP"), userUPP, "DisposeComponentRoutineUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeComponentRoutineUPP.Value, Native.Library, "DisposeComponentRoutineUPP"), userUPP, "DisposeComponentRoutineUPP");
     private static class Cache_DisposeGetMissingComponentResourceUPP { internal static nint Value; }
     public static void DisposeGetMissingComponentResourceUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeGetMissingComponentResourceUPP.Value, Native.Library, "DisposeGetMissingComponentResourceUPP"), userUPP, "DisposeGetMissingComponentResourceUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeGetMissingComponentResourceUPP.Value, Native.Library, "DisposeGetMissingComponentResourceUPP"), userUPP, "DisposeGetMissingComponentResourceUPP");
     private static class Cache_InvokeComponentMPWorkFunctionUPP { internal static nint Value; }
     public static int InvokeComponentMPWorkFunctionUPP(void* globalRefCon, CoreServices.ComponentMPWorkFunctionHeaderRecord* header, void* userUPP) =>
-        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_InvokeComponentMPWorkFunctionUPP.Value, Native.Library, "InvokeComponentMPWorkFunctionUPP"), globalRefCon, header, userUPP, "InvokeComponentMPWorkFunctionUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_InvokeComponentMPWorkFunctionUPP.Value, Native.Library, "InvokeComponentMPWorkFunctionUPP"), globalRefCon, header, userUPP, "InvokeComponentMPWorkFunctionUPP");
     private static class Cache_InvokeComponentRoutineUPP { internal static nint Value; }
     public static int InvokeComponentRoutineUPP(CoreServices.ComponentParameters* cp, sbyte** componentStorage, void* userUPP) =>
-        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_InvokeComponentRoutineUPP.Value, Native.Library, "InvokeComponentRoutineUPP"), cp, componentStorage, userUPP, "InvokeComponentRoutineUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_InvokeComponentRoutineUPP.Value, Native.Library, "InvokeComponentRoutineUPP"), cp, componentStorage, userUPP, "InvokeComponentRoutineUPP");
     private static class Cache_InvokeGetMissingComponentResourceUPP { internal static nint Value; }
     public static short InvokeGetMissingComponentResourceUPP(CoreServices.ComponentRecord* c, uint resType, short resID, void* refCon, sbyte*** resource, void* userUPP) =>
-        PommeDispatch.call_ptr_uint_short_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeGetMissingComponentResourceUPP.Value, Native.Library, "InvokeGetMissingComponentResourceUPP"), c, resType, resID, refCon, resource, userUPP, "InvokeGetMissingComponentResourceUPP");
+        PommeCoreServicesDispatch.call_ptr_uint_short_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeGetMissingComponentResourceUPP.Value, Native.Library, "InvokeGetMissingComponentResourceUPP"), c, resType, resID, refCon, resource, userUPP, "InvokeGetMissingComponentResourceUPP");
     private static class Cache_MPProcessors { internal static nint Value; }
     public static ulong MPProcessors() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_MPProcessors.Value, Native.Library, "MPProcessors"), "MPProcessors");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_MPProcessors.Value, Native.Library, "MPProcessors"), "MPProcessors");
     private static class Cache_MPProcessorsScheduled { internal static nint Value; }
     public static ulong MPProcessorsScheduled() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_MPProcessorsScheduled.Value, Native.Library, "MPProcessorsScheduled"), "MPProcessorsScheduled");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_MPProcessorsScheduled.Value, Native.Library, "MPProcessorsScheduled"), "MPProcessorsScheduled");
     private static class Cache_MPCreateTask { internal static nint Value; }
     public static int MPCreateTask(void* entryPoint, void* parameter, ulong stackSize, void* notifyQueue, void* terminationParameter1, void* terminationParameter2, uint options, void** task) =>
-        PommeDispatch.call_ptr_ptr_ulong_ptr_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_MPCreateTask.Value, Native.Library, "MPCreateTask"), entryPoint, parameter, stackSize, notifyQueue, terminationParameter1, terminationParameter2, options, task, "MPCreateTask");
+        PommeCoreServicesDispatch.call_ptr_ptr_ulong_ptr_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_MPCreateTask.Value, Native.Library, "MPCreateTask"), entryPoint, parameter, stackSize, notifyQueue, terminationParameter1, terminationParameter2, options, task, "MPCreateTask");
     private static class Cache_MPTerminateTask { internal static nint Value; }
     public static int MPTerminateTask(void* task, int terminationStatus) =>
-        PommeDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_MPTerminateTask.Value, Native.Library, "MPTerminateTask"), task, terminationStatus, "MPTerminateTask");
+        PommeCoreServicesDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_MPTerminateTask.Value, Native.Library, "MPTerminateTask"), task, terminationStatus, "MPTerminateTask");
     private static class Cache_MPSetTaskWeight { internal static nint Value; }
     public static int MPSetTaskWeight(void* task, uint weight) =>
-        PommeDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_MPSetTaskWeight.Value, Native.Library, "MPSetTaskWeight"), task, weight, "MPSetTaskWeight");
+        PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_MPSetTaskWeight.Value, Native.Library, "MPSetTaskWeight"), task, weight, "MPSetTaskWeight");
     private static class Cache_MPTaskIsPreemptive { internal static nint Value; }
     public static byte MPTaskIsPreemptive(void* taskID) =>
-        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_MPTaskIsPreemptive.Value, Native.Library, "MPTaskIsPreemptive"), taskID, "MPTaskIsPreemptive");
+        PommeCoreServicesDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_MPTaskIsPreemptive.Value, Native.Library, "MPTaskIsPreemptive"), taskID, "MPTaskIsPreemptive");
     private static class Cache_MPExit { internal static nint Value; }
     public static void MPExit(int status) =>
-        PommeDispatch.call_int_void(ObjCRuntime.Export(ref Cache_MPExit.Value, Native.Library, "MPExit"), status, "MPExit");
+        PommeCoreServicesDispatch.call_int_void(ObjCRuntime.Export(ref Cache_MPExit.Value, Native.Library, "MPExit"), status, "MPExit");
     private static class Cache_MPYield { internal static nint Value; }
     public static void MPYield() =>
-        PommeDispatch.call_void(ObjCRuntime.Export(ref Cache_MPYield.Value, Native.Library, "MPYield"), "MPYield");
+        PommeCoreServicesDispatch.call_void(ObjCRuntime.Export(ref Cache_MPYield.Value, Native.Library, "MPYield"), "MPYield");
     private static class Cache_MPCurrentTaskID { internal static nint Value; }
     public static void* MPCurrentTaskID() =>
-        PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_MPCurrentTaskID.Value, Native.Library, "MPCurrentTaskID"), "MPCurrentTaskID");
+        PommeCoreServicesDispatch.call_ptr(ObjCRuntime.Export(ref Cache_MPCurrentTaskID.Value, Native.Library, "MPCurrentTaskID"), "MPCurrentTaskID");
     private static class Cache_MPSetTaskType { internal static nint Value; }
     public static int MPSetTaskType(void* task, uint taskType) =>
-        PommeDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_MPSetTaskType.Value, Native.Library, "MPSetTaskType"), task, taskType, "MPSetTaskType");
+        PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_MPSetTaskType.Value, Native.Library, "MPSetTaskType"), task, taskType, "MPSetTaskType");
     private static class Cache_MPAllocateTaskStorageIndex { internal static nint Value; }
     public static int MPAllocateTaskStorageIndex(ulong* taskIndex) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPAllocateTaskStorageIndex.Value, Native.Library, "MPAllocateTaskStorageIndex"), taskIndex, "MPAllocateTaskStorageIndex");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPAllocateTaskStorageIndex.Value, Native.Library, "MPAllocateTaskStorageIndex"), taskIndex, "MPAllocateTaskStorageIndex");
     private static class Cache_MPDeallocateTaskStorageIndex { internal static nint Value; }
     public static int MPDeallocateTaskStorageIndex(ulong taskIndex) =>
-        PommeDispatch.call_ulong_int(ObjCRuntime.Export(ref Cache_MPDeallocateTaskStorageIndex.Value, Native.Library, "MPDeallocateTaskStorageIndex"), taskIndex, "MPDeallocateTaskStorageIndex");
+        PommeCoreServicesDispatch.call_ulong_int(ObjCRuntime.Export(ref Cache_MPDeallocateTaskStorageIndex.Value, Native.Library, "MPDeallocateTaskStorageIndex"), taskIndex, "MPDeallocateTaskStorageIndex");
     private static class Cache_MPSetTaskStorageValue { internal static nint Value; }
     public static int MPSetTaskStorageValue(ulong taskIndex, void* value) =>
-        PommeDispatch.call_ulong_ptr_int(ObjCRuntime.Export(ref Cache_MPSetTaskStorageValue.Value, Native.Library, "MPSetTaskStorageValue"), taskIndex, value, "MPSetTaskStorageValue");
+        PommeCoreServicesDispatch.call_ulong_ptr_int(ObjCRuntime.Export(ref Cache_MPSetTaskStorageValue.Value, Native.Library, "MPSetTaskStorageValue"), taskIndex, value, "MPSetTaskStorageValue");
     private static class Cache_MPGetTaskStorageValue { internal static nint Value; }
     public static void* MPGetTaskStorageValue(ulong taskIndex) =>
-        PommeDispatch.call_ulong_ptr(ObjCRuntime.Export(ref Cache_MPGetTaskStorageValue.Value, Native.Library, "MPGetTaskStorageValue"), taskIndex, "MPGetTaskStorageValue");
+        PommeCoreServicesDispatch.call_ulong_ptr(ObjCRuntime.Export(ref Cache_MPGetTaskStorageValue.Value, Native.Library, "MPGetTaskStorageValue"), taskIndex, "MPGetTaskStorageValue");
     private static class Cache_MPCreateQueue { internal static nint Value; }
     public static int MPCreateQueue(void** queue) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPCreateQueue.Value, Native.Library, "MPCreateQueue"), queue, "MPCreateQueue");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPCreateQueue.Value, Native.Library, "MPCreateQueue"), queue, "MPCreateQueue");
     private static class Cache_MPDeleteQueue { internal static nint Value; }
     public static int MPDeleteQueue(void* queue) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPDeleteQueue.Value, Native.Library, "MPDeleteQueue"), queue, "MPDeleteQueue");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPDeleteQueue.Value, Native.Library, "MPDeleteQueue"), queue, "MPDeleteQueue");
     private static class Cache_MPNotifyQueue { internal static nint Value; }
     public static int MPNotifyQueue(void* queue, void* param1, void* param2, void* param3) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MPNotifyQueue.Value, Native.Library, "MPNotifyQueue"), queue, param1, param2, param3, "MPNotifyQueue");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MPNotifyQueue.Value, Native.Library, "MPNotifyQueue"), queue, param1, param2, param3, "MPNotifyQueue");
     private static class Cache_MPWaitOnQueue { internal static nint Value; }
     public static int MPWaitOnQueue(void* queue, void** param1, void** param2, void** param3, int timeout) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_MPWaitOnQueue.Value, Native.Library, "MPWaitOnQueue"), queue, param1, param2, param3, timeout, "MPWaitOnQueue");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_MPWaitOnQueue.Value, Native.Library, "MPWaitOnQueue"), queue, param1, param2, param3, timeout, "MPWaitOnQueue");
     private static class Cache_MPSetQueueReserve { internal static nint Value; }
     public static int MPSetQueueReserve(void* queue, ulong count) =>
-        PommeDispatch.call_ptr_ulong_int(ObjCRuntime.Export(ref Cache_MPSetQueueReserve.Value, Native.Library, "MPSetQueueReserve"), queue, count, "MPSetQueueReserve");
+        PommeCoreServicesDispatch.call_ptr_ulong_int(ObjCRuntime.Export(ref Cache_MPSetQueueReserve.Value, Native.Library, "MPSetQueueReserve"), queue, count, "MPSetQueueReserve");
     private static class Cache_MPCreateSemaphore { internal static nint Value; }
     public static int MPCreateSemaphore(ulong maximumValue, ulong initialValue, void** semaphore) =>
-        PommeDispatch.call_ulong_ulong_ptr_int(ObjCRuntime.Export(ref Cache_MPCreateSemaphore.Value, Native.Library, "MPCreateSemaphore"), maximumValue, initialValue, semaphore, "MPCreateSemaphore");
+        PommeCoreServicesDispatch.call_ulong_ulong_ptr_int(ObjCRuntime.Export(ref Cache_MPCreateSemaphore.Value, Native.Library, "MPCreateSemaphore"), maximumValue, initialValue, semaphore, "MPCreateSemaphore");
     private static class Cache_MPDeleteSemaphore { internal static nint Value; }
     public static int MPDeleteSemaphore(void* semaphore) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPDeleteSemaphore.Value, Native.Library, "MPDeleteSemaphore"), semaphore, "MPDeleteSemaphore");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPDeleteSemaphore.Value, Native.Library, "MPDeleteSemaphore"), semaphore, "MPDeleteSemaphore");
     private static class Cache_MPSignalSemaphore { internal static nint Value; }
     public static int MPSignalSemaphore(void* semaphore) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPSignalSemaphore.Value, Native.Library, "MPSignalSemaphore"), semaphore, "MPSignalSemaphore");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPSignalSemaphore.Value, Native.Library, "MPSignalSemaphore"), semaphore, "MPSignalSemaphore");
     private static class Cache_MPWaitOnSemaphore { internal static nint Value; }
     public static int MPWaitOnSemaphore(void* semaphore, int timeout) =>
-        PommeDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_MPWaitOnSemaphore.Value, Native.Library, "MPWaitOnSemaphore"), semaphore, timeout, "MPWaitOnSemaphore");
+        PommeCoreServicesDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_MPWaitOnSemaphore.Value, Native.Library, "MPWaitOnSemaphore"), semaphore, timeout, "MPWaitOnSemaphore");
     private static class Cache_MPCreateCriticalRegion { internal static nint Value; }
     public static int MPCreateCriticalRegion(void** criticalRegion) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPCreateCriticalRegion.Value, Native.Library, "MPCreateCriticalRegion"), criticalRegion, "MPCreateCriticalRegion");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPCreateCriticalRegion.Value, Native.Library, "MPCreateCriticalRegion"), criticalRegion, "MPCreateCriticalRegion");
     private static class Cache_MPDeleteCriticalRegion { internal static nint Value; }
     public static int MPDeleteCriticalRegion(void* criticalRegion) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPDeleteCriticalRegion.Value, Native.Library, "MPDeleteCriticalRegion"), criticalRegion, "MPDeleteCriticalRegion");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPDeleteCriticalRegion.Value, Native.Library, "MPDeleteCriticalRegion"), criticalRegion, "MPDeleteCriticalRegion");
     private static class Cache_MPEnterCriticalRegion { internal static nint Value; }
     public static int MPEnterCriticalRegion(void* criticalRegion, int timeout) =>
-        PommeDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_MPEnterCriticalRegion.Value, Native.Library, "MPEnterCriticalRegion"), criticalRegion, timeout, "MPEnterCriticalRegion");
+        PommeCoreServicesDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_MPEnterCriticalRegion.Value, Native.Library, "MPEnterCriticalRegion"), criticalRegion, timeout, "MPEnterCriticalRegion");
     private static class Cache_MPExitCriticalRegion { internal static nint Value; }
     public static int MPExitCriticalRegion(void* criticalRegion) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPExitCriticalRegion.Value, Native.Library, "MPExitCriticalRegion"), criticalRegion, "MPExitCriticalRegion");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPExitCriticalRegion.Value, Native.Library, "MPExitCriticalRegion"), criticalRegion, "MPExitCriticalRegion");
     private static class Cache_MPCreateEvent { internal static nint Value; }
     public static int MPCreateEvent(void** @event) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPCreateEvent.Value, Native.Library, "MPCreateEvent"), @event, "MPCreateEvent");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPCreateEvent.Value, Native.Library, "MPCreateEvent"), @event, "MPCreateEvent");
     private static class Cache_MPDeleteEvent { internal static nint Value; }
     public static int MPDeleteEvent(void* @event) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPDeleteEvent.Value, Native.Library, "MPDeleteEvent"), @event, "MPDeleteEvent");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPDeleteEvent.Value, Native.Library, "MPDeleteEvent"), @event, "MPDeleteEvent");
     private static class Cache_MPSetEvent { internal static nint Value; }
     public static int MPSetEvent(void* @event, uint flags) =>
-        PommeDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_MPSetEvent.Value, Native.Library, "MPSetEvent"), @event, flags, "MPSetEvent");
+        PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_MPSetEvent.Value, Native.Library, "MPSetEvent"), @event, flags, "MPSetEvent");
     private static class Cache_MPWaitForEvent { internal static nint Value; }
     public static int MPWaitForEvent(void* @event, uint* flags, int timeout) =>
-        PommeDispatch.call_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_MPWaitForEvent.Value, Native.Library, "MPWaitForEvent"), @event, flags, timeout, "MPWaitForEvent");
+        PommeCoreServicesDispatch.call_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_MPWaitForEvent.Value, Native.Library, "MPWaitForEvent"), @event, flags, timeout, "MPWaitForEvent");
     private static class Cache_MPCreateNotification { internal static nint Value; }
     public static int MPCreateNotification(void** notificationID) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPCreateNotification.Value, Native.Library, "MPCreateNotification"), notificationID, "MPCreateNotification");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPCreateNotification.Value, Native.Library, "MPCreateNotification"), notificationID, "MPCreateNotification");
     private static class Cache_MPDeleteNotification { internal static nint Value; }
     public static int MPDeleteNotification(void* notificationID) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPDeleteNotification.Value, Native.Library, "MPDeleteNotification"), notificationID, "MPDeleteNotification");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPDeleteNotification.Value, Native.Library, "MPDeleteNotification"), notificationID, "MPDeleteNotification");
     private static class Cache_MPModifyNotification { internal static nint Value; }
     public static int MPModifyNotification(void* notificationID, void* anID, void* notifyParam1, void* notifyParam2, void* notifyParam3) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MPModifyNotification.Value, Native.Library, "MPModifyNotification"), notificationID, anID, notifyParam1, notifyParam2, notifyParam3, "MPModifyNotification");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MPModifyNotification.Value, Native.Library, "MPModifyNotification"), notificationID, anID, notifyParam1, notifyParam2, notifyParam3, "MPModifyNotification");
     private static class Cache_MPModifyNotificationParameters { internal static nint Value; }
     public static int MPModifyNotificationParameters(void* notificationID, uint kind, void* notifyParam1, void* notifyParam2, void* notifyParam3) =>
-        PommeDispatch.call_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MPModifyNotificationParameters.Value, Native.Library, "MPModifyNotificationParameters"), notificationID, kind, notifyParam1, notifyParam2, notifyParam3, "MPModifyNotificationParameters");
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MPModifyNotificationParameters.Value, Native.Library, "MPModifyNotificationParameters"), notificationID, kind, notifyParam1, notifyParam2, notifyParam3, "MPModifyNotificationParameters");
     private static class Cache_MPCauseNotification { internal static nint Value; }
     public static int MPCauseNotification(void* notificationID) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPCauseNotification.Value, Native.Library, "MPCauseNotification"), notificationID, "MPCauseNotification");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPCauseNotification.Value, Native.Library, "MPCauseNotification"), notificationID, "MPCauseNotification");
     private static class Cache_MPDelayUntil { internal static nint Value; }
     public static int MPDelayUntil(void* expirationTime) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPDelayUntil.Value, Native.Library, "MPDelayUntil"), expirationTime, "MPDelayUntil");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPDelayUntil.Value, Native.Library, "MPDelayUntil"), expirationTime, "MPDelayUntil");
     private static class Cache_MPCreateTimer { internal static nint Value; }
     public static int MPCreateTimer(void** timerID) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPCreateTimer.Value, Native.Library, "MPCreateTimer"), timerID, "MPCreateTimer");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPCreateTimer.Value, Native.Library, "MPCreateTimer"), timerID, "MPCreateTimer");
     private static class Cache_MPDeleteTimer { internal static nint Value; }
     public static int MPDeleteTimer(void* timerID) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPDeleteTimer.Value, Native.Library, "MPDeleteTimer"), timerID, "MPDeleteTimer");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPDeleteTimer.Value, Native.Library, "MPDeleteTimer"), timerID, "MPDeleteTimer");
     private static class Cache_MPSetTimerNotify { internal static nint Value; }
     public static int MPSetTimerNotify(void* timerID, void* anID, void* notifyParam1, void* notifyParam2, void* notifyParam3) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MPSetTimerNotify.Value, Native.Library, "MPSetTimerNotify"), timerID, anID, notifyParam1, notifyParam2, notifyParam3, "MPSetTimerNotify");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MPSetTimerNotify.Value, Native.Library, "MPSetTimerNotify"), timerID, anID, notifyParam1, notifyParam2, notifyParam3, "MPSetTimerNotify");
     private static class Cache_MPArmTimer { internal static nint Value; }
     public static int MPArmTimer(void* timerID, void* expirationTime, uint options) =>
-        PommeDispatch.call_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_MPArmTimer.Value, Native.Library, "MPArmTimer"), timerID, expirationTime, options, "MPArmTimer");
+        PommeCoreServicesDispatch.call_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_MPArmTimer.Value, Native.Library, "MPArmTimer"), timerID, expirationTime, options, "MPArmTimer");
     private static class Cache_MPCancelTimer { internal static nint Value; }
     public static int MPCancelTimer(void* timerID, void* timeRemaining) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MPCancelTimer.Value, Native.Library, "MPCancelTimer"), timerID, timeRemaining, "MPCancelTimer");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MPCancelTimer.Value, Native.Library, "MPCancelTimer"), timerID, timeRemaining, "MPCancelTimer");
     private static class Cache_MPAllocateAligned { internal static nint Value; }
     public static void* MPAllocateAligned(ulong size, byte alignment, uint options) =>
-        PommeDispatch.call_ulong_byte_uint_ptr(ObjCRuntime.Export(ref Cache_MPAllocateAligned.Value, Native.Library, "MPAllocateAligned"), size, alignment, options, "MPAllocateAligned");
+        PommeCoreServicesDispatch.call_ulong_byte_uint_ptr(ObjCRuntime.Export(ref Cache_MPAllocateAligned.Value, Native.Library, "MPAllocateAligned"), size, alignment, options, "MPAllocateAligned");
     private static class Cache_MPAllocate { internal static nint Value; }
     public static void* MPAllocate(ulong size) =>
-        PommeDispatch.call_ulong_ptr(ObjCRuntime.Export(ref Cache_MPAllocate.Value, Native.Library, "MPAllocate"), size, "MPAllocate");
+        PommeCoreServicesDispatch.call_ulong_ptr(ObjCRuntime.Export(ref Cache_MPAllocate.Value, Native.Library, "MPAllocate"), size, "MPAllocate");
     private static class Cache_MPFree { internal static nint Value; }
     public static void MPFree(void* @object) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_MPFree.Value, Native.Library, "MPFree"), @object, "MPFree");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_MPFree.Value, Native.Library, "MPFree"), @object, "MPFree");
     private static class Cache_MPGetAllocatedBlockSize { internal static nint Value; }
     public static ulong MPGetAllocatedBlockSize(void* @object) =>
-        PommeDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_MPGetAllocatedBlockSize.Value, Native.Library, "MPGetAllocatedBlockSize"), @object, "MPGetAllocatedBlockSize");
+        PommeCoreServicesDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_MPGetAllocatedBlockSize.Value, Native.Library, "MPGetAllocatedBlockSize"), @object, "MPGetAllocatedBlockSize");
     private static class Cache_MPBlockCopy { internal static nint Value; }
     public static void MPBlockCopy(void* source, void* destination, ulong size) =>
-        PommeDispatch.call_ptr_ptr_ulong_void(ObjCRuntime.Export(ref Cache_MPBlockCopy.Value, Native.Library, "MPBlockCopy"), source, destination, size, "MPBlockCopy");
+        PommeCoreServicesDispatch.call_ptr_ptr_ulong_void(ObjCRuntime.Export(ref Cache_MPBlockCopy.Value, Native.Library, "MPBlockCopy"), source, destination, size, "MPBlockCopy");
     private static class Cache_MPBlockClear { internal static nint Value; }
     public static void MPBlockClear(void* address, ulong size) =>
-        PommeDispatch.call_ptr_ulong_void(ObjCRuntime.Export(ref Cache_MPBlockClear.Value, Native.Library, "MPBlockClear"), address, size, "MPBlockClear");
+        PommeCoreServicesDispatch.call_ptr_ulong_void(ObjCRuntime.Export(ref Cache_MPBlockClear.Value, Native.Library, "MPBlockClear"), address, size, "MPBlockClear");
     private static class Cache_MPSetExceptionHandler { internal static nint Value; }
     public static int MPSetExceptionHandler(void* task, void* exceptionQ) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MPSetExceptionHandler.Value, Native.Library, "MPSetExceptionHandler"), task, exceptionQ, "MPSetExceptionHandler");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MPSetExceptionHandler.Value, Native.Library, "MPSetExceptionHandler"), task, exceptionQ, "MPSetExceptionHandler");
     private static class Cache_MPDisposeTaskException { internal static nint Value; }
     public static int MPDisposeTaskException(void* task, uint action) =>
-        PommeDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_MPDisposeTaskException.Value, Native.Library, "MPDisposeTaskException"), task, action, "MPDisposeTaskException");
+        PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_MPDisposeTaskException.Value, Native.Library, "MPDisposeTaskException"), task, action, "MPDisposeTaskException");
     private static class Cache_MPExtractTaskState { internal static nint Value; }
     public static int MPExtractTaskState(void* task, uint kind, void* info) =>
-        PommeDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_MPExtractTaskState.Value, Native.Library, "MPExtractTaskState"), task, kind, info, "MPExtractTaskState");
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_MPExtractTaskState.Value, Native.Library, "MPExtractTaskState"), task, kind, info, "MPExtractTaskState");
     private static class Cache_MPSetTaskState { internal static nint Value; }
     public static int MPSetTaskState(void* task, uint kind, void* info) =>
-        PommeDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_MPSetTaskState.Value, Native.Library, "MPSetTaskState"), task, kind, info, "MPSetTaskState");
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_MPSetTaskState.Value, Native.Library, "MPSetTaskState"), task, kind, info, "MPSetTaskState");
     private static class Cache_MPThrowException { internal static nint Value; }
     public static int MPThrowException(void* task, uint kind) =>
-        PommeDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_MPThrowException.Value, Native.Library, "MPThrowException"), task, kind, "MPThrowException");
+        PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_MPThrowException.Value, Native.Library, "MPThrowException"), task, kind, "MPThrowException");
     private static class Cache_MPRegisterDebugger { internal static nint Value; }
     public static int MPRegisterDebugger(void* queue, uint level) =>
-        PommeDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_MPRegisterDebugger.Value, Native.Library, "MPRegisterDebugger"), queue, level, "MPRegisterDebugger");
+        PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_MPRegisterDebugger.Value, Native.Library, "MPRegisterDebugger"), queue, level, "MPRegisterDebugger");
     private static class Cache_MPUnregisterDebugger { internal static nint Value; }
     public static int MPUnregisterDebugger(void* queue) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPUnregisterDebugger.Value, Native.Library, "MPUnregisterDebugger"), queue, "MPUnregisterDebugger");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MPUnregisterDebugger.Value, Native.Library, "MPUnregisterDebugger"), queue, "MPUnregisterDebugger");
     private static class Cache_MPRemoteCall { internal static nint Value; }
     public static void* MPRemoteCall(void* remoteProc, void* parameter, byte context) =>
-        PommeDispatch.call_ptr_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_MPRemoteCall.Value, Native.Library, "MPRemoteCall"), remoteProc, parameter, context, "MPRemoteCall");
+        PommeCoreServicesDispatch.call_ptr_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_MPRemoteCall.Value, Native.Library, "MPRemoteCall"), remoteProc, parameter, context, "MPRemoteCall");
     private static class Cache_MPRemoteCallCFM { internal static nint Value; }
     public static void* MPRemoteCallCFM(void* remoteProc, void* parameter, byte context) =>
-        PommeDispatch.call_ptr_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_MPRemoteCallCFM.Value, Native.Library, "MPRemoteCallCFM"), remoteProc, parameter, context, "MPRemoteCallCFM");
+        PommeCoreServicesDispatch.call_ptr_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_MPRemoteCallCFM.Value, Native.Library, "MPRemoteCallCFM"), remoteProc, parameter, context, "MPRemoteCallCFM");
     private static class Cache_FSNewAlias { internal static nint Value; }
-    public static short FSNewAlias(CoreServices.FSRef* fromFile, CoreServices.FSRef* target, CoreServices.AliasRecord*** inAlias) =>
-        PommeDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSNewAlias.Value, Native.Library, "FSNewAlias"), fromFile, target, inAlias, "FSNewAlias");
+    public static short FSNewAlias(CoreFoundation.FSRef* fromFile, CoreFoundation.FSRef* target, CoreServices.AliasRecord*** inAlias) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSNewAlias.Value, Native.Library, "FSNewAlias"), fromFile, target, inAlias, "FSNewAlias");
     private static class Cache_FSNewAliasMinimal { internal static nint Value; }
-    public static short FSNewAliasMinimal(CoreServices.FSRef* target, CoreServices.AliasRecord*** inAlias) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSNewAliasMinimal.Value, Native.Library, "FSNewAliasMinimal"), target, inAlias, "FSNewAliasMinimal");
+    public static short FSNewAliasMinimal(CoreFoundation.FSRef* target, CoreServices.AliasRecord*** inAlias) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSNewAliasMinimal.Value, Native.Library, "FSNewAliasMinimal"), target, inAlias, "FSNewAliasMinimal");
     private static class Cache_FSIsAliasFile { internal static nint Value; }
-    public static short FSIsAliasFile(CoreServices.FSRef* fileRef, byte* aliasFileFlag, byte* folderFlag) =>
-        PommeDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSIsAliasFile.Value, Native.Library, "FSIsAliasFile"), fileRef, aliasFileFlag, folderFlag, "FSIsAliasFile");
+    public static short FSIsAliasFile(CoreFoundation.FSRef* fileRef, byte* aliasFileFlag, byte* folderFlag) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSIsAliasFile.Value, Native.Library, "FSIsAliasFile"), fileRef, aliasFileFlag, folderFlag, "FSIsAliasFile");
     private static class Cache_FSResolveAliasWithMountFlags { internal static nint Value; }
-    public static short FSResolveAliasWithMountFlags(CoreServices.FSRef* fromFile, CoreServices.AliasRecord** inAlias, CoreServices.FSRef* target, byte* wasChanged, ulong mountFlags) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ulong_short(ObjCRuntime.Export(ref Cache_FSResolveAliasWithMountFlags.Value, Native.Library, "FSResolveAliasWithMountFlags"), fromFile, inAlias, target, wasChanged, mountFlags, "FSResolveAliasWithMountFlags");
+    public static short FSResolveAliasWithMountFlags(CoreFoundation.FSRef* fromFile, CoreServices.AliasRecord** inAlias, CoreFoundation.FSRef* target, byte* wasChanged, ulong mountFlags) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ulong_short(ObjCRuntime.Export(ref Cache_FSResolveAliasWithMountFlags.Value, Native.Library, "FSResolveAliasWithMountFlags"), fromFile, inAlias, target, wasChanged, mountFlags, "FSResolveAliasWithMountFlags");
     private static class Cache_FSResolveAlias { internal static nint Value; }
-    public static short FSResolveAlias(CoreServices.FSRef* fromFile, CoreServices.AliasRecord** alias, CoreServices.FSRef* target, byte* wasChanged) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSResolveAlias.Value, Native.Library, "FSResolveAlias"), fromFile, alias, target, wasChanged, "FSResolveAlias");
+    public static short FSResolveAlias(CoreFoundation.FSRef* fromFile, CoreServices.AliasRecord** alias, CoreFoundation.FSRef* target, byte* wasChanged) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSResolveAlias.Value, Native.Library, "FSResolveAlias"), fromFile, alias, target, wasChanged, "FSResolveAlias");
     private static class Cache_FSResolveAliasFileWithMountFlags { internal static nint Value; }
-    public static short FSResolveAliasFileWithMountFlags(CoreServices.FSRef* theRef, byte resolveAliasChains, byte* targetIsFolder, byte* wasAliased, ulong mountFlags) =>
-        PommeDispatch.call_ptr_byte_ptr_ptr_ulong_short(ObjCRuntime.Export(ref Cache_FSResolveAliasFileWithMountFlags.Value, Native.Library, "FSResolveAliasFileWithMountFlags"), theRef, resolveAliasChains, targetIsFolder, wasAliased, mountFlags, "FSResolveAliasFileWithMountFlags");
+    public static short FSResolveAliasFileWithMountFlags(CoreFoundation.FSRef* theRef, byte resolveAliasChains, byte* targetIsFolder, byte* wasAliased, ulong mountFlags) =>
+        PommeCoreServicesDispatch.call_ptr_byte_ptr_ptr_ulong_short(ObjCRuntime.Export(ref Cache_FSResolveAliasFileWithMountFlags.Value, Native.Library, "FSResolveAliasFileWithMountFlags"), theRef, resolveAliasChains, targetIsFolder, wasAliased, mountFlags, "FSResolveAliasFileWithMountFlags");
     private static class Cache_FSResolveAliasFile { internal static nint Value; }
-    public static short FSResolveAliasFile(CoreServices.FSRef* theRef, byte resolveAliasChains, byte* targetIsFolder, byte* wasAliased) =>
-        PommeDispatch.call_ptr_byte_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSResolveAliasFile.Value, Native.Library, "FSResolveAliasFile"), theRef, resolveAliasChains, targetIsFolder, wasAliased, "FSResolveAliasFile");
+    public static short FSResolveAliasFile(CoreFoundation.FSRef* theRef, byte resolveAliasChains, byte* targetIsFolder, byte* wasAliased) =>
+        PommeCoreServicesDispatch.call_ptr_byte_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSResolveAliasFile.Value, Native.Library, "FSResolveAliasFile"), theRef, resolveAliasChains, targetIsFolder, wasAliased, "FSResolveAliasFile");
     private static class Cache_FSFollowFinderAlias { internal static nint Value; }
-    public static short FSFollowFinderAlias(CoreServices.FSRef* fromFile, CoreServices.AliasRecord** alias, byte logon, CoreServices.FSRef* target, byte* wasChanged) =>
-        PommeDispatch.call_ptr_ptr_byte_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSFollowFinderAlias.Value, Native.Library, "FSFollowFinderAlias"), fromFile, alias, logon, target, wasChanged, "FSFollowFinderAlias");
+    public static short FSFollowFinderAlias(CoreFoundation.FSRef* fromFile, CoreServices.AliasRecord** alias, byte logon, CoreFoundation.FSRef* target, byte* wasChanged) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_byte_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSFollowFinderAlias.Value, Native.Library, "FSFollowFinderAlias"), fromFile, alias, logon, target, wasChanged, "FSFollowFinderAlias");
     private static class Cache_FSUpdateAlias { internal static nint Value; }
-    public static short FSUpdateAlias(CoreServices.FSRef* fromFile, CoreServices.FSRef* target, CoreServices.AliasRecord** alias, byte* wasChanged) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSUpdateAlias.Value, Native.Library, "FSUpdateAlias"), fromFile, target, alias, wasChanged, "FSUpdateAlias");
+    public static short FSUpdateAlias(CoreFoundation.FSRef* fromFile, CoreFoundation.FSRef* target, CoreServices.AliasRecord** alias, byte* wasChanged) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSUpdateAlias.Value, Native.Library, "FSUpdateAlias"), fromFile, target, alias, wasChanged, "FSUpdateAlias");
     private static class Cache_FSNewAliasUnicode { internal static nint Value; }
-    public static short FSNewAliasUnicode(CoreServices.FSRef* fromFile, CoreServices.FSRef* targetParentRef, ulong targetNameLength, ushort* targetName, CoreServices.AliasRecord*** inAlias, byte* isDirectory) =>
-        PommeDispatch.call_ptr_ptr_ulong_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSNewAliasUnicode.Value, Native.Library, "FSNewAliasUnicode"), fromFile, targetParentRef, targetNameLength, targetName, inAlias, isDirectory, "FSNewAliasUnicode");
+    public static short FSNewAliasUnicode(CoreFoundation.FSRef* fromFile, CoreFoundation.FSRef* targetParentRef, ulong targetNameLength, ushort* targetName, CoreServices.AliasRecord*** inAlias, byte* isDirectory) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ulong_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSNewAliasUnicode.Value, Native.Library, "FSNewAliasUnicode"), fromFile, targetParentRef, targetNameLength, targetName, inAlias, isDirectory, "FSNewAliasUnicode");
     private static class Cache_FSNewAliasMinimalUnicode { internal static nint Value; }
-    public static short FSNewAliasMinimalUnicode(CoreServices.FSRef* targetParentRef, ulong targetNameLength, ushort* targetName, CoreServices.AliasRecord*** inAlias, byte* isDirectory) =>
-        PommeDispatch.call_ptr_ulong_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSNewAliasMinimalUnicode.Value, Native.Library, "FSNewAliasMinimalUnicode"), targetParentRef, targetNameLength, targetName, inAlias, isDirectory, "FSNewAliasMinimalUnicode");
+    public static short FSNewAliasMinimalUnicode(CoreFoundation.FSRef* targetParentRef, ulong targetNameLength, ushort* targetName, CoreServices.AliasRecord*** inAlias, byte* isDirectory) =>
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSNewAliasMinimalUnicode.Value, Native.Library, "FSNewAliasMinimalUnicode"), targetParentRef, targetNameLength, targetName, inAlias, isDirectory, "FSNewAliasMinimalUnicode");
     private static class Cache_FSNewAliasFromPath { internal static nint Value; }
     public static int FSNewAliasFromPath(sbyte* fromFilePath, sbyte* targetPath, uint flags, CoreServices.AliasRecord*** inAlias, byte* isDirectory) =>
-        PommeDispatch.call_ptr_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSNewAliasFromPath.Value, Native.Library, "FSNewAliasFromPath"), fromFilePath, targetPath, flags, inAlias, isDirectory, "FSNewAliasFromPath");
+        PommeCoreServicesDispatch.call_ptr_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSNewAliasFromPath.Value, Native.Library, "FSNewAliasFromPath"), fromFilePath, targetPath, flags, inAlias, isDirectory, "FSNewAliasFromPath");
     private static class Cache_FSMatchAliasBulk { internal static nint Value; }
-    public static int FSMatchAliasBulk(CoreServices.FSRef* fromFile, ulong rulesMask, CoreServices.AliasRecord** inAlias, short* aliasCount, CoreServices.FSRef* aliasList, byte* needsUpdate, void* aliasFilter, void* yourDataPtr) =>
-        PommeDispatch.call_ptr_ulong_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSMatchAliasBulk.Value, Native.Library, "FSMatchAliasBulk"), fromFile, rulesMask, inAlias, aliasCount, aliasList, needsUpdate, aliasFilter, yourDataPtr, "FSMatchAliasBulk");
+    public static int FSMatchAliasBulk(CoreFoundation.FSRef* fromFile, ulong rulesMask, CoreServices.AliasRecord** inAlias, short* aliasCount, CoreFoundation.FSRef* aliasList, byte* needsUpdate, void* aliasFilter, void* yourDataPtr) =>
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSMatchAliasBulk.Value, Native.Library, "FSMatchAliasBulk"), fromFile, rulesMask, inAlias, aliasCount, aliasList, needsUpdate, aliasFilter, yourDataPtr, "FSMatchAliasBulk");
     private static class Cache_FSCopyAliasInfo { internal static nint Value; }
     public static int FSCopyAliasInfo(CoreServices.AliasRecord** inAlias, void* targetName, void* volumeName, CoreFoundation.CFStringRef* pathString, uint* whichInfo, CoreServices.FSAliasInfo* info) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSCopyAliasInfo.Value, Native.Library, "FSCopyAliasInfo"), inAlias, targetName, volumeName, pathString, whichInfo, info, "FSCopyAliasInfo");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FSCopyAliasInfo.Value, Native.Library, "FSCopyAliasInfo"), inAlias, targetName, volumeName, pathString, whichInfo, info, "FSCopyAliasInfo");
     private static class Cache_GetAliasSize { internal static nint Value; }
     public static long GetAliasSize(CoreServices.AliasRecord** alias) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_GetAliasSize.Value, Native.Library, "GetAliasSize"), alias, "GetAliasSize");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_GetAliasSize.Value, Native.Library, "GetAliasSize"), alias, "GetAliasSize");
     private static class Cache_GetAliasUserType { internal static nint Value; }
     public static uint GetAliasUserType(CoreServices.AliasRecord** alias) =>
-        PommeDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_GetAliasUserType.Value, Native.Library, "GetAliasUserType"), alias, "GetAliasUserType");
+        PommeCoreServicesDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_GetAliasUserType.Value, Native.Library, "GetAliasUserType"), alias, "GetAliasUserType");
     private static class Cache_SetAliasUserType { internal static nint Value; }
     public static void SetAliasUserType(CoreServices.AliasRecord** alias, uint userType) =>
-        PommeDispatch.call_ptr_uint_void(ObjCRuntime.Export(ref Cache_SetAliasUserType.Value, Native.Library, "SetAliasUserType"), alias, userType, "SetAliasUserType");
+        PommeCoreServicesDispatch.call_ptr_uint_void(ObjCRuntime.Export(ref Cache_SetAliasUserType.Value, Native.Library, "SetAliasUserType"), alias, userType, "SetAliasUserType");
     private static class Cache_GetAliasSizeFromPtr { internal static nint Value; }
     public static long GetAliasSizeFromPtr(CoreServices.AliasRecord* alias) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_GetAliasSizeFromPtr.Value, Native.Library, "GetAliasSizeFromPtr"), alias, "GetAliasSizeFromPtr");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_GetAliasSizeFromPtr.Value, Native.Library, "GetAliasSizeFromPtr"), alias, "GetAliasSizeFromPtr");
     private static class Cache_GetAliasUserTypeFromPtr { internal static nint Value; }
     public static uint GetAliasUserTypeFromPtr(CoreServices.AliasRecord* alias) =>
-        PommeDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_GetAliasUserTypeFromPtr.Value, Native.Library, "GetAliasUserTypeFromPtr"), alias, "GetAliasUserTypeFromPtr");
+        PommeCoreServicesDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_GetAliasUserTypeFromPtr.Value, Native.Library, "GetAliasUserTypeFromPtr"), alias, "GetAliasUserTypeFromPtr");
     private static class Cache_SetAliasUserTypeWithPtr { internal static nint Value; }
     public static void SetAliasUserTypeWithPtr(CoreServices.AliasRecord* alias, uint userType) =>
-        PommeDispatch.call_ptr_uint_void(ObjCRuntime.Export(ref Cache_SetAliasUserTypeWithPtr.Value, Native.Library, "SetAliasUserTypeWithPtr"), alias, userType, "SetAliasUserTypeWithPtr");
+        PommeCoreServicesDispatch.call_ptr_uint_void(ObjCRuntime.Export(ref Cache_SetAliasUserTypeWithPtr.Value, Native.Library, "SetAliasUserTypeWithPtr"), alias, userType, "SetAliasUserTypeWithPtr");
     private static class Cache_LocaleRefFromLangOrRegionCode { internal static nint Value; }
     public static int LocaleRefFromLangOrRegionCode(short lang, short region, CoreServices.LocaleRef* locale) =>
-        PommeDispatch.call_short_short_ptr_int(ObjCRuntime.Export(ref Cache_LocaleRefFromLangOrRegionCode.Value, Native.Library, "LocaleRefFromLangOrRegionCode"), lang, region, locale, "LocaleRefFromLangOrRegionCode");
+        PommeCoreServicesDispatch.call_short_short_ptr_int(ObjCRuntime.Export(ref Cache_LocaleRefFromLangOrRegionCode.Value, Native.Library, "LocaleRefFromLangOrRegionCode"), lang, region, locale, "LocaleRefFromLangOrRegionCode");
     private static class Cache_LocaleRefFromLocaleString { internal static nint Value; }
     public static int LocaleRefFromLocaleString(sbyte* localeString, CoreServices.LocaleRef* locale) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LocaleRefFromLocaleString.Value, Native.Library, "LocaleRefFromLocaleString"), localeString, locale, "LocaleRefFromLocaleString");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LocaleRefFromLocaleString.Value, Native.Library, "LocaleRefFromLocaleString"), localeString, locale, "LocaleRefFromLocaleString");
     private static class Cache_LocaleRefGetPartString { internal static nint Value; }
     public static int LocaleRefGetPartString(CoreServices.LocaleRef locale, uint partMask, ulong maxStringLen, sbyte* partString) =>
-        PommeDispatch.call_ptr_uint_ulong_ptr_int(ObjCRuntime.Export(ref Cache_LocaleRefGetPartString.Value, Native.Library, "LocaleRefGetPartString"), locale, partMask, maxStringLen, partString, "LocaleRefGetPartString");
+        PommeCoreServicesDispatch.call_ptr_uint_ulong_ptr_int(ObjCRuntime.Export(ref Cache_LocaleRefGetPartString.Value, Native.Library, "LocaleRefGetPartString"), locale, partMask, maxStringLen, partString, "LocaleRefGetPartString");
     private static class Cache_LocaleStringToLangAndRegionCodes { internal static nint Value; }
     public static int LocaleStringToLangAndRegionCodes(sbyte* localeString, short* lang, short* region) =>
-        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LocaleStringToLangAndRegionCodes.Value, Native.Library, "LocaleStringToLangAndRegionCodes"), localeString, lang, region, "LocaleStringToLangAndRegionCodes");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LocaleStringToLangAndRegionCodes.Value, Native.Library, "LocaleStringToLangAndRegionCodes"), localeString, lang, region, "LocaleStringToLangAndRegionCodes");
     private static class Cache_LocaleOperationCountLocales { internal static nint Value; }
     public static int LocaleOperationCountLocales(uint opClass, ulong* localeCount) =>
-        PommeDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_LocaleOperationCountLocales.Value, Native.Library, "LocaleOperationCountLocales"), opClass, localeCount, "LocaleOperationCountLocales");
+        PommeCoreServicesDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_LocaleOperationCountLocales.Value, Native.Library, "LocaleOperationCountLocales"), opClass, localeCount, "LocaleOperationCountLocales");
     private static class Cache_LocaleOperationGetLocales { internal static nint Value; }
     public static int LocaleOperationGetLocales(uint opClass, ulong maxLocaleCount, ulong* actualLocaleCount, CoreServices.LocaleAndVariant* localeVariantList) =>
-        PommeDispatch.call_uint_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LocaleOperationGetLocales.Value, Native.Library, "LocaleOperationGetLocales"), opClass, maxLocaleCount, actualLocaleCount, localeVariantList, "LocaleOperationGetLocales");
+        PommeCoreServicesDispatch.call_uint_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LocaleOperationGetLocales.Value, Native.Library, "LocaleOperationGetLocales"), opClass, maxLocaleCount, actualLocaleCount, localeVariantList, "LocaleOperationGetLocales");
     private static class Cache_LocaleGetName { internal static nint Value; }
     public static int LocaleGetName(CoreServices.LocaleRef locale, uint opVariant, uint nameMask, CoreServices.LocaleRef displayLocale, ulong maxNameLen, ulong* actualNameLen, ushort* displayName) =>
-        PommeDispatch.call_ptr_uint_uint_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LocaleGetName.Value, Native.Library, "LocaleGetName"), locale, opVariant, nameMask, displayLocale, maxNameLen, actualNameLen, displayName, "LocaleGetName");
+        PommeCoreServicesDispatch.call_ptr_uint_uint_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LocaleGetName.Value, Native.Library, "LocaleGetName"), locale, opVariant, nameMask, displayLocale, maxNameLen, actualNameLen, displayName, "LocaleGetName");
     private static class Cache_LocaleCountNames { internal static nint Value; }
     public static int LocaleCountNames(CoreServices.LocaleRef locale, uint opVariant, uint nameMask, ulong* nameCount) =>
-        PommeDispatch.call_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_LocaleCountNames.Value, Native.Library, "LocaleCountNames"), locale, opVariant, nameMask, nameCount, "LocaleCountNames");
+        PommeCoreServicesDispatch.call_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_LocaleCountNames.Value, Native.Library, "LocaleCountNames"), locale, opVariant, nameMask, nameCount, "LocaleCountNames");
     private static class Cache_LocaleGetIndName { internal static nint Value; }
     public static int LocaleGetIndName(CoreServices.LocaleRef locale, uint opVariant, uint nameMask, ulong nameIndex, ulong maxNameLen, ulong* actualNameLen, ushort* displayName, CoreServices.LocaleRef* displayLocale) =>
-        PommeDispatch.call_ptr_uint_uint_ulong_ulong_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LocaleGetIndName.Value, Native.Library, "LocaleGetIndName"), locale, opVariant, nameMask, nameIndex, maxNameLen, actualNameLen, displayName, displayLocale, "LocaleGetIndName");
+        PommeCoreServicesDispatch.call_ptr_uint_uint_ulong_ulong_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LocaleGetIndName.Value, Native.Library, "LocaleGetIndName"), locale, opVariant, nameMask, nameIndex, maxNameLen, actualNameLen, displayName, displayLocale, "LocaleGetIndName");
     private static class Cache_LocaleOperationGetName { internal static nint Value; }
     public static int LocaleOperationGetName(uint opClass, CoreServices.LocaleRef displayLocale, ulong maxNameLen, ulong* actualNameLen, ushort* displayName) =>
-        PommeDispatch.call_uint_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LocaleOperationGetName.Value, Native.Library, "LocaleOperationGetName"), opClass, displayLocale, maxNameLen, actualNameLen, displayName, "LocaleOperationGetName");
+        PommeCoreServicesDispatch.call_uint_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LocaleOperationGetName.Value, Native.Library, "LocaleOperationGetName"), opClass, displayLocale, maxNameLen, actualNameLen, displayName, "LocaleOperationGetName");
     private static class Cache_LocaleOperationCountNames { internal static nint Value; }
     public static int LocaleOperationCountNames(uint opClass, ulong* nameCount) =>
-        PommeDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_LocaleOperationCountNames.Value, Native.Library, "LocaleOperationCountNames"), opClass, nameCount, "LocaleOperationCountNames");
+        PommeCoreServicesDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_LocaleOperationCountNames.Value, Native.Library, "LocaleOperationCountNames"), opClass, nameCount, "LocaleOperationCountNames");
     private static class Cache_LocaleOperationGetIndName { internal static nint Value; }
     public static int LocaleOperationGetIndName(uint opClass, ulong nameIndex, ulong maxNameLen, ulong* actualNameLen, ushort* displayName, CoreServices.LocaleRef* displayLocale) =>
-        PommeDispatch.call_uint_ulong_ulong_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LocaleOperationGetIndName.Value, Native.Library, "LocaleOperationGetIndName"), opClass, nameIndex, maxNameLen, actualNameLen, displayName, displayLocale, "LocaleOperationGetIndName");
+        PommeCoreServicesDispatch.call_uint_ulong_ulong_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LocaleOperationGetIndName.Value, Native.Library, "LocaleOperationGetIndName"), opClass, nameIndex, maxNameLen, actualNameLen, displayName, displayLocale, "LocaleOperationGetIndName");
     private static class Cache_DebugAssert { internal static nint Value; }
     public static void DebugAssert(uint componentSignature, uint options, sbyte* assertionString, sbyte* exceptionLabelString, sbyte* errorString, sbyte* fileName, long lineNumber, void* value) =>
-        PommeDispatch.call_uint_uint_ptr_ptr_ptr_ptr_long_ptr_void(ObjCRuntime.Export(ref Cache_DebugAssert.Value, Native.Library, "DebugAssert"), componentSignature, options, assertionString, exceptionLabelString, errorString, fileName, lineNumber, value, "DebugAssert");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_ptr_ptr_ptr_long_ptr_void(ObjCRuntime.Export(ref Cache_DebugAssert.Value, Native.Library, "DebugAssert"), componentSignature, options, assertionString, exceptionLabelString, errorString, fileName, lineNumber, value, "DebugAssert");
     private static class Cache_TaskLevel { internal static nint Value; }
     public static uint TaskLevel() =>
-        PommeDispatch.call_uint(ObjCRuntime.Export(ref Cache_TaskLevel.Value, Native.Library, "TaskLevel"), "TaskLevel");
+        PommeCoreServicesDispatch.call_uint(ObjCRuntime.Export(ref Cache_TaskLevel.Value, Native.Library, "TaskLevel"), "TaskLevel");
     private static class Cache_NewDebugComponent { internal static nint Value; }
     public static int NewDebugComponent(uint componentSignature, byte* componentName, void* componentCallback) =>
-        PommeDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_NewDebugComponent.Value, Native.Library, "NewDebugComponent"), componentSignature, componentName, componentCallback, "NewDebugComponent");
+        PommeCoreServicesDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_NewDebugComponent.Value, Native.Library, "NewDebugComponent"), componentSignature, componentName, componentCallback, "NewDebugComponent");
     private static class Cache_NewDebugOption { internal static nint Value; }
     public static int NewDebugOption(uint componentSignature, int optionSelectorNum, byte* optionName) =>
-        PommeDispatch.call_uint_int_ptr_int(ObjCRuntime.Export(ref Cache_NewDebugOption.Value, Native.Library, "NewDebugOption"), componentSignature, optionSelectorNum, optionName, "NewDebugOption");
+        PommeCoreServicesDispatch.call_uint_int_ptr_int(ObjCRuntime.Export(ref Cache_NewDebugOption.Value, Native.Library, "NewDebugOption"), componentSignature, optionSelectorNum, optionName, "NewDebugOption");
     private static class Cache_DisposeDebugComponent { internal static nint Value; }
     public static int DisposeDebugComponent(uint componentSignature) =>
-        PommeDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_DisposeDebugComponent.Value, Native.Library, "DisposeDebugComponent"), componentSignature, "DisposeDebugComponent");
+        PommeCoreServicesDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_DisposeDebugComponent.Value, Native.Library, "DisposeDebugComponent"), componentSignature, "DisposeDebugComponent");
     private static class Cache_GetDebugComponentInfo { internal static nint Value; }
     public static int GetDebugComponentInfo(uint itemIndex, uint* componentSignature, byte* componentName) =>
-        PommeDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_GetDebugComponentInfo.Value, Native.Library, "GetDebugComponentInfo"), itemIndex, componentSignature, componentName, "GetDebugComponentInfo");
+        PommeCoreServicesDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_GetDebugComponentInfo.Value, Native.Library, "GetDebugComponentInfo"), itemIndex, componentSignature, componentName, "GetDebugComponentInfo");
     private static class Cache_GetDebugOptionInfo { internal static nint Value; }
     public static int GetDebugOptionInfo(uint itemIndex, uint componentSignature, int* optionSelectorNum, byte* optionName, byte* optionSetting) =>
-        PommeDispatch.call_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_GetDebugOptionInfo.Value, Native.Library, "GetDebugOptionInfo"), itemIndex, componentSignature, optionSelectorNum, optionName, optionSetting, "GetDebugOptionInfo");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_GetDebugOptionInfo.Value, Native.Library, "GetDebugOptionInfo"), itemIndex, componentSignature, optionSelectorNum, optionName, optionSetting, "GetDebugOptionInfo");
     private static class Cache_SetDebugOptionValue { internal static nint Value; }
     public static int SetDebugOptionValue(uint componentSignature, int optionSelectorNum, byte newOptionSetting) =>
-        PommeDispatch.call_uint_int_byte_int(ObjCRuntime.Export(ref Cache_SetDebugOptionValue.Value, Native.Library, "SetDebugOptionValue"), componentSignature, optionSelectorNum, newOptionSetting, "SetDebugOptionValue");
+        PommeCoreServicesDispatch.call_uint_int_byte_int(ObjCRuntime.Export(ref Cache_SetDebugOptionValue.Value, Native.Library, "SetDebugOptionValue"), componentSignature, optionSelectorNum, newOptionSetting, "SetDebugOptionValue");
     private static class Cache_InstallDebugAssertOutputHandler { internal static nint Value; }
     public static void InstallDebugAssertOutputHandler(void* handler) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_InstallDebugAssertOutputHandler.Value, Native.Library, "InstallDebugAssertOutputHandler"), handler, "InstallDebugAssertOutputHandler");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_InstallDebugAssertOutputHandler.Value, Native.Library, "InstallDebugAssertOutputHandler"), handler, "InstallDebugAssertOutputHandler");
     private static class Cache_GetMacOSStatusErrorString { internal static nint Value; }
     public static sbyte* GetMacOSStatusErrorString(int err) =>
-        (sbyte*)PommeDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_GetMacOSStatusErrorString.Value, Native.Library, "GetMacOSStatusErrorString"), err, "GetMacOSStatusErrorString");
+        (sbyte*)PommeCoreServicesDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_GetMacOSStatusErrorString.Value, Native.Library, "GetMacOSStatusErrorString"), err, "GetMacOSStatusErrorString");
     private static class Cache_GetMacOSStatusCommentString { internal static nint Value; }
     public static sbyte* GetMacOSStatusCommentString(int err) =>
-        (sbyte*)PommeDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_GetMacOSStatusCommentString.Value, Native.Library, "GetMacOSStatusCommentString"), err, "GetMacOSStatusCommentString");
+        (sbyte*)PommeCoreServicesDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_GetMacOSStatusCommentString.Value, Native.Library, "GetMacOSStatusCommentString"), err, "GetMacOSStatusCommentString");
     private static class Cache_NewDebugComponentCallbackUPP { internal static nint Value; }
     public static void* NewDebugComponentCallbackUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewDebugComponentCallbackUPP.Value, Native.Library, "NewDebugComponentCallbackUPP"), userRoutine, "NewDebugComponentCallbackUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewDebugComponentCallbackUPP.Value, Native.Library, "NewDebugComponentCallbackUPP"), userRoutine, "NewDebugComponentCallbackUPP");
     private static class Cache_NewDebugAssertOutputHandlerUPP { internal static nint Value; }
     public static void* NewDebugAssertOutputHandlerUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewDebugAssertOutputHandlerUPP.Value, Native.Library, "NewDebugAssertOutputHandlerUPP"), userRoutine, "NewDebugAssertOutputHandlerUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewDebugAssertOutputHandlerUPP.Value, Native.Library, "NewDebugAssertOutputHandlerUPP"), userRoutine, "NewDebugAssertOutputHandlerUPP");
     private static class Cache_DisposeDebugComponentCallbackUPP { internal static nint Value; }
     public static void DisposeDebugComponentCallbackUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeDebugComponentCallbackUPP.Value, Native.Library, "DisposeDebugComponentCallbackUPP"), userUPP, "DisposeDebugComponentCallbackUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeDebugComponentCallbackUPP.Value, Native.Library, "DisposeDebugComponentCallbackUPP"), userUPP, "DisposeDebugComponentCallbackUPP");
     private static class Cache_DisposeDebugAssertOutputHandlerUPP { internal static nint Value; }
     public static void DisposeDebugAssertOutputHandlerUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeDebugAssertOutputHandlerUPP.Value, Native.Library, "DisposeDebugAssertOutputHandlerUPP"), userUPP, "DisposeDebugAssertOutputHandlerUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeDebugAssertOutputHandlerUPP.Value, Native.Library, "DisposeDebugAssertOutputHandlerUPP"), userUPP, "DisposeDebugAssertOutputHandlerUPP");
     private static class Cache_InvokeDebugComponentCallbackUPP { internal static nint Value; }
     public static void InvokeDebugComponentCallbackUPP(int optionSelectorNum, uint command, byte* optionSetting, void* userUPP) =>
-        PommeDispatch.call_int_uint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_InvokeDebugComponentCallbackUPP.Value, Native.Library, "InvokeDebugComponentCallbackUPP"), optionSelectorNum, command, optionSetting, userUPP, "InvokeDebugComponentCallbackUPP");
+        PommeCoreServicesDispatch.call_int_uint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_InvokeDebugComponentCallbackUPP.Value, Native.Library, "InvokeDebugComponentCallbackUPP"), optionSelectorNum, command, optionSetting, userUPP, "InvokeDebugComponentCallbackUPP");
     private static class Cache_InvokeDebugAssertOutputHandlerUPP { internal static nint Value; }
     public static void InvokeDebugAssertOutputHandlerUPP(uint componentSignature, uint options, sbyte* assertionString, sbyte* exceptionLabelString, sbyte* errorString, sbyte* fileName, long lineNumber, void* value, byte* outputMsg, void* userUPP) =>
-        PommeDispatch.call_uint_uint_ptr_ptr_ptr_ptr_long_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_InvokeDebugAssertOutputHandlerUPP.Value, Native.Library, "InvokeDebugAssertOutputHandlerUPP"), componentSignature, options, assertionString, exceptionLabelString, errorString, fileName, lineNumber, value, outputMsg, userUPP, "InvokeDebugAssertOutputHandlerUPP");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_ptr_ptr_ptr_long_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_InvokeDebugAssertOutputHandlerUPP.Value, Native.Library, "InvokeDebugAssertOutputHandlerUPP"), componentSignature, options, assertionString, exceptionLabelString, errorString, fileName, lineNumber, value, outputMsg, userUPP, "InvokeDebugAssertOutputHandlerUPP");
     private static class Cache_PLstrcmp { internal static nint Value; }
     public static short PLstrcmp(byte* str1, byte* str2) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_PLstrcmp.Value, Native.Library, "PLstrcmp"), str1, str2, "PLstrcmp");
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_PLstrcmp.Value, Native.Library, "PLstrcmp"), str1, str2, "PLstrcmp");
     private static class Cache_PLstrncmp { internal static nint Value; }
     public static short PLstrncmp(byte* str1, byte* str2, short num) =>
-        PommeDispatch.call_ptr_ptr_short_short(ObjCRuntime.Export(ref Cache_PLstrncmp.Value, Native.Library, "PLstrncmp"), str1, str2, num, "PLstrncmp");
+        PommeCoreServicesDispatch.call_ptr_ptr_short_short(ObjCRuntime.Export(ref Cache_PLstrncmp.Value, Native.Library, "PLstrncmp"), str1, str2, num, "PLstrncmp");
     private static class Cache_PLstrcpy { internal static nint Value; }
     public static byte* PLstrcpy(byte* dest, byte* source) =>
-        (byte*)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_PLstrcpy.Value, Native.Library, "PLstrcpy"), dest, source, "PLstrcpy");
+        (byte*)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_PLstrcpy.Value, Native.Library, "PLstrcpy"), dest, source, "PLstrcpy");
     private static class Cache_PLstrncpy { internal static nint Value; }
     public static byte* PLstrncpy(byte* dest, byte* source, short num) =>
-        (byte*)PommeDispatch.call_ptr_ptr_short_ptr(ObjCRuntime.Export(ref Cache_PLstrncpy.Value, Native.Library, "PLstrncpy"), dest, source, num, "PLstrncpy");
+        (byte*)PommeCoreServicesDispatch.call_ptr_ptr_short_ptr(ObjCRuntime.Export(ref Cache_PLstrncpy.Value, Native.Library, "PLstrncpy"), dest, source, num, "PLstrncpy");
     private static class Cache_PLstrcat { internal static nint Value; }
     public static byte* PLstrcat(byte* str, byte* append) =>
-        (byte*)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_PLstrcat.Value, Native.Library, "PLstrcat"), str, append, "PLstrcat");
+        (byte*)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_PLstrcat.Value, Native.Library, "PLstrcat"), str, append, "PLstrcat");
     private static class Cache_PLstrncat { internal static nint Value; }
     public static byte* PLstrncat(byte* str1, byte* append, short num) =>
-        (byte*)PommeDispatch.call_ptr_ptr_short_ptr(ObjCRuntime.Export(ref Cache_PLstrncat.Value, Native.Library, "PLstrncat"), str1, append, num, "PLstrncat");
+        (byte*)PommeCoreServicesDispatch.call_ptr_ptr_short_ptr(ObjCRuntime.Export(ref Cache_PLstrncat.Value, Native.Library, "PLstrncat"), str1, append, num, "PLstrncat");
     private static class Cache_PLstrchr { internal static nint Value; }
     public static sbyte* PLstrchr(byte* str1, short ch1) =>
-        (sbyte*)PommeDispatch.call_ptr_short_ptr(ObjCRuntime.Export(ref Cache_PLstrchr.Value, Native.Library, "PLstrchr"), str1, ch1, "PLstrchr");
+        (sbyte*)PommeCoreServicesDispatch.call_ptr_short_ptr(ObjCRuntime.Export(ref Cache_PLstrchr.Value, Native.Library, "PLstrchr"), str1, ch1, "PLstrchr");
     private static class Cache_PLstrrchr { internal static nint Value; }
     public static sbyte* PLstrrchr(byte* str1, short ch1) =>
-        (sbyte*)PommeDispatch.call_ptr_short_ptr(ObjCRuntime.Export(ref Cache_PLstrrchr.Value, Native.Library, "PLstrrchr"), str1, ch1, "PLstrrchr");
+        (sbyte*)PommeCoreServicesDispatch.call_ptr_short_ptr(ObjCRuntime.Export(ref Cache_PLstrrchr.Value, Native.Library, "PLstrrchr"), str1, ch1, "PLstrrchr");
     private static class Cache_PLstrpbrk { internal static nint Value; }
     public static sbyte* PLstrpbrk(byte* str1, byte* charSet) =>
-        (sbyte*)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_PLstrpbrk.Value, Native.Library, "PLstrpbrk"), str1, charSet, "PLstrpbrk");
+        (sbyte*)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_PLstrpbrk.Value, Native.Library, "PLstrpbrk"), str1, charSet, "PLstrpbrk");
     private static class Cache_PLstrspn { internal static nint Value; }
     public static short PLstrspn(byte* str1, byte* charSet) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_PLstrspn.Value, Native.Library, "PLstrspn"), str1, charSet, "PLstrspn");
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_PLstrspn.Value, Native.Library, "PLstrspn"), str1, charSet, "PLstrspn");
     private static class Cache_PLstrstr { internal static nint Value; }
     public static sbyte* PLstrstr(byte* str1, byte* searchStr) =>
-        (sbyte*)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_PLstrstr.Value, Native.Library, "PLstrstr"), str1, searchStr, "PLstrstr");
+        (sbyte*)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_PLstrstr.Value, Native.Library, "PLstrstr"), str1, searchStr, "PLstrstr");
     private static class Cache_PLstrlen { internal static nint Value; }
     public static short PLstrlen(byte* str) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PLstrlen.Value, Native.Library, "PLstrlen"), str, "PLstrlen");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_PLstrlen.Value, Native.Library, "PLstrlen"), str, "PLstrlen");
     private static class Cache_PLpos { internal static nint Value; }
     public static short PLpos(byte* str1, byte* searchStr) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_PLpos.Value, Native.Library, "PLpos"), str1, searchStr, "PLpos");
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_PLpos.Value, Native.Library, "PLpos"), str1, searchStr, "PLpos");
     private static class Cache_CompareAndSwap { internal static nint Value; }
     public static byte CompareAndSwap(uint oldValue, uint newValue, uint* address) =>
-        PommeDispatch.call_uint_uint_ptr_byte(ObjCRuntime.Export(ref Cache_CompareAndSwap.Value, Native.Library, "CompareAndSwap"), oldValue, newValue, address, "CompareAndSwap");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_byte(ObjCRuntime.Export(ref Cache_CompareAndSwap.Value, Native.Library, "CompareAndSwap"), oldValue, newValue, address, "CompareAndSwap");
     private static class Cache_TestAndClear { internal static nint Value; }
     public static byte TestAndClear(uint bit, byte* address) =>
-        PommeDispatch.call_uint_ptr_byte(ObjCRuntime.Export(ref Cache_TestAndClear.Value, Native.Library, "TestAndClear"), bit, address, "TestAndClear");
+        PommeCoreServicesDispatch.call_uint_ptr_byte(ObjCRuntime.Export(ref Cache_TestAndClear.Value, Native.Library, "TestAndClear"), bit, address, "TestAndClear");
     private static class Cache_TestAndSet { internal static nint Value; }
     public static byte TestAndSet(uint bit, byte* address) =>
-        PommeDispatch.call_uint_ptr_byte(ObjCRuntime.Export(ref Cache_TestAndSet.Value, Native.Library, "TestAndSet"), bit, address, "TestAndSet");
+        PommeCoreServicesDispatch.call_uint_ptr_byte(ObjCRuntime.Export(ref Cache_TestAndSet.Value, Native.Library, "TestAndSet"), bit, address, "TestAndSet");
     private static class Cache_IncrementAtomic8 { internal static nint Value; }
     public static sbyte IncrementAtomic8(sbyte* address) =>
-        PommeDispatch.call_ptr_sbyte(ObjCRuntime.Export(ref Cache_IncrementAtomic8.Value, Native.Library, "IncrementAtomic8"), address, "IncrementAtomic8");
+        PommeCoreServicesDispatch.call_ptr_sbyte(ObjCRuntime.Export(ref Cache_IncrementAtomic8.Value, Native.Library, "IncrementAtomic8"), address, "IncrementAtomic8");
     private static class Cache_DecrementAtomic8 { internal static nint Value; }
     public static sbyte DecrementAtomic8(sbyte* address) =>
-        PommeDispatch.call_ptr_sbyte(ObjCRuntime.Export(ref Cache_DecrementAtomic8.Value, Native.Library, "DecrementAtomic8"), address, "DecrementAtomic8");
+        PommeCoreServicesDispatch.call_ptr_sbyte(ObjCRuntime.Export(ref Cache_DecrementAtomic8.Value, Native.Library, "DecrementAtomic8"), address, "DecrementAtomic8");
     private static class Cache_AddAtomic8 { internal static nint Value; }
     public static sbyte AddAtomic8(int amount, sbyte* address) =>
-        PommeDispatch.call_int_ptr_sbyte(ObjCRuntime.Export(ref Cache_AddAtomic8.Value, Native.Library, "AddAtomic8"), amount, address, "AddAtomic8");
+        PommeCoreServicesDispatch.call_int_ptr_sbyte(ObjCRuntime.Export(ref Cache_AddAtomic8.Value, Native.Library, "AddAtomic8"), amount, address, "AddAtomic8");
     private static class Cache_BitAndAtomic8 { internal static nint Value; }
     public static byte BitAndAtomic8(uint mask, byte* address) =>
-        PommeDispatch.call_uint_ptr_byte(ObjCRuntime.Export(ref Cache_BitAndAtomic8.Value, Native.Library, "BitAndAtomic8"), mask, address, "BitAndAtomic8");
+        PommeCoreServicesDispatch.call_uint_ptr_byte(ObjCRuntime.Export(ref Cache_BitAndAtomic8.Value, Native.Library, "BitAndAtomic8"), mask, address, "BitAndAtomic8");
     private static class Cache_BitOrAtomic8 { internal static nint Value; }
     public static byte BitOrAtomic8(uint mask, byte* address) =>
-        PommeDispatch.call_uint_ptr_byte(ObjCRuntime.Export(ref Cache_BitOrAtomic8.Value, Native.Library, "BitOrAtomic8"), mask, address, "BitOrAtomic8");
+        PommeCoreServicesDispatch.call_uint_ptr_byte(ObjCRuntime.Export(ref Cache_BitOrAtomic8.Value, Native.Library, "BitOrAtomic8"), mask, address, "BitOrAtomic8");
     private static class Cache_BitXorAtomic8 { internal static nint Value; }
     public static byte BitXorAtomic8(uint mask, byte* address) =>
-        PommeDispatch.call_uint_ptr_byte(ObjCRuntime.Export(ref Cache_BitXorAtomic8.Value, Native.Library, "BitXorAtomic8"), mask, address, "BitXorAtomic8");
+        PommeCoreServicesDispatch.call_uint_ptr_byte(ObjCRuntime.Export(ref Cache_BitXorAtomic8.Value, Native.Library, "BitXorAtomic8"), mask, address, "BitXorAtomic8");
     private static class Cache_IncrementAtomic16 { internal static nint Value; }
     public static short IncrementAtomic16(short* address) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_IncrementAtomic16.Value, Native.Library, "IncrementAtomic16"), address, "IncrementAtomic16");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_IncrementAtomic16.Value, Native.Library, "IncrementAtomic16"), address, "IncrementAtomic16");
     private static class Cache_DecrementAtomic16 { internal static nint Value; }
     public static short DecrementAtomic16(short* address) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_DecrementAtomic16.Value, Native.Library, "DecrementAtomic16"), address, "DecrementAtomic16");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_DecrementAtomic16.Value, Native.Library, "DecrementAtomic16"), address, "DecrementAtomic16");
     private static class Cache_AddAtomic16 { internal static nint Value; }
     public static short AddAtomic16(int amount, short* address) =>
-        PommeDispatch.call_int_ptr_short(ObjCRuntime.Export(ref Cache_AddAtomic16.Value, Native.Library, "AddAtomic16"), amount, address, "AddAtomic16");
+        PommeCoreServicesDispatch.call_int_ptr_short(ObjCRuntime.Export(ref Cache_AddAtomic16.Value, Native.Library, "AddAtomic16"), amount, address, "AddAtomic16");
     private static class Cache_BitAndAtomic16 { internal static nint Value; }
     public static ushort BitAndAtomic16(uint mask, ushort* address) =>
-        PommeDispatch.call_uint_ptr_ushort(ObjCRuntime.Export(ref Cache_BitAndAtomic16.Value, Native.Library, "BitAndAtomic16"), mask, address, "BitAndAtomic16");
+        PommeCoreServicesDispatch.call_uint_ptr_ushort(ObjCRuntime.Export(ref Cache_BitAndAtomic16.Value, Native.Library, "BitAndAtomic16"), mask, address, "BitAndAtomic16");
     private static class Cache_BitOrAtomic16 { internal static nint Value; }
     public static ushort BitOrAtomic16(uint mask, ushort* address) =>
-        PommeDispatch.call_uint_ptr_ushort(ObjCRuntime.Export(ref Cache_BitOrAtomic16.Value, Native.Library, "BitOrAtomic16"), mask, address, "BitOrAtomic16");
+        PommeCoreServicesDispatch.call_uint_ptr_ushort(ObjCRuntime.Export(ref Cache_BitOrAtomic16.Value, Native.Library, "BitOrAtomic16"), mask, address, "BitOrAtomic16");
     private static class Cache_BitXorAtomic16 { internal static nint Value; }
     public static ushort BitXorAtomic16(uint mask, ushort* address) =>
-        PommeDispatch.call_uint_ptr_ushort(ObjCRuntime.Export(ref Cache_BitXorAtomic16.Value, Native.Library, "BitXorAtomic16"), mask, address, "BitXorAtomic16");
+        PommeCoreServicesDispatch.call_uint_ptr_ushort(ObjCRuntime.Export(ref Cache_BitXorAtomic16.Value, Native.Library, "BitXorAtomic16"), mask, address, "BitXorAtomic16");
     private static class Cache_IncrementAtomic { internal static nint Value; }
     public static int IncrementAtomic(int* address) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_IncrementAtomic.Value, Native.Library, "IncrementAtomic"), address, "IncrementAtomic");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_IncrementAtomic.Value, Native.Library, "IncrementAtomic"), address, "IncrementAtomic");
     private static class Cache_DecrementAtomic { internal static nint Value; }
     public static int DecrementAtomic(int* address) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DecrementAtomic.Value, Native.Library, "DecrementAtomic"), address, "DecrementAtomic");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DecrementAtomic.Value, Native.Library, "DecrementAtomic"), address, "DecrementAtomic");
     private static class Cache_AddAtomic { internal static nint Value; }
     public static int AddAtomic(int amount, int* address) =>
-        PommeDispatch.call_int_ptr_int(ObjCRuntime.Export(ref Cache_AddAtomic.Value, Native.Library, "AddAtomic"), amount, address, "AddAtomic");
+        PommeCoreServicesDispatch.call_int_ptr_int(ObjCRuntime.Export(ref Cache_AddAtomic.Value, Native.Library, "AddAtomic"), amount, address, "AddAtomic");
     private static class Cache_BitAndAtomic { internal static nint Value; }
     public static uint BitAndAtomic(uint mask, uint* address) =>
-        PommeDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_BitAndAtomic.Value, Native.Library, "BitAndAtomic"), mask, address, "BitAndAtomic");
+        PommeCoreServicesDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_BitAndAtomic.Value, Native.Library, "BitAndAtomic"), mask, address, "BitAndAtomic");
     private static class Cache_BitOrAtomic { internal static nint Value; }
     public static uint BitOrAtomic(uint mask, uint* address) =>
-        PommeDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_BitOrAtomic.Value, Native.Library, "BitOrAtomic"), mask, address, "BitOrAtomic");
+        PommeCoreServicesDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_BitOrAtomic.Value, Native.Library, "BitOrAtomic"), mask, address, "BitOrAtomic");
     private static class Cache_BitXorAtomic { internal static nint Value; }
     public static uint BitXorAtomic(uint mask, uint* address) =>
-        PommeDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_BitXorAtomic.Value, Native.Library, "BitXorAtomic"), mask, address, "BitXorAtomic");
+        PommeCoreServicesDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_BitXorAtomic.Value, Native.Library, "BitXorAtomic"), mask, address, "BitXorAtomic");
     private static class Cache_NewExceptionHandlerUPP { internal static nint Value; }
     public static void* NewExceptionHandlerUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewExceptionHandlerUPP.Value, Native.Library, "NewExceptionHandlerUPP"), userRoutine, "NewExceptionHandlerUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewExceptionHandlerUPP.Value, Native.Library, "NewExceptionHandlerUPP"), userRoutine, "NewExceptionHandlerUPP");
     private static class Cache_DisposeExceptionHandlerUPP { internal static nint Value; }
     public static void DisposeExceptionHandlerUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeExceptionHandlerUPP.Value, Native.Library, "DisposeExceptionHandlerUPP"), userUPP, "DisposeExceptionHandlerUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeExceptionHandlerUPP.Value, Native.Library, "DisposeExceptionHandlerUPP"), userUPP, "DisposeExceptionHandlerUPP");
     private static class Cache_InvokeExceptionHandlerUPP { internal static nint Value; }
     public static int InvokeExceptionHandlerUPP(void* theException, void* userUPP) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_InvokeExceptionHandlerUPP.Value, Native.Library, "InvokeExceptionHandlerUPP"), theException, userUPP, "InvokeExceptionHandlerUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_InvokeExceptionHandlerUPP.Value, Native.Library, "InvokeExceptionHandlerUPP"), theException, userUPP, "InvokeExceptionHandlerUPP");
     private static class Cache_InstallExceptionHandler { internal static nint Value; }
     public static void* InstallExceptionHandler(void* theHandler) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_InstallExceptionHandler.Value, Native.Library, "InstallExceptionHandler"), theHandler, "InstallExceptionHandler");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_InstallExceptionHandler.Value, Native.Library, "InstallExceptionHandler"), theHandler, "InstallExceptionHandler");
     private static class Cache_numtostring { internal static nint Value; }
     public static void numtostring(long theNum, sbyte* theString) =>
-        PommeDispatch.call_long_ptr_void(ObjCRuntime.Export(ref Cache_numtostring.Value, Native.Library, "numtostring"), theNum, theString, "numtostring");
+        PommeCoreServicesDispatch.call_long_ptr_void(ObjCRuntime.Export(ref Cache_numtostring.Value, Native.Library, "numtostring"), theNum, theString, "numtostring");
     private static class Cache_Munger { internal static nint Value; }
     public static long Munger(sbyte** h, long offset, void* ptr1, long len1, void* ptr2, long len2) =>
-        PommeDispatch.call_ptr_long_ptr_long_ptr_long_long(ObjCRuntime.Export(ref Cache_Munger.Value, Native.Library, "Munger"), h, offset, ptr1, len1, ptr2, len2, "Munger");
+        PommeCoreServicesDispatch.call_ptr_long_ptr_long_ptr_long_long(ObjCRuntime.Export(ref Cache_Munger.Value, Native.Library, "Munger"), h, offset, ptr1, len1, ptr2, len2, "Munger");
     private static class Cache_BitTst { internal static nint Value; }
     public static byte BitTst(void* bytePtr, long bitNum) =>
-        PommeDispatch.call_ptr_long_byte(ObjCRuntime.Export(ref Cache_BitTst.Value, Native.Library, "BitTst"), bytePtr, bitNum, "BitTst");
+        PommeCoreServicesDispatch.call_ptr_long_byte(ObjCRuntime.Export(ref Cache_BitTst.Value, Native.Library, "BitTst"), bytePtr, bitNum, "BitTst");
     private static class Cache_BitSet { internal static nint Value; }
     public static void BitSet(void* bytePtr, long bitNum) =>
-        PommeDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_BitSet.Value, Native.Library, "BitSet"), bytePtr, bitNum, "BitSet");
+        PommeCoreServicesDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_BitSet.Value, Native.Library, "BitSet"), bytePtr, bitNum, "BitSet");
     private static class Cache_BitClr { internal static nint Value; }
     public static void BitClr(void* bytePtr, long bitNum) =>
-        PommeDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_BitClr.Value, Native.Library, "BitClr"), bytePtr, bitNum, "BitClr");
+        PommeCoreServicesDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_BitClr.Value, Native.Library, "BitClr"), bytePtr, bitNum, "BitClr");
     private static class Cache_BitAnd { internal static nint Value; }
     public static long BitAnd(long value1, long value2) =>
-        PommeDispatch.call_long_long_long(ObjCRuntime.Export(ref Cache_BitAnd.Value, Native.Library, "BitAnd"), value1, value2, "BitAnd");
+        PommeCoreServicesDispatch.call_long_long_long(ObjCRuntime.Export(ref Cache_BitAnd.Value, Native.Library, "BitAnd"), value1, value2, "BitAnd");
     private static class Cache_BitOr { internal static nint Value; }
     public static long BitOr(long value1, long value2) =>
-        PommeDispatch.call_long_long_long(ObjCRuntime.Export(ref Cache_BitOr.Value, Native.Library, "BitOr"), value1, value2, "BitOr");
+        PommeCoreServicesDispatch.call_long_long_long(ObjCRuntime.Export(ref Cache_BitOr.Value, Native.Library, "BitOr"), value1, value2, "BitOr");
     private static class Cache_BitXor { internal static nint Value; }
     public static long BitXor(long value1, long value2) =>
-        PommeDispatch.call_long_long_long(ObjCRuntime.Export(ref Cache_BitXor.Value, Native.Library, "BitXor"), value1, value2, "BitXor");
+        PommeCoreServicesDispatch.call_long_long_long(ObjCRuntime.Export(ref Cache_BitXor.Value, Native.Library, "BitXor"), value1, value2, "BitXor");
     private static class Cache_BitNot { internal static nint Value; }
     public static long BitNot(long value) =>
-        PommeDispatch.call_long_long(ObjCRuntime.Export(ref Cache_BitNot.Value, Native.Library, "BitNot"), value, "BitNot");
+        PommeCoreServicesDispatch.call_long_long(ObjCRuntime.Export(ref Cache_BitNot.Value, Native.Library, "BitNot"), value, "BitNot");
     private static class Cache_BitShift { internal static nint Value; }
     public static long BitShift(long value, short count) =>
-        PommeDispatch.call_long_short_long(ObjCRuntime.Export(ref Cache_BitShift.Value, Native.Library, "BitShift"), value, count, "BitShift");
+        PommeCoreServicesDispatch.call_long_short_long(ObjCRuntime.Export(ref Cache_BitShift.Value, Native.Library, "BitShift"), value, count, "BitShift");
     private static class Cache_NewIndexToUCStringUPP { internal static nint Value; }
     public static void* NewIndexToUCStringUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewIndexToUCStringUPP.Value, Native.Library, "NewIndexToUCStringUPP"), userRoutine, "NewIndexToUCStringUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewIndexToUCStringUPP.Value, Native.Library, "NewIndexToUCStringUPP"), userRoutine, "NewIndexToUCStringUPP");
     private static class Cache_DisposeIndexToUCStringUPP { internal static nint Value; }
     public static void DisposeIndexToUCStringUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeIndexToUCStringUPP.Value, Native.Library, "DisposeIndexToUCStringUPP"), userUPP, "DisposeIndexToUCStringUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeIndexToUCStringUPP.Value, Native.Library, "DisposeIndexToUCStringUPP"), userUPP, "DisposeIndexToUCStringUPP");
     private static class Cache_InvokeIndexToUCStringUPP { internal static nint Value; }
     public static byte InvokeIndexToUCStringUPP(uint index, void* listDataPtr, void* refcon, CoreFoundation.CFStringRef* outString, ushort* tsOptions, void* userUPP) =>
-        PommeDispatch.call_uint_ptr_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_InvokeIndexToUCStringUPP.Value, Native.Library, "InvokeIndexToUCStringUPP"), index, listDataPtr, refcon, outString, tsOptions, userUPP, "InvokeIndexToUCStringUPP");
+        PommeCoreServicesDispatch.call_uint_ptr_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_InvokeIndexToUCStringUPP.Value, Native.Library, "InvokeIndexToUCStringUPP"), index, listDataPtr, refcon, outString, tsOptions, userUPP, "InvokeIndexToUCStringUPP");
     private static class Cache_UCKeyTranslate { internal static nint Value; }
     public static int UCKeyTranslate(CoreServices.UCKeyboardLayout* keyLayoutPtr, ushort virtualKeyCode, ushort keyAction, uint modifierKeyState, uint keyboardType, uint keyTranslateOptions, uint* deadKeyState, ulong maxStringLength, ulong* actualStringLength, ushort* unicodeString) =>
-        PommeDispatch.call_ptr_ushort_ushort_uint_uint_uint_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCKeyTranslate.Value, Native.Library, "UCKeyTranslate"), keyLayoutPtr, virtualKeyCode, keyAction, modifierKeyState, keyboardType, keyTranslateOptions, deadKeyState, maxStringLength, actualStringLength, unicodeString, "UCKeyTranslate");
+        PommeCoreServicesDispatch.call_ptr_ushort_ushort_uint_uint_uint_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCKeyTranslate.Value, Native.Library, "UCKeyTranslate"), keyLayoutPtr, virtualKeyCode, keyAction, modifierKeyState, keyboardType, keyTranslateOptions, deadKeyState, maxStringLength, actualStringLength, unicodeString, "UCKeyTranslate");
     private static class Cache_UCCreateCollator { internal static nint Value; }
     public static int UCCreateCollator(CoreServices.LocaleRef locale, uint opVariant, uint options, CoreServices.CollatorRef* collatorRef) =>
-        PommeDispatch.call_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_UCCreateCollator.Value, Native.Library, "UCCreateCollator"), locale, opVariant, options, collatorRef, "UCCreateCollator");
+        PommeCoreServicesDispatch.call_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_UCCreateCollator.Value, Native.Library, "UCCreateCollator"), locale, opVariant, options, collatorRef, "UCCreateCollator");
     private static class Cache_UCGetCollationKey { internal static nint Value; }
     public static int UCGetCollationKey(CoreServices.CollatorRef collatorRef, ushort* textPtr, ulong textLength, ulong maxKeySize, ulong* actualKeySize, uint* collationKey) =>
-        PommeDispatch.call_ptr_ptr_ulong_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCGetCollationKey.Value, Native.Library, "UCGetCollationKey"), collatorRef, textPtr, textLength, maxKeySize, actualKeySize, collationKey, "UCGetCollationKey");
+        PommeCoreServicesDispatch.call_ptr_ptr_ulong_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCGetCollationKey.Value, Native.Library, "UCGetCollationKey"), collatorRef, textPtr, textLength, maxKeySize, actualKeySize, collationKey, "UCGetCollationKey");
     private static class Cache_UCCompareCollationKeys { internal static nint Value; }
     public static int UCCompareCollationKeys(uint* key1Ptr, ulong key1Length, uint* key2Ptr, ulong key2Length, byte* equivalent, int* order) =>
-        PommeDispatch.call_ptr_ulong_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCCompareCollationKeys.Value, Native.Library, "UCCompareCollationKeys"), key1Ptr, key1Length, key2Ptr, key2Length, equivalent, order, "UCCompareCollationKeys");
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCCompareCollationKeys.Value, Native.Library, "UCCompareCollationKeys"), key1Ptr, key1Length, key2Ptr, key2Length, equivalent, order, "UCCompareCollationKeys");
     private static class Cache_UCCompareText { internal static nint Value; }
     public static int UCCompareText(CoreServices.CollatorRef collatorRef, ushort* text1Ptr, ulong text1Length, ushort* text2Ptr, ulong text2Length, byte* equivalent, int* order) =>
-        PommeDispatch.call_ptr_ptr_ulong_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCCompareText.Value, Native.Library, "UCCompareText"), collatorRef, text1Ptr, text1Length, text2Ptr, text2Length, equivalent, order, "UCCompareText");
+        PommeCoreServicesDispatch.call_ptr_ptr_ulong_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCCompareText.Value, Native.Library, "UCCompareText"), collatorRef, text1Ptr, text1Length, text2Ptr, text2Length, equivalent, order, "UCCompareText");
     private static class Cache_UCDisposeCollator { internal static nint Value; }
     public static int UCDisposeCollator(CoreServices.CollatorRef* collatorRef) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_UCDisposeCollator.Value, Native.Library, "UCDisposeCollator"), collatorRef, "UCDisposeCollator");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_UCDisposeCollator.Value, Native.Library, "UCDisposeCollator"), collatorRef, "UCDisposeCollator");
     private static class Cache_UCCompareTextDefault { internal static nint Value; }
     public static int UCCompareTextDefault(uint options, ushort* text1Ptr, ulong text1Length, ushort* text2Ptr, ulong text2Length, byte* equivalent, int* order) =>
-        PommeDispatch.call_uint_ptr_ulong_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCCompareTextDefault.Value, Native.Library, "UCCompareTextDefault"), options, text1Ptr, text1Length, text2Ptr, text2Length, equivalent, order, "UCCompareTextDefault");
+        PommeCoreServicesDispatch.call_uint_ptr_ulong_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCCompareTextDefault.Value, Native.Library, "UCCompareTextDefault"), options, text1Ptr, text1Length, text2Ptr, text2Length, equivalent, order, "UCCompareTextDefault");
     private static class Cache_UCCompareTextNoLocale { internal static nint Value; }
     public static int UCCompareTextNoLocale(uint options, ushort* text1Ptr, ulong text1Length, ushort* text2Ptr, ulong text2Length, byte* equivalent, int* order) =>
-        PommeDispatch.call_uint_ptr_ulong_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCCompareTextNoLocale.Value, Native.Library, "UCCompareTextNoLocale"), options, text1Ptr, text1Length, text2Ptr, text2Length, equivalent, order, "UCCompareTextNoLocale");
+        PommeCoreServicesDispatch.call_uint_ptr_ulong_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCCompareTextNoLocale.Value, Native.Library, "UCCompareTextNoLocale"), options, text1Ptr, text1Length, text2Ptr, text2Length, equivalent, order, "UCCompareTextNoLocale");
     private static class Cache_UCCreateTextBreakLocator { internal static nint Value; }
     public static int UCCreateTextBreakLocator(CoreServices.LocaleRef locale, uint opVariant, uint breakTypes, CoreServices.TextBreakLocatorRef* breakRef) =>
-        PommeDispatch.call_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_UCCreateTextBreakLocator.Value, Native.Library, "UCCreateTextBreakLocator"), locale, opVariant, breakTypes, breakRef, "UCCreateTextBreakLocator");
+        PommeCoreServicesDispatch.call_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_UCCreateTextBreakLocator.Value, Native.Library, "UCCreateTextBreakLocator"), locale, opVariant, breakTypes, breakRef, "UCCreateTextBreakLocator");
     private static class Cache_UCFindTextBreak { internal static nint Value; }
     public static int UCFindTextBreak(CoreServices.TextBreakLocatorRef breakRef, uint breakType, uint options, ushort* textPtr, ulong textLength, ulong startOffset, ulong* breakOffset) =>
-        PommeDispatch.call_ptr_uint_uint_ptr_ulong_ulong_ptr_int(ObjCRuntime.Export(ref Cache_UCFindTextBreak.Value, Native.Library, "UCFindTextBreak"), breakRef, breakType, options, textPtr, textLength, startOffset, breakOffset, "UCFindTextBreak");
+        PommeCoreServicesDispatch.call_ptr_uint_uint_ptr_ulong_ulong_ptr_int(ObjCRuntime.Export(ref Cache_UCFindTextBreak.Value, Native.Library, "UCFindTextBreak"), breakRef, breakType, options, textPtr, textLength, startOffset, breakOffset, "UCFindTextBreak");
     private static class Cache_UCDisposeTextBreakLocator { internal static nint Value; }
     public static int UCDisposeTextBreakLocator(CoreServices.TextBreakLocatorRef* breakRef) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_UCDisposeTextBreakLocator.Value, Native.Library, "UCDisposeTextBreakLocator"), breakRef, "UCDisposeTextBreakLocator");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_UCDisposeTextBreakLocator.Value, Native.Library, "UCDisposeTextBreakLocator"), breakRef, "UCDisposeTextBreakLocator");
     private static class Cache_UCTypeSelectCreateSelector { internal static nint Value; }
     public static int UCTypeSelectCreateSelector(CoreServices.LocaleRef locale, uint opVariant, uint options, CoreServices.UCTypeSelectRef* newSelector) =>
-        PommeDispatch.call_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_UCTypeSelectCreateSelector.Value, Native.Library, "UCTypeSelectCreateSelector"), locale, opVariant, options, newSelector, "UCTypeSelectCreateSelector");
+        PommeCoreServicesDispatch.call_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_UCTypeSelectCreateSelector.Value, Native.Library, "UCTypeSelectCreateSelector"), locale, opVariant, options, newSelector, "UCTypeSelectCreateSelector");
     private static class Cache_UCTypeSelectFlushSelectorData { internal static nint Value; }
     public static int UCTypeSelectFlushSelectorData(CoreServices.UCTypeSelectRef @ref) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_UCTypeSelectFlushSelectorData.Value, Native.Library, "UCTypeSelectFlushSelectorData"), @ref, "UCTypeSelectFlushSelectorData");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_UCTypeSelectFlushSelectorData.Value, Native.Library, "UCTypeSelectFlushSelectorData"), @ref, "UCTypeSelectFlushSelectorData");
     private static class Cache_UCTypeSelectReleaseSelector { internal static nint Value; }
     public static int UCTypeSelectReleaseSelector(CoreServices.UCTypeSelectRef* @ref) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_UCTypeSelectReleaseSelector.Value, Native.Library, "UCTypeSelectReleaseSelector"), @ref, "UCTypeSelectReleaseSelector");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_UCTypeSelectReleaseSelector.Value, Native.Library, "UCTypeSelectReleaseSelector"), @ref, "UCTypeSelectReleaseSelector");
     private static class Cache_UCTypeSelectWouldResetBuffer { internal static nint Value; }
     public static byte UCTypeSelectWouldResetBuffer(CoreServices.UCTypeSelectRef inRef, CoreFoundation.CFStringRef inText, double inEventTime) =>
-        PommeDispatch.call_ptr_ptr_double_byte(ObjCRuntime.Export(ref Cache_UCTypeSelectWouldResetBuffer.Value, Native.Library, "UCTypeSelectWouldResetBuffer"), inRef, inText, inEventTime, "UCTypeSelectWouldResetBuffer");
+        PommeCoreServicesDispatch.call_ptr_ptr_double_byte(ObjCRuntime.Export(ref Cache_UCTypeSelectWouldResetBuffer.Value, Native.Library, "UCTypeSelectWouldResetBuffer"), inRef, inText, inEventTime, "UCTypeSelectWouldResetBuffer");
     private static class Cache_UCTypeSelectAddKeyToSelector { internal static nint Value; }
     public static int UCTypeSelectAddKeyToSelector(CoreServices.UCTypeSelectRef inRef, CoreFoundation.CFStringRef inText, double inEventTime, byte* updateFlag) =>
-        PommeDispatch.call_ptr_ptr_double_ptr_int(ObjCRuntime.Export(ref Cache_UCTypeSelectAddKeyToSelector.Value, Native.Library, "UCTypeSelectAddKeyToSelector"), inRef, inText, inEventTime, updateFlag, "UCTypeSelectAddKeyToSelector");
+        PommeCoreServicesDispatch.call_ptr_ptr_double_ptr_int(ObjCRuntime.Export(ref Cache_UCTypeSelectAddKeyToSelector.Value, Native.Library, "UCTypeSelectAddKeyToSelector"), inRef, inText, inEventTime, updateFlag, "UCTypeSelectAddKeyToSelector");
     private static class Cache_UCTypeSelectCompare { internal static nint Value; }
     public static int UCTypeSelectCompare(CoreServices.UCTypeSelectRef @ref, CoreFoundation.CFStringRef inText, int* result) =>
-        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCTypeSelectCompare.Value, Native.Library, "UCTypeSelectCompare"), @ref, inText, result, "UCTypeSelectCompare");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCTypeSelectCompare.Value, Native.Library, "UCTypeSelectCompare"), @ref, inText, result, "UCTypeSelectCompare");
     private static class Cache_UCTypeSelectFindItem { internal static nint Value; }
     public static int UCTypeSelectFindItem(CoreServices.UCTypeSelectRef @ref, uint listSize, void* listDataPtr, void* refcon, void* userUPP, uint* closestItem) =>
-        PommeDispatch.call_ptr_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCTypeSelectFindItem.Value, Native.Library, "UCTypeSelectFindItem"), @ref, listSize, listDataPtr, refcon, userUPP, closestItem, "UCTypeSelectFindItem");
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCTypeSelectFindItem.Value, Native.Library, "UCTypeSelectFindItem"), @ref, listSize, listDataPtr, refcon, userUPP, closestItem, "UCTypeSelectFindItem");
     private static class Cache_UCTypeSelectWalkList { internal static nint Value; }
     public static int UCTypeSelectWalkList(CoreServices.UCTypeSelectRef @ref, CoreFoundation.CFStringRef currSelect, ushort direction, uint listSize, void* listDataPtr, void* refcon, void* userUPP, uint* closestItem) =>
-        PommeDispatch.call_ptr_ptr_ushort_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCTypeSelectWalkList.Value, Native.Library, "UCTypeSelectWalkList"), @ref, currSelect, direction, listSize, listDataPtr, refcon, userUPP, closestItem, "UCTypeSelectWalkList");
+        PommeCoreServicesDispatch.call_ptr_ptr_ushort_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_UCTypeSelectWalkList.Value, Native.Library, "UCTypeSelectWalkList"), @ref, currSelect, direction, listSize, listDataPtr, refcon, userUPP, closestItem, "UCTypeSelectWalkList");
     private static class Cache_compound { internal static nint Value; }
     public static double compound(double rate, double periods) =>
-        PommeDispatch.call_double_double_double(ObjCRuntime.Export(ref Cache_compound.Value, Native.Library, "compound"), rate, periods, "compound");
+        PommeCoreServicesDispatch.call_double_double_double(ObjCRuntime.Export(ref Cache_compound.Value, Native.Library, "compound"), rate, periods, "compound");
     private static class Cache_annuity { internal static nint Value; }
     public static double annuity(double rate, double periods) =>
-        PommeDispatch.call_double_double_double(ObjCRuntime.Export(ref Cache_annuity.Value, Native.Library, "annuity"), rate, periods, "annuity");
+        PommeCoreServicesDispatch.call_double_double_double(ObjCRuntime.Export(ref Cache_annuity.Value, Native.Library, "annuity"), rate, periods, "annuity");
     private static class Cache_randomx { internal static nint Value; }
     public static double randomx(double* x) =>
-        PommeDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_randomx.Value, Native.Library, "randomx"), x, "randomx");
+        PommeCoreServicesDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_randomx.Value, Native.Library, "randomx"), x, "randomx");
     private static class Cache_relation { internal static nint Value; }
     public static short relation(double x, double y) =>
-        PommeDispatch.call_double_double_short(ObjCRuntime.Export(ref Cache_relation.Value, Native.Library, "relation"), x, y, "relation");
+        PommeCoreServicesDispatch.call_double_double_short(ObjCRuntime.Export(ref Cache_relation.Value, Native.Library, "relation"), x, y, "relation");
     private static class Cache_num2dec { internal static nint Value; }
     public static void num2dec(CoreServices.decform* f, double x, void* d) =>
-        PommeDispatch.call_ptr_double_ptr_void(ObjCRuntime.Export(ref Cache_num2dec.Value, Native.Library, "num2dec"), f, x, d, "num2dec");
+        PommeCoreServicesDispatch.call_ptr_double_ptr_void(ObjCRuntime.Export(ref Cache_num2dec.Value, Native.Library, "num2dec"), f, x, d, "num2dec");
     private static class Cache_dec2num { internal static nint Value; }
     public static double dec2num(void* d) =>
-        PommeDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_dec2num.Value, Native.Library, "dec2num"), d, "dec2num");
+        PommeCoreServicesDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_dec2num.Value, Native.Library, "dec2num"), d, "dec2num");
     private static class Cache_dec2str { internal static nint Value; }
     public static void dec2str(CoreServices.decform* f, void* d, sbyte* s) =>
-        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_dec2str.Value, Native.Library, "dec2str"), f, d, s, "dec2str");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_dec2str.Value, Native.Library, "dec2str"), f, d, s, "dec2str");
     private static class Cache_str2dec { internal static nint Value; }
     public static void str2dec(sbyte* s, short* ix, void* d, short* vp) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_str2dec.Value, Native.Library, "str2dec"), s, ix, d, vp, "str2dec");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_str2dec.Value, Native.Library, "str2dec"), s, ix, d, vp, "str2dec");
     private static class Cache_dec2f { internal static nint Value; }
     public static float dec2f(void* d) =>
-        PommeDispatch.call_ptr_float(ObjCRuntime.Export(ref Cache_dec2f.Value, Native.Library, "dec2f"), d, "dec2f");
+        PommeCoreServicesDispatch.call_ptr_float(ObjCRuntime.Export(ref Cache_dec2f.Value, Native.Library, "dec2f"), d, "dec2f");
     private static class Cache_dec2s { internal static nint Value; }
     public static short dec2s(void* d) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_dec2s.Value, Native.Library, "dec2s"), d, "dec2s");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_dec2s.Value, Native.Library, "dec2s"), d, "dec2s");
     private static class Cache_dec2l { internal static nint Value; }
     public static long dec2l(void* d) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_dec2l.Value, Native.Library, "dec2l"), d, "dec2l");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_dec2l.Value, Native.Library, "dec2l"), d, "dec2l");
     private static class Cache_x80tod { internal static nint Value; }
     public static double x80tod(void* x80) =>
-        PommeDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_x80tod.Value, Native.Library, "x80tod"), x80, "x80tod");
+        PommeCoreServicesDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_x80tod.Value, Native.Library, "x80tod"), x80, "x80tod");
     private static class Cache_dtox80 { internal static nint Value; }
     public static void dtox80(double* x, void* x80) =>
-        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_dtox80.Value, Native.Library, "dtox80"), x, x80, "dtox80");
+        PommeCoreServicesDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_dtox80.Value, Native.Library, "dtox80"), x, x80, "dtox80");
     private static class Cache_x80told { internal static nint Value; }
     public static void x80told(void* x80, void* x) =>
-        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_x80told.Value, Native.Library, "x80told"), x80, x, "x80told");
+        PommeCoreServicesDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_x80told.Value, Native.Library, "x80told"), x80, x, "x80told");
     private static class Cache_ldtox80 { internal static nint Value; }
     public static void ldtox80(void* x, void* x80) =>
-        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ldtox80.Value, Native.Library, "ldtox80"), x, x80, "ldtox80");
+        PommeCoreServicesDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ldtox80.Value, Native.Library, "ldtox80"), x, x80, "ldtox80");
     private static class Cache_TECCountAvailableTextEncodings { internal static nint Value; }
     public static int TECCountAvailableTextEncodings(ulong* numberEncodings) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_TECCountAvailableTextEncodings.Value, Native.Library, "TECCountAvailableTextEncodings"), numberEncodings, "TECCountAvailableTextEncodings");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_TECCountAvailableTextEncodings.Value, Native.Library, "TECCountAvailableTextEncodings"), numberEncodings, "TECCountAvailableTextEncodings");
     private static class Cache_TECGetAvailableTextEncodings { internal static nint Value; }
     public static int TECGetAvailableTextEncodings(uint* availableEncodings, ulong maxAvailableEncodings, ulong* actualAvailableEncodings) =>
-        PommeDispatch.call_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECGetAvailableTextEncodings.Value, Native.Library, "TECGetAvailableTextEncodings"), availableEncodings, maxAvailableEncodings, actualAvailableEncodings, "TECGetAvailableTextEncodings");
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECGetAvailableTextEncodings.Value, Native.Library, "TECGetAvailableTextEncodings"), availableEncodings, maxAvailableEncodings, actualAvailableEncodings, "TECGetAvailableTextEncodings");
     private static class Cache_TECCountDirectTextEncodingConversions { internal static nint Value; }
     public static int TECCountDirectTextEncodingConversions(ulong* numberOfEncodings) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_TECCountDirectTextEncodingConversions.Value, Native.Library, "TECCountDirectTextEncodingConversions"), numberOfEncodings, "TECCountDirectTextEncodingConversions");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_TECCountDirectTextEncodingConversions.Value, Native.Library, "TECCountDirectTextEncodingConversions"), numberOfEncodings, "TECCountDirectTextEncodingConversions");
     private static class Cache_TECGetDirectTextEncodingConversions { internal static nint Value; }
     public static int TECGetDirectTextEncodingConversions(CoreServices.TECConversionInfo* availableConversions, ulong maxAvailableConversions, ulong* actualAvailableConversions) =>
-        PommeDispatch.call_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECGetDirectTextEncodingConversions.Value, Native.Library, "TECGetDirectTextEncodingConversions"), availableConversions, maxAvailableConversions, actualAvailableConversions, "TECGetDirectTextEncodingConversions");
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECGetDirectTextEncodingConversions.Value, Native.Library, "TECGetDirectTextEncodingConversions"), availableConversions, maxAvailableConversions, actualAvailableConversions, "TECGetDirectTextEncodingConversions");
     private static class Cache_TECCountDestinationTextEncodings { internal static nint Value; }
     public static int TECCountDestinationTextEncodings(uint inputEncoding, ulong* numberOfEncodings) =>
-        PommeDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_TECCountDestinationTextEncodings.Value, Native.Library, "TECCountDestinationTextEncodings"), inputEncoding, numberOfEncodings, "TECCountDestinationTextEncodings");
+        PommeCoreServicesDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_TECCountDestinationTextEncodings.Value, Native.Library, "TECCountDestinationTextEncodings"), inputEncoding, numberOfEncodings, "TECCountDestinationTextEncodings");
     private static class Cache_TECGetDestinationTextEncodings { internal static nint Value; }
     public static int TECGetDestinationTextEncodings(uint inputEncoding, uint* destinationEncodings, ulong maxDestinationEncodings, ulong* actualDestinationEncodings) =>
-        PommeDispatch.call_uint_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECGetDestinationTextEncodings.Value, Native.Library, "TECGetDestinationTextEncodings"), inputEncoding, destinationEncodings, maxDestinationEncodings, actualDestinationEncodings, "TECGetDestinationTextEncodings");
+        PommeCoreServicesDispatch.call_uint_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECGetDestinationTextEncodings.Value, Native.Library, "TECGetDestinationTextEncodings"), inputEncoding, destinationEncodings, maxDestinationEncodings, actualDestinationEncodings, "TECGetDestinationTextEncodings");
     private static class Cache_TECGetTextEncodingInternetName { internal static nint Value; }
     public static int TECGetTextEncodingInternetName(uint textEncoding, byte* encodingName) =>
-        PommeDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_TECGetTextEncodingInternetName.Value, Native.Library, "TECGetTextEncodingInternetName"), textEncoding, encodingName, "TECGetTextEncodingInternetName");
+        PommeCoreServicesDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_TECGetTextEncodingInternetName.Value, Native.Library, "TECGetTextEncodingInternetName"), textEncoding, encodingName, "TECGetTextEncodingInternetName");
     private static class Cache_TECGetTextEncodingFromInternetName { internal static nint Value; }
     public static int TECGetTextEncodingFromInternetName(uint* textEncoding, byte* encodingName) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_TECGetTextEncodingFromInternetName.Value, Native.Library, "TECGetTextEncodingFromInternetName"), textEncoding, encodingName, "TECGetTextEncodingFromInternetName");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_TECGetTextEncodingFromInternetName.Value, Native.Library, "TECGetTextEncodingFromInternetName"), textEncoding, encodingName, "TECGetTextEncodingFromInternetName");
     private static class Cache_TECCreateConverter { internal static nint Value; }
     public static int TECCreateConverter(CoreServices.TECObjectRef* newEncodingConverter, uint inputEncoding, uint outputEncoding) =>
-        PommeDispatch.call_ptr_uint_uint_int(ObjCRuntime.Export(ref Cache_TECCreateConverter.Value, Native.Library, "TECCreateConverter"), newEncodingConverter, inputEncoding, outputEncoding, "TECCreateConverter");
+        PommeCoreServicesDispatch.call_ptr_uint_uint_int(ObjCRuntime.Export(ref Cache_TECCreateConverter.Value, Native.Library, "TECCreateConverter"), newEncodingConverter, inputEncoding, outputEncoding, "TECCreateConverter");
     private static class Cache_TECCreateConverterFromPath { internal static nint Value; }
     public static int TECCreateConverterFromPath(CoreServices.TECObjectRef* newEncodingConverter, uint* inPath, ulong inEncodings) =>
-        PommeDispatch.call_ptr_ptr_ulong_int(ObjCRuntime.Export(ref Cache_TECCreateConverterFromPath.Value, Native.Library, "TECCreateConverterFromPath"), newEncodingConverter, inPath, inEncodings, "TECCreateConverterFromPath");
+        PommeCoreServicesDispatch.call_ptr_ptr_ulong_int(ObjCRuntime.Export(ref Cache_TECCreateConverterFromPath.Value, Native.Library, "TECCreateConverterFromPath"), newEncodingConverter, inPath, inEncodings, "TECCreateConverterFromPath");
     private static class Cache_TECDisposeConverter { internal static nint Value; }
     public static int TECDisposeConverter(CoreServices.TECObjectRef newEncodingConverter) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_TECDisposeConverter.Value, Native.Library, "TECDisposeConverter"), newEncodingConverter, "TECDisposeConverter");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_TECDisposeConverter.Value, Native.Library, "TECDisposeConverter"), newEncodingConverter, "TECDisposeConverter");
     private static class Cache_TECClearConverterContextInfo { internal static nint Value; }
     public static int TECClearConverterContextInfo(CoreServices.TECObjectRef encodingConverter) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_TECClearConverterContextInfo.Value, Native.Library, "TECClearConverterContextInfo"), encodingConverter, "TECClearConverterContextInfo");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_TECClearConverterContextInfo.Value, Native.Library, "TECClearConverterContextInfo"), encodingConverter, "TECClearConverterContextInfo");
     private static class Cache_TECConvertText { internal static nint Value; }
     public static int TECConvertText(CoreServices.TECObjectRef encodingConverter, byte* inputBuffer, ulong inputBufferLength, ulong* actualInputLength, byte* outputBuffer, ulong outputBufferLength, ulong* actualOutputLength) =>
-        PommeDispatch.call_ptr_ptr_ulong_ptr_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECConvertText.Value, Native.Library, "TECConvertText"), encodingConverter, inputBuffer, inputBufferLength, actualInputLength, outputBuffer, outputBufferLength, actualOutputLength, "TECConvertText");
+        PommeCoreServicesDispatch.call_ptr_ptr_ulong_ptr_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECConvertText.Value, Native.Library, "TECConvertText"), encodingConverter, inputBuffer, inputBufferLength, actualInputLength, outputBuffer, outputBufferLength, actualOutputLength, "TECConvertText");
     private static class Cache_TECFlushText { internal static nint Value; }
     public static int TECFlushText(CoreServices.TECObjectRef encodingConverter, byte* outputBuffer, ulong outputBufferLength, ulong* actualOutputLength) =>
-        PommeDispatch.call_ptr_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECFlushText.Value, Native.Library, "TECFlushText"), encodingConverter, outputBuffer, outputBufferLength, actualOutputLength, "TECFlushText");
+        PommeCoreServicesDispatch.call_ptr_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECFlushText.Value, Native.Library, "TECFlushText"), encodingConverter, outputBuffer, outputBufferLength, actualOutputLength, "TECFlushText");
     private static class Cache_TECCountSubTextEncodings { internal static nint Value; }
     public static int TECCountSubTextEncodings(uint inputEncoding, ulong* numberOfEncodings) =>
-        PommeDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_TECCountSubTextEncodings.Value, Native.Library, "TECCountSubTextEncodings"), inputEncoding, numberOfEncodings, "TECCountSubTextEncodings");
+        PommeCoreServicesDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_TECCountSubTextEncodings.Value, Native.Library, "TECCountSubTextEncodings"), inputEncoding, numberOfEncodings, "TECCountSubTextEncodings");
     private static class Cache_TECGetSubTextEncodings { internal static nint Value; }
     public static int TECGetSubTextEncodings(uint inputEncoding, uint* subEncodings, ulong maxSubEncodings, ulong* actualSubEncodings) =>
-        PommeDispatch.call_uint_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECGetSubTextEncodings.Value, Native.Library, "TECGetSubTextEncodings"), inputEncoding, subEncodings, maxSubEncodings, actualSubEncodings, "TECGetSubTextEncodings");
+        PommeCoreServicesDispatch.call_uint_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECGetSubTextEncodings.Value, Native.Library, "TECGetSubTextEncodings"), inputEncoding, subEncodings, maxSubEncodings, actualSubEncodings, "TECGetSubTextEncodings");
     private static class Cache_TECGetEncodingList { internal static nint Value; }
     public static int TECGetEncodingList(CoreServices.TECObjectRef encodingConverter, ulong* numEncodings, sbyte*** encodingList) =>
-        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_TECGetEncodingList.Value, Native.Library, "TECGetEncodingList"), encodingConverter, numEncodings, encodingList, "TECGetEncodingList");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_TECGetEncodingList.Value, Native.Library, "TECGetEncodingList"), encodingConverter, numEncodings, encodingList, "TECGetEncodingList");
     private static class Cache_TECCreateOneToManyConverter { internal static nint Value; }
     public static int TECCreateOneToManyConverter(CoreServices.TECObjectRef* newEncodingConverter, uint inputEncoding, ulong numOutputEncodings, uint* outputEncodings) =>
-        PommeDispatch.call_ptr_uint_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECCreateOneToManyConverter.Value, Native.Library, "TECCreateOneToManyConverter"), newEncodingConverter, inputEncoding, numOutputEncodings, outputEncodings, "TECCreateOneToManyConverter");
+        PommeCoreServicesDispatch.call_ptr_uint_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECCreateOneToManyConverter.Value, Native.Library, "TECCreateOneToManyConverter"), newEncodingConverter, inputEncoding, numOutputEncodings, outputEncodings, "TECCreateOneToManyConverter");
     private static class Cache_TECConvertTextToMultipleEncodings { internal static nint Value; }
     public static int TECConvertTextToMultipleEncodings(CoreServices.TECObjectRef encodingConverter, byte* inputBuffer, ulong inputBufferLength, ulong* actualInputLength, byte* outputBuffer, ulong outputBufferLength, ulong* actualOutputLength, CoreServices.TextEncodingRun* outEncodingsBuffer, ulong maxOutEncodingRuns, ulong* actualOutEncodingRuns) =>
-        PommeDispatch.call_ptr_ptr_ulong_ptr_ptr_ulong_ptr_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECConvertTextToMultipleEncodings.Value, Native.Library, "TECConvertTextToMultipleEncodings"), encodingConverter, inputBuffer, inputBufferLength, actualInputLength, outputBuffer, outputBufferLength, actualOutputLength, outEncodingsBuffer, maxOutEncodingRuns, actualOutEncodingRuns, "TECConvertTextToMultipleEncodings");
+        PommeCoreServicesDispatch.call_ptr_ptr_ulong_ptr_ptr_ulong_ptr_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECConvertTextToMultipleEncodings.Value, Native.Library, "TECConvertTextToMultipleEncodings"), encodingConverter, inputBuffer, inputBufferLength, actualInputLength, outputBuffer, outputBufferLength, actualOutputLength, outEncodingsBuffer, maxOutEncodingRuns, actualOutEncodingRuns, "TECConvertTextToMultipleEncodings");
     private static class Cache_TECFlushMultipleEncodings { internal static nint Value; }
     public static int TECFlushMultipleEncodings(CoreServices.TECObjectRef encodingConverter, byte* outputBuffer, ulong outputBufferLength, ulong* actualOutputLength, CoreServices.TextEncodingRun* outEncodingsBuffer, ulong maxOutEncodingRuns, ulong* actualOutEncodingRuns) =>
-        PommeDispatch.call_ptr_ptr_ulong_ptr_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECFlushMultipleEncodings.Value, Native.Library, "TECFlushMultipleEncodings"), encodingConverter, outputBuffer, outputBufferLength, actualOutputLength, outEncodingsBuffer, maxOutEncodingRuns, actualOutEncodingRuns, "TECFlushMultipleEncodings");
+        PommeCoreServicesDispatch.call_ptr_ptr_ulong_ptr_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECFlushMultipleEncodings.Value, Native.Library, "TECFlushMultipleEncodings"), encodingConverter, outputBuffer, outputBufferLength, actualOutputLength, outEncodingsBuffer, maxOutEncodingRuns, actualOutEncodingRuns, "TECFlushMultipleEncodings");
     private static class Cache_TECCountWebTextEncodings { internal static nint Value; }
     public static int TECCountWebTextEncodings(short locale, ulong* numberEncodings) =>
-        PommeDispatch.call_short_ptr_int(ObjCRuntime.Export(ref Cache_TECCountWebTextEncodings.Value, Native.Library, "TECCountWebTextEncodings"), locale, numberEncodings, "TECCountWebTextEncodings");
+        PommeCoreServicesDispatch.call_short_ptr_int(ObjCRuntime.Export(ref Cache_TECCountWebTextEncodings.Value, Native.Library, "TECCountWebTextEncodings"), locale, numberEncodings, "TECCountWebTextEncodings");
     private static class Cache_TECGetWebTextEncodings { internal static nint Value; }
     public static int TECGetWebTextEncodings(short locale, uint* availableEncodings, ulong maxAvailableEncodings, ulong* actualAvailableEncodings) =>
-        PommeDispatch.call_short_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECGetWebTextEncodings.Value, Native.Library, "TECGetWebTextEncodings"), locale, availableEncodings, maxAvailableEncodings, actualAvailableEncodings, "TECGetWebTextEncodings");
+        PommeCoreServicesDispatch.call_short_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECGetWebTextEncodings.Value, Native.Library, "TECGetWebTextEncodings"), locale, availableEncodings, maxAvailableEncodings, actualAvailableEncodings, "TECGetWebTextEncodings");
     private static class Cache_TECCountMailTextEncodings { internal static nint Value; }
     public static int TECCountMailTextEncodings(short locale, ulong* numberEncodings) =>
-        PommeDispatch.call_short_ptr_int(ObjCRuntime.Export(ref Cache_TECCountMailTextEncodings.Value, Native.Library, "TECCountMailTextEncodings"), locale, numberEncodings, "TECCountMailTextEncodings");
+        PommeCoreServicesDispatch.call_short_ptr_int(ObjCRuntime.Export(ref Cache_TECCountMailTextEncodings.Value, Native.Library, "TECCountMailTextEncodings"), locale, numberEncodings, "TECCountMailTextEncodings");
     private static class Cache_TECGetMailTextEncodings { internal static nint Value; }
     public static int TECGetMailTextEncodings(short locale, uint* availableEncodings, ulong maxAvailableEncodings, ulong* actualAvailableEncodings) =>
-        PommeDispatch.call_short_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECGetMailTextEncodings.Value, Native.Library, "TECGetMailTextEncodings"), locale, availableEncodings, maxAvailableEncodings, actualAvailableEncodings, "TECGetMailTextEncodings");
+        PommeCoreServicesDispatch.call_short_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECGetMailTextEncodings.Value, Native.Library, "TECGetMailTextEncodings"), locale, availableEncodings, maxAvailableEncodings, actualAvailableEncodings, "TECGetMailTextEncodings");
     private static class Cache_TECCountAvailableSniffers { internal static nint Value; }
     public static int TECCountAvailableSniffers(ulong* numberOfEncodings) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_TECCountAvailableSniffers.Value, Native.Library, "TECCountAvailableSniffers"), numberOfEncodings, "TECCountAvailableSniffers");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_TECCountAvailableSniffers.Value, Native.Library, "TECCountAvailableSniffers"), numberOfEncodings, "TECCountAvailableSniffers");
     private static class Cache_TECGetAvailableSniffers { internal static nint Value; }
     public static int TECGetAvailableSniffers(uint* availableSniffers, ulong maxAvailableSniffers, ulong* actualAvailableSniffers) =>
-        PommeDispatch.call_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECGetAvailableSniffers.Value, Native.Library, "TECGetAvailableSniffers"), availableSniffers, maxAvailableSniffers, actualAvailableSniffers, "TECGetAvailableSniffers");
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TECGetAvailableSniffers.Value, Native.Library, "TECGetAvailableSniffers"), availableSniffers, maxAvailableSniffers, actualAvailableSniffers, "TECGetAvailableSniffers");
     private static class Cache_TECCreateSniffer { internal static nint Value; }
     public static int TECCreateSniffer(CoreServices.TECSnifferObjectRef* encodingSniffer, uint* testEncodings, ulong numTextEncodings) =>
-        PommeDispatch.call_ptr_ptr_ulong_int(ObjCRuntime.Export(ref Cache_TECCreateSniffer.Value, Native.Library, "TECCreateSniffer"), encodingSniffer, testEncodings, numTextEncodings, "TECCreateSniffer");
+        PommeCoreServicesDispatch.call_ptr_ptr_ulong_int(ObjCRuntime.Export(ref Cache_TECCreateSniffer.Value, Native.Library, "TECCreateSniffer"), encodingSniffer, testEncodings, numTextEncodings, "TECCreateSniffer");
     private static class Cache_TECSniffTextEncoding { internal static nint Value; }
     public static int TECSniffTextEncoding(CoreServices.TECSnifferObjectRef encodingSniffer, byte* inputBuffer, ulong inputBufferLength, uint* testEncodings, ulong numTextEncodings, ulong* numErrsArray, ulong maxErrs, ulong* numFeaturesArray, ulong maxFeatures) =>
-        PommeDispatch.call_ptr_ptr_ulong_ptr_ulong_ptr_ulong_ptr_ulong_int(ObjCRuntime.Export(ref Cache_TECSniffTextEncoding.Value, Native.Library, "TECSniffTextEncoding"), encodingSniffer, inputBuffer, inputBufferLength, testEncodings, numTextEncodings, numErrsArray, maxErrs, numFeaturesArray, maxFeatures, "TECSniffTextEncoding");
+        PommeCoreServicesDispatch.call_ptr_ptr_ulong_ptr_ulong_ptr_ulong_ptr_ulong_int(ObjCRuntime.Export(ref Cache_TECSniffTextEncoding.Value, Native.Library, "TECSniffTextEncoding"), encodingSniffer, inputBuffer, inputBufferLength, testEncodings, numTextEncodings, numErrsArray, maxErrs, numFeaturesArray, maxFeatures, "TECSniffTextEncoding");
     private static class Cache_TECDisposeSniffer { internal static nint Value; }
     public static int TECDisposeSniffer(CoreServices.TECSnifferObjectRef encodingSniffer) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_TECDisposeSniffer.Value, Native.Library, "TECDisposeSniffer"), encodingSniffer, "TECDisposeSniffer");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_TECDisposeSniffer.Value, Native.Library, "TECDisposeSniffer"), encodingSniffer, "TECDisposeSniffer");
     private static class Cache_TECClearSnifferContextInfo { internal static nint Value; }
     public static int TECClearSnifferContextInfo(CoreServices.TECSnifferObjectRef encodingSniffer) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_TECClearSnifferContextInfo.Value, Native.Library, "TECClearSnifferContextInfo"), encodingSniffer, "TECClearSnifferContextInfo");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_TECClearSnifferContextInfo.Value, Native.Library, "TECClearSnifferContextInfo"), encodingSniffer, "TECClearSnifferContextInfo");
     private static class Cache_TECSetBasicOptions { internal static nint Value; }
     public static int TECSetBasicOptions(CoreServices.TECObjectRef encodingConverter, uint controlFlags) =>
-        PommeDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_TECSetBasicOptions.Value, Native.Library, "TECSetBasicOptions"), encodingConverter, controlFlags, "TECSetBasicOptions");
+        PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_TECSetBasicOptions.Value, Native.Library, "TECSetBasicOptions"), encodingConverter, controlFlags, "TECSetBasicOptions");
     private static class Cache_TECCopyTextEncodingInternetNameAndMIB { internal static nint Value; }
     public static int TECCopyTextEncodingInternetNameAndMIB(uint textEncoding, uint usage, CoreFoundation.CFStringRef* encodingNamePtr, int* mibEnumPtr) =>
-        PommeDispatch.call_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_TECCopyTextEncodingInternetNameAndMIB.Value, Native.Library, "TECCopyTextEncodingInternetNameAndMIB"), textEncoding, usage, encodingNamePtr, mibEnumPtr, "TECCopyTextEncodingInternetNameAndMIB");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_TECCopyTextEncodingInternetNameAndMIB.Value, Native.Library, "TECCopyTextEncodingInternetNameAndMIB"), textEncoding, usage, encodingNamePtr, mibEnumPtr, "TECCopyTextEncodingInternetNameAndMIB");
     private static class Cache_TECGetTextEncodingFromInternetNameOrMIB { internal static nint Value; }
     public static int TECGetTextEncodingFromInternetNameOrMIB(uint* textEncodingPtr, uint usage, CoreFoundation.CFStringRef encodingName, int mibEnum) =>
-        PommeDispatch.call_ptr_uint_ptr_int_int(ObjCRuntime.Export(ref Cache_TECGetTextEncodingFromInternetNameOrMIB.Value, Native.Library, "TECGetTextEncodingFromInternetNameOrMIB"), textEncodingPtr, usage, encodingName, mibEnum, "TECGetTextEncodingFromInternetNameOrMIB");
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_int_int(ObjCRuntime.Export(ref Cache_TECGetTextEncodingFromInternetNameOrMIB.Value, Native.Library, "TECGetTextEncodingFromInternetNameOrMIB"), textEncodingPtr, usage, encodingName, mibEnum, "TECGetTextEncodingFromInternetNameOrMIB");
     private static class Cache_NewUnicodeToTextFallbackUPP { internal static nint Value; }
     public static void* NewUnicodeToTextFallbackUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewUnicodeToTextFallbackUPP.Value, Native.Library, "NewUnicodeToTextFallbackUPP"), userRoutine, "NewUnicodeToTextFallbackUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewUnicodeToTextFallbackUPP.Value, Native.Library, "NewUnicodeToTextFallbackUPP"), userRoutine, "NewUnicodeToTextFallbackUPP");
     private static class Cache_DisposeUnicodeToTextFallbackUPP { internal static nint Value; }
     public static void DisposeUnicodeToTextFallbackUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeUnicodeToTextFallbackUPP.Value, Native.Library, "DisposeUnicodeToTextFallbackUPP"), userUPP, "DisposeUnicodeToTextFallbackUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeUnicodeToTextFallbackUPP.Value, Native.Library, "DisposeUnicodeToTextFallbackUPP"), userUPP, "DisposeUnicodeToTextFallbackUPP");
     private static class Cache_InvokeUnicodeToTextFallbackUPP { internal static nint Value; }
     public static int InvokeUnicodeToTextFallbackUPP(ushort* iSrcUniStr, ulong iSrcUniStrLen, ulong* oSrcConvLen, byte* oDestStr, ulong iDestStrLen, ulong* oDestConvLen, void* iInfoPtr, CoreServices.UnicodeMapping* iUnicodeMappingPtr, void* userUPP) =>
-        PommeDispatch.call_ptr_ulong_ptr_ptr_ulong_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_InvokeUnicodeToTextFallbackUPP.Value, Native.Library, "InvokeUnicodeToTextFallbackUPP"), iSrcUniStr, iSrcUniStrLen, oSrcConvLen, oDestStr, iDestStrLen, oDestConvLen, iInfoPtr, iUnicodeMappingPtr, userUPP, "InvokeUnicodeToTextFallbackUPP");
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_ptr_ulong_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_InvokeUnicodeToTextFallbackUPP.Value, Native.Library, "InvokeUnicodeToTextFallbackUPP"), iSrcUniStr, iSrcUniStrLen, oSrcConvLen, oDestStr, iDestStrLen, oDestConvLen, iInfoPtr, iUnicodeMappingPtr, userUPP, "InvokeUnicodeToTextFallbackUPP");
     private static class Cache_CreateTextToUnicodeInfo { internal static nint Value; }
     public static int CreateTextToUnicodeInfo(CoreServices.UnicodeMapping* iUnicodeMapping, void** oTextToUnicodeInfo) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CreateTextToUnicodeInfo.Value, Native.Library, "CreateTextToUnicodeInfo"), iUnicodeMapping, oTextToUnicodeInfo, "CreateTextToUnicodeInfo");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CreateTextToUnicodeInfo.Value, Native.Library, "CreateTextToUnicodeInfo"), iUnicodeMapping, oTextToUnicodeInfo, "CreateTextToUnicodeInfo");
     private static class Cache_CreateTextToUnicodeInfoByEncoding { internal static nint Value; }
     public static int CreateTextToUnicodeInfoByEncoding(uint iEncoding, void** oTextToUnicodeInfo) =>
-        PommeDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_CreateTextToUnicodeInfoByEncoding.Value, Native.Library, "CreateTextToUnicodeInfoByEncoding"), iEncoding, oTextToUnicodeInfo, "CreateTextToUnicodeInfoByEncoding");
+        PommeCoreServicesDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_CreateTextToUnicodeInfoByEncoding.Value, Native.Library, "CreateTextToUnicodeInfoByEncoding"), iEncoding, oTextToUnicodeInfo, "CreateTextToUnicodeInfoByEncoding");
     private static class Cache_CreateUnicodeToTextInfo { internal static nint Value; }
     public static int CreateUnicodeToTextInfo(CoreServices.UnicodeMapping* iUnicodeMapping, void** oUnicodeToTextInfo) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CreateUnicodeToTextInfo.Value, Native.Library, "CreateUnicodeToTextInfo"), iUnicodeMapping, oUnicodeToTextInfo, "CreateUnicodeToTextInfo");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CreateUnicodeToTextInfo.Value, Native.Library, "CreateUnicodeToTextInfo"), iUnicodeMapping, oUnicodeToTextInfo, "CreateUnicodeToTextInfo");
     private static class Cache_CreateUnicodeToTextInfoByEncoding { internal static nint Value; }
     public static int CreateUnicodeToTextInfoByEncoding(uint iEncoding, void** oUnicodeToTextInfo) =>
-        PommeDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_CreateUnicodeToTextInfoByEncoding.Value, Native.Library, "CreateUnicodeToTextInfoByEncoding"), iEncoding, oUnicodeToTextInfo, "CreateUnicodeToTextInfoByEncoding");
+        PommeCoreServicesDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_CreateUnicodeToTextInfoByEncoding.Value, Native.Library, "CreateUnicodeToTextInfoByEncoding"), iEncoding, oUnicodeToTextInfo, "CreateUnicodeToTextInfoByEncoding");
     private static class Cache_CreateUnicodeToTextRunInfo { internal static nint Value; }
     public static int CreateUnicodeToTextRunInfo(ulong iNumberOfMappings, CoreServices.UnicodeMapping* iUnicodeMappings, void** oUnicodeToTextInfo) =>
-        PommeDispatch.call_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CreateUnicodeToTextRunInfo.Value, Native.Library, "CreateUnicodeToTextRunInfo"), iNumberOfMappings, iUnicodeMappings, oUnicodeToTextInfo, "CreateUnicodeToTextRunInfo");
+        PommeCoreServicesDispatch.call_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CreateUnicodeToTextRunInfo.Value, Native.Library, "CreateUnicodeToTextRunInfo"), iNumberOfMappings, iUnicodeMappings, oUnicodeToTextInfo, "CreateUnicodeToTextRunInfo");
     private static class Cache_CreateUnicodeToTextRunInfoByEncoding { internal static nint Value; }
     public static int CreateUnicodeToTextRunInfoByEncoding(ulong iNumberOfEncodings, uint* iEncodings, void** oUnicodeToTextInfo) =>
-        PommeDispatch.call_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CreateUnicodeToTextRunInfoByEncoding.Value, Native.Library, "CreateUnicodeToTextRunInfoByEncoding"), iNumberOfEncodings, iEncodings, oUnicodeToTextInfo, "CreateUnicodeToTextRunInfoByEncoding");
+        PommeCoreServicesDispatch.call_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CreateUnicodeToTextRunInfoByEncoding.Value, Native.Library, "CreateUnicodeToTextRunInfoByEncoding"), iNumberOfEncodings, iEncodings, oUnicodeToTextInfo, "CreateUnicodeToTextRunInfoByEncoding");
     private static class Cache_CreateUnicodeToTextRunInfoByScriptCode { internal static nint Value; }
     public static int CreateUnicodeToTextRunInfoByScriptCode(ulong iNumberOfScriptCodes, short* iScripts, void** oUnicodeToTextInfo) =>
-        PommeDispatch.call_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CreateUnicodeToTextRunInfoByScriptCode.Value, Native.Library, "CreateUnicodeToTextRunInfoByScriptCode"), iNumberOfScriptCodes, iScripts, oUnicodeToTextInfo, "CreateUnicodeToTextRunInfoByScriptCode");
+        PommeCoreServicesDispatch.call_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CreateUnicodeToTextRunInfoByScriptCode.Value, Native.Library, "CreateUnicodeToTextRunInfoByScriptCode"), iNumberOfScriptCodes, iScripts, oUnicodeToTextInfo, "CreateUnicodeToTextRunInfoByScriptCode");
     private static class Cache_ChangeTextToUnicodeInfo { internal static nint Value; }
     public static int ChangeTextToUnicodeInfo(void* ioTextToUnicodeInfo, CoreServices.UnicodeMapping* iUnicodeMapping) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ChangeTextToUnicodeInfo.Value, Native.Library, "ChangeTextToUnicodeInfo"), ioTextToUnicodeInfo, iUnicodeMapping, "ChangeTextToUnicodeInfo");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ChangeTextToUnicodeInfo.Value, Native.Library, "ChangeTextToUnicodeInfo"), ioTextToUnicodeInfo, iUnicodeMapping, "ChangeTextToUnicodeInfo");
     private static class Cache_ChangeUnicodeToTextInfo { internal static nint Value; }
     public static int ChangeUnicodeToTextInfo(void* ioUnicodeToTextInfo, CoreServices.UnicodeMapping* iUnicodeMapping) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ChangeUnicodeToTextInfo.Value, Native.Library, "ChangeUnicodeToTextInfo"), ioUnicodeToTextInfo, iUnicodeMapping, "ChangeUnicodeToTextInfo");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ChangeUnicodeToTextInfo.Value, Native.Library, "ChangeUnicodeToTextInfo"), ioUnicodeToTextInfo, iUnicodeMapping, "ChangeUnicodeToTextInfo");
     private static class Cache_DisposeTextToUnicodeInfo { internal static nint Value; }
     public static int DisposeTextToUnicodeInfo(void** ioTextToUnicodeInfo) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DisposeTextToUnicodeInfo.Value, Native.Library, "DisposeTextToUnicodeInfo"), ioTextToUnicodeInfo, "DisposeTextToUnicodeInfo");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DisposeTextToUnicodeInfo.Value, Native.Library, "DisposeTextToUnicodeInfo"), ioTextToUnicodeInfo, "DisposeTextToUnicodeInfo");
     private static class Cache_DisposeUnicodeToTextInfo { internal static nint Value; }
     public static int DisposeUnicodeToTextInfo(void** ioUnicodeToTextInfo) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DisposeUnicodeToTextInfo.Value, Native.Library, "DisposeUnicodeToTextInfo"), ioUnicodeToTextInfo, "DisposeUnicodeToTextInfo");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DisposeUnicodeToTextInfo.Value, Native.Library, "DisposeUnicodeToTextInfo"), ioUnicodeToTextInfo, "DisposeUnicodeToTextInfo");
     private static class Cache_DisposeUnicodeToTextRunInfo { internal static nint Value; }
     public static int DisposeUnicodeToTextRunInfo(void** ioUnicodeToTextRunInfo) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DisposeUnicodeToTextRunInfo.Value, Native.Library, "DisposeUnicodeToTextRunInfo"), ioUnicodeToTextRunInfo, "DisposeUnicodeToTextRunInfo");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DisposeUnicodeToTextRunInfo.Value, Native.Library, "DisposeUnicodeToTextRunInfo"), ioUnicodeToTextRunInfo, "DisposeUnicodeToTextRunInfo");
     private static class Cache_ConvertFromTextToUnicode { internal static nint Value; }
     public static int ConvertFromTextToUnicode(void* iTextToUnicodeInfo, ulong iSourceLen, void* iSourceStr, uint iControlFlags, ulong iOffsetCount, ulong* iOffsetArray, ulong* oOffsetCount, ulong* oOffsetArray, ulong iOutputBufLen, ulong* oSourceRead, ulong* oUnicodeLen, ushort* oUnicodeStr) =>
-        PommeDispatch.call_ptr_ulong_ptr_uint_ulong_ptr_ptr_ptr_ulong_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ConvertFromTextToUnicode.Value, Native.Library, "ConvertFromTextToUnicode"), iTextToUnicodeInfo, iSourceLen, iSourceStr, iControlFlags, iOffsetCount, iOffsetArray, oOffsetCount, oOffsetArray, iOutputBufLen, oSourceRead, oUnicodeLen, oUnicodeStr, "ConvertFromTextToUnicode");
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_uint_ulong_ptr_ptr_ptr_ulong_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ConvertFromTextToUnicode.Value, Native.Library, "ConvertFromTextToUnicode"), iTextToUnicodeInfo, iSourceLen, iSourceStr, iControlFlags, iOffsetCount, iOffsetArray, oOffsetCount, oOffsetArray, iOutputBufLen, oSourceRead, oUnicodeLen, oUnicodeStr, "ConvertFromTextToUnicode");
     private static class Cache_ConvertFromUnicodeToText { internal static nint Value; }
     public static int ConvertFromUnicodeToText(void* iUnicodeToTextInfo, ulong iUnicodeLen, ushort* iUnicodeStr, uint iControlFlags, ulong iOffsetCount, ulong* iOffsetArray, ulong* oOffsetCount, ulong* oOffsetArray, ulong iOutputBufLen, ulong* oInputRead, ulong* oOutputLen, void* oOutputStr) =>
-        PommeDispatch.call_ptr_ulong_ptr_uint_ulong_ptr_ptr_ptr_ulong_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ConvertFromUnicodeToText.Value, Native.Library, "ConvertFromUnicodeToText"), iUnicodeToTextInfo, iUnicodeLen, iUnicodeStr, iControlFlags, iOffsetCount, iOffsetArray, oOffsetCount, oOffsetArray, iOutputBufLen, oInputRead, oOutputLen, oOutputStr, "ConvertFromUnicodeToText");
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_uint_ulong_ptr_ptr_ptr_ulong_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ConvertFromUnicodeToText.Value, Native.Library, "ConvertFromUnicodeToText"), iUnicodeToTextInfo, iUnicodeLen, iUnicodeStr, iControlFlags, iOffsetCount, iOffsetArray, oOffsetCount, oOffsetArray, iOutputBufLen, oInputRead, oOutputLen, oOutputStr, "ConvertFromUnicodeToText");
     private static class Cache_ConvertFromUnicodeToTextRun { internal static nint Value; }
     public static int ConvertFromUnicodeToTextRun(void* iUnicodeToTextInfo, ulong iUnicodeLen, ushort* iUnicodeStr, uint iControlFlags, ulong iOffsetCount, ulong* iOffsetArray, ulong* oOffsetCount, ulong* oOffsetArray, ulong iOutputBufLen, ulong* oInputRead, ulong* oOutputLen, void* oOutputStr, ulong iEncodingRunBufLen, ulong* oEncodingRunOutLen, CoreServices.TextEncodingRun* oEncodingRuns) =>
-        PommeDispatch.call_ptr_ulong_ptr_uint_ulong_ptr_ptr_ptr_ulong_ptr_ptr_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ConvertFromUnicodeToTextRun.Value, Native.Library, "ConvertFromUnicodeToTextRun"), iUnicodeToTextInfo, iUnicodeLen, iUnicodeStr, iControlFlags, iOffsetCount, iOffsetArray, oOffsetCount, oOffsetArray, iOutputBufLen, oInputRead, oOutputLen, oOutputStr, iEncodingRunBufLen, oEncodingRunOutLen, oEncodingRuns, "ConvertFromUnicodeToTextRun");
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_uint_ulong_ptr_ptr_ptr_ulong_ptr_ptr_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ConvertFromUnicodeToTextRun.Value, Native.Library, "ConvertFromUnicodeToTextRun"), iUnicodeToTextInfo, iUnicodeLen, iUnicodeStr, iControlFlags, iOffsetCount, iOffsetArray, oOffsetCount, oOffsetArray, iOutputBufLen, oInputRead, oOutputLen, oOutputStr, iEncodingRunBufLen, oEncodingRunOutLen, oEncodingRuns, "ConvertFromUnicodeToTextRun");
     private static class Cache_ConvertFromUnicodeToScriptCodeRun { internal static nint Value; }
     public static int ConvertFromUnicodeToScriptCodeRun(void* iUnicodeToTextInfo, ulong iUnicodeLen, ushort* iUnicodeStr, uint iControlFlags, ulong iOffsetCount, ulong* iOffsetArray, ulong* oOffsetCount, ulong* oOffsetArray, ulong iOutputBufLen, ulong* oInputRead, ulong* oOutputLen, void* oOutputStr, ulong iScriptRunBufLen, ulong* oScriptRunOutLen, CoreServices.ScriptCodeRun* oScriptCodeRuns) =>
-        PommeDispatch.call_ptr_ulong_ptr_uint_ulong_ptr_ptr_ptr_ulong_ptr_ptr_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ConvertFromUnicodeToScriptCodeRun.Value, Native.Library, "ConvertFromUnicodeToScriptCodeRun"), iUnicodeToTextInfo, iUnicodeLen, iUnicodeStr, iControlFlags, iOffsetCount, iOffsetArray, oOffsetCount, oOffsetArray, iOutputBufLen, oInputRead, oOutputLen, oOutputStr, iScriptRunBufLen, oScriptRunOutLen, oScriptCodeRuns, "ConvertFromUnicodeToScriptCodeRun");
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_uint_ulong_ptr_ptr_ptr_ulong_ptr_ptr_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ConvertFromUnicodeToScriptCodeRun.Value, Native.Library, "ConvertFromUnicodeToScriptCodeRun"), iUnicodeToTextInfo, iUnicodeLen, iUnicodeStr, iControlFlags, iOffsetCount, iOffsetArray, oOffsetCount, oOffsetArray, iOutputBufLen, oInputRead, oOutputLen, oOutputStr, iScriptRunBufLen, oScriptRunOutLen, oScriptCodeRuns, "ConvertFromUnicodeToScriptCodeRun");
     private static class Cache_TruncateForTextToUnicode { internal static nint Value; }
     public static int TruncateForTextToUnicode(void* iTextToUnicodeInfo, ulong iSourceLen, void* iSourceStr, ulong iMaxLen, ulong* oTruncatedLen) =>
-        PommeDispatch.call_ptr_ulong_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TruncateForTextToUnicode.Value, Native.Library, "TruncateForTextToUnicode"), iTextToUnicodeInfo, iSourceLen, iSourceStr, iMaxLen, oTruncatedLen, "TruncateForTextToUnicode");
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TruncateForTextToUnicode.Value, Native.Library, "TruncateForTextToUnicode"), iTextToUnicodeInfo, iSourceLen, iSourceStr, iMaxLen, oTruncatedLen, "TruncateForTextToUnicode");
     private static class Cache_TruncateForUnicodeToText { internal static nint Value; }
     public static int TruncateForUnicodeToText(void* iUnicodeToTextInfo, ulong iSourceLen, ushort* iSourceStr, uint iControlFlags, ulong iMaxLen, ulong* oTruncatedLen) =>
-        PommeDispatch.call_ptr_ulong_ptr_uint_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TruncateForUnicodeToText.Value, Native.Library, "TruncateForUnicodeToText"), iUnicodeToTextInfo, iSourceLen, iSourceStr, iControlFlags, iMaxLen, oTruncatedLen, "TruncateForUnicodeToText");
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_uint_ulong_ptr_int(ObjCRuntime.Export(ref Cache_TruncateForUnicodeToText.Value, Native.Library, "TruncateForUnicodeToText"), iUnicodeToTextInfo, iSourceLen, iSourceStr, iControlFlags, iMaxLen, oTruncatedLen, "TruncateForUnicodeToText");
     private static class Cache_ConvertFromPStringToUnicode { internal static nint Value; }
     public static int ConvertFromPStringToUnicode(void* iTextToUnicodeInfo, byte* iPascalStr, ulong iOutputBufLen, ulong* oUnicodeLen, ushort* oUnicodeStr) =>
-        PommeDispatch.call_ptr_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ConvertFromPStringToUnicode.Value, Native.Library, "ConvertFromPStringToUnicode"), iTextToUnicodeInfo, iPascalStr, iOutputBufLen, oUnicodeLen, oUnicodeStr, "ConvertFromPStringToUnicode");
+        PommeCoreServicesDispatch.call_ptr_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ConvertFromPStringToUnicode.Value, Native.Library, "ConvertFromPStringToUnicode"), iTextToUnicodeInfo, iPascalStr, iOutputBufLen, oUnicodeLen, oUnicodeStr, "ConvertFromPStringToUnicode");
     private static class Cache_ConvertFromUnicodeToPString { internal static nint Value; }
     public static int ConvertFromUnicodeToPString(void* iUnicodeToTextInfo, ulong iUnicodeLen, ushort* iUnicodeStr, byte* oPascalStr) =>
-        PommeDispatch.call_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ConvertFromUnicodeToPString.Value, Native.Library, "ConvertFromUnicodeToPString"), iUnicodeToTextInfo, iUnicodeLen, iUnicodeStr, oPascalStr, "ConvertFromUnicodeToPString");
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ConvertFromUnicodeToPString.Value, Native.Library, "ConvertFromUnicodeToPString"), iUnicodeToTextInfo, iUnicodeLen, iUnicodeStr, oPascalStr, "ConvertFromUnicodeToPString");
     private static class Cache_CountUnicodeMappings { internal static nint Value; }
     public static int CountUnicodeMappings(uint iFilter, CoreServices.UnicodeMapping* iFindMapping, ulong* oActualCount) =>
-        PommeDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CountUnicodeMappings.Value, Native.Library, "CountUnicodeMappings"), iFilter, iFindMapping, oActualCount, "CountUnicodeMappings");
+        PommeCoreServicesDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CountUnicodeMappings.Value, Native.Library, "CountUnicodeMappings"), iFilter, iFindMapping, oActualCount, "CountUnicodeMappings");
     private static class Cache_QueryUnicodeMappings { internal static nint Value; }
     public static int QueryUnicodeMappings(uint iFilter, CoreServices.UnicodeMapping* iFindMapping, ulong iMaxCount, ulong* oActualCount, CoreServices.UnicodeMapping* oReturnedMappings) =>
-        PommeDispatch.call_uint_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_QueryUnicodeMappings.Value, Native.Library, "QueryUnicodeMappings"), iFilter, iFindMapping, iMaxCount, oActualCount, oReturnedMappings, "QueryUnicodeMappings");
+        PommeCoreServicesDispatch.call_uint_ptr_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_QueryUnicodeMappings.Value, Native.Library, "QueryUnicodeMappings"), iFilter, iFindMapping, iMaxCount, oActualCount, oReturnedMappings, "QueryUnicodeMappings");
     private static class Cache_SetFallbackUnicodeToText { internal static nint Value; }
     public static int SetFallbackUnicodeToText(void* iUnicodeToTextInfo, void* iFallback, uint iControlFlags, void* iInfoPtr) =>
-        PommeDispatch.call_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SetFallbackUnicodeToText.Value, Native.Library, "SetFallbackUnicodeToText"), iUnicodeToTextInfo, iFallback, iControlFlags, iInfoPtr, "SetFallbackUnicodeToText");
+        PommeCoreServicesDispatch.call_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SetFallbackUnicodeToText.Value, Native.Library, "SetFallbackUnicodeToText"), iUnicodeToTextInfo, iFallback, iControlFlags, iInfoPtr, "SetFallbackUnicodeToText");
     private static class Cache_SetFallbackUnicodeToTextRun { internal static nint Value; }
     public static int SetFallbackUnicodeToTextRun(void* iUnicodeToTextRunInfo, void* iFallback, uint iControlFlags, void* iInfoPtr) =>
-        PommeDispatch.call_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SetFallbackUnicodeToTextRun.Value, Native.Library, "SetFallbackUnicodeToTextRun"), iUnicodeToTextRunInfo, iFallback, iControlFlags, iInfoPtr, "SetFallbackUnicodeToTextRun");
+        PommeCoreServicesDispatch.call_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SetFallbackUnicodeToTextRun.Value, Native.Library, "SetFallbackUnicodeToTextRun"), iUnicodeToTextRunInfo, iFallback, iControlFlags, iInfoPtr, "SetFallbackUnicodeToTextRun");
     private static class Cache_ResetTextToUnicodeInfo { internal static nint Value; }
     public static int ResetTextToUnicodeInfo(void* ioTextToUnicodeInfo) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_ResetTextToUnicodeInfo.Value, Native.Library, "ResetTextToUnicodeInfo"), ioTextToUnicodeInfo, "ResetTextToUnicodeInfo");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_ResetTextToUnicodeInfo.Value, Native.Library, "ResetTextToUnicodeInfo"), ioTextToUnicodeInfo, "ResetTextToUnicodeInfo");
     private static class Cache_ResetUnicodeToTextInfo { internal static nint Value; }
     public static int ResetUnicodeToTextInfo(void* ioUnicodeToTextInfo) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_ResetUnicodeToTextInfo.Value, Native.Library, "ResetUnicodeToTextInfo"), ioUnicodeToTextInfo, "ResetUnicodeToTextInfo");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_ResetUnicodeToTextInfo.Value, Native.Library, "ResetUnicodeToTextInfo"), ioUnicodeToTextInfo, "ResetUnicodeToTextInfo");
     private static class Cache_ResetUnicodeToTextRunInfo { internal static nint Value; }
     public static int ResetUnicodeToTextRunInfo(void* ioUnicodeToTextRunInfo) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_ResetUnicodeToTextRunInfo.Value, Native.Library, "ResetUnicodeToTextRunInfo"), ioUnicodeToTextRunInfo, "ResetUnicodeToTextRunInfo");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_ResetUnicodeToTextRunInfo.Value, Native.Library, "ResetUnicodeToTextRunInfo"), ioUnicodeToTextRunInfo, "ResetUnicodeToTextRunInfo");
     private static class Cache_NewThreadEntryUPP { internal static nint Value; }
     public static void* NewThreadEntryUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewThreadEntryUPP.Value, Native.Library, "NewThreadEntryUPP"), userRoutine, "NewThreadEntryUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewThreadEntryUPP.Value, Native.Library, "NewThreadEntryUPP"), userRoutine, "NewThreadEntryUPP");
     private static class Cache_NewThreadSchedulerUPP { internal static nint Value; }
     public static void* NewThreadSchedulerUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewThreadSchedulerUPP.Value, Native.Library, "NewThreadSchedulerUPP"), userRoutine, "NewThreadSchedulerUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewThreadSchedulerUPP.Value, Native.Library, "NewThreadSchedulerUPP"), userRoutine, "NewThreadSchedulerUPP");
     private static class Cache_NewThreadSwitchUPP { internal static nint Value; }
     public static void* NewThreadSwitchUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewThreadSwitchUPP.Value, Native.Library, "NewThreadSwitchUPP"), userRoutine, "NewThreadSwitchUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewThreadSwitchUPP.Value, Native.Library, "NewThreadSwitchUPP"), userRoutine, "NewThreadSwitchUPP");
     private static class Cache_NewThreadTerminationUPP { internal static nint Value; }
     public static void* NewThreadTerminationUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewThreadTerminationUPP.Value, Native.Library, "NewThreadTerminationUPP"), userRoutine, "NewThreadTerminationUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewThreadTerminationUPP.Value, Native.Library, "NewThreadTerminationUPP"), userRoutine, "NewThreadTerminationUPP");
     private static class Cache_NewDebuggerNewThreadUPP { internal static nint Value; }
     public static void* NewDebuggerNewThreadUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewDebuggerNewThreadUPP.Value, Native.Library, "NewDebuggerNewThreadUPP"), userRoutine, "NewDebuggerNewThreadUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewDebuggerNewThreadUPP.Value, Native.Library, "NewDebuggerNewThreadUPP"), userRoutine, "NewDebuggerNewThreadUPP");
     private static class Cache_NewDebuggerDisposeThreadUPP { internal static nint Value; }
     public static void* NewDebuggerDisposeThreadUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewDebuggerDisposeThreadUPP.Value, Native.Library, "NewDebuggerDisposeThreadUPP"), userRoutine, "NewDebuggerDisposeThreadUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewDebuggerDisposeThreadUPP.Value, Native.Library, "NewDebuggerDisposeThreadUPP"), userRoutine, "NewDebuggerDisposeThreadUPP");
     private static class Cache_NewDebuggerThreadSchedulerUPP { internal static nint Value; }
     public static void* NewDebuggerThreadSchedulerUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewDebuggerThreadSchedulerUPP.Value, Native.Library, "NewDebuggerThreadSchedulerUPP"), userRoutine, "NewDebuggerThreadSchedulerUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewDebuggerThreadSchedulerUPP.Value, Native.Library, "NewDebuggerThreadSchedulerUPP"), userRoutine, "NewDebuggerThreadSchedulerUPP");
     private static class Cache_DisposeThreadEntryUPP { internal static nint Value; }
     public static void DisposeThreadEntryUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeThreadEntryUPP.Value, Native.Library, "DisposeThreadEntryUPP"), userUPP, "DisposeThreadEntryUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeThreadEntryUPP.Value, Native.Library, "DisposeThreadEntryUPP"), userUPP, "DisposeThreadEntryUPP");
     private static class Cache_DisposeThreadSchedulerUPP { internal static nint Value; }
     public static void DisposeThreadSchedulerUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeThreadSchedulerUPP.Value, Native.Library, "DisposeThreadSchedulerUPP"), userUPP, "DisposeThreadSchedulerUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeThreadSchedulerUPP.Value, Native.Library, "DisposeThreadSchedulerUPP"), userUPP, "DisposeThreadSchedulerUPP");
     private static class Cache_DisposeThreadSwitchUPP { internal static nint Value; }
     public static void DisposeThreadSwitchUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeThreadSwitchUPP.Value, Native.Library, "DisposeThreadSwitchUPP"), userUPP, "DisposeThreadSwitchUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeThreadSwitchUPP.Value, Native.Library, "DisposeThreadSwitchUPP"), userUPP, "DisposeThreadSwitchUPP");
     private static class Cache_DisposeThreadTerminationUPP { internal static nint Value; }
     public static void DisposeThreadTerminationUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeThreadTerminationUPP.Value, Native.Library, "DisposeThreadTerminationUPP"), userUPP, "DisposeThreadTerminationUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeThreadTerminationUPP.Value, Native.Library, "DisposeThreadTerminationUPP"), userUPP, "DisposeThreadTerminationUPP");
     private static class Cache_DisposeDebuggerNewThreadUPP { internal static nint Value; }
     public static void DisposeDebuggerNewThreadUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeDebuggerNewThreadUPP.Value, Native.Library, "DisposeDebuggerNewThreadUPP"), userUPP, "DisposeDebuggerNewThreadUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeDebuggerNewThreadUPP.Value, Native.Library, "DisposeDebuggerNewThreadUPP"), userUPP, "DisposeDebuggerNewThreadUPP");
     private static class Cache_DisposeDebuggerDisposeThreadUPP { internal static nint Value; }
     public static void DisposeDebuggerDisposeThreadUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeDebuggerDisposeThreadUPP.Value, Native.Library, "DisposeDebuggerDisposeThreadUPP"), userUPP, "DisposeDebuggerDisposeThreadUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeDebuggerDisposeThreadUPP.Value, Native.Library, "DisposeDebuggerDisposeThreadUPP"), userUPP, "DisposeDebuggerDisposeThreadUPP");
     private static class Cache_DisposeDebuggerThreadSchedulerUPP { internal static nint Value; }
     public static void DisposeDebuggerThreadSchedulerUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeDebuggerThreadSchedulerUPP.Value, Native.Library, "DisposeDebuggerThreadSchedulerUPP"), userUPP, "DisposeDebuggerThreadSchedulerUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeDebuggerThreadSchedulerUPP.Value, Native.Library, "DisposeDebuggerThreadSchedulerUPP"), userUPP, "DisposeDebuggerThreadSchedulerUPP");
     private static class Cache_InvokeThreadEntryUPP { internal static nint Value; }
     public static void* InvokeThreadEntryUPP(void* threadParam, void* userUPP) =>
-        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_InvokeThreadEntryUPP.Value, Native.Library, "InvokeThreadEntryUPP"), threadParam, userUPP, "InvokeThreadEntryUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_InvokeThreadEntryUPP.Value, Native.Library, "InvokeThreadEntryUPP"), threadParam, userUPP, "InvokeThreadEntryUPP");
     private static class Cache_InvokeThreadSchedulerUPP { internal static nint Value; }
     public static ulong InvokeThreadSchedulerUPP(CoreServices.SchedulerInfoRec* schedulerInfo, void* userUPP) =>
-        PommeDispatch.call_ptr_ptr_ulong(ObjCRuntime.Export(ref Cache_InvokeThreadSchedulerUPP.Value, Native.Library, "InvokeThreadSchedulerUPP"), schedulerInfo, userUPP, "InvokeThreadSchedulerUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr_ulong(ObjCRuntime.Export(ref Cache_InvokeThreadSchedulerUPP.Value, Native.Library, "InvokeThreadSchedulerUPP"), schedulerInfo, userUPP, "InvokeThreadSchedulerUPP");
     private static class Cache_InvokeThreadSwitchUPP { internal static nint Value; }
     public static void InvokeThreadSwitchUPP(ulong threadBeingSwitched, void* switchProcParam, void* userUPP) =>
-        PommeDispatch.call_ulong_ptr_ptr_void(ObjCRuntime.Export(ref Cache_InvokeThreadSwitchUPP.Value, Native.Library, "InvokeThreadSwitchUPP"), threadBeingSwitched, switchProcParam, userUPP, "InvokeThreadSwitchUPP");
+        PommeCoreServicesDispatch.call_ulong_ptr_ptr_void(ObjCRuntime.Export(ref Cache_InvokeThreadSwitchUPP.Value, Native.Library, "InvokeThreadSwitchUPP"), threadBeingSwitched, switchProcParam, userUPP, "InvokeThreadSwitchUPP");
     private static class Cache_InvokeThreadTerminationUPP { internal static nint Value; }
     public static void InvokeThreadTerminationUPP(ulong threadTerminated, void* terminationProcParam, void* userUPP) =>
-        PommeDispatch.call_ulong_ptr_ptr_void(ObjCRuntime.Export(ref Cache_InvokeThreadTerminationUPP.Value, Native.Library, "InvokeThreadTerminationUPP"), threadTerminated, terminationProcParam, userUPP, "InvokeThreadTerminationUPP");
+        PommeCoreServicesDispatch.call_ulong_ptr_ptr_void(ObjCRuntime.Export(ref Cache_InvokeThreadTerminationUPP.Value, Native.Library, "InvokeThreadTerminationUPP"), threadTerminated, terminationProcParam, userUPP, "InvokeThreadTerminationUPP");
     private static class Cache_InvokeDebuggerNewThreadUPP { internal static nint Value; }
     public static void InvokeDebuggerNewThreadUPP(ulong threadCreated, void* userUPP) =>
-        PommeDispatch.call_ulong_ptr_void(ObjCRuntime.Export(ref Cache_InvokeDebuggerNewThreadUPP.Value, Native.Library, "InvokeDebuggerNewThreadUPP"), threadCreated, userUPP, "InvokeDebuggerNewThreadUPP");
+        PommeCoreServicesDispatch.call_ulong_ptr_void(ObjCRuntime.Export(ref Cache_InvokeDebuggerNewThreadUPP.Value, Native.Library, "InvokeDebuggerNewThreadUPP"), threadCreated, userUPP, "InvokeDebuggerNewThreadUPP");
     private static class Cache_InvokeDebuggerDisposeThreadUPP { internal static nint Value; }
     public static void InvokeDebuggerDisposeThreadUPP(ulong threadDeleted, void* userUPP) =>
-        PommeDispatch.call_ulong_ptr_void(ObjCRuntime.Export(ref Cache_InvokeDebuggerDisposeThreadUPP.Value, Native.Library, "InvokeDebuggerDisposeThreadUPP"), threadDeleted, userUPP, "InvokeDebuggerDisposeThreadUPP");
+        PommeCoreServicesDispatch.call_ulong_ptr_void(ObjCRuntime.Export(ref Cache_InvokeDebuggerDisposeThreadUPP.Value, Native.Library, "InvokeDebuggerDisposeThreadUPP"), threadDeleted, userUPP, "InvokeDebuggerDisposeThreadUPP");
     private static class Cache_InvokeDebuggerThreadSchedulerUPP { internal static nint Value; }
     public static ulong InvokeDebuggerThreadSchedulerUPP(CoreServices.SchedulerInfoRec* schedulerInfo, void* userUPP) =>
-        PommeDispatch.call_ptr_ptr_ulong(ObjCRuntime.Export(ref Cache_InvokeDebuggerThreadSchedulerUPP.Value, Native.Library, "InvokeDebuggerThreadSchedulerUPP"), schedulerInfo, userUPP, "InvokeDebuggerThreadSchedulerUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr_ulong(ObjCRuntime.Export(ref Cache_InvokeDebuggerThreadSchedulerUPP.Value, Native.Library, "InvokeDebuggerThreadSchedulerUPP"), schedulerInfo, userUPP, "InvokeDebuggerThreadSchedulerUPP");
     private static class Cache_NewThread { internal static nint Value; }
     public static short NewThread(uint threadStyle, void* threadEntry, void* threadParam, long stackSize, uint options, void** threadResult, ulong* threadMade) =>
-        PommeDispatch.call_uint_ptr_ptr_long_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_NewThread.Value, Native.Library, "NewThread"), threadStyle, threadEntry, threadParam, stackSize, options, threadResult, threadMade, "NewThread");
+        PommeCoreServicesDispatch.call_uint_ptr_ptr_long_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_NewThread.Value, Native.Library, "NewThread"), threadStyle, threadEntry, threadParam, stackSize, options, threadResult, threadMade, "NewThread");
     private static class Cache_SetThreadScheduler { internal static nint Value; }
     public static short SetThreadScheduler(void* threadScheduler) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_SetThreadScheduler.Value, Native.Library, "SetThreadScheduler"), threadScheduler, "SetThreadScheduler");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_SetThreadScheduler.Value, Native.Library, "SetThreadScheduler"), threadScheduler, "SetThreadScheduler");
     private static class Cache_SetThreadSwitcher { internal static nint Value; }
     public static short SetThreadSwitcher(ulong thread, void* threadSwitcher, void* switchProcParam, byte inOrOut) =>
-        PommeDispatch.call_ulong_ptr_ptr_byte_short(ObjCRuntime.Export(ref Cache_SetThreadSwitcher.Value, Native.Library, "SetThreadSwitcher"), thread, threadSwitcher, switchProcParam, inOrOut, "SetThreadSwitcher");
+        PommeCoreServicesDispatch.call_ulong_ptr_ptr_byte_short(ObjCRuntime.Export(ref Cache_SetThreadSwitcher.Value, Native.Library, "SetThreadSwitcher"), thread, threadSwitcher, switchProcParam, inOrOut, "SetThreadSwitcher");
     private static class Cache_SetThreadTerminator { internal static nint Value; }
     public static short SetThreadTerminator(ulong thread, void* threadTerminator, void* terminationProcParam) =>
-        PommeDispatch.call_ulong_ptr_ptr_short(ObjCRuntime.Export(ref Cache_SetThreadTerminator.Value, Native.Library, "SetThreadTerminator"), thread, threadTerminator, terminationProcParam, "SetThreadTerminator");
+        PommeCoreServicesDispatch.call_ulong_ptr_ptr_short(ObjCRuntime.Export(ref Cache_SetThreadTerminator.Value, Native.Library, "SetThreadTerminator"), thread, threadTerminator, terminationProcParam, "SetThreadTerminator");
     private static class Cache_SetDebuggerNotificationProcs { internal static nint Value; }
     public static short SetDebuggerNotificationProcs(void* notifyNewThread, void* notifyDisposeThread, void* notifyThreadScheduler) =>
-        PommeDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_SetDebuggerNotificationProcs.Value, Native.Library, "SetDebuggerNotificationProcs"), notifyNewThread, notifyDisposeThread, notifyThreadScheduler, "SetDebuggerNotificationProcs");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_SetDebuggerNotificationProcs.Value, Native.Library, "SetDebuggerNotificationProcs"), notifyNewThread, notifyDisposeThread, notifyThreadScheduler, "SetDebuggerNotificationProcs");
     private static class Cache_CreateThreadPool { internal static nint Value; }
     public static short CreateThreadPool(uint threadStyle, short numToCreate, long stackSize) =>
-        PommeDispatch.call_uint_short_long_short(ObjCRuntime.Export(ref Cache_CreateThreadPool.Value, Native.Library, "CreateThreadPool"), threadStyle, numToCreate, stackSize, "CreateThreadPool");
+        PommeCoreServicesDispatch.call_uint_short_long_short(ObjCRuntime.Export(ref Cache_CreateThreadPool.Value, Native.Library, "CreateThreadPool"), threadStyle, numToCreate, stackSize, "CreateThreadPool");
     private static class Cache_GetDefaultThreadStackSize { internal static nint Value; }
     public static short GetDefaultThreadStackSize(uint threadStyle, long* stackSize) =>
-        PommeDispatch.call_uint_ptr_short(ObjCRuntime.Export(ref Cache_GetDefaultThreadStackSize.Value, Native.Library, "GetDefaultThreadStackSize"), threadStyle, stackSize, "GetDefaultThreadStackSize");
+        PommeCoreServicesDispatch.call_uint_ptr_short(ObjCRuntime.Export(ref Cache_GetDefaultThreadStackSize.Value, Native.Library, "GetDefaultThreadStackSize"), threadStyle, stackSize, "GetDefaultThreadStackSize");
     private static class Cache_ThreadCurrentStackSpace { internal static nint Value; }
     public static short ThreadCurrentStackSpace(ulong thread, ulong* freeStack) =>
-        PommeDispatch.call_ulong_ptr_short(ObjCRuntime.Export(ref Cache_ThreadCurrentStackSpace.Value, Native.Library, "ThreadCurrentStackSpace"), thread, freeStack, "ThreadCurrentStackSpace");
+        PommeCoreServicesDispatch.call_ulong_ptr_short(ObjCRuntime.Export(ref Cache_ThreadCurrentStackSpace.Value, Native.Library, "ThreadCurrentStackSpace"), thread, freeStack, "ThreadCurrentStackSpace");
     private static class Cache_DisposeThread { internal static nint Value; }
     public static short DisposeThread(ulong threadToDump, void* threadResult, byte recycleThread) =>
-        PommeDispatch.call_ulong_ptr_byte_short(ObjCRuntime.Export(ref Cache_DisposeThread.Value, Native.Library, "DisposeThread"), threadToDump, threadResult, recycleThread, "DisposeThread");
+        PommeCoreServicesDispatch.call_ulong_ptr_byte_short(ObjCRuntime.Export(ref Cache_DisposeThread.Value, Native.Library, "DisposeThread"), threadToDump, threadResult, recycleThread, "DisposeThread");
     private static class Cache_YieldToThread { internal static nint Value; }
     public static short YieldToThread(ulong suggestedThread) =>
-        PommeDispatch.call_ulong_short(ObjCRuntime.Export(ref Cache_YieldToThread.Value, Native.Library, "YieldToThread"), suggestedThread, "YieldToThread");
+        PommeCoreServicesDispatch.call_ulong_short(ObjCRuntime.Export(ref Cache_YieldToThread.Value, Native.Library, "YieldToThread"), suggestedThread, "YieldToThread");
     private static class Cache_YieldToAnyThread { internal static nint Value; }
     public static short YieldToAnyThread() =>
-        PommeDispatch.call_short(ObjCRuntime.Export(ref Cache_YieldToAnyThread.Value, Native.Library, "YieldToAnyThread"), "YieldToAnyThread");
+        PommeCoreServicesDispatch.call_short(ObjCRuntime.Export(ref Cache_YieldToAnyThread.Value, Native.Library, "YieldToAnyThread"), "YieldToAnyThread");
     private static class Cache_GetCurrentThread { internal static nint Value; }
     public static short GetCurrentThread(ulong* currentThreadID) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_GetCurrentThread.Value, Native.Library, "GetCurrentThread"), currentThreadID, "GetCurrentThread");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_GetCurrentThread.Value, Native.Library, "GetCurrentThread"), currentThreadID, "GetCurrentThread");
     private static class Cache_GetThreadState { internal static nint Value; }
     public static short GetThreadState(ulong threadToGet, ushort* threadState) =>
-        PommeDispatch.call_ulong_ptr_short(ObjCRuntime.Export(ref Cache_GetThreadState.Value, Native.Library, "GetThreadState"), threadToGet, threadState, "GetThreadState");
+        PommeCoreServicesDispatch.call_ulong_ptr_short(ObjCRuntime.Export(ref Cache_GetThreadState.Value, Native.Library, "GetThreadState"), threadToGet, threadState, "GetThreadState");
     private static class Cache_SetThreadState { internal static nint Value; }
     public static short SetThreadState(ulong threadToSet, ushort newState, ulong suggestedThread) =>
-        PommeDispatch.call_ulong_ushort_ulong_short(ObjCRuntime.Export(ref Cache_SetThreadState.Value, Native.Library, "SetThreadState"), threadToSet, newState, suggestedThread, "SetThreadState");
+        PommeCoreServicesDispatch.call_ulong_ushort_ulong_short(ObjCRuntime.Export(ref Cache_SetThreadState.Value, Native.Library, "SetThreadState"), threadToSet, newState, suggestedThread, "SetThreadState");
     private static class Cache_SetThreadStateEndCritical { internal static nint Value; }
     public static short SetThreadStateEndCritical(ulong threadToSet, ushort newState, ulong suggestedThread) =>
-        PommeDispatch.call_ulong_ushort_ulong_short(ObjCRuntime.Export(ref Cache_SetThreadStateEndCritical.Value, Native.Library, "SetThreadStateEndCritical"), threadToSet, newState, suggestedThread, "SetThreadStateEndCritical");
+        PommeCoreServicesDispatch.call_ulong_ushort_ulong_short(ObjCRuntime.Export(ref Cache_SetThreadStateEndCritical.Value, Native.Library, "SetThreadStateEndCritical"), threadToSet, newState, suggestedThread, "SetThreadStateEndCritical");
     private static class Cache_ThreadBeginCritical { internal static nint Value; }
     public static short ThreadBeginCritical() =>
-        PommeDispatch.call_short(ObjCRuntime.Export(ref Cache_ThreadBeginCritical.Value, Native.Library, "ThreadBeginCritical"), "ThreadBeginCritical");
+        PommeCoreServicesDispatch.call_short(ObjCRuntime.Export(ref Cache_ThreadBeginCritical.Value, Native.Library, "ThreadBeginCritical"), "ThreadBeginCritical");
     private static class Cache_ThreadEndCritical { internal static nint Value; }
     public static short ThreadEndCritical() =>
-        PommeDispatch.call_short(ObjCRuntime.Export(ref Cache_ThreadEndCritical.Value, Native.Library, "ThreadEndCritical"), "ThreadEndCritical");
+        PommeCoreServicesDispatch.call_short(ObjCRuntime.Export(ref Cache_ThreadEndCritical.Value, Native.Library, "ThreadEndCritical"), "ThreadEndCritical");
     private static class Cache_GetThreadCurrentTaskRef { internal static nint Value; }
     public static short GetThreadCurrentTaskRef(void** threadTRef) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_GetThreadCurrentTaskRef.Value, Native.Library, "GetThreadCurrentTaskRef"), threadTRef, "GetThreadCurrentTaskRef");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_GetThreadCurrentTaskRef.Value, Native.Library, "GetThreadCurrentTaskRef"), threadTRef, "GetThreadCurrentTaskRef");
     private static class Cache_GetThreadStateGivenTaskRef { internal static nint Value; }
     public static short GetThreadStateGivenTaskRef(void* threadTRef, ulong threadToGet, ushort* threadState) =>
-        PommeDispatch.call_ptr_ulong_ptr_short(ObjCRuntime.Export(ref Cache_GetThreadStateGivenTaskRef.Value, Native.Library, "GetThreadStateGivenTaskRef"), threadTRef, threadToGet, threadState, "GetThreadStateGivenTaskRef");
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_short(ObjCRuntime.Export(ref Cache_GetThreadStateGivenTaskRef.Value, Native.Library, "GetThreadStateGivenTaskRef"), threadTRef, threadToGet, threadState, "GetThreadStateGivenTaskRef");
     private static class Cache_SetThreadReadyGivenTaskRef { internal static nint Value; }
     public static short SetThreadReadyGivenTaskRef(void* threadTRef, ulong threadToSet) =>
-        PommeDispatch.call_ptr_ulong_short(ObjCRuntime.Export(ref Cache_SetThreadReadyGivenTaskRef.Value, Native.Library, "SetThreadReadyGivenTaskRef"), threadTRef, threadToSet, "SetThreadReadyGivenTaskRef");
+        PommeCoreServicesDispatch.call_ptr_ulong_short(ObjCRuntime.Export(ref Cache_SetThreadReadyGivenTaskRef.Value, Native.Library, "SetThreadReadyGivenTaskRef"), threadTRef, threadToSet, "SetThreadReadyGivenTaskRef");
     private static class Cache_FindFolder { internal static nint Value; }
     public static short FindFolder(short vRefNum, uint folderType, byte createFolder, short* foundVRefNum, int* foundDirID) =>
-        PommeDispatch.call_short_uint_byte_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FindFolder.Value, Native.Library, "FindFolder"), vRefNum, folderType, createFolder, foundVRefNum, foundDirID, "FindFolder");
+        PommeCoreServicesDispatch.call_short_uint_byte_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FindFolder.Value, Native.Library, "FindFolder"), vRefNum, folderType, createFolder, foundVRefNum, foundDirID, "FindFolder");
     private static class Cache_ReleaseFolder { internal static nint Value; }
     public static short ReleaseFolder(short vRefNum, uint folderType) =>
-        PommeDispatch.call_short_uint_short(ObjCRuntime.Export(ref Cache_ReleaseFolder.Value, Native.Library, "ReleaseFolder"), vRefNum, folderType, "ReleaseFolder");
+        PommeCoreServicesDispatch.call_short_uint_short(ObjCRuntime.Export(ref Cache_ReleaseFolder.Value, Native.Library, "ReleaseFolder"), vRefNum, folderType, "ReleaseFolder");
     private static class Cache_FSFindFolder { internal static nint Value; }
-    public static short FSFindFolder(short vRefNum, uint folderType, byte createFolder, CoreServices.FSRef* foundRef) =>
-        PommeDispatch.call_short_uint_byte_ptr_short(ObjCRuntime.Export(ref Cache_FSFindFolder.Value, Native.Library, "FSFindFolder"), vRefNum, folderType, createFolder, foundRef, "FSFindFolder");
+    public static short FSFindFolder(short vRefNum, uint folderType, byte createFolder, CoreFoundation.FSRef* foundRef) =>
+        PommeCoreServicesDispatch.call_short_uint_byte_ptr_short(ObjCRuntime.Export(ref Cache_FSFindFolder.Value, Native.Library, "FSFindFolder"), vRefNum, folderType, createFolder, foundRef, "FSFindFolder");
     private static class Cache_AddFolderDescriptor { internal static nint Value; }
     public static short AddFolderDescriptor(uint foldType, uint flags, uint foldClass, uint foldLocation, uint badgeSignature, uint badgeType, byte* name, byte replaceFlag) =>
-        PommeDispatch.call_uint_uint_uint_uint_uint_uint_ptr_byte_short(ObjCRuntime.Export(ref Cache_AddFolderDescriptor.Value, Native.Library, "AddFolderDescriptor"), foldType, flags, foldClass, foldLocation, badgeSignature, badgeType, name, replaceFlag, "AddFolderDescriptor");
+        PommeCoreServicesDispatch.call_uint_uint_uint_uint_uint_uint_ptr_byte_short(ObjCRuntime.Export(ref Cache_AddFolderDescriptor.Value, Native.Library, "AddFolderDescriptor"), foldType, flags, foldClass, foldLocation, badgeSignature, badgeType, name, replaceFlag, "AddFolderDescriptor");
     private static class Cache_GetFolderTypes { internal static nint Value; }
     public static short GetFolderTypes(uint requestedTypeCount, uint* totalTypeCount, uint* theTypes) =>
-        PommeDispatch.call_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetFolderTypes.Value, Native.Library, "GetFolderTypes"), requestedTypeCount, totalTypeCount, theTypes, "GetFolderTypes");
+        PommeCoreServicesDispatch.call_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetFolderTypes.Value, Native.Library, "GetFolderTypes"), requestedTypeCount, totalTypeCount, theTypes, "GetFolderTypes");
     private static class Cache_RemoveFolderDescriptor { internal static nint Value; }
     public static short RemoveFolderDescriptor(uint foldType) =>
-        PommeDispatch.call_uint_short(ObjCRuntime.Export(ref Cache_RemoveFolderDescriptor.Value, Native.Library, "RemoveFolderDescriptor"), foldType, "RemoveFolderDescriptor");
+        PommeCoreServicesDispatch.call_uint_short(ObjCRuntime.Export(ref Cache_RemoveFolderDescriptor.Value, Native.Library, "RemoveFolderDescriptor"), foldType, "RemoveFolderDescriptor");
     private static class Cache_GetFolderNameUnicode { internal static nint Value; }
     public static int GetFolderNameUnicode(short vRefNum, uint foldType, short* foundVRefNum, void* name) =>
-        PommeDispatch.call_short_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_GetFolderNameUnicode.Value, Native.Library, "GetFolderNameUnicode"), vRefNum, foldType, foundVRefNum, name, "GetFolderNameUnicode");
+        PommeCoreServicesDispatch.call_short_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_GetFolderNameUnicode.Value, Native.Library, "GetFolderNameUnicode"), vRefNum, foldType, foundVRefNum, name, "GetFolderNameUnicode");
     private static class Cache_InvalidateFolderDescriptorCache { internal static nint Value; }
     public static short InvalidateFolderDescriptorCache(short vRefNum, int dirID) =>
-        PommeDispatch.call_short_int_short(ObjCRuntime.Export(ref Cache_InvalidateFolderDescriptorCache.Value, Native.Library, "InvalidateFolderDescriptorCache"), vRefNum, dirID, "InvalidateFolderDescriptorCache");
+        PommeCoreServicesDispatch.call_short_int_short(ObjCRuntime.Export(ref Cache_InvalidateFolderDescriptorCache.Value, Native.Library, "InvalidateFolderDescriptorCache"), vRefNum, dirID, "InvalidateFolderDescriptorCache");
     private static class Cache_IdentifyFolder { internal static nint Value; }
     public static short IdentifyFolder(short vRefNum, int dirID, uint* foldType) =>
-        PommeDispatch.call_short_int_ptr_short(ObjCRuntime.Export(ref Cache_IdentifyFolder.Value, Native.Library, "IdentifyFolder"), vRefNum, dirID, foldType, "IdentifyFolder");
+        PommeCoreServicesDispatch.call_short_int_ptr_short(ObjCRuntime.Export(ref Cache_IdentifyFolder.Value, Native.Library, "IdentifyFolder"), vRefNum, dirID, foldType, "IdentifyFolder");
     private static class Cache_FSDetermineIfRefIsEnclosedByFolder { internal static nint Value; }
-    public static short FSDetermineIfRefIsEnclosedByFolder(short domainOrVRefNum, uint folderType, CoreServices.FSRef* inRef, byte* outResult) =>
-        PommeDispatch.call_short_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSDetermineIfRefIsEnclosedByFolder.Value, Native.Library, "FSDetermineIfRefIsEnclosedByFolder"), domainOrVRefNum, folderType, inRef, outResult, "FSDetermineIfRefIsEnclosedByFolder");
+    public static short FSDetermineIfRefIsEnclosedByFolder(short domainOrVRefNum, uint folderType, CoreFoundation.FSRef* inRef, byte* outResult) =>
+        PommeCoreServicesDispatch.call_short_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_FSDetermineIfRefIsEnclosedByFolder.Value, Native.Library, "FSDetermineIfRefIsEnclosedByFolder"), domainOrVRefNum, folderType, inRef, outResult, "FSDetermineIfRefIsEnclosedByFolder");
     private static class Cache_DetermineIfPathIsEnclosedByFolder { internal static nint Value; }
     public static short DetermineIfPathIsEnclosedByFolder(short domainOrVRefNum, uint folderType, byte* utf8Path, byte pathIsRealPath, byte* outResult) =>
-        PommeDispatch.call_short_uint_ptr_byte_ptr_short(ObjCRuntime.Export(ref Cache_DetermineIfPathIsEnclosedByFolder.Value, Native.Library, "DetermineIfPathIsEnclosedByFolder"), domainOrVRefNum, folderType, utf8Path, pathIsRealPath, outResult, "DetermineIfPathIsEnclosedByFolder");
+        PommeCoreServicesDispatch.call_short_uint_ptr_byte_ptr_short(ObjCRuntime.Export(ref Cache_DetermineIfPathIsEnclosedByFolder.Value, Native.Library, "DetermineIfPathIsEnclosedByFolder"), domainOrVRefNum, folderType, utf8Path, pathIsRealPath, outResult, "DetermineIfPathIsEnclosedByFolder");
     private static class Cache_NewFolderManagerNotificationUPP { internal static nint Value; }
     public static void* NewFolderManagerNotificationUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewFolderManagerNotificationUPP.Value, Native.Library, "NewFolderManagerNotificationUPP"), userRoutine, "NewFolderManagerNotificationUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewFolderManagerNotificationUPP.Value, Native.Library, "NewFolderManagerNotificationUPP"), userRoutine, "NewFolderManagerNotificationUPP");
     private static class Cache_DisposeFolderManagerNotificationUPP { internal static nint Value; }
     public static void DisposeFolderManagerNotificationUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeFolderManagerNotificationUPP.Value, Native.Library, "DisposeFolderManagerNotificationUPP"), userUPP, "DisposeFolderManagerNotificationUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeFolderManagerNotificationUPP.Value, Native.Library, "DisposeFolderManagerNotificationUPP"), userUPP, "DisposeFolderManagerNotificationUPP");
     private static class Cache_InvokeFolderManagerNotificationUPP { internal static nint Value; }
     public static int InvokeFolderManagerNotificationUPP(uint message, void* arg, void* userRefCon, void* userUPP) =>
-        PommeDispatch.call_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_InvokeFolderManagerNotificationUPP.Value, Native.Library, "InvokeFolderManagerNotificationUPP"), message, arg, userRefCon, userUPP, "InvokeFolderManagerNotificationUPP");
+        PommeCoreServicesDispatch.call_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_InvokeFolderManagerNotificationUPP.Value, Native.Library, "InvokeFolderManagerNotificationUPP"), message, arg, userRefCon, userUPP, "InvokeFolderManagerNotificationUPP");
     private static class Cache_Microseconds { internal static nint Value; }
     public static void Microseconds(void* microTickCount) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Microseconds.Value, Native.Library, "Microseconds"), microTickCount, "Microseconds");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_Microseconds.Value, Native.Library, "Microseconds"), microTickCount, "Microseconds");
     private static class Cache_InsTime { internal static nint Value; }
     public static void InsTime(CoreServices.QElem* tmTaskPtr) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_InsTime.Value, Native.Library, "InsTime"), tmTaskPtr, "InsTime");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_InsTime.Value, Native.Library, "InsTime"), tmTaskPtr, "InsTime");
     private static class Cache_InsXTime { internal static nint Value; }
     public static void InsXTime(CoreServices.QElem* tmTaskPtr) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_InsXTime.Value, Native.Library, "InsXTime"), tmTaskPtr, "InsXTime");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_InsXTime.Value, Native.Library, "InsXTime"), tmTaskPtr, "InsXTime");
     private static class Cache_PrimeTime { internal static nint Value; }
     public static void PrimeTime(CoreServices.QElem* tmTaskPtr, long count) =>
-        PommeDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_PrimeTime.Value, Native.Library, "PrimeTime"), tmTaskPtr, count, "PrimeTime");
+        PommeCoreServicesDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_PrimeTime.Value, Native.Library, "PrimeTime"), tmTaskPtr, count, "PrimeTime");
     private static class Cache_RmvTime { internal static nint Value; }
     public static void RmvTime(CoreServices.QElem* tmTaskPtr) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_RmvTime.Value, Native.Library, "RmvTime"), tmTaskPtr, "RmvTime");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_RmvTime.Value, Native.Library, "RmvTime"), tmTaskPtr, "RmvTime");
     private static class Cache_InstallTimeTask { internal static nint Value; }
     public static short InstallTimeTask(CoreServices.QElem* tmTaskPtr) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_InstallTimeTask.Value, Native.Library, "InstallTimeTask"), tmTaskPtr, "InstallTimeTask");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_InstallTimeTask.Value, Native.Library, "InstallTimeTask"), tmTaskPtr, "InstallTimeTask");
     private static class Cache_InstallXTimeTask { internal static nint Value; }
     public static short InstallXTimeTask(CoreServices.QElem* tmTaskPtr) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_InstallXTimeTask.Value, Native.Library, "InstallXTimeTask"), tmTaskPtr, "InstallXTimeTask");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_InstallXTimeTask.Value, Native.Library, "InstallXTimeTask"), tmTaskPtr, "InstallXTimeTask");
     private static class Cache_PrimeTimeTask { internal static nint Value; }
     public static short PrimeTimeTask(CoreServices.QElem* tmTaskPtr, long count) =>
-        PommeDispatch.call_ptr_long_short(ObjCRuntime.Export(ref Cache_PrimeTimeTask.Value, Native.Library, "PrimeTimeTask"), tmTaskPtr, count, "PrimeTimeTask");
+        PommeCoreServicesDispatch.call_ptr_long_short(ObjCRuntime.Export(ref Cache_PrimeTimeTask.Value, Native.Library, "PrimeTimeTask"), tmTaskPtr, count, "PrimeTimeTask");
     private static class Cache_RemoveTimeTask { internal static nint Value; }
     public static short RemoveTimeTask(CoreServices.QElem* tmTaskPtr) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_RemoveTimeTask.Value, Native.Library, "RemoveTimeTask"), tmTaskPtr, "RemoveTimeTask");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_RemoveTimeTask.Value, Native.Library, "RemoveTimeTask"), tmTaskPtr, "RemoveTimeTask");
     private static class Cache_NewTimerUPP { internal static nint Value; }
     public static void* NewTimerUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewTimerUPP.Value, Native.Library, "NewTimerUPP"), userRoutine, "NewTimerUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewTimerUPP.Value, Native.Library, "NewTimerUPP"), userRoutine, "NewTimerUPP");
     private static class Cache_DisposeTimerUPP { internal static nint Value; }
     public static void DisposeTimerUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeTimerUPP.Value, Native.Library, "DisposeTimerUPP"), userUPP, "DisposeTimerUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeTimerUPP.Value, Native.Library, "DisposeTimerUPP"), userUPP, "DisposeTimerUPP");
     private static class Cache_InvokeTimerUPP { internal static nint Value; }
     public static void InvokeTimerUPP(CoreServices.TMTask* tmTaskPtr, void* userUPP) =>
-        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_InvokeTimerUPP.Value, Native.Library, "InvokeTimerUPP"), tmTaskPtr, userUPP, "InvokeTimerUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_InvokeTimerUPP.Value, Native.Library, "InvokeTimerUPP"), tmTaskPtr, userUPP, "InvokeTimerUPP");
     private static class Cache_MPGetNextCpuID { internal static nint Value; }
     public static int MPGetNextCpuID(void* owningCoherenceID, void** cpuID) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MPGetNextCpuID.Value, Native.Library, "MPGetNextCpuID"), owningCoherenceID, cpuID, "MPGetNextCpuID");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MPGetNextCpuID.Value, Native.Library, "MPGetNextCpuID"), owningCoherenceID, cpuID, "MPGetNextCpuID");
     private static class Cache_MPGetNextTaskID { internal static nint Value; }
     public static int MPGetNextTaskID(void* owningProcessID, void** taskID) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MPGetNextTaskID.Value, Native.Library, "MPGetNextTaskID"), owningProcessID, taskID, "MPGetNextTaskID");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MPGetNextTaskID.Value, Native.Library, "MPGetNextTaskID"), owningProcessID, taskID, "MPGetNextTaskID");
     private static class Cache_LMGetBootDrive { internal static nint Value; }
     public static short LMGetBootDrive() =>
-        PommeDispatch.call_short(ObjCRuntime.Export(ref Cache_LMGetBootDrive.Value, Native.Library, "LMGetBootDrive"), "LMGetBootDrive");
+        PommeCoreServicesDispatch.call_short(ObjCRuntime.Export(ref Cache_LMGetBootDrive.Value, Native.Library, "LMGetBootDrive"), "LMGetBootDrive");
     private static class Cache_LMSetBootDrive { internal static nint Value; }
     public static void LMSetBootDrive(short value) =>
-        PommeDispatch.call_short_void(ObjCRuntime.Export(ref Cache_LMSetBootDrive.Value, Native.Library, "LMSetBootDrive"), value, "LMSetBootDrive");
+        PommeCoreServicesDispatch.call_short_void(ObjCRuntime.Export(ref Cache_LMSetBootDrive.Value, Native.Library, "LMSetBootDrive"), value, "LMSetBootDrive");
     private static class Cache_LMGetApFontID { internal static nint Value; }
     public static short LMGetApFontID() =>
-        PommeDispatch.call_short(ObjCRuntime.Export(ref Cache_LMGetApFontID.Value, Native.Library, "LMGetApFontID"), "LMGetApFontID");
+        PommeCoreServicesDispatch.call_short(ObjCRuntime.Export(ref Cache_LMGetApFontID.Value, Native.Library, "LMGetApFontID"), "LMGetApFontID");
     private static class Cache_LMSetApFontID { internal static nint Value; }
     public static void LMSetApFontID(short value) =>
-        PommeDispatch.call_short_void(ObjCRuntime.Export(ref Cache_LMSetApFontID.Value, Native.Library, "LMSetApFontID"), value, "LMSetApFontID");
+        PommeCoreServicesDispatch.call_short_void(ObjCRuntime.Export(ref Cache_LMSetApFontID.Value, Native.Library, "LMSetApFontID"), value, "LMSetApFontID");
     private static class Cache_LMGetSysMap { internal static nint Value; }
     public static short LMGetSysMap() =>
-        PommeDispatch.call_short(ObjCRuntime.Export(ref Cache_LMGetSysMap.Value, Native.Library, "LMGetSysMap"), "LMGetSysMap");
+        PommeCoreServicesDispatch.call_short(ObjCRuntime.Export(ref Cache_LMGetSysMap.Value, Native.Library, "LMGetSysMap"), "LMGetSysMap");
     private static class Cache_LMSetSysMap { internal static nint Value; }
     public static void LMSetSysMap(short value) =>
-        PommeDispatch.call_short_void(ObjCRuntime.Export(ref Cache_LMSetSysMap.Value, Native.Library, "LMSetSysMap"), value, "LMSetSysMap");
+        PommeCoreServicesDispatch.call_short_void(ObjCRuntime.Export(ref Cache_LMSetSysMap.Value, Native.Library, "LMSetSysMap"), value, "LMSetSysMap");
     private static class Cache_LMGetResLoad { internal static nint Value; }
     public static byte LMGetResLoad() =>
-        PommeDispatch.call_byte(ObjCRuntime.Export(ref Cache_LMGetResLoad.Value, Native.Library, "LMGetResLoad"), "LMGetResLoad");
+        PommeCoreServicesDispatch.call_byte(ObjCRuntime.Export(ref Cache_LMGetResLoad.Value, Native.Library, "LMGetResLoad"), "LMGetResLoad");
     private static class Cache_LMSetResLoad { internal static nint Value; }
     public static void LMSetResLoad(byte value) =>
-        PommeDispatch.call_byte_void(ObjCRuntime.Export(ref Cache_LMSetResLoad.Value, Native.Library, "LMSetResLoad"), value, "LMSetResLoad");
+        PommeCoreServicesDispatch.call_byte_void(ObjCRuntime.Export(ref Cache_LMSetResLoad.Value, Native.Library, "LMSetResLoad"), value, "LMSetResLoad");
     private static class Cache_LMGetResErr { internal static nint Value; }
     public static short LMGetResErr() =>
-        PommeDispatch.call_short(ObjCRuntime.Export(ref Cache_LMGetResErr.Value, Native.Library, "LMGetResErr"), "LMGetResErr");
+        PommeCoreServicesDispatch.call_short(ObjCRuntime.Export(ref Cache_LMGetResErr.Value, Native.Library, "LMGetResErr"), "LMGetResErr");
     private static class Cache_LMSetResErr { internal static nint Value; }
     public static void LMSetResErr(short value) =>
-        PommeDispatch.call_short_void(ObjCRuntime.Export(ref Cache_LMSetResErr.Value, Native.Library, "LMSetResErr"), value, "LMSetResErr");
+        PommeCoreServicesDispatch.call_short_void(ObjCRuntime.Export(ref Cache_LMSetResErr.Value, Native.Library, "LMSetResErr"), value, "LMSetResErr");
     private static class Cache_LMGetTmpResLoad { internal static nint Value; }
     public static byte LMGetTmpResLoad() =>
-        PommeDispatch.call_byte(ObjCRuntime.Export(ref Cache_LMGetTmpResLoad.Value, Native.Library, "LMGetTmpResLoad"), "LMGetTmpResLoad");
+        PommeCoreServicesDispatch.call_byte(ObjCRuntime.Export(ref Cache_LMGetTmpResLoad.Value, Native.Library, "LMGetTmpResLoad"), "LMGetTmpResLoad");
     private static class Cache_LMSetTmpResLoad { internal static nint Value; }
     public static void LMSetTmpResLoad(byte value) =>
-        PommeDispatch.call_byte_void(ObjCRuntime.Export(ref Cache_LMSetTmpResLoad.Value, Native.Library, "LMSetTmpResLoad"), value, "LMSetTmpResLoad");
+        PommeCoreServicesDispatch.call_byte_void(ObjCRuntime.Export(ref Cache_LMSetTmpResLoad.Value, Native.Library, "LMSetTmpResLoad"), value, "LMSetTmpResLoad");
     private static class Cache_LMGetIntlSpec { internal static nint Value; }
     public static sbyte* LMGetIntlSpec() =>
-        (sbyte*)PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_LMGetIntlSpec.Value, Native.Library, "LMGetIntlSpec"), "LMGetIntlSpec");
+        (sbyte*)PommeCoreServicesDispatch.call_ptr(ObjCRuntime.Export(ref Cache_LMGetIntlSpec.Value, Native.Library, "LMGetIntlSpec"), "LMGetIntlSpec");
     private static class Cache_LMSetIntlSpec { internal static nint Value; }
     public static void LMSetIntlSpec(sbyte* value) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_LMSetIntlSpec.Value, Native.Library, "LMSetIntlSpec"), value, "LMSetIntlSpec");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_LMSetIntlSpec.Value, Native.Library, "LMSetIntlSpec"), value, "LMSetIntlSpec");
     private static class Cache_LMSetSysFontFam { internal static nint Value; }
     public static void LMSetSysFontFam(short value) =>
-        PommeDispatch.call_short_void(ObjCRuntime.Export(ref Cache_LMSetSysFontFam.Value, Native.Library, "LMSetSysFontFam"), value, "LMSetSysFontFam");
+        PommeCoreServicesDispatch.call_short_void(ObjCRuntime.Export(ref Cache_LMSetSysFontFam.Value, Native.Library, "LMSetSysFontFam"), value, "LMSetSysFontFam");
     private static class Cache_LMGetSysFontSize { internal static nint Value; }
     public static short LMGetSysFontSize() =>
-        PommeDispatch.call_short(ObjCRuntime.Export(ref Cache_LMGetSysFontSize.Value, Native.Library, "LMGetSysFontSize"), "LMGetSysFontSize");
+        PommeCoreServicesDispatch.call_short(ObjCRuntime.Export(ref Cache_LMGetSysFontSize.Value, Native.Library, "LMGetSysFontSize"), "LMGetSysFontSize");
     private static class Cache_LMSetSysFontSize { internal static nint Value; }
     public static void LMSetSysFontSize(short value) =>
-        PommeDispatch.call_short_void(ObjCRuntime.Export(ref Cache_LMSetSysFontSize.Value, Native.Library, "LMSetSysFontSize"), value, "LMSetSysFontSize");
+        PommeCoreServicesDispatch.call_short_void(ObjCRuntime.Export(ref Cache_LMSetSysFontSize.Value, Native.Library, "LMSetSysFontSize"), value, "LMSetSysFontSize");
     private static class Cache_NewAECoerceDescUPP { internal static nint Value; }
     public static void* NewAECoerceDescUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewAECoerceDescUPP.Value, Native.Library, "NewAECoerceDescUPP"), userRoutine, "NewAECoerceDescUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewAECoerceDescUPP.Value, Native.Library, "NewAECoerceDescUPP"), userRoutine, "NewAECoerceDescUPP");
     private static class Cache_NewAECoercePtrUPP { internal static nint Value; }
     public static void* NewAECoercePtrUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewAECoercePtrUPP.Value, Native.Library, "NewAECoercePtrUPP"), userRoutine, "NewAECoercePtrUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewAECoercePtrUPP.Value, Native.Library, "NewAECoercePtrUPP"), userRoutine, "NewAECoercePtrUPP");
     private static class Cache_DisposeAECoerceDescUPP { internal static nint Value; }
     public static void DisposeAECoerceDescUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeAECoerceDescUPP.Value, Native.Library, "DisposeAECoerceDescUPP"), userUPP, "DisposeAECoerceDescUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeAECoerceDescUPP.Value, Native.Library, "DisposeAECoerceDescUPP"), userUPP, "DisposeAECoerceDescUPP");
     private static class Cache_DisposeAECoercePtrUPP { internal static nint Value; }
     public static void DisposeAECoercePtrUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeAECoercePtrUPP.Value, Native.Library, "DisposeAECoercePtrUPP"), userUPP, "DisposeAECoercePtrUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeAECoercePtrUPP.Value, Native.Library, "DisposeAECoercePtrUPP"), userUPP, "DisposeAECoercePtrUPP");
     private static class Cache_InvokeAECoerceDescUPP { internal static nint Value; }
-    public static short InvokeAECoerceDescUPP(CoreServices.AEDesc* fromDesc, uint toType, void* handlerRefcon, CoreServices.AEDesc* toDesc, void* userUPP) =>
-        PommeDispatch.call_ptr_uint_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeAECoerceDescUPP.Value, Native.Library, "InvokeAECoerceDescUPP"), fromDesc, toType, handlerRefcon, toDesc, userUPP, "InvokeAECoerceDescUPP");
+    public static short InvokeAECoerceDescUPP(Foundation.AEDesc* fromDesc, uint toType, void* handlerRefcon, Foundation.AEDesc* toDesc, void* userUPP) =>
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeAECoerceDescUPP.Value, Native.Library, "InvokeAECoerceDescUPP"), fromDesc, toType, handlerRefcon, toDesc, userUPP, "InvokeAECoerceDescUPP");
     private static class Cache_InvokeAECoercePtrUPP { internal static nint Value; }
-    public static short InvokeAECoercePtrUPP(uint typeCode, void* dataPtr, long dataSize, uint toType, void* handlerRefcon, CoreServices.AEDesc* result, void* userUPP) =>
-        PommeDispatch.call_uint_ptr_long_uint_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeAECoercePtrUPP.Value, Native.Library, "InvokeAECoercePtrUPP"), typeCode, dataPtr, dataSize, toType, handlerRefcon, result, userUPP, "InvokeAECoercePtrUPP");
+    public static short InvokeAECoercePtrUPP(uint typeCode, void* dataPtr, long dataSize, uint toType, void* handlerRefcon, Foundation.AEDesc* result, void* userUPP) =>
+        PommeCoreServicesDispatch.call_uint_ptr_long_uint_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeAECoercePtrUPP.Value, Native.Library, "InvokeAECoercePtrUPP"), typeCode, dataPtr, dataSize, toType, handlerRefcon, result, userUPP, "InvokeAECoercePtrUPP");
     private static class Cache_AEInstallCoercionHandler { internal static nint Value; }
     public static short AEInstallCoercionHandler(uint fromType, uint toType, void* handler, void* handlerRefcon, byte fromTypeIsDesc, byte isSysHandler) =>
-        PommeDispatch.call_uint_uint_ptr_ptr_byte_byte_short(ObjCRuntime.Export(ref Cache_AEInstallCoercionHandler.Value, Native.Library, "AEInstallCoercionHandler"), fromType, toType, handler, handlerRefcon, fromTypeIsDesc, isSysHandler, "AEInstallCoercionHandler");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_ptr_byte_byte_short(ObjCRuntime.Export(ref Cache_AEInstallCoercionHandler.Value, Native.Library, "AEInstallCoercionHandler"), fromType, toType, handler, handlerRefcon, fromTypeIsDesc, isSysHandler, "AEInstallCoercionHandler");
     private static class Cache_AERemoveCoercionHandler { internal static nint Value; }
     public static short AERemoveCoercionHandler(uint fromType, uint toType, void* handler, byte isSysHandler) =>
-        PommeDispatch.call_uint_uint_ptr_byte_short(ObjCRuntime.Export(ref Cache_AERemoveCoercionHandler.Value, Native.Library, "AERemoveCoercionHandler"), fromType, toType, handler, isSysHandler, "AERemoveCoercionHandler");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_byte_short(ObjCRuntime.Export(ref Cache_AERemoveCoercionHandler.Value, Native.Library, "AERemoveCoercionHandler"), fromType, toType, handler, isSysHandler, "AERemoveCoercionHandler");
     private static class Cache_AEGetCoercionHandler { internal static nint Value; }
     public static short AEGetCoercionHandler(uint fromType, uint toType, void** handler, void** handlerRefcon, byte* fromTypeIsDesc, byte isSysHandler) =>
-        PommeDispatch.call_uint_uint_ptr_ptr_ptr_byte_short(ObjCRuntime.Export(ref Cache_AEGetCoercionHandler.Value, Native.Library, "AEGetCoercionHandler"), fromType, toType, handler, handlerRefcon, fromTypeIsDesc, isSysHandler, "AEGetCoercionHandler");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_ptr_ptr_byte_short(ObjCRuntime.Export(ref Cache_AEGetCoercionHandler.Value, Native.Library, "AEGetCoercionHandler"), fromType, toType, handler, handlerRefcon, fromTypeIsDesc, isSysHandler, "AEGetCoercionHandler");
     private static class Cache_AECoercePtr { internal static nint Value; }
-    public static short AECoercePtr(uint typeCode, void* dataPtr, long dataSize, uint toType, CoreServices.AEDesc* result) =>
-        PommeDispatch.call_uint_ptr_long_uint_ptr_short(ObjCRuntime.Export(ref Cache_AECoercePtr.Value, Native.Library, "AECoercePtr"), typeCode, dataPtr, dataSize, toType, result, "AECoercePtr");
+    public static short AECoercePtr(uint typeCode, void* dataPtr, long dataSize, uint toType, Foundation.AEDesc* result) =>
+        PommeCoreServicesDispatch.call_uint_ptr_long_uint_ptr_short(ObjCRuntime.Export(ref Cache_AECoercePtr.Value, Native.Library, "AECoercePtr"), typeCode, dataPtr, dataSize, toType, result, "AECoercePtr");
     private static class Cache_AECoerceDesc { internal static nint Value; }
-    public static short AECoerceDesc(CoreServices.AEDesc* theAEDesc, uint toType, CoreServices.AEDesc* result) =>
-        PommeDispatch.call_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_AECoerceDesc.Value, Native.Library, "AECoerceDesc"), theAEDesc, toType, result, "AECoerceDesc");
+    public static short AECoerceDesc(Foundation.AEDesc* theAEDesc, uint toType, Foundation.AEDesc* result) =>
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_AECoerceDesc.Value, Native.Library, "AECoerceDesc"), theAEDesc, toType, result, "AECoerceDesc");
     private static class Cache_AEInitializeDesc { internal static nint Value; }
-    public static void AEInitializeDesc(CoreServices.AEDesc* desc) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_AEInitializeDesc.Value, Native.Library, "AEInitializeDesc"), desc, "AEInitializeDesc");
+    public static void AEInitializeDesc(Foundation.AEDesc* desc) =>
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_AEInitializeDesc.Value, Native.Library, "AEInitializeDesc"), desc, "AEInitializeDesc");
     private static class Cache_AECreateDesc { internal static nint Value; }
-    public static short AECreateDesc(uint typeCode, void* dataPtr, long dataSize, CoreServices.AEDesc* result) =>
-        PommeDispatch.call_uint_ptr_long_ptr_short(ObjCRuntime.Export(ref Cache_AECreateDesc.Value, Native.Library, "AECreateDesc"), typeCode, dataPtr, dataSize, result, "AECreateDesc");
+    public static short AECreateDesc(uint typeCode, void* dataPtr, long dataSize, Foundation.AEDesc* result) =>
+        PommeCoreServicesDispatch.call_uint_ptr_long_ptr_short(ObjCRuntime.Export(ref Cache_AECreateDesc.Value, Native.Library, "AECreateDesc"), typeCode, dataPtr, dataSize, result, "AECreateDesc");
     private static class Cache_AEDisposeDesc { internal static nint Value; }
-    public static short AEDisposeDesc(CoreServices.AEDesc* theAEDesc) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_AEDisposeDesc.Value, Native.Library, "AEDisposeDesc"), theAEDesc, "AEDisposeDesc");
+    public static short AEDisposeDesc(Foundation.AEDesc* theAEDesc) =>
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_AEDisposeDesc.Value, Native.Library, "AEDisposeDesc"), theAEDesc, "AEDisposeDesc");
     private static class Cache_AEDuplicateDesc { internal static nint Value; }
-    public static short AEDuplicateDesc(CoreServices.AEDesc* theAEDesc, CoreServices.AEDesc* result) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AEDuplicateDesc.Value, Native.Library, "AEDuplicateDesc"), theAEDesc, result, "AEDuplicateDesc");
+    public static short AEDuplicateDesc(Foundation.AEDesc* theAEDesc, Foundation.AEDesc* result) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AEDuplicateDesc.Value, Native.Library, "AEDuplicateDesc"), theAEDesc, result, "AEDuplicateDesc");
     private static class Cache_AECreateDescFromExternalPtr { internal static nint Value; }
-    public static int AECreateDescFromExternalPtr(uint descriptorType, void* dataPtr, long dataLength, void* disposeCallback, void* disposeRefcon, CoreServices.AEDesc* theDesc) =>
-        PommeDispatch.call_uint_ptr_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AECreateDescFromExternalPtr.Value, Native.Library, "AECreateDescFromExternalPtr"), descriptorType, dataPtr, dataLength, disposeCallback, disposeRefcon, theDesc, "AECreateDescFromExternalPtr");
+    public static int AECreateDescFromExternalPtr(uint descriptorType, void* dataPtr, long dataLength, void* disposeCallback, void* disposeRefcon, Foundation.AEDesc* theDesc) =>
+        PommeCoreServicesDispatch.call_uint_ptr_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AECreateDescFromExternalPtr.Value, Native.Library, "AECreateDescFromExternalPtr"), descriptorType, dataPtr, dataLength, disposeCallback, disposeRefcon, theDesc, "AECreateDescFromExternalPtr");
     private static class Cache_AECompareDesc { internal static nint Value; }
-    public static int AECompareDesc(CoreServices.AEDesc* desc1, CoreServices.AEDesc* desc2, byte* resultP) =>
-        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AECompareDesc.Value, Native.Library, "AECompareDesc"), desc1, desc2, resultP, "AECompareDesc");
+    public static int AECompareDesc(Foundation.AEDesc* desc1, Foundation.AEDesc* desc2, byte* resultP) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AECompareDesc.Value, Native.Library, "AECompareDesc"), desc1, desc2, resultP, "AECompareDesc");
     private static class Cache_AECreateList { internal static nint Value; }
-    public static short AECreateList(void* factoringPtr, long factoredSize, byte isRecord, CoreServices.AEDesc* resultList) =>
-        PommeDispatch.call_ptr_long_byte_ptr_short(ObjCRuntime.Export(ref Cache_AECreateList.Value, Native.Library, "AECreateList"), factoringPtr, factoredSize, isRecord, resultList, "AECreateList");
+    public static short AECreateList(void* factoringPtr, long factoredSize, byte isRecord, Foundation.AEDesc* resultList) =>
+        PommeCoreServicesDispatch.call_ptr_long_byte_ptr_short(ObjCRuntime.Export(ref Cache_AECreateList.Value, Native.Library, "AECreateList"), factoringPtr, factoredSize, isRecord, resultList, "AECreateList");
     private static class Cache_AECountItems { internal static nint Value; }
-    public static short AECountItems(CoreServices.AEDesc* theAEDescList, long* theCount) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AECountItems.Value, Native.Library, "AECountItems"), theAEDescList, theCount, "AECountItems");
+    public static short AECountItems(Foundation.AEDesc* theAEDescList, long* theCount) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AECountItems.Value, Native.Library, "AECountItems"), theAEDescList, theCount, "AECountItems");
     private static class Cache_AEPutPtr { internal static nint Value; }
-    public static short AEPutPtr(CoreServices.AEDesc* theAEDescList, long index, uint typeCode, void* dataPtr, long dataSize) =>
-        PommeDispatch.call_ptr_long_uint_ptr_long_short(ObjCRuntime.Export(ref Cache_AEPutPtr.Value, Native.Library, "AEPutPtr"), theAEDescList, index, typeCode, dataPtr, dataSize, "AEPutPtr");
+    public static short AEPutPtr(Foundation.AEDesc* theAEDescList, long index, uint typeCode, void* dataPtr, long dataSize) =>
+        PommeCoreServicesDispatch.call_ptr_long_uint_ptr_long_short(ObjCRuntime.Export(ref Cache_AEPutPtr.Value, Native.Library, "AEPutPtr"), theAEDescList, index, typeCode, dataPtr, dataSize, "AEPutPtr");
     private static class Cache_AEPutDesc { internal static nint Value; }
-    public static short AEPutDesc(CoreServices.AEDesc* theAEDescList, long index, CoreServices.AEDesc* theAEDesc) =>
-        PommeDispatch.call_ptr_long_ptr_short(ObjCRuntime.Export(ref Cache_AEPutDesc.Value, Native.Library, "AEPutDesc"), theAEDescList, index, theAEDesc, "AEPutDesc");
+    public static short AEPutDesc(Foundation.AEDesc* theAEDescList, long index, Foundation.AEDesc* theAEDesc) =>
+        PommeCoreServicesDispatch.call_ptr_long_ptr_short(ObjCRuntime.Export(ref Cache_AEPutDesc.Value, Native.Library, "AEPutDesc"), theAEDescList, index, theAEDesc, "AEPutDesc");
     private static class Cache_AEGetNthPtr { internal static nint Value; }
-    public static short AEGetNthPtr(CoreServices.AEDesc* theAEDescList, long index, uint desiredType, uint* theAEKeyword, uint* typeCode, void* dataPtr, long maximumSize, long* actualSize) =>
-        PommeDispatch.call_ptr_long_uint_ptr_ptr_ptr_long_ptr_short(ObjCRuntime.Export(ref Cache_AEGetNthPtr.Value, Native.Library, "AEGetNthPtr"), theAEDescList, index, desiredType, theAEKeyword, typeCode, dataPtr, maximumSize, actualSize, "AEGetNthPtr");
+    public static short AEGetNthPtr(Foundation.AEDesc* theAEDescList, long index, uint desiredType, uint* theAEKeyword, uint* typeCode, void* dataPtr, long maximumSize, long* actualSize) =>
+        PommeCoreServicesDispatch.call_ptr_long_uint_ptr_ptr_ptr_long_ptr_short(ObjCRuntime.Export(ref Cache_AEGetNthPtr.Value, Native.Library, "AEGetNthPtr"), theAEDescList, index, desiredType, theAEKeyword, typeCode, dataPtr, maximumSize, actualSize, "AEGetNthPtr");
     private static class Cache_AEGetNthDesc { internal static nint Value; }
-    public static short AEGetNthDesc(CoreServices.AEDesc* theAEDescList, long index, uint desiredType, uint* theAEKeyword, CoreServices.AEDesc* result) =>
-        PommeDispatch.call_ptr_long_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AEGetNthDesc.Value, Native.Library, "AEGetNthDesc"), theAEDescList, index, desiredType, theAEKeyword, result, "AEGetNthDesc");
+    public static short AEGetNthDesc(Foundation.AEDesc* theAEDescList, long index, uint desiredType, uint* theAEKeyword, Foundation.AEDesc* result) =>
+        PommeCoreServicesDispatch.call_ptr_long_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AEGetNthDesc.Value, Native.Library, "AEGetNthDesc"), theAEDescList, index, desiredType, theAEKeyword, result, "AEGetNthDesc");
     private static class Cache_AESizeOfNthItem { internal static nint Value; }
-    public static short AESizeOfNthItem(CoreServices.AEDesc* theAEDescList, long index, uint* typeCode, long* dataSize) =>
-        PommeDispatch.call_ptr_long_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AESizeOfNthItem.Value, Native.Library, "AESizeOfNthItem"), theAEDescList, index, typeCode, dataSize, "AESizeOfNthItem");
+    public static short AESizeOfNthItem(Foundation.AEDesc* theAEDescList, long index, uint* typeCode, long* dataSize) =>
+        PommeCoreServicesDispatch.call_ptr_long_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AESizeOfNthItem.Value, Native.Library, "AESizeOfNthItem"), theAEDescList, index, typeCode, dataSize, "AESizeOfNthItem");
     private static class Cache_AEGetArray { internal static nint Value; }
-    public static short AEGetArray(CoreServices.AEDesc* theAEDescList, sbyte arrayType, void* arrayPtr, long maximumSize, uint* itemType, long* itemSize, long* itemCount) =>
-        PommeDispatch.call_ptr_sbyte_ptr_long_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AEGetArray.Value, Native.Library, "AEGetArray"), theAEDescList, arrayType, arrayPtr, maximumSize, itemType, itemSize, itemCount, "AEGetArray");
+    public static short AEGetArray(Foundation.AEDesc* theAEDescList, sbyte arrayType, void* arrayPtr, long maximumSize, uint* itemType, long* itemSize, long* itemCount) =>
+        PommeCoreServicesDispatch.call_ptr_sbyte_ptr_long_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AEGetArray.Value, Native.Library, "AEGetArray"), theAEDescList, arrayType, arrayPtr, maximumSize, itemType, itemSize, itemCount, "AEGetArray");
     private static class Cache_AEPutArray { internal static nint Value; }
-    public static short AEPutArray(CoreServices.AEDesc* theAEDescList, sbyte arrayType, void* arrayPtr, uint itemType, long itemSize, long itemCount) =>
-        PommeDispatch.call_ptr_sbyte_ptr_uint_long_long_short(ObjCRuntime.Export(ref Cache_AEPutArray.Value, Native.Library, "AEPutArray"), theAEDescList, arrayType, arrayPtr, itemType, itemSize, itemCount, "AEPutArray");
+    public static short AEPutArray(Foundation.AEDesc* theAEDescList, sbyte arrayType, void* arrayPtr, uint itemType, long itemSize, long itemCount) =>
+        PommeCoreServicesDispatch.call_ptr_sbyte_ptr_uint_long_long_short(ObjCRuntime.Export(ref Cache_AEPutArray.Value, Native.Library, "AEPutArray"), theAEDescList, arrayType, arrayPtr, itemType, itemSize, itemCount, "AEPutArray");
     private static class Cache_AEDeleteItem { internal static nint Value; }
-    public static short AEDeleteItem(CoreServices.AEDesc* theAEDescList, long index) =>
-        PommeDispatch.call_ptr_long_short(ObjCRuntime.Export(ref Cache_AEDeleteItem.Value, Native.Library, "AEDeleteItem"), theAEDescList, index, "AEDeleteItem");
+    public static short AEDeleteItem(Foundation.AEDesc* theAEDescList, long index) =>
+        PommeCoreServicesDispatch.call_ptr_long_short(ObjCRuntime.Export(ref Cache_AEDeleteItem.Value, Native.Library, "AEDeleteItem"), theAEDescList, index, "AEDeleteItem");
     private static class Cache_AECheckIsRecord { internal static nint Value; }
-    public static byte AECheckIsRecord(CoreServices.AEDesc* theDesc) =>
-        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_AECheckIsRecord.Value, Native.Library, "AECheckIsRecord"), theDesc, "AECheckIsRecord");
+    public static byte AECheckIsRecord(Foundation.AEDesc* theDesc) =>
+        PommeCoreServicesDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_AECheckIsRecord.Value, Native.Library, "AECheckIsRecord"), theDesc, "AECheckIsRecord");
     private static class Cache_AECreateAppleEvent { internal static nint Value; }
-    public static short AECreateAppleEvent(uint theAEEventClass, uint theAEEventID, CoreServices.AEDesc* target, short returnID, int transactionID, CoreServices.AEDesc* result) =>
-        PommeDispatch.call_uint_uint_ptr_short_int_ptr_short(ObjCRuntime.Export(ref Cache_AECreateAppleEvent.Value, Native.Library, "AECreateAppleEvent"), theAEEventClass, theAEEventID, target, returnID, transactionID, result, "AECreateAppleEvent");
+    public static short AECreateAppleEvent(uint theAEEventClass, uint theAEEventID, Foundation.AEDesc* target, short returnID, int transactionID, Foundation.AEDesc* result) =>
+        PommeCoreServicesDispatch.call_uint_uint_ptr_short_int_ptr_short(ObjCRuntime.Export(ref Cache_AECreateAppleEvent.Value, Native.Library, "AECreateAppleEvent"), theAEEventClass, theAEEventID, target, returnID, transactionID, result, "AECreateAppleEvent");
     private static class Cache_AEPutParamPtr { internal static nint Value; }
-    public static short AEPutParamPtr(CoreServices.AEDesc* theAppleEvent, uint theAEKeyword, uint typeCode, void* dataPtr, long dataSize) =>
-        PommeDispatch.call_ptr_uint_uint_ptr_long_short(ObjCRuntime.Export(ref Cache_AEPutParamPtr.Value, Native.Library, "AEPutParamPtr"), theAppleEvent, theAEKeyword, typeCode, dataPtr, dataSize, "AEPutParamPtr");
+    public static short AEPutParamPtr(Foundation.AEDesc* theAppleEvent, uint theAEKeyword, uint typeCode, void* dataPtr, long dataSize) =>
+        PommeCoreServicesDispatch.call_ptr_uint_uint_ptr_long_short(ObjCRuntime.Export(ref Cache_AEPutParamPtr.Value, Native.Library, "AEPutParamPtr"), theAppleEvent, theAEKeyword, typeCode, dataPtr, dataSize, "AEPutParamPtr");
     private static class Cache_AEPutParamDesc { internal static nint Value; }
-    public static short AEPutParamDesc(CoreServices.AEDesc* theAppleEvent, uint theAEKeyword, CoreServices.AEDesc* theAEDesc) =>
-        PommeDispatch.call_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_AEPutParamDesc.Value, Native.Library, "AEPutParamDesc"), theAppleEvent, theAEKeyword, theAEDesc, "AEPutParamDesc");
+    public static short AEPutParamDesc(Foundation.AEDesc* theAppleEvent, uint theAEKeyword, Foundation.AEDesc* theAEDesc) =>
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_AEPutParamDesc.Value, Native.Library, "AEPutParamDesc"), theAppleEvent, theAEKeyword, theAEDesc, "AEPutParamDesc");
     private static class Cache_AEGetParamPtr { internal static nint Value; }
-    public static short AEGetParamPtr(CoreServices.AEDesc* theAppleEvent, uint theAEKeyword, uint desiredType, uint* actualType, void* dataPtr, long maximumSize, long* actualSize) =>
-        PommeDispatch.call_ptr_uint_uint_ptr_ptr_long_ptr_short(ObjCRuntime.Export(ref Cache_AEGetParamPtr.Value, Native.Library, "AEGetParamPtr"), theAppleEvent, theAEKeyword, desiredType, actualType, dataPtr, maximumSize, actualSize, "AEGetParamPtr");
+    public static short AEGetParamPtr(Foundation.AEDesc* theAppleEvent, uint theAEKeyword, uint desiredType, uint* actualType, void* dataPtr, long maximumSize, long* actualSize) =>
+        PommeCoreServicesDispatch.call_ptr_uint_uint_ptr_ptr_long_ptr_short(ObjCRuntime.Export(ref Cache_AEGetParamPtr.Value, Native.Library, "AEGetParamPtr"), theAppleEvent, theAEKeyword, desiredType, actualType, dataPtr, maximumSize, actualSize, "AEGetParamPtr");
     private static class Cache_AEGetParamDesc { internal static nint Value; }
-    public static short AEGetParamDesc(CoreServices.AEDesc* theAppleEvent, uint theAEKeyword, uint desiredType, CoreServices.AEDesc* result) =>
-        PommeDispatch.call_ptr_uint_uint_ptr_short(ObjCRuntime.Export(ref Cache_AEGetParamDesc.Value, Native.Library, "AEGetParamDesc"), theAppleEvent, theAEKeyword, desiredType, result, "AEGetParamDesc");
+    public static short AEGetParamDesc(Foundation.AEDesc* theAppleEvent, uint theAEKeyword, uint desiredType, Foundation.AEDesc* result) =>
+        PommeCoreServicesDispatch.call_ptr_uint_uint_ptr_short(ObjCRuntime.Export(ref Cache_AEGetParamDesc.Value, Native.Library, "AEGetParamDesc"), theAppleEvent, theAEKeyword, desiredType, result, "AEGetParamDesc");
     private static class Cache_AESizeOfParam { internal static nint Value; }
-    public static short AESizeOfParam(CoreServices.AEDesc* theAppleEvent, uint theAEKeyword, uint* typeCode, long* dataSize) =>
-        PommeDispatch.call_ptr_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AESizeOfParam.Value, Native.Library, "AESizeOfParam"), theAppleEvent, theAEKeyword, typeCode, dataSize, "AESizeOfParam");
+    public static short AESizeOfParam(Foundation.AEDesc* theAppleEvent, uint theAEKeyword, uint* typeCode, long* dataSize) =>
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AESizeOfParam.Value, Native.Library, "AESizeOfParam"), theAppleEvent, theAEKeyword, typeCode, dataSize, "AESizeOfParam");
     private static class Cache_AEDeleteParam { internal static nint Value; }
-    public static short AEDeleteParam(CoreServices.AEDesc* theAppleEvent, uint theAEKeyword) =>
-        PommeDispatch.call_ptr_uint_short(ObjCRuntime.Export(ref Cache_AEDeleteParam.Value, Native.Library, "AEDeleteParam"), theAppleEvent, theAEKeyword, "AEDeleteParam");
+    public static short AEDeleteParam(Foundation.AEDesc* theAppleEvent, uint theAEKeyword) =>
+        PommeCoreServicesDispatch.call_ptr_uint_short(ObjCRuntime.Export(ref Cache_AEDeleteParam.Value, Native.Library, "AEDeleteParam"), theAppleEvent, theAEKeyword, "AEDeleteParam");
     private static class Cache_AEGetAttributePtr { internal static nint Value; }
-    public static short AEGetAttributePtr(CoreServices.AEDesc* theAppleEvent, uint theAEKeyword, uint desiredType, uint* typeCode, void* dataPtr, long maximumSize, long* actualSize) =>
-        PommeDispatch.call_ptr_uint_uint_ptr_ptr_long_ptr_short(ObjCRuntime.Export(ref Cache_AEGetAttributePtr.Value, Native.Library, "AEGetAttributePtr"), theAppleEvent, theAEKeyword, desiredType, typeCode, dataPtr, maximumSize, actualSize, "AEGetAttributePtr");
+    public static short AEGetAttributePtr(Foundation.AEDesc* theAppleEvent, uint theAEKeyword, uint desiredType, uint* typeCode, void* dataPtr, long maximumSize, long* actualSize) =>
+        PommeCoreServicesDispatch.call_ptr_uint_uint_ptr_ptr_long_ptr_short(ObjCRuntime.Export(ref Cache_AEGetAttributePtr.Value, Native.Library, "AEGetAttributePtr"), theAppleEvent, theAEKeyword, desiredType, typeCode, dataPtr, maximumSize, actualSize, "AEGetAttributePtr");
     private static class Cache_AEGetAttributeDesc { internal static nint Value; }
-    public static short AEGetAttributeDesc(CoreServices.AEDesc* theAppleEvent, uint theAEKeyword, uint desiredType, CoreServices.AEDesc* result) =>
-        PommeDispatch.call_ptr_uint_uint_ptr_short(ObjCRuntime.Export(ref Cache_AEGetAttributeDesc.Value, Native.Library, "AEGetAttributeDesc"), theAppleEvent, theAEKeyword, desiredType, result, "AEGetAttributeDesc");
+    public static short AEGetAttributeDesc(Foundation.AEDesc* theAppleEvent, uint theAEKeyword, uint desiredType, Foundation.AEDesc* result) =>
+        PommeCoreServicesDispatch.call_ptr_uint_uint_ptr_short(ObjCRuntime.Export(ref Cache_AEGetAttributeDesc.Value, Native.Library, "AEGetAttributeDesc"), theAppleEvent, theAEKeyword, desiredType, result, "AEGetAttributeDesc");
     private static class Cache_AESizeOfAttribute { internal static nint Value; }
-    public static short AESizeOfAttribute(CoreServices.AEDesc* theAppleEvent, uint theAEKeyword, uint* typeCode, long* dataSize) =>
-        PommeDispatch.call_ptr_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AESizeOfAttribute.Value, Native.Library, "AESizeOfAttribute"), theAppleEvent, theAEKeyword, typeCode, dataSize, "AESizeOfAttribute");
+    public static short AESizeOfAttribute(Foundation.AEDesc* theAppleEvent, uint theAEKeyword, uint* typeCode, long* dataSize) =>
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AESizeOfAttribute.Value, Native.Library, "AESizeOfAttribute"), theAppleEvent, theAEKeyword, typeCode, dataSize, "AESizeOfAttribute");
     private static class Cache_AEPutAttributePtr { internal static nint Value; }
-    public static short AEPutAttributePtr(CoreServices.AEDesc* theAppleEvent, uint theAEKeyword, uint typeCode, void* dataPtr, long dataSize) =>
-        PommeDispatch.call_ptr_uint_uint_ptr_long_short(ObjCRuntime.Export(ref Cache_AEPutAttributePtr.Value, Native.Library, "AEPutAttributePtr"), theAppleEvent, theAEKeyword, typeCode, dataPtr, dataSize, "AEPutAttributePtr");
+    public static short AEPutAttributePtr(Foundation.AEDesc* theAppleEvent, uint theAEKeyword, uint typeCode, void* dataPtr, long dataSize) =>
+        PommeCoreServicesDispatch.call_ptr_uint_uint_ptr_long_short(ObjCRuntime.Export(ref Cache_AEPutAttributePtr.Value, Native.Library, "AEPutAttributePtr"), theAppleEvent, theAEKeyword, typeCode, dataPtr, dataSize, "AEPutAttributePtr");
     private static class Cache_AEPutAttributeDesc { internal static nint Value; }
-    public static short AEPutAttributeDesc(CoreServices.AEDesc* theAppleEvent, uint theAEKeyword, CoreServices.AEDesc* theAEDesc) =>
-        PommeDispatch.call_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_AEPutAttributeDesc.Value, Native.Library, "AEPutAttributeDesc"), theAppleEvent, theAEKeyword, theAEDesc, "AEPutAttributeDesc");
+    public static short AEPutAttributeDesc(Foundation.AEDesc* theAppleEvent, uint theAEKeyword, Foundation.AEDesc* theAEDesc) =>
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_AEPutAttributeDesc.Value, Native.Library, "AEPutAttributeDesc"), theAppleEvent, theAEKeyword, theAEDesc, "AEPutAttributeDesc");
     private static class Cache_AESizeOfFlattenedDesc { internal static nint Value; }
-    public static long AESizeOfFlattenedDesc(CoreServices.AEDesc* theAEDesc) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_AESizeOfFlattenedDesc.Value, Native.Library, "AESizeOfFlattenedDesc"), theAEDesc, "AESizeOfFlattenedDesc");
+    public static long AESizeOfFlattenedDesc(Foundation.AEDesc* theAEDesc) =>
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_AESizeOfFlattenedDesc.Value, Native.Library, "AESizeOfFlattenedDesc"), theAEDesc, "AESizeOfFlattenedDesc");
     private static class Cache_AEFlattenDesc { internal static nint Value; }
-    public static int AEFlattenDesc(CoreServices.AEDesc* theAEDesc, sbyte* buffer, long bufferSize, long* actualSize) =>
-        PommeDispatch.call_ptr_ptr_long_ptr_int(ObjCRuntime.Export(ref Cache_AEFlattenDesc.Value, Native.Library, "AEFlattenDesc"), theAEDesc, buffer, bufferSize, actualSize, "AEFlattenDesc");
+    public static int AEFlattenDesc(Foundation.AEDesc* theAEDesc, sbyte* buffer, long bufferSize, long* actualSize) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_long_ptr_int(ObjCRuntime.Export(ref Cache_AEFlattenDesc.Value, Native.Library, "AEFlattenDesc"), theAEDesc, buffer, bufferSize, actualSize, "AEFlattenDesc");
     private static class Cache_AEUnflattenDesc { internal static nint Value; }
-    public static int AEUnflattenDesc(void* buffer, CoreServices.AEDesc* result) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AEUnflattenDesc.Value, Native.Library, "AEUnflattenDesc"), buffer, result, "AEUnflattenDesc");
+    public static int AEUnflattenDesc(void* buffer, Foundation.AEDesc* result) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AEUnflattenDesc.Value, Native.Library, "AEUnflattenDesc"), buffer, result, "AEUnflattenDesc");
     private static class Cache_AEUnflattenDescFromBytes { internal static nint Value; }
-    public static int AEUnflattenDescFromBytes(void* buffer, nuint bufferLen, CoreServices.AEDesc* result) =>
-        PommeDispatch.call_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_AEUnflattenDescFromBytes.Value, Native.Library, "AEUnflattenDescFromBytes"), buffer, bufferLen, result, "AEUnflattenDescFromBytes");
+    public static int AEUnflattenDescFromBytes(void* buffer, nuint bufferLen, Foundation.AEDesc* result) =>
+        PommeCoreServicesDispatch.call_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_AEUnflattenDescFromBytes.Value, Native.Library, "AEUnflattenDescFromBytes"), buffer, bufferLen, result, "AEUnflattenDescFromBytes");
     private static class Cache_AEGetDescData { internal static nint Value; }
-    public static short AEGetDescData(CoreServices.AEDesc* theAEDesc, void* dataPtr, long maximumSize) =>
-        PommeDispatch.call_ptr_ptr_long_short(ObjCRuntime.Export(ref Cache_AEGetDescData.Value, Native.Library, "AEGetDescData"), theAEDesc, dataPtr, maximumSize, "AEGetDescData");
+    public static short AEGetDescData(Foundation.AEDesc* theAEDesc, void* dataPtr, long maximumSize) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_long_short(ObjCRuntime.Export(ref Cache_AEGetDescData.Value, Native.Library, "AEGetDescData"), theAEDesc, dataPtr, maximumSize, "AEGetDescData");
     private static class Cache_AEGetDescDataSize { internal static nint Value; }
-    public static long AEGetDescDataSize(CoreServices.AEDesc* theAEDesc) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_AEGetDescDataSize.Value, Native.Library, "AEGetDescDataSize"), theAEDesc, "AEGetDescDataSize");
+    public static long AEGetDescDataSize(Foundation.AEDesc* theAEDesc) =>
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_AEGetDescDataSize.Value, Native.Library, "AEGetDescDataSize"), theAEDesc, "AEGetDescDataSize");
     private static class Cache_AEReplaceDescData { internal static nint Value; }
-    public static short AEReplaceDescData(uint typeCode, void* dataPtr, long dataSize, CoreServices.AEDesc* theAEDesc) =>
-        PommeDispatch.call_uint_ptr_long_ptr_short(ObjCRuntime.Export(ref Cache_AEReplaceDescData.Value, Native.Library, "AEReplaceDescData"), typeCode, dataPtr, dataSize, theAEDesc, "AEReplaceDescData");
+    public static short AEReplaceDescData(uint typeCode, void* dataPtr, long dataSize, Foundation.AEDesc* theAEDesc) =>
+        PommeCoreServicesDispatch.call_uint_ptr_long_ptr_short(ObjCRuntime.Export(ref Cache_AEReplaceDescData.Value, Native.Library, "AEReplaceDescData"), typeCode, dataPtr, dataSize, theAEDesc, "AEReplaceDescData");
     private static class Cache_AEGetDescDataRange { internal static nint Value; }
-    public static int AEGetDescDataRange(CoreServices.AEDesc* dataDesc, void* buffer, long offset, long length) =>
-        PommeDispatch.call_ptr_ptr_long_long_int(ObjCRuntime.Export(ref Cache_AEGetDescDataRange.Value, Native.Library, "AEGetDescDataRange"), dataDesc, buffer, offset, length, "AEGetDescDataRange");
+    public static int AEGetDescDataRange(Foundation.AEDesc* dataDesc, void* buffer, long offset, long length) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_long_long_int(ObjCRuntime.Export(ref Cache_AEGetDescDataRange.Value, Native.Library, "AEGetDescDataRange"), dataDesc, buffer, offset, length, "AEGetDescDataRange");
     private static class Cache_NewAEDisposeExternalUPP { internal static nint Value; }
     public static void* NewAEDisposeExternalUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewAEDisposeExternalUPP.Value, Native.Library, "NewAEDisposeExternalUPP"), userRoutine, "NewAEDisposeExternalUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewAEDisposeExternalUPP.Value, Native.Library, "NewAEDisposeExternalUPP"), userRoutine, "NewAEDisposeExternalUPP");
     private static class Cache_NewAEEventHandlerUPP { internal static nint Value; }
     public static void* NewAEEventHandlerUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewAEEventHandlerUPP.Value, Native.Library, "NewAEEventHandlerUPP"), userRoutine, "NewAEEventHandlerUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewAEEventHandlerUPP.Value, Native.Library, "NewAEEventHandlerUPP"), userRoutine, "NewAEEventHandlerUPP");
     private static class Cache_DisposeAEDisposeExternalUPP { internal static nint Value; }
     public static void DisposeAEDisposeExternalUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeAEDisposeExternalUPP.Value, Native.Library, "DisposeAEDisposeExternalUPP"), userUPP, "DisposeAEDisposeExternalUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeAEDisposeExternalUPP.Value, Native.Library, "DisposeAEDisposeExternalUPP"), userUPP, "DisposeAEDisposeExternalUPP");
     private static class Cache_DisposeAEEventHandlerUPP { internal static nint Value; }
     public static void DisposeAEEventHandlerUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeAEEventHandlerUPP.Value, Native.Library, "DisposeAEEventHandlerUPP"), userUPP, "DisposeAEEventHandlerUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeAEEventHandlerUPP.Value, Native.Library, "DisposeAEEventHandlerUPP"), userUPP, "DisposeAEEventHandlerUPP");
     private static class Cache_InvokeAEDisposeExternalUPP { internal static nint Value; }
     public static void InvokeAEDisposeExternalUPP(void* dataPtr, long dataLength, void* refcon, void* userUPP) =>
-        PommeDispatch.call_ptr_long_ptr_ptr_void(ObjCRuntime.Export(ref Cache_InvokeAEDisposeExternalUPP.Value, Native.Library, "InvokeAEDisposeExternalUPP"), dataPtr, dataLength, refcon, userUPP, "InvokeAEDisposeExternalUPP");
+        PommeCoreServicesDispatch.call_ptr_long_ptr_ptr_void(ObjCRuntime.Export(ref Cache_InvokeAEDisposeExternalUPP.Value, Native.Library, "InvokeAEDisposeExternalUPP"), dataPtr, dataLength, refcon, userUPP, "InvokeAEDisposeExternalUPP");
     private static class Cache_InvokeAEEventHandlerUPP { internal static nint Value; }
-    public static short InvokeAEEventHandlerUPP(CoreServices.AEDesc* theAppleEvent, CoreServices.AEDesc* reply, void* handlerRefcon, void* userUPP) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeAEEventHandlerUPP.Value, Native.Library, "InvokeAEEventHandlerUPP"), theAppleEvent, reply, handlerRefcon, userUPP, "InvokeAEEventHandlerUPP");
+    public static short InvokeAEEventHandlerUPP(Foundation.AEDesc* theAppleEvent, Foundation.AEDesc* reply, void* handlerRefcon, void* userUPP) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeAEEventHandlerUPP.Value, Native.Library, "InvokeAEEventHandlerUPP"), theAppleEvent, reply, handlerRefcon, userUPP, "InvokeAEEventHandlerUPP");
     private static class Cache_AEInstallEventHandler { internal static nint Value; }
     public static short AEInstallEventHandler(uint theAEEventClass, uint theAEEventID, void* handler, void* handlerRefcon, byte isSysHandler) =>
-        PommeDispatch.call_uint_uint_ptr_ptr_byte_short(ObjCRuntime.Export(ref Cache_AEInstallEventHandler.Value, Native.Library, "AEInstallEventHandler"), theAEEventClass, theAEEventID, handler, handlerRefcon, isSysHandler, "AEInstallEventHandler");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_ptr_byte_short(ObjCRuntime.Export(ref Cache_AEInstallEventHandler.Value, Native.Library, "AEInstallEventHandler"), theAEEventClass, theAEEventID, handler, handlerRefcon, isSysHandler, "AEInstallEventHandler");
     private static class Cache_AERemoveEventHandler { internal static nint Value; }
     public static short AERemoveEventHandler(uint theAEEventClass, uint theAEEventID, void* handler, byte isSysHandler) =>
-        PommeDispatch.call_uint_uint_ptr_byte_short(ObjCRuntime.Export(ref Cache_AERemoveEventHandler.Value, Native.Library, "AERemoveEventHandler"), theAEEventClass, theAEEventID, handler, isSysHandler, "AERemoveEventHandler");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_byte_short(ObjCRuntime.Export(ref Cache_AERemoveEventHandler.Value, Native.Library, "AERemoveEventHandler"), theAEEventClass, theAEEventID, handler, isSysHandler, "AERemoveEventHandler");
     private static class Cache_AEGetEventHandler { internal static nint Value; }
     public static short AEGetEventHandler(uint theAEEventClass, uint theAEEventID, void** handler, void** handlerRefcon, byte isSysHandler) =>
-        PommeDispatch.call_uint_uint_ptr_ptr_byte_short(ObjCRuntime.Export(ref Cache_AEGetEventHandler.Value, Native.Library, "AEGetEventHandler"), theAEEventClass, theAEEventID, handler, handlerRefcon, isSysHandler, "AEGetEventHandler");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_ptr_byte_short(ObjCRuntime.Export(ref Cache_AEGetEventHandler.Value, Native.Library, "AEGetEventHandler"), theAEEventClass, theAEEventID, handler, handlerRefcon, isSysHandler, "AEGetEventHandler");
     private static class Cache_AEInstallSpecialHandler { internal static nint Value; }
     public static short AEInstallSpecialHandler(uint functionClass, void* handler, byte isSysHandler) =>
-        PommeDispatch.call_uint_ptr_byte_short(ObjCRuntime.Export(ref Cache_AEInstallSpecialHandler.Value, Native.Library, "AEInstallSpecialHandler"), functionClass, handler, isSysHandler, "AEInstallSpecialHandler");
+        PommeCoreServicesDispatch.call_uint_ptr_byte_short(ObjCRuntime.Export(ref Cache_AEInstallSpecialHandler.Value, Native.Library, "AEInstallSpecialHandler"), functionClass, handler, isSysHandler, "AEInstallSpecialHandler");
     private static class Cache_AERemoveSpecialHandler { internal static nint Value; }
     public static short AERemoveSpecialHandler(uint functionClass, void* handler, byte isSysHandler) =>
-        PommeDispatch.call_uint_ptr_byte_short(ObjCRuntime.Export(ref Cache_AERemoveSpecialHandler.Value, Native.Library, "AERemoveSpecialHandler"), functionClass, handler, isSysHandler, "AERemoveSpecialHandler");
+        PommeCoreServicesDispatch.call_uint_ptr_byte_short(ObjCRuntime.Export(ref Cache_AERemoveSpecialHandler.Value, Native.Library, "AERemoveSpecialHandler"), functionClass, handler, isSysHandler, "AERemoveSpecialHandler");
     private static class Cache_AEGetSpecialHandler { internal static nint Value; }
     public static short AEGetSpecialHandler(uint functionClass, void** handler, byte isSysHandler) =>
-        PommeDispatch.call_uint_ptr_byte_short(ObjCRuntime.Export(ref Cache_AEGetSpecialHandler.Value, Native.Library, "AEGetSpecialHandler"), functionClass, handler, isSysHandler, "AEGetSpecialHandler");
+        PommeCoreServicesDispatch.call_uint_ptr_byte_short(ObjCRuntime.Export(ref Cache_AEGetSpecialHandler.Value, Native.Library, "AEGetSpecialHandler"), functionClass, handler, isSysHandler, "AEGetSpecialHandler");
     private static class Cache_AEManagerInfo { internal static nint Value; }
     public static short AEManagerInfo(uint keyWord, long* result) =>
-        PommeDispatch.call_uint_ptr_short(ObjCRuntime.Export(ref Cache_AEManagerInfo.Value, Native.Library, "AEManagerInfo"), keyWord, result, "AEManagerInfo");
+        PommeCoreServicesDispatch.call_uint_ptr_short(ObjCRuntime.Export(ref Cache_AEManagerInfo.Value, Native.Library, "AEManagerInfo"), keyWord, result, "AEManagerInfo");
     private static class Cache_AECreateRemoteProcessResolver { internal static nint Value; }
     public static CoreServices.AERemoteProcessResolverRef AECreateRemoteProcessResolver(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFURLRef url) =>
-        (CoreServices.AERemoteProcessResolverRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_AECreateRemoteProcessResolver.Value, Native.Library, "AECreateRemoteProcessResolver"), allocator, url, "AECreateRemoteProcessResolver");
+        (CoreServices.AERemoteProcessResolverRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_AECreateRemoteProcessResolver.Value, Native.Library, "AECreateRemoteProcessResolver"), allocator, url, "AECreateRemoteProcessResolver");
     private static class Cache_AEDisposeRemoteProcessResolver { internal static nint Value; }
     public static void AEDisposeRemoteProcessResolver(CoreServices.AERemoteProcessResolverRef @ref) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_AEDisposeRemoteProcessResolver.Value, Native.Library, "AEDisposeRemoteProcessResolver"), @ref, "AEDisposeRemoteProcessResolver");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_AEDisposeRemoteProcessResolver.Value, Native.Library, "AEDisposeRemoteProcessResolver"), @ref, "AEDisposeRemoteProcessResolver");
     private static class Cache_AERemoteProcessResolverGetProcesses { internal static nint Value; }
     public static CoreFoundation.CFArrayRef AERemoteProcessResolverGetProcesses(CoreServices.AERemoteProcessResolverRef @ref, CoreFoundation.CFStreamError* outError) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_AERemoteProcessResolverGetProcesses.Value, Native.Library, "AERemoteProcessResolverGetProcesses"), @ref, outError, "AERemoteProcessResolverGetProcesses");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_AERemoteProcessResolverGetProcesses.Value, Native.Library, "AERemoteProcessResolverGetProcesses"), @ref, outError, "AERemoteProcessResolverGetProcesses");
     private static class Cache_AERemoteProcessResolverScheduleWithRunLoop { internal static nint Value; }
     public static void AERemoteProcessResolverScheduleWithRunLoop(CoreServices.AERemoteProcessResolverRef @ref, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode, void* callback, CoreServices.AERemoteProcessResolverContext* ctx) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_AERemoteProcessResolverScheduleWithRunLoop.Value, Native.Library, "AERemoteProcessResolverScheduleWithRunLoop"), @ref, runLoop, runLoopMode, callback, ctx, "AERemoteProcessResolverScheduleWithRunLoop");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_AERemoteProcessResolverScheduleWithRunLoop.Value, Native.Library, "AERemoteProcessResolverScheduleWithRunLoop"), @ref, runLoop, runLoopMode, callback, ctx, "AERemoteProcessResolverScheduleWithRunLoop");
     private static class Cache_AEDeterminePermissionToAutomateTarget { internal static nint Value; }
-    public static int AEDeterminePermissionToAutomateTarget(CoreServices.AEDesc* target, uint theAEEventClass, uint theAEEventID, byte askUserIfNeeded) =>
-        PommeDispatch.call_ptr_uint_uint_byte_int(ObjCRuntime.Export(ref Cache_AEDeterminePermissionToAutomateTarget.Value, Native.Library, "AEDeterminePermissionToAutomateTarget"), target, theAEEventClass, theAEEventID, askUserIfNeeded, "AEDeterminePermissionToAutomateTarget");
+    public static int AEDeterminePermissionToAutomateTarget(Foundation.AEDesc* target, uint theAEEventClass, uint theAEEventID, byte askUserIfNeeded) =>
+        PommeCoreServicesDispatch.call_ptr_uint_uint_byte_int(ObjCRuntime.Export(ref Cache_AEDeterminePermissionToAutomateTarget.Value, Native.Library, "AEDeterminePermissionToAutomateTarget"), target, theAEEventClass, theAEEventID, askUserIfNeeded, "AEDeterminePermissionToAutomateTarget");
     private static class Cache_CreateOffsetDescriptor { internal static nint Value; }
-    public static short CreateOffsetDescriptor(long theOffset, CoreServices.AEDesc* theDescriptor) =>
-        PommeDispatch.call_long_ptr_short(ObjCRuntime.Export(ref Cache_CreateOffsetDescriptor.Value, Native.Library, "CreateOffsetDescriptor"), theOffset, theDescriptor, "CreateOffsetDescriptor");
+    public static short CreateOffsetDescriptor(long theOffset, Foundation.AEDesc* theDescriptor) =>
+        PommeCoreServicesDispatch.call_long_ptr_short(ObjCRuntime.Export(ref Cache_CreateOffsetDescriptor.Value, Native.Library, "CreateOffsetDescriptor"), theOffset, theDescriptor, "CreateOffsetDescriptor");
     private static class Cache_CreateCompDescriptor { internal static nint Value; }
-    public static short CreateCompDescriptor(uint comparisonOperator, CoreServices.AEDesc* operand1, CoreServices.AEDesc* operand2, byte disposeInputs, CoreServices.AEDesc* theDescriptor) =>
-        PommeDispatch.call_uint_ptr_ptr_byte_ptr_short(ObjCRuntime.Export(ref Cache_CreateCompDescriptor.Value, Native.Library, "CreateCompDescriptor"), comparisonOperator, operand1, operand2, disposeInputs, theDescriptor, "CreateCompDescriptor");
+    public static short CreateCompDescriptor(uint comparisonOperator, Foundation.AEDesc* operand1, Foundation.AEDesc* operand2, byte disposeInputs, Foundation.AEDesc* theDescriptor) =>
+        PommeCoreServicesDispatch.call_uint_ptr_ptr_byte_ptr_short(ObjCRuntime.Export(ref Cache_CreateCompDescriptor.Value, Native.Library, "CreateCompDescriptor"), comparisonOperator, operand1, operand2, disposeInputs, theDescriptor, "CreateCompDescriptor");
     private static class Cache_CreateLogicalDescriptor { internal static nint Value; }
-    public static short CreateLogicalDescriptor(CoreServices.AEDesc* theLogicalTerms, uint theLogicOperator, byte disposeInputs, CoreServices.AEDesc* theDescriptor) =>
-        PommeDispatch.call_ptr_uint_byte_ptr_short(ObjCRuntime.Export(ref Cache_CreateLogicalDescriptor.Value, Native.Library, "CreateLogicalDescriptor"), theLogicalTerms, theLogicOperator, disposeInputs, theDescriptor, "CreateLogicalDescriptor");
+    public static short CreateLogicalDescriptor(Foundation.AEDesc* theLogicalTerms, uint theLogicOperator, byte disposeInputs, Foundation.AEDesc* theDescriptor) =>
+        PommeCoreServicesDispatch.call_ptr_uint_byte_ptr_short(ObjCRuntime.Export(ref Cache_CreateLogicalDescriptor.Value, Native.Library, "CreateLogicalDescriptor"), theLogicalTerms, theLogicOperator, disposeInputs, theDescriptor, "CreateLogicalDescriptor");
     private static class Cache_CreateObjSpecifier { internal static nint Value; }
-    public static short CreateObjSpecifier(uint desiredClass, CoreServices.AEDesc* theContainer, uint keyForm, CoreServices.AEDesc* keyData, byte disposeInputs, CoreServices.AEDesc* objSpecifier) =>
-        PommeDispatch.call_uint_ptr_uint_ptr_byte_ptr_short(ObjCRuntime.Export(ref Cache_CreateObjSpecifier.Value, Native.Library, "CreateObjSpecifier"), desiredClass, theContainer, keyForm, keyData, disposeInputs, objSpecifier, "CreateObjSpecifier");
+    public static short CreateObjSpecifier(uint desiredClass, Foundation.AEDesc* theContainer, uint keyForm, Foundation.AEDesc* keyData, byte disposeInputs, Foundation.AEDesc* objSpecifier) =>
+        PommeCoreServicesDispatch.call_uint_ptr_uint_ptr_byte_ptr_short(ObjCRuntime.Export(ref Cache_CreateObjSpecifier.Value, Native.Library, "CreateObjSpecifier"), desiredClass, theContainer, keyForm, keyData, disposeInputs, objSpecifier, "CreateObjSpecifier");
     private static class Cache_CreateRangeDescriptor { internal static nint Value; }
-    public static short CreateRangeDescriptor(CoreServices.AEDesc* rangeStart, CoreServices.AEDesc* rangeStop, byte disposeInputs, CoreServices.AEDesc* theDescriptor) =>
-        PommeDispatch.call_ptr_ptr_byte_ptr_short(ObjCRuntime.Export(ref Cache_CreateRangeDescriptor.Value, Native.Library, "CreateRangeDescriptor"), rangeStart, rangeStop, disposeInputs, theDescriptor, "CreateRangeDescriptor");
+    public static short CreateRangeDescriptor(Foundation.AEDesc* rangeStart, Foundation.AEDesc* rangeStop, byte disposeInputs, Foundation.AEDesc* theDescriptor) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_byte_ptr_short(ObjCRuntime.Export(ref Cache_CreateRangeDescriptor.Value, Native.Library, "CreateRangeDescriptor"), rangeStart, rangeStop, disposeInputs, theDescriptor, "CreateRangeDescriptor");
     private static class Cache_NewOSLAccessorUPP { internal static nint Value; }
     public static void* NewOSLAccessorUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewOSLAccessorUPP.Value, Native.Library, "NewOSLAccessorUPP"), userRoutine, "NewOSLAccessorUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewOSLAccessorUPP.Value, Native.Library, "NewOSLAccessorUPP"), userRoutine, "NewOSLAccessorUPP");
     private static class Cache_NewOSLCompareUPP { internal static nint Value; }
     public static void* NewOSLCompareUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewOSLCompareUPP.Value, Native.Library, "NewOSLCompareUPP"), userRoutine, "NewOSLCompareUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewOSLCompareUPP.Value, Native.Library, "NewOSLCompareUPP"), userRoutine, "NewOSLCompareUPP");
     private static class Cache_NewOSLCountUPP { internal static nint Value; }
     public static void* NewOSLCountUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewOSLCountUPP.Value, Native.Library, "NewOSLCountUPP"), userRoutine, "NewOSLCountUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewOSLCountUPP.Value, Native.Library, "NewOSLCountUPP"), userRoutine, "NewOSLCountUPP");
     private static class Cache_NewOSLDisposeTokenUPP { internal static nint Value; }
     public static void* NewOSLDisposeTokenUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewOSLDisposeTokenUPP.Value, Native.Library, "NewOSLDisposeTokenUPP"), userRoutine, "NewOSLDisposeTokenUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewOSLDisposeTokenUPP.Value, Native.Library, "NewOSLDisposeTokenUPP"), userRoutine, "NewOSLDisposeTokenUPP");
     private static class Cache_NewOSLGetMarkTokenUPP { internal static nint Value; }
     public static void* NewOSLGetMarkTokenUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewOSLGetMarkTokenUPP.Value, Native.Library, "NewOSLGetMarkTokenUPP"), userRoutine, "NewOSLGetMarkTokenUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewOSLGetMarkTokenUPP.Value, Native.Library, "NewOSLGetMarkTokenUPP"), userRoutine, "NewOSLGetMarkTokenUPP");
     private static class Cache_NewOSLGetErrDescUPP { internal static nint Value; }
     public static void* NewOSLGetErrDescUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewOSLGetErrDescUPP.Value, Native.Library, "NewOSLGetErrDescUPP"), userRoutine, "NewOSLGetErrDescUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewOSLGetErrDescUPP.Value, Native.Library, "NewOSLGetErrDescUPP"), userRoutine, "NewOSLGetErrDescUPP");
     private static class Cache_NewOSLMarkUPP { internal static nint Value; }
     public static void* NewOSLMarkUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewOSLMarkUPP.Value, Native.Library, "NewOSLMarkUPP"), userRoutine, "NewOSLMarkUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewOSLMarkUPP.Value, Native.Library, "NewOSLMarkUPP"), userRoutine, "NewOSLMarkUPP");
     private static class Cache_NewOSLAdjustMarksUPP { internal static nint Value; }
     public static void* NewOSLAdjustMarksUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewOSLAdjustMarksUPP.Value, Native.Library, "NewOSLAdjustMarksUPP"), userRoutine, "NewOSLAdjustMarksUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewOSLAdjustMarksUPP.Value, Native.Library, "NewOSLAdjustMarksUPP"), userRoutine, "NewOSLAdjustMarksUPP");
     private static class Cache_DisposeOSLAccessorUPP { internal static nint Value; }
     public static void DisposeOSLAccessorUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeOSLAccessorUPP.Value, Native.Library, "DisposeOSLAccessorUPP"), userUPP, "DisposeOSLAccessorUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeOSLAccessorUPP.Value, Native.Library, "DisposeOSLAccessorUPP"), userUPP, "DisposeOSLAccessorUPP");
     private static class Cache_DisposeOSLCompareUPP { internal static nint Value; }
     public static void DisposeOSLCompareUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeOSLCompareUPP.Value, Native.Library, "DisposeOSLCompareUPP"), userUPP, "DisposeOSLCompareUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeOSLCompareUPP.Value, Native.Library, "DisposeOSLCompareUPP"), userUPP, "DisposeOSLCompareUPP");
     private static class Cache_DisposeOSLCountUPP { internal static nint Value; }
     public static void DisposeOSLCountUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeOSLCountUPP.Value, Native.Library, "DisposeOSLCountUPP"), userUPP, "DisposeOSLCountUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeOSLCountUPP.Value, Native.Library, "DisposeOSLCountUPP"), userUPP, "DisposeOSLCountUPP");
     private static class Cache_DisposeOSLDisposeTokenUPP { internal static nint Value; }
     public static void DisposeOSLDisposeTokenUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeOSLDisposeTokenUPP.Value, Native.Library, "DisposeOSLDisposeTokenUPP"), userUPP, "DisposeOSLDisposeTokenUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeOSLDisposeTokenUPP.Value, Native.Library, "DisposeOSLDisposeTokenUPP"), userUPP, "DisposeOSLDisposeTokenUPP");
     private static class Cache_DisposeOSLGetMarkTokenUPP { internal static nint Value; }
     public static void DisposeOSLGetMarkTokenUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeOSLGetMarkTokenUPP.Value, Native.Library, "DisposeOSLGetMarkTokenUPP"), userUPP, "DisposeOSLGetMarkTokenUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeOSLGetMarkTokenUPP.Value, Native.Library, "DisposeOSLGetMarkTokenUPP"), userUPP, "DisposeOSLGetMarkTokenUPP");
     private static class Cache_DisposeOSLGetErrDescUPP { internal static nint Value; }
     public static void DisposeOSLGetErrDescUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeOSLGetErrDescUPP.Value, Native.Library, "DisposeOSLGetErrDescUPP"), userUPP, "DisposeOSLGetErrDescUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeOSLGetErrDescUPP.Value, Native.Library, "DisposeOSLGetErrDescUPP"), userUPP, "DisposeOSLGetErrDescUPP");
     private static class Cache_DisposeOSLMarkUPP { internal static nint Value; }
     public static void DisposeOSLMarkUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeOSLMarkUPP.Value, Native.Library, "DisposeOSLMarkUPP"), userUPP, "DisposeOSLMarkUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeOSLMarkUPP.Value, Native.Library, "DisposeOSLMarkUPP"), userUPP, "DisposeOSLMarkUPP");
     private static class Cache_DisposeOSLAdjustMarksUPP { internal static nint Value; }
     public static void DisposeOSLAdjustMarksUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeOSLAdjustMarksUPP.Value, Native.Library, "DisposeOSLAdjustMarksUPP"), userUPP, "DisposeOSLAdjustMarksUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeOSLAdjustMarksUPP.Value, Native.Library, "DisposeOSLAdjustMarksUPP"), userUPP, "DisposeOSLAdjustMarksUPP");
     private static class Cache_InvokeOSLAccessorUPP { internal static nint Value; }
-    public static short InvokeOSLAccessorUPP(uint desiredClass, CoreServices.AEDesc* container, uint containerClass, uint form, CoreServices.AEDesc* selectionData, CoreServices.AEDesc* value, void* accessorRefcon, void* userUPP) =>
-        PommeDispatch.call_uint_ptr_uint_uint_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeOSLAccessorUPP.Value, Native.Library, "InvokeOSLAccessorUPP"), desiredClass, container, containerClass, form, selectionData, value, accessorRefcon, userUPP, "InvokeOSLAccessorUPP");
+    public static short InvokeOSLAccessorUPP(uint desiredClass, Foundation.AEDesc* container, uint containerClass, uint form, Foundation.AEDesc* selectionData, Foundation.AEDesc* value, void* accessorRefcon, void* userUPP) =>
+        PommeCoreServicesDispatch.call_uint_ptr_uint_uint_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeOSLAccessorUPP.Value, Native.Library, "InvokeOSLAccessorUPP"), desiredClass, container, containerClass, form, selectionData, value, accessorRefcon, userUPP, "InvokeOSLAccessorUPP");
     private static class Cache_InvokeOSLCompareUPP { internal static nint Value; }
-    public static short InvokeOSLCompareUPP(uint oper, CoreServices.AEDesc* obj1, CoreServices.AEDesc* obj2, byte* result, void* userUPP) =>
-        PommeDispatch.call_uint_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeOSLCompareUPP.Value, Native.Library, "InvokeOSLCompareUPP"), oper, obj1, obj2, result, userUPP, "InvokeOSLCompareUPP");
+    public static short InvokeOSLCompareUPP(uint oper, Foundation.AEDesc* obj1, Foundation.AEDesc* obj2, byte* result, void* userUPP) =>
+        PommeCoreServicesDispatch.call_uint_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeOSLCompareUPP.Value, Native.Library, "InvokeOSLCompareUPP"), oper, obj1, obj2, result, userUPP, "InvokeOSLCompareUPP");
     private static class Cache_InvokeOSLCountUPP { internal static nint Value; }
-    public static short InvokeOSLCountUPP(uint desiredType, uint containerClass, CoreServices.AEDesc* container, long* result, void* userUPP) =>
-        PommeDispatch.call_uint_uint_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeOSLCountUPP.Value, Native.Library, "InvokeOSLCountUPP"), desiredType, containerClass, container, result, userUPP, "InvokeOSLCountUPP");
+    public static short InvokeOSLCountUPP(uint desiredType, uint containerClass, Foundation.AEDesc* container, long* result, void* userUPP) =>
+        PommeCoreServicesDispatch.call_uint_uint_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeOSLCountUPP.Value, Native.Library, "InvokeOSLCountUPP"), desiredType, containerClass, container, result, userUPP, "InvokeOSLCountUPP");
     private static class Cache_InvokeOSLDisposeTokenUPP { internal static nint Value; }
-    public static short InvokeOSLDisposeTokenUPP(CoreServices.AEDesc* unneededToken, void* userUPP) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeOSLDisposeTokenUPP.Value, Native.Library, "InvokeOSLDisposeTokenUPP"), unneededToken, userUPP, "InvokeOSLDisposeTokenUPP");
+    public static short InvokeOSLDisposeTokenUPP(Foundation.AEDesc* unneededToken, void* userUPP) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeOSLDisposeTokenUPP.Value, Native.Library, "InvokeOSLDisposeTokenUPP"), unneededToken, userUPP, "InvokeOSLDisposeTokenUPP");
     private static class Cache_InvokeOSLGetMarkTokenUPP { internal static nint Value; }
-    public static short InvokeOSLGetMarkTokenUPP(CoreServices.AEDesc* dContainerToken, uint containerClass, CoreServices.AEDesc* result, void* userUPP) =>
-        PommeDispatch.call_ptr_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeOSLGetMarkTokenUPP.Value, Native.Library, "InvokeOSLGetMarkTokenUPP"), dContainerToken, containerClass, result, userUPP, "InvokeOSLGetMarkTokenUPP");
+    public static short InvokeOSLGetMarkTokenUPP(Foundation.AEDesc* dContainerToken, uint containerClass, Foundation.AEDesc* result, void* userUPP) =>
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeOSLGetMarkTokenUPP.Value, Native.Library, "InvokeOSLGetMarkTokenUPP"), dContainerToken, containerClass, result, userUPP, "InvokeOSLGetMarkTokenUPP");
     private static class Cache_InvokeOSLGetErrDescUPP { internal static nint Value; }
-    public static short InvokeOSLGetErrDescUPP(CoreServices.AEDesc** appDescPtr, void* userUPP) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeOSLGetErrDescUPP.Value, Native.Library, "InvokeOSLGetErrDescUPP"), appDescPtr, userUPP, "InvokeOSLGetErrDescUPP");
+    public static short InvokeOSLGetErrDescUPP(Foundation.AEDesc** appDescPtr, void* userUPP) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeOSLGetErrDescUPP.Value, Native.Library, "InvokeOSLGetErrDescUPP"), appDescPtr, userUPP, "InvokeOSLGetErrDescUPP");
     private static class Cache_InvokeOSLMarkUPP { internal static nint Value; }
-    public static short InvokeOSLMarkUPP(CoreServices.AEDesc* dToken, CoreServices.AEDesc* markToken, long index, void* userUPP) =>
-        PommeDispatch.call_ptr_ptr_long_ptr_short(ObjCRuntime.Export(ref Cache_InvokeOSLMarkUPP.Value, Native.Library, "InvokeOSLMarkUPP"), dToken, markToken, index, userUPP, "InvokeOSLMarkUPP");
+    public static short InvokeOSLMarkUPP(Foundation.AEDesc* dToken, Foundation.AEDesc* markToken, long index, void* userUPP) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_long_ptr_short(ObjCRuntime.Export(ref Cache_InvokeOSLMarkUPP.Value, Native.Library, "InvokeOSLMarkUPP"), dToken, markToken, index, userUPP, "InvokeOSLMarkUPP");
     private static class Cache_InvokeOSLAdjustMarksUPP { internal static nint Value; }
-    public static short InvokeOSLAdjustMarksUPP(long newStart, long newStop, CoreServices.AEDesc* markToken, void* userUPP) =>
-        PommeDispatch.call_long_long_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeOSLAdjustMarksUPP.Value, Native.Library, "InvokeOSLAdjustMarksUPP"), newStart, newStop, markToken, userUPP, "InvokeOSLAdjustMarksUPP");
+    public static short InvokeOSLAdjustMarksUPP(long newStart, long newStop, Foundation.AEDesc* markToken, void* userUPP) =>
+        PommeCoreServicesDispatch.call_long_long_ptr_ptr_short(ObjCRuntime.Export(ref Cache_InvokeOSLAdjustMarksUPP.Value, Native.Library, "InvokeOSLAdjustMarksUPP"), newStart, newStop, markToken, userUPP, "InvokeOSLAdjustMarksUPP");
     private static class Cache_AEObjectInit { internal static nint Value; }
     public static short AEObjectInit() =>
-        PommeDispatch.call_short(ObjCRuntime.Export(ref Cache_AEObjectInit.Value, Native.Library, "AEObjectInit"), "AEObjectInit");
+        PommeCoreServicesDispatch.call_short(ObjCRuntime.Export(ref Cache_AEObjectInit.Value, Native.Library, "AEObjectInit"), "AEObjectInit");
     private static class Cache_AESetObjectCallbacks { internal static nint Value; }
     public static short AESetObjectCallbacks(void* myCompareProc, void* myCountProc, void* myDisposeTokenProc, void* myGetMarkTokenProc, void* myMarkProc, void* myAdjustMarksProc, void* myGetErrDescProcPtr) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AESetObjectCallbacks.Value, Native.Library, "AESetObjectCallbacks"), myCompareProc, myCountProc, myDisposeTokenProc, myGetMarkTokenProc, myMarkProc, myAdjustMarksProc, myGetErrDescProcPtr, "AESetObjectCallbacks");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AESetObjectCallbacks.Value, Native.Library, "AESetObjectCallbacks"), myCompareProc, myCountProc, myDisposeTokenProc, myGetMarkTokenProc, myMarkProc, myAdjustMarksProc, myGetErrDescProcPtr, "AESetObjectCallbacks");
     private static class Cache_AEResolve { internal static nint Value; }
-    public static short AEResolve(CoreServices.AEDesc* objectSpecifier, short callbackFlags, CoreServices.AEDesc* theToken) =>
-        PommeDispatch.call_ptr_short_ptr_short(ObjCRuntime.Export(ref Cache_AEResolve.Value, Native.Library, "AEResolve"), objectSpecifier, callbackFlags, theToken, "AEResolve");
+    public static short AEResolve(Foundation.AEDesc* objectSpecifier, short callbackFlags, Foundation.AEDesc* theToken) =>
+        PommeCoreServicesDispatch.call_ptr_short_ptr_short(ObjCRuntime.Export(ref Cache_AEResolve.Value, Native.Library, "AEResolve"), objectSpecifier, callbackFlags, theToken, "AEResolve");
     private static class Cache_AEInstallObjectAccessor { internal static nint Value; }
     public static short AEInstallObjectAccessor(uint desiredClass, uint containerType, void* theAccessor, void* accessorRefcon, byte isSysHandler) =>
-        PommeDispatch.call_uint_uint_ptr_ptr_byte_short(ObjCRuntime.Export(ref Cache_AEInstallObjectAccessor.Value, Native.Library, "AEInstallObjectAccessor"), desiredClass, containerType, theAccessor, accessorRefcon, isSysHandler, "AEInstallObjectAccessor");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_ptr_byte_short(ObjCRuntime.Export(ref Cache_AEInstallObjectAccessor.Value, Native.Library, "AEInstallObjectAccessor"), desiredClass, containerType, theAccessor, accessorRefcon, isSysHandler, "AEInstallObjectAccessor");
     private static class Cache_AERemoveObjectAccessor { internal static nint Value; }
     public static short AERemoveObjectAccessor(uint desiredClass, uint containerType, void* theAccessor, byte isSysHandler) =>
-        PommeDispatch.call_uint_uint_ptr_byte_short(ObjCRuntime.Export(ref Cache_AERemoveObjectAccessor.Value, Native.Library, "AERemoveObjectAccessor"), desiredClass, containerType, theAccessor, isSysHandler, "AERemoveObjectAccessor");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_byte_short(ObjCRuntime.Export(ref Cache_AERemoveObjectAccessor.Value, Native.Library, "AERemoveObjectAccessor"), desiredClass, containerType, theAccessor, isSysHandler, "AERemoveObjectAccessor");
     private static class Cache_AEGetObjectAccessor { internal static nint Value; }
     public static short AEGetObjectAccessor(uint desiredClass, uint containerType, void** accessor, void** accessorRefcon, byte isSysHandler) =>
-        PommeDispatch.call_uint_uint_ptr_ptr_byte_short(ObjCRuntime.Export(ref Cache_AEGetObjectAccessor.Value, Native.Library, "AEGetObjectAccessor"), desiredClass, containerType, accessor, accessorRefcon, isSysHandler, "AEGetObjectAccessor");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_ptr_byte_short(ObjCRuntime.Export(ref Cache_AEGetObjectAccessor.Value, Native.Library, "AEGetObjectAccessor"), desiredClass, containerType, accessor, accessorRefcon, isSysHandler, "AEGetObjectAccessor");
     private static class Cache_AEDisposeToken { internal static nint Value; }
-    public static short AEDisposeToken(CoreServices.AEDesc* theToken) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_AEDisposeToken.Value, Native.Library, "AEDisposeToken"), theToken, "AEDisposeToken");
+    public static short AEDisposeToken(Foundation.AEDesc* theToken) =>
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_AEDisposeToken.Value, Native.Library, "AEDisposeToken"), theToken, "AEDisposeToken");
     private static class Cache_AECallObjectAccessor { internal static nint Value; }
-    public static short AECallObjectAccessor(uint desiredClass, CoreServices.AEDesc* containerToken, uint containerClass, uint keyForm, CoreServices.AEDesc* keyData, CoreServices.AEDesc* token) =>
-        PommeDispatch.call_uint_ptr_uint_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AECallObjectAccessor.Value, Native.Library, "AECallObjectAccessor"), desiredClass, containerToken, containerClass, keyForm, keyData, token, "AECallObjectAccessor");
+    public static short AECallObjectAccessor(uint desiredClass, Foundation.AEDesc* containerToken, uint containerClass, uint keyForm, Foundation.AEDesc* keyData, Foundation.AEDesc* token) =>
+        PommeCoreServicesDispatch.call_uint_ptr_uint_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_AECallObjectAccessor.Value, Native.Library, "AECallObjectAccessor"), desiredClass, containerToken, containerClass, keyForm, keyData, token, "AECallObjectAccessor");
     private static class Cache_vAEBuildDesc { internal static nint Value; }
-    public static int vAEBuildDesc(CoreServices.AEDesc* dst, CoreServices.AEBuildError* error, sbyte* src, sbyte* args) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_vAEBuildDesc.Value, Native.Library, "vAEBuildDesc"), dst, error, src, args, "vAEBuildDesc");
+    public static int vAEBuildDesc(Foundation.AEDesc* dst, CoreServices.AEBuildError* error, sbyte* src, sbyte* args) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_vAEBuildDesc.Value, Native.Library, "vAEBuildDesc"), dst, error, src, args, "vAEBuildDesc");
     private static class Cache_vAEBuildParameters { internal static nint Value; }
-    public static int vAEBuildParameters(CoreServices.AEDesc* @event, CoreServices.AEBuildError* error, sbyte* format, sbyte* args) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_vAEBuildParameters.Value, Native.Library, "vAEBuildParameters"), @event, error, format, args, "vAEBuildParameters");
+    public static int vAEBuildParameters(Foundation.AEDesc* @event, CoreServices.AEBuildError* error, sbyte* format, sbyte* args) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_vAEBuildParameters.Value, Native.Library, "vAEBuildParameters"), @event, error, format, args, "vAEBuildParameters");
     private static class Cache_vAEBuildAppleEvent { internal static nint Value; }
-    public static int vAEBuildAppleEvent(uint theClass, uint theID, uint addressType, void* addressData, long addressLength, short returnID, int transactionID, CoreServices.AEDesc* resultEvt, CoreServices.AEBuildError* error, sbyte* paramsFmt, sbyte* args) =>
-        PommeDispatch.call_uint_uint_uint_ptr_long_short_int_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_vAEBuildAppleEvent.Value, Native.Library, "vAEBuildAppleEvent"), theClass, theID, addressType, addressData, addressLength, returnID, transactionID, resultEvt, error, paramsFmt, args, "vAEBuildAppleEvent");
+    public static int vAEBuildAppleEvent(uint theClass, uint theID, uint addressType, void* addressData, long addressLength, short returnID, int transactionID, Foundation.AEDesc* resultEvt, CoreServices.AEBuildError* error, sbyte* paramsFmt, sbyte* args) =>
+        PommeCoreServicesDispatch.call_uint_uint_uint_ptr_long_short_int_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_vAEBuildAppleEvent.Value, Native.Library, "vAEBuildAppleEvent"), theClass, theID, addressType, addressData, addressLength, returnID, transactionID, resultEvt, error, paramsFmt, args, "vAEBuildAppleEvent");
     private static class Cache_AEPrintDescToHandle { internal static nint Value; }
-    public static int AEPrintDescToHandle(CoreServices.AEDesc* desc, sbyte*** result) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AEPrintDescToHandle.Value, Native.Library, "AEPrintDescToHandle"), desc, result, "AEPrintDescToHandle");
+    public static int AEPrintDescToHandle(Foundation.AEDesc* desc, sbyte*** result) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AEPrintDescToHandle.Value, Native.Library, "AEPrintDescToHandle"), desc, result, "AEPrintDescToHandle");
     private static class Cache_AEStreamOpen { internal static nint Value; }
     public static CoreServices.AEStreamRef AEStreamOpen() =>
-        (CoreServices.AEStreamRef)PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_AEStreamOpen.Value, Native.Library, "AEStreamOpen"), "AEStreamOpen");
+        (CoreServices.AEStreamRef)PommeCoreServicesDispatch.call_ptr(ObjCRuntime.Export(ref Cache_AEStreamOpen.Value, Native.Library, "AEStreamOpen"), "AEStreamOpen");
     private static class Cache_AEStreamClose { internal static nint Value; }
-    public static int AEStreamClose(CoreServices.AEStreamRef @ref, CoreServices.AEDesc* desc) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AEStreamClose.Value, Native.Library, "AEStreamClose"), @ref, desc, "AEStreamClose");
+    public static int AEStreamClose(CoreServices.AEStreamRef @ref, Foundation.AEDesc* desc) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AEStreamClose.Value, Native.Library, "AEStreamClose"), @ref, desc, "AEStreamClose");
     private static class Cache_AEStreamOpenDesc { internal static nint Value; }
     public static int AEStreamOpenDesc(CoreServices.AEStreamRef @ref, uint newType) =>
-        PommeDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_AEStreamOpenDesc.Value, Native.Library, "AEStreamOpenDesc"), @ref, newType, "AEStreamOpenDesc");
+        PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_AEStreamOpenDesc.Value, Native.Library, "AEStreamOpenDesc"), @ref, newType, "AEStreamOpenDesc");
     private static class Cache_AEStreamWriteData { internal static nint Value; }
     public static int AEStreamWriteData(CoreServices.AEStreamRef @ref, void* data, long length) =>
-        PommeDispatch.call_ptr_ptr_long_int(ObjCRuntime.Export(ref Cache_AEStreamWriteData.Value, Native.Library, "AEStreamWriteData"), @ref, data, length, "AEStreamWriteData");
+        PommeCoreServicesDispatch.call_ptr_ptr_long_int(ObjCRuntime.Export(ref Cache_AEStreamWriteData.Value, Native.Library, "AEStreamWriteData"), @ref, data, length, "AEStreamWriteData");
     private static class Cache_AEStreamCloseDesc { internal static nint Value; }
     public static int AEStreamCloseDesc(CoreServices.AEStreamRef @ref) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_AEStreamCloseDesc.Value, Native.Library, "AEStreamCloseDesc"), @ref, "AEStreamCloseDesc");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_AEStreamCloseDesc.Value, Native.Library, "AEStreamCloseDesc"), @ref, "AEStreamCloseDesc");
     private static class Cache_AEStreamWriteDesc { internal static nint Value; }
     public static int AEStreamWriteDesc(CoreServices.AEStreamRef @ref, uint newType, void* data, long length) =>
-        PommeDispatch.call_ptr_uint_ptr_long_int(ObjCRuntime.Export(ref Cache_AEStreamWriteDesc.Value, Native.Library, "AEStreamWriteDesc"), @ref, newType, data, length, "AEStreamWriteDesc");
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_long_int(ObjCRuntime.Export(ref Cache_AEStreamWriteDesc.Value, Native.Library, "AEStreamWriteDesc"), @ref, newType, data, length, "AEStreamWriteDesc");
     private static class Cache_AEStreamWriteAEDesc { internal static nint Value; }
-    public static int AEStreamWriteAEDesc(CoreServices.AEStreamRef @ref, CoreServices.AEDesc* desc) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AEStreamWriteAEDesc.Value, Native.Library, "AEStreamWriteAEDesc"), @ref, desc, "AEStreamWriteAEDesc");
+    public static int AEStreamWriteAEDesc(CoreServices.AEStreamRef @ref, Foundation.AEDesc* desc) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AEStreamWriteAEDesc.Value, Native.Library, "AEStreamWriteAEDesc"), @ref, desc, "AEStreamWriteAEDesc");
     private static class Cache_AEStreamOpenList { internal static nint Value; }
     public static int AEStreamOpenList(CoreServices.AEStreamRef @ref) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_AEStreamOpenList.Value, Native.Library, "AEStreamOpenList"), @ref, "AEStreamOpenList");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_AEStreamOpenList.Value, Native.Library, "AEStreamOpenList"), @ref, "AEStreamOpenList");
     private static class Cache_AEStreamCloseList { internal static nint Value; }
     public static int AEStreamCloseList(CoreServices.AEStreamRef @ref) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_AEStreamCloseList.Value, Native.Library, "AEStreamCloseList"), @ref, "AEStreamCloseList");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_AEStreamCloseList.Value, Native.Library, "AEStreamCloseList"), @ref, "AEStreamCloseList");
     private static class Cache_AEStreamOpenRecord { internal static nint Value; }
     public static int AEStreamOpenRecord(CoreServices.AEStreamRef @ref, uint newType) =>
-        PommeDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_AEStreamOpenRecord.Value, Native.Library, "AEStreamOpenRecord"), @ref, newType, "AEStreamOpenRecord");
+        PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_AEStreamOpenRecord.Value, Native.Library, "AEStreamOpenRecord"), @ref, newType, "AEStreamOpenRecord");
     private static class Cache_AEStreamSetRecordType { internal static nint Value; }
     public static int AEStreamSetRecordType(CoreServices.AEStreamRef @ref, uint newType) =>
-        PommeDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_AEStreamSetRecordType.Value, Native.Library, "AEStreamSetRecordType"), @ref, newType, "AEStreamSetRecordType");
+        PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_AEStreamSetRecordType.Value, Native.Library, "AEStreamSetRecordType"), @ref, newType, "AEStreamSetRecordType");
     private static class Cache_AEStreamCloseRecord { internal static nint Value; }
     public static int AEStreamCloseRecord(CoreServices.AEStreamRef @ref) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_AEStreamCloseRecord.Value, Native.Library, "AEStreamCloseRecord"), @ref, "AEStreamCloseRecord");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_AEStreamCloseRecord.Value, Native.Library, "AEStreamCloseRecord"), @ref, "AEStreamCloseRecord");
     private static class Cache_AEStreamWriteKeyDesc { internal static nint Value; }
     public static int AEStreamWriteKeyDesc(CoreServices.AEStreamRef @ref, uint key, uint newType, void* data, long length) =>
-        PommeDispatch.call_ptr_uint_uint_ptr_long_int(ObjCRuntime.Export(ref Cache_AEStreamWriteKeyDesc.Value, Native.Library, "AEStreamWriteKeyDesc"), @ref, key, newType, data, length, "AEStreamWriteKeyDesc");
+        PommeCoreServicesDispatch.call_ptr_uint_uint_ptr_long_int(ObjCRuntime.Export(ref Cache_AEStreamWriteKeyDesc.Value, Native.Library, "AEStreamWriteKeyDesc"), @ref, key, newType, data, length, "AEStreamWriteKeyDesc");
     private static class Cache_AEStreamOpenKeyDesc { internal static nint Value; }
     public static int AEStreamOpenKeyDesc(CoreServices.AEStreamRef @ref, uint key, uint newType) =>
-        PommeDispatch.call_ptr_uint_uint_int(ObjCRuntime.Export(ref Cache_AEStreamOpenKeyDesc.Value, Native.Library, "AEStreamOpenKeyDesc"), @ref, key, newType, "AEStreamOpenKeyDesc");
+        PommeCoreServicesDispatch.call_ptr_uint_uint_int(ObjCRuntime.Export(ref Cache_AEStreamOpenKeyDesc.Value, Native.Library, "AEStreamOpenKeyDesc"), @ref, key, newType, "AEStreamOpenKeyDesc");
     private static class Cache_AEStreamWriteKey { internal static nint Value; }
     public static int AEStreamWriteKey(CoreServices.AEStreamRef @ref, uint key) =>
-        PommeDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_AEStreamWriteKey.Value, Native.Library, "AEStreamWriteKey"), @ref, key, "AEStreamWriteKey");
+        PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_AEStreamWriteKey.Value, Native.Library, "AEStreamWriteKey"), @ref, key, "AEStreamWriteKey");
     private static class Cache_AEStreamCreateEvent { internal static nint Value; }
     public static CoreServices.AEStreamRef AEStreamCreateEvent(uint clazz, uint id, uint targetType, void* targetData, long targetLength, short returnID, int transactionID) =>
-        (CoreServices.AEStreamRef)PommeDispatch.call_uint_uint_uint_ptr_long_short_int_ptr(ObjCRuntime.Export(ref Cache_AEStreamCreateEvent.Value, Native.Library, "AEStreamCreateEvent"), clazz, id, targetType, targetData, targetLength, returnID, transactionID, "AEStreamCreateEvent");
+        (CoreServices.AEStreamRef)PommeCoreServicesDispatch.call_uint_uint_uint_ptr_long_short_int_ptr(ObjCRuntime.Export(ref Cache_AEStreamCreateEvent.Value, Native.Library, "AEStreamCreateEvent"), clazz, id, targetType, targetData, targetLength, returnID, transactionID, "AEStreamCreateEvent");
     private static class Cache_AEStreamOpenEvent { internal static nint Value; }
-    public static CoreServices.AEStreamRef AEStreamOpenEvent(CoreServices.AEDesc* @event) =>
-        (CoreServices.AEStreamRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_AEStreamOpenEvent.Value, Native.Library, "AEStreamOpenEvent"), @event, "AEStreamOpenEvent");
+    public static CoreServices.AEStreamRef AEStreamOpenEvent(Foundation.AEDesc* @event) =>
+        (CoreServices.AEStreamRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_AEStreamOpenEvent.Value, Native.Library, "AEStreamOpenEvent"), @event, "AEStreamOpenEvent");
     private static class Cache_AEStreamOptionalParam { internal static nint Value; }
     public static int AEStreamOptionalParam(CoreServices.AEStreamRef @ref, uint key) =>
-        PommeDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_AEStreamOptionalParam.Value, Native.Library, "AEStreamOptionalParam"), @ref, key, "AEStreamOptionalParam");
+        PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_AEStreamOptionalParam.Value, Native.Library, "AEStreamOptionalParam"), @ref, key, "AEStreamOptionalParam");
     private static class Cache_AEGetRegisteredMachPort { internal static nint Value; }
     public static uint AEGetRegisteredMachPort() =>
-        PommeDispatch.call_uint(ObjCRuntime.Export(ref Cache_AEGetRegisteredMachPort.Value, Native.Library, "AEGetRegisteredMachPort"), "AEGetRegisteredMachPort");
+        PommeCoreServicesDispatch.call_uint(ObjCRuntime.Export(ref Cache_AEGetRegisteredMachPort.Value, Native.Library, "AEGetRegisteredMachPort"), "AEGetRegisteredMachPort");
     private static class Cache_AEDecodeMessage { internal static nint Value; }
-    public static int AEDecodeMessage(void* header, CoreServices.AEDesc* @event, CoreServices.AEDesc* reply) =>
-        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AEDecodeMessage.Value, Native.Library, "AEDecodeMessage"), header, @event, reply, "AEDecodeMessage");
+    public static int AEDecodeMessage(void* header, Foundation.AEDesc* @event, Foundation.AEDesc* reply) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AEDecodeMessage.Value, Native.Library, "AEDecodeMessage"), header, @event, reply, "AEDecodeMessage");
     private static class Cache_AEProcessMessage { internal static nint Value; }
     public static int AEProcessMessage(void* header) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_AEProcessMessage.Value, Native.Library, "AEProcessMessage"), header, "AEProcessMessage");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_AEProcessMessage.Value, Native.Library, "AEProcessMessage"), header, "AEProcessMessage");
     private static class Cache_AESendMessage { internal static nint Value; }
-    public static int AESendMessage(CoreServices.AEDesc* @event, CoreServices.AEDesc* reply, int sendMode, long timeOutInTicks) =>
-        PommeDispatch.call_ptr_ptr_int_long_int(ObjCRuntime.Export(ref Cache_AESendMessage.Value, Native.Library, "AESendMessage"), @event, reply, sendMode, timeOutInTicks, "AESendMessage");
+    public static int AESendMessage(Foundation.AEDesc* @event, Foundation.AEDesc* reply, int sendMode, long timeOutInTicks) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_int_long_int(ObjCRuntime.Export(ref Cache_AESendMessage.Value, Native.Library, "AESendMessage"), @event, reply, sendMode, timeOutInTicks, "AESendMessage");
     private static class Cache_DCSGetTermRangeInString { internal static nint Value; }
     public static CoreFoundation.CFRange DCSGetTermRangeInString(CoreServices.DCSDictionaryRef dictionary, CoreFoundation.CFStringRef textString, long offset) =>
-        PommeDispatch.call_ptr_ptr_long_CoreFoundation_CFRange(ObjCRuntime.Export(ref Cache_DCSGetTermRangeInString.Value, Native.Library, "DCSGetTermRangeInString"), dictionary, textString, offset, "DCSGetTermRangeInString");
+        PommeCoreServicesDispatch.call_ptr_ptr_long_CoreFoundation_CFRange(ObjCRuntime.Export(ref Cache_DCSGetTermRangeInString.Value, Native.Library, "DCSGetTermRangeInString"), dictionary, textString, offset, "DCSGetTermRangeInString");
     private static class Cache_DCSCopyTextDefinition { internal static nint Value; }
     public static CoreFoundation.CFStringRef DCSCopyTextDefinition(CoreServices.DCSDictionaryRef dictionary, CoreFoundation.CFStringRef textString, CoreFoundation.CFRange range) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr_CoreFoundation_CFRange_ptr(ObjCRuntime.Export(ref Cache_DCSCopyTextDefinition.Value, Native.Library, "DCSCopyTextDefinition"), dictionary, textString, range, "DCSCopyTextDefinition");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr_CoreFoundation_CFRange_ptr(ObjCRuntime.Export(ref Cache_DCSCopyTextDefinition.Value, Native.Library, "DCSCopyTextDefinition"), dictionary, textString, range, "DCSCopyTextDefinition");
     private static class Cache_CSIdentityAuthorityGetTypeID { internal static nint Value; }
     public static ulong CSIdentityAuthorityGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CSIdentityAuthorityGetTypeID.Value, Native.Library, "CSIdentityAuthorityGetTypeID"), "CSIdentityAuthorityGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CSIdentityAuthorityGetTypeID.Value, Native.Library, "CSIdentityAuthorityGetTypeID"), "CSIdentityAuthorityGetTypeID");
     private static class Cache_CSGetDefaultIdentityAuthority { internal static nint Value; }
     public static CoreServices.CSIdentityAuthorityRef CSGetDefaultIdentityAuthority() =>
-        (CoreServices.CSIdentityAuthorityRef)PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CSGetDefaultIdentityAuthority.Value, Native.Library, "CSGetDefaultIdentityAuthority"), "CSGetDefaultIdentityAuthority");
+        (CoreServices.CSIdentityAuthorityRef)PommeCoreServicesDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CSGetDefaultIdentityAuthority.Value, Native.Library, "CSGetDefaultIdentityAuthority"), "CSGetDefaultIdentityAuthority");
     private static class Cache_CSGetLocalIdentityAuthority { internal static nint Value; }
     public static CoreServices.CSIdentityAuthorityRef CSGetLocalIdentityAuthority() =>
-        (CoreServices.CSIdentityAuthorityRef)PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CSGetLocalIdentityAuthority.Value, Native.Library, "CSGetLocalIdentityAuthority"), "CSGetLocalIdentityAuthority");
+        (CoreServices.CSIdentityAuthorityRef)PommeCoreServicesDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CSGetLocalIdentityAuthority.Value, Native.Library, "CSGetLocalIdentityAuthority"), "CSGetLocalIdentityAuthority");
     private static class Cache_CSGetManagedIdentityAuthority { internal static nint Value; }
     public static CoreServices.CSIdentityAuthorityRef CSGetManagedIdentityAuthority() =>
-        (CoreServices.CSIdentityAuthorityRef)PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CSGetManagedIdentityAuthority.Value, Native.Library, "CSGetManagedIdentityAuthority"), "CSGetManagedIdentityAuthority");
+        (CoreServices.CSIdentityAuthorityRef)PommeCoreServicesDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CSGetManagedIdentityAuthority.Value, Native.Library, "CSGetManagedIdentityAuthority"), "CSGetManagedIdentityAuthority");
     private static class Cache_CSIdentityAuthorityCopyLocalizedName { internal static nint Value; }
     public static CoreFoundation.CFStringRef CSIdentityAuthorityCopyLocalizedName(CoreServices.CSIdentityAuthorityRef authority) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityAuthorityCopyLocalizedName.Value, Native.Library, "CSIdentityAuthorityCopyLocalizedName"), authority, "CSIdentityAuthorityCopyLocalizedName");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityAuthorityCopyLocalizedName.Value, Native.Library, "CSIdentityAuthorityCopyLocalizedName"), authority, "CSIdentityAuthorityCopyLocalizedName");
     private static class Cache_CSIdentityGetTypeID { internal static nint Value; }
     public static ulong CSIdentityGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CSIdentityGetTypeID.Value, Native.Library, "CSIdentityGetTypeID"), "CSIdentityGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CSIdentityGetTypeID.Value, Native.Library, "CSIdentityGetTypeID"), "CSIdentityGetTypeID");
     private static class Cache_CSIdentityCreate { internal static nint Value; }
     public static CoreServices.CSIdentityRef CSIdentityCreate(CoreFoundation.CFAllocatorRef allocator, long identityClass, CoreFoundation.CFStringRef fullName, CoreFoundation.CFStringRef posixName, ulong flags, CoreServices.CSIdentityAuthorityRef authority) =>
-        (CoreServices.CSIdentityRef)PommeDispatch.call_ptr_long_ptr_ptr_ulong_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityCreate.Value, Native.Library, "CSIdentityCreate"), allocator, identityClass, fullName, posixName, flags, authority, "CSIdentityCreate");
+        (CoreServices.CSIdentityRef)PommeCoreServicesDispatch.call_ptr_long_ptr_ptr_ulong_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityCreate.Value, Native.Library, "CSIdentityCreate"), allocator, identityClass, fullName, posixName, flags, authority, "CSIdentityCreate");
     private static class Cache_CSIdentityCreateCopy { internal static nint Value; }
     public static CoreServices.CSIdentityRef CSIdentityCreateCopy(CoreFoundation.CFAllocatorRef allocator, CoreServices.CSIdentityRef identity) =>
-        (CoreServices.CSIdentityRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityCreateCopy.Value, Native.Library, "CSIdentityCreateCopy"), allocator, identity, "CSIdentityCreateCopy");
+        (CoreServices.CSIdentityRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityCreateCopy.Value, Native.Library, "CSIdentityCreateCopy"), allocator, identity, "CSIdentityCreateCopy");
     private static class Cache_CSIdentityGetClass { internal static nint Value; }
     public static long CSIdentityGetClass(CoreServices.CSIdentityRef identity) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CSIdentityGetClass.Value, Native.Library, "CSIdentityGetClass"), identity, "CSIdentityGetClass");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CSIdentityGetClass.Value, Native.Library, "CSIdentityGetClass"), identity, "CSIdentityGetClass");
     private static class Cache_CSIdentityGetAuthority { internal static nint Value; }
     public static CoreServices.CSIdentityAuthorityRef CSIdentityGetAuthority(CoreServices.CSIdentityRef identity) =>
-        (CoreServices.CSIdentityAuthorityRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetAuthority.Value, Native.Library, "CSIdentityGetAuthority"), identity, "CSIdentityGetAuthority");
+        (CoreServices.CSIdentityAuthorityRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetAuthority.Value, Native.Library, "CSIdentityGetAuthority"), identity, "CSIdentityGetAuthority");
     private static class Cache_CSIdentityGetUUID { internal static nint Value; }
     public static CoreFoundation.CFUUIDRef CSIdentityGetUUID(CoreServices.CSIdentityRef identity) =>
-        (CoreFoundation.CFUUIDRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetUUID.Value, Native.Library, "CSIdentityGetUUID"), identity, "CSIdentityGetUUID");
+        (CoreFoundation.CFUUIDRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetUUID.Value, Native.Library, "CSIdentityGetUUID"), identity, "CSIdentityGetUUID");
     private static class Cache_CSIdentityGetFullName { internal static nint Value; }
     public static CoreFoundation.CFStringRef CSIdentityGetFullName(CoreServices.CSIdentityRef identity) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetFullName.Value, Native.Library, "CSIdentityGetFullName"), identity, "CSIdentityGetFullName");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetFullName.Value, Native.Library, "CSIdentityGetFullName"), identity, "CSIdentityGetFullName");
     private static class Cache_CSIdentityGetPosixID { internal static nint Value; }
     public static uint CSIdentityGetPosixID(CoreServices.CSIdentityRef identity) =>
-        PommeDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CSIdentityGetPosixID.Value, Native.Library, "CSIdentityGetPosixID"), identity, "CSIdentityGetPosixID");
+        PommeCoreServicesDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CSIdentityGetPosixID.Value, Native.Library, "CSIdentityGetPosixID"), identity, "CSIdentityGetPosixID");
     private static class Cache_CSIdentityGetPosixName { internal static nint Value; }
     public static CoreFoundation.CFStringRef CSIdentityGetPosixName(CoreServices.CSIdentityRef identity) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetPosixName.Value, Native.Library, "CSIdentityGetPosixName"), identity, "CSIdentityGetPosixName");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetPosixName.Value, Native.Library, "CSIdentityGetPosixName"), identity, "CSIdentityGetPosixName");
     private static class Cache_CSIdentityGetEmailAddress { internal static nint Value; }
     public static CoreFoundation.CFStringRef CSIdentityGetEmailAddress(CoreServices.CSIdentityRef identity) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetEmailAddress.Value, Native.Library, "CSIdentityGetEmailAddress"), identity, "CSIdentityGetEmailAddress");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetEmailAddress.Value, Native.Library, "CSIdentityGetEmailAddress"), identity, "CSIdentityGetEmailAddress");
     private static class Cache_CSIdentityGetImageURL { internal static nint Value; }
     public static CoreFoundation.CFURLRef CSIdentityGetImageURL(CoreServices.CSIdentityRef identity) =>
-        (CoreFoundation.CFURLRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetImageURL.Value, Native.Library, "CSIdentityGetImageURL"), identity, "CSIdentityGetImageURL");
+        (CoreFoundation.CFURLRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetImageURL.Value, Native.Library, "CSIdentityGetImageURL"), identity, "CSIdentityGetImageURL");
     private static class Cache_CSIdentityGetImageData { internal static nint Value; }
     public static CoreFoundation.CFDataRef CSIdentityGetImageData(CoreServices.CSIdentityRef identity) =>
-        (CoreFoundation.CFDataRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetImageData.Value, Native.Library, "CSIdentityGetImageData"), identity, "CSIdentityGetImageData");
+        (CoreFoundation.CFDataRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetImageData.Value, Native.Library, "CSIdentityGetImageData"), identity, "CSIdentityGetImageData");
     private static class Cache_CSIdentityGetImageDataType { internal static nint Value; }
     public static CoreFoundation.CFStringRef CSIdentityGetImageDataType(CoreServices.CSIdentityRef identity) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetImageDataType.Value, Native.Library, "CSIdentityGetImageDataType"), identity, "CSIdentityGetImageDataType");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetImageDataType.Value, Native.Library, "CSIdentityGetImageDataType"), identity, "CSIdentityGetImageDataType");
     private static class Cache_CSIdentityGetAliases { internal static nint Value; }
     public static CoreFoundation.CFArrayRef CSIdentityGetAliases(CoreServices.CSIdentityRef identity) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetAliases.Value, Native.Library, "CSIdentityGetAliases"), identity, "CSIdentityGetAliases");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetAliases.Value, Native.Library, "CSIdentityGetAliases"), identity, "CSIdentityGetAliases");
     private static class Cache_CSIdentityIsMemberOfGroup { internal static nint Value; }
     public static byte CSIdentityIsMemberOfGroup(CoreServices.CSIdentityRef identity, CoreServices.CSIdentityRef group) =>
-        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CSIdentityIsMemberOfGroup.Value, Native.Library, "CSIdentityIsMemberOfGroup"), identity, group, "CSIdentityIsMemberOfGroup");
+        PommeCoreServicesDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CSIdentityIsMemberOfGroup.Value, Native.Library, "CSIdentityIsMemberOfGroup"), identity, group, "CSIdentityIsMemberOfGroup");
     private static class Cache_CSIdentityIsHidden { internal static nint Value; }
     public static byte CSIdentityIsHidden(CoreServices.CSIdentityRef identity) =>
-        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CSIdentityIsHidden.Value, Native.Library, "CSIdentityIsHidden"), identity, "CSIdentityIsHidden");
+        PommeCoreServicesDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CSIdentityIsHidden.Value, Native.Library, "CSIdentityIsHidden"), identity, "CSIdentityIsHidden");
     private static class Cache_CSIdentityCreatePersistentReference { internal static nint Value; }
     public static CoreFoundation.CFDataRef CSIdentityCreatePersistentReference(CoreFoundation.CFAllocatorRef allocator, CoreServices.CSIdentityRef identity) =>
-        (CoreFoundation.CFDataRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityCreatePersistentReference.Value, Native.Library, "CSIdentityCreatePersistentReference"), allocator, identity, "CSIdentityCreatePersistentReference");
+        (CoreFoundation.CFDataRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityCreatePersistentReference.Value, Native.Library, "CSIdentityCreatePersistentReference"), allocator, identity, "CSIdentityCreatePersistentReference");
     private static class Cache_CSIdentityIsEnabled { internal static nint Value; }
     public static byte CSIdentityIsEnabled(CoreServices.CSIdentityRef user) =>
-        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CSIdentityIsEnabled.Value, Native.Library, "CSIdentityIsEnabled"), user, "CSIdentityIsEnabled");
+        PommeCoreServicesDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CSIdentityIsEnabled.Value, Native.Library, "CSIdentityIsEnabled"), user, "CSIdentityIsEnabled");
     private static class Cache_CSIdentityAuthenticateUsingPassword { internal static nint Value; }
     public static byte CSIdentityAuthenticateUsingPassword(CoreServices.CSIdentityRef user, CoreFoundation.CFStringRef password) =>
-        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CSIdentityAuthenticateUsingPassword.Value, Native.Library, "CSIdentityAuthenticateUsingPassword"), user, password, "CSIdentityAuthenticateUsingPassword");
+        PommeCoreServicesDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CSIdentityAuthenticateUsingPassword.Value, Native.Library, "CSIdentityAuthenticateUsingPassword"), user, password, "CSIdentityAuthenticateUsingPassword");
     private static class Cache_CSIdentityGetCertificate { internal static nint Value; }
     public static Security.SecCertificateRef CSIdentityGetCertificate(CoreServices.CSIdentityRef user) =>
-        (Security.SecCertificateRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetCertificate.Value, Native.Library, "CSIdentityGetCertificate"), user, "CSIdentityGetCertificate");
+        (Security.SecCertificateRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityGetCertificate.Value, Native.Library, "CSIdentityGetCertificate"), user, "CSIdentityGetCertificate");
     private static class Cache_CSIdentityCreateGroupMembershipQuery { internal static nint Value; }
     public static CoreServices.CSIdentityQueryRef CSIdentityCreateGroupMembershipQuery(CoreFoundation.CFAllocatorRef allocator, CoreServices.CSIdentityRef group) =>
-        (CoreServices.CSIdentityQueryRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityCreateGroupMembershipQuery.Value, Native.Library, "CSIdentityCreateGroupMembershipQuery"), allocator, group, "CSIdentityCreateGroupMembershipQuery");
+        (CoreServices.CSIdentityQueryRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityCreateGroupMembershipQuery.Value, Native.Library, "CSIdentityCreateGroupMembershipQuery"), allocator, group, "CSIdentityCreateGroupMembershipQuery");
     private static class Cache_CSIdentitySetFullName { internal static nint Value; }
     public static void CSIdentitySetFullName(CoreServices.CSIdentityRef identity, CoreFoundation.CFStringRef fullName) =>
-        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentitySetFullName.Value, Native.Library, "CSIdentitySetFullName"), identity, fullName, "CSIdentitySetFullName");
+        PommeCoreServicesDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentitySetFullName.Value, Native.Library, "CSIdentitySetFullName"), identity, fullName, "CSIdentitySetFullName");
     private static class Cache_CSIdentitySetEmailAddress { internal static nint Value; }
     public static void CSIdentitySetEmailAddress(CoreServices.CSIdentityRef identity, CoreFoundation.CFStringRef emailAddress) =>
-        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentitySetEmailAddress.Value, Native.Library, "CSIdentitySetEmailAddress"), identity, emailAddress, "CSIdentitySetEmailAddress");
+        PommeCoreServicesDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentitySetEmailAddress.Value, Native.Library, "CSIdentitySetEmailAddress"), identity, emailAddress, "CSIdentitySetEmailAddress");
     private static class Cache_CSIdentitySetImageURL { internal static nint Value; }
     public static void CSIdentitySetImageURL(CoreServices.CSIdentityRef identity, CoreFoundation.CFURLRef url) =>
-        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentitySetImageURL.Value, Native.Library, "CSIdentitySetImageURL"), identity, url, "CSIdentitySetImageURL");
+        PommeCoreServicesDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentitySetImageURL.Value, Native.Library, "CSIdentitySetImageURL"), identity, url, "CSIdentitySetImageURL");
     private static class Cache_CSIdentitySetImageData { internal static nint Value; }
     public static void CSIdentitySetImageData(CoreServices.CSIdentityRef identity, CoreFoundation.CFDataRef imageData, CoreFoundation.CFStringRef imageDataType) =>
-        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentitySetImageData.Value, Native.Library, "CSIdentitySetImageData"), identity, imageData, imageDataType, "CSIdentitySetImageData");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentitySetImageData.Value, Native.Library, "CSIdentitySetImageData"), identity, imageData, imageDataType, "CSIdentitySetImageData");
     private static class Cache_CSIdentityAddAlias { internal static nint Value; }
     public static void CSIdentityAddAlias(CoreServices.CSIdentityRef identity, CoreFoundation.CFStringRef alias) =>
-        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentityAddAlias.Value, Native.Library, "CSIdentityAddAlias"), identity, alias, "CSIdentityAddAlias");
+        PommeCoreServicesDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentityAddAlias.Value, Native.Library, "CSIdentityAddAlias"), identity, alias, "CSIdentityAddAlias");
     private static class Cache_CSIdentityRemoveAlias { internal static nint Value; }
     public static void CSIdentityRemoveAlias(CoreServices.CSIdentityRef identity, CoreFoundation.CFStringRef alias) =>
-        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentityRemoveAlias.Value, Native.Library, "CSIdentityRemoveAlias"), identity, alias, "CSIdentityRemoveAlias");
+        PommeCoreServicesDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentityRemoveAlias.Value, Native.Library, "CSIdentityRemoveAlias"), identity, alias, "CSIdentityRemoveAlias");
     private static class Cache_CSIdentityAddMember { internal static nint Value; }
     public static void CSIdentityAddMember(CoreServices.CSIdentityRef group, CoreServices.CSIdentityRef member) =>
-        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentityAddMember.Value, Native.Library, "CSIdentityAddMember"), group, member, "CSIdentityAddMember");
+        PommeCoreServicesDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentityAddMember.Value, Native.Library, "CSIdentityAddMember"), group, member, "CSIdentityAddMember");
     private static class Cache_CSIdentityRemoveMember { internal static nint Value; }
     public static void CSIdentityRemoveMember(CoreServices.CSIdentityRef group, CoreServices.CSIdentityRef member) =>
-        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentityRemoveMember.Value, Native.Library, "CSIdentityRemoveMember"), group, member, "CSIdentityRemoveMember");
+        PommeCoreServicesDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentityRemoveMember.Value, Native.Library, "CSIdentityRemoveMember"), group, member, "CSIdentityRemoveMember");
     private static class Cache_CSIdentitySetIsEnabled { internal static nint Value; }
     public static void CSIdentitySetIsEnabled(CoreServices.CSIdentityRef user, byte isEnabled) =>
-        PommeDispatch.call_ptr_byte_void(ObjCRuntime.Export(ref Cache_CSIdentitySetIsEnabled.Value, Native.Library, "CSIdentitySetIsEnabled"), user, isEnabled, "CSIdentitySetIsEnabled");
+        PommeCoreServicesDispatch.call_ptr_byte_void(ObjCRuntime.Export(ref Cache_CSIdentitySetIsEnabled.Value, Native.Library, "CSIdentitySetIsEnabled"), user, isEnabled, "CSIdentitySetIsEnabled");
     private static class Cache_CSIdentitySetPassword { internal static nint Value; }
     public static void CSIdentitySetPassword(CoreServices.CSIdentityRef user, CoreFoundation.CFStringRef password) =>
-        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentitySetPassword.Value, Native.Library, "CSIdentitySetPassword"), user, password, "CSIdentitySetPassword");
+        PommeCoreServicesDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentitySetPassword.Value, Native.Library, "CSIdentitySetPassword"), user, password, "CSIdentitySetPassword");
     private static class Cache_CSIdentitySetCertificate { internal static nint Value; }
     public static void CSIdentitySetCertificate(CoreServices.CSIdentityRef user, Security.SecCertificateRef certificate) =>
-        PommeDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentitySetCertificate.Value, Native.Library, "CSIdentitySetCertificate"), user, certificate, "CSIdentitySetCertificate");
+        PommeCoreServicesDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentitySetCertificate.Value, Native.Library, "CSIdentitySetCertificate"), user, certificate, "CSIdentitySetCertificate");
     private static class Cache_CSIdentityDelete { internal static nint Value; }
     public static void CSIdentityDelete(CoreServices.CSIdentityRef identity) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentityDelete.Value, Native.Library, "CSIdentityDelete"), identity, "CSIdentityDelete");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentityDelete.Value, Native.Library, "CSIdentityDelete"), identity, "CSIdentityDelete");
     private static class Cache_CSIdentityCommit { internal static nint Value; }
     public static byte CSIdentityCommit(CoreServices.CSIdentityRef identity, Security.AuthorizationRef authorization, CoreFoundation.CFErrorRef* error) =>
-        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CSIdentityCommit.Value, Native.Library, "CSIdentityCommit"), identity, authorization, error, "CSIdentityCommit");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CSIdentityCommit.Value, Native.Library, "CSIdentityCommit"), identity, authorization, error, "CSIdentityCommit");
     private static class Cache_CSIdentityCommitAsynchronously { internal static nint Value; }
     public static byte CSIdentityCommitAsynchronously(CoreServices.CSIdentityRef identity, CoreServices.CSIdentityClientContext* clientContext, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode, Security.AuthorizationRef authorization) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CSIdentityCommitAsynchronously.Value, Native.Library, "CSIdentityCommitAsynchronously"), identity, clientContext, runLoop, runLoopMode, authorization, "CSIdentityCommitAsynchronously");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CSIdentityCommitAsynchronously.Value, Native.Library, "CSIdentityCommitAsynchronously"), identity, clientContext, runLoop, runLoopMode, authorization, "CSIdentityCommitAsynchronously");
     private static class Cache_CSIdentityIsCommitting { internal static nint Value; }
     public static byte CSIdentityIsCommitting(CoreServices.CSIdentityRef identity) =>
-        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CSIdentityIsCommitting.Value, Native.Library, "CSIdentityIsCommitting"), identity, "CSIdentityIsCommitting");
+        PommeCoreServicesDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CSIdentityIsCommitting.Value, Native.Library, "CSIdentityIsCommitting"), identity, "CSIdentityIsCommitting");
     private static class Cache_CSIdentityRemoveClient { internal static nint Value; }
     public static void CSIdentityRemoveClient(CoreServices.CSIdentityRef identity) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentityRemoveClient.Value, Native.Library, "CSIdentityRemoveClient"), identity, "CSIdentityRemoveClient");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentityRemoveClient.Value, Native.Library, "CSIdentityRemoveClient"), identity, "CSIdentityRemoveClient");
     private static class Cache_CSIdentityQueryGetTypeID { internal static nint Value; }
     public static ulong CSIdentityQueryGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CSIdentityQueryGetTypeID.Value, Native.Library, "CSIdentityQueryGetTypeID"), "CSIdentityQueryGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CSIdentityQueryGetTypeID.Value, Native.Library, "CSIdentityQueryGetTypeID"), "CSIdentityQueryGetTypeID");
     private static class Cache_CSIdentityQueryCreate { internal static nint Value; }
     public static CoreServices.CSIdentityQueryRef CSIdentityQueryCreate(CoreFoundation.CFAllocatorRef allocator, long identityClass, CoreServices.CSIdentityAuthorityRef authority) =>
-        (CoreServices.CSIdentityQueryRef)PommeDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityQueryCreate.Value, Native.Library, "CSIdentityQueryCreate"), allocator, identityClass, authority, "CSIdentityQueryCreate");
+        (CoreServices.CSIdentityQueryRef)PommeCoreServicesDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityQueryCreate.Value, Native.Library, "CSIdentityQueryCreate"), allocator, identityClass, authority, "CSIdentityQueryCreate");
     private static class Cache_CSIdentityQueryCreateForName { internal static nint Value; }
     public static CoreServices.CSIdentityQueryRef CSIdentityQueryCreateForName(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef name, long comparisonMethod, long identityClass, CoreServices.CSIdentityAuthorityRef authority) =>
-        (CoreServices.CSIdentityQueryRef)PommeDispatch.call_ptr_ptr_long_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityQueryCreateForName.Value, Native.Library, "CSIdentityQueryCreateForName"), allocator, name, comparisonMethod, identityClass, authority, "CSIdentityQueryCreateForName");
+        (CoreServices.CSIdentityQueryRef)PommeCoreServicesDispatch.call_ptr_ptr_long_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityQueryCreateForName.Value, Native.Library, "CSIdentityQueryCreateForName"), allocator, name, comparisonMethod, identityClass, authority, "CSIdentityQueryCreateForName");
     private static class Cache_CSIdentityQueryCreateForUUID { internal static nint Value; }
     public static CoreServices.CSIdentityQueryRef CSIdentityQueryCreateForUUID(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFUUIDRef uuid, CoreServices.CSIdentityAuthorityRef authority) =>
-        (CoreServices.CSIdentityQueryRef)PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityQueryCreateForUUID.Value, Native.Library, "CSIdentityQueryCreateForUUID"), allocator, uuid, authority, "CSIdentityQueryCreateForUUID");
+        (CoreServices.CSIdentityQueryRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityQueryCreateForUUID.Value, Native.Library, "CSIdentityQueryCreateForUUID"), allocator, uuid, authority, "CSIdentityQueryCreateForUUID");
     private static class Cache_CSIdentityQueryCreateForPosixID { internal static nint Value; }
     public static CoreServices.CSIdentityQueryRef CSIdentityQueryCreateForPosixID(CoreFoundation.CFAllocatorRef allocator, uint posixID, long identityClass, CoreServices.CSIdentityAuthorityRef authority) =>
-        (CoreServices.CSIdentityQueryRef)PommeDispatch.call_ptr_uint_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityQueryCreateForPosixID.Value, Native.Library, "CSIdentityQueryCreateForPosixID"), allocator, posixID, identityClass, authority, "CSIdentityQueryCreateForPosixID");
+        (CoreServices.CSIdentityQueryRef)PommeCoreServicesDispatch.call_ptr_uint_long_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityQueryCreateForPosixID.Value, Native.Library, "CSIdentityQueryCreateForPosixID"), allocator, posixID, identityClass, authority, "CSIdentityQueryCreateForPosixID");
     private static class Cache_CSIdentityQueryCreateForPersistentReference { internal static nint Value; }
     public static CoreServices.CSIdentityQueryRef CSIdentityQueryCreateForPersistentReference(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFDataRef referenceData) =>
-        (CoreServices.CSIdentityQueryRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityQueryCreateForPersistentReference.Value, Native.Library, "CSIdentityQueryCreateForPersistentReference"), allocator, referenceData, "CSIdentityQueryCreateForPersistentReference");
+        (CoreServices.CSIdentityQueryRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityQueryCreateForPersistentReference.Value, Native.Library, "CSIdentityQueryCreateForPersistentReference"), allocator, referenceData, "CSIdentityQueryCreateForPersistentReference");
     private static class Cache_CSIdentityQueryCreateForCurrentUser { internal static nint Value; }
     public static CoreServices.CSIdentityQueryRef CSIdentityQueryCreateForCurrentUser(CoreFoundation.CFAllocatorRef allocator) =>
-        (CoreServices.CSIdentityQueryRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityQueryCreateForCurrentUser.Value, Native.Library, "CSIdentityQueryCreateForCurrentUser"), allocator, "CSIdentityQueryCreateForCurrentUser");
+        (CoreServices.CSIdentityQueryRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityQueryCreateForCurrentUser.Value, Native.Library, "CSIdentityQueryCreateForCurrentUser"), allocator, "CSIdentityQueryCreateForCurrentUser");
     private static class Cache_CSIdentityQueryCopyResults { internal static nint Value; }
     public static CoreFoundation.CFArrayRef CSIdentityQueryCopyResults(CoreServices.CSIdentityQueryRef query) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityQueryCopyResults.Value, Native.Library, "CSIdentityQueryCopyResults"), query, "CSIdentityQueryCopyResults");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CSIdentityQueryCopyResults.Value, Native.Library, "CSIdentityQueryCopyResults"), query, "CSIdentityQueryCopyResults");
     private static class Cache_CSIdentityQueryExecute { internal static nint Value; }
     public static byte CSIdentityQueryExecute(CoreServices.CSIdentityQueryRef query, ulong flags, CoreFoundation.CFErrorRef* error) =>
-        PommeDispatch.call_ptr_ulong_ptr_byte(ObjCRuntime.Export(ref Cache_CSIdentityQueryExecute.Value, Native.Library, "CSIdentityQueryExecute"), query, flags, error, "CSIdentityQueryExecute");
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_byte(ObjCRuntime.Export(ref Cache_CSIdentityQueryExecute.Value, Native.Library, "CSIdentityQueryExecute"), query, flags, error, "CSIdentityQueryExecute");
     private static class Cache_CSIdentityQueryExecuteAsynchronously { internal static nint Value; }
     public static byte CSIdentityQueryExecuteAsynchronously(CoreServices.CSIdentityQueryRef query, ulong flags, CoreServices.CSIdentityQueryClientContext* clientContext, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
-        PommeDispatch.call_ptr_ulong_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CSIdentityQueryExecuteAsynchronously.Value, Native.Library, "CSIdentityQueryExecuteAsynchronously"), query, flags, clientContext, runLoop, runLoopMode, "CSIdentityQueryExecuteAsynchronously");
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CSIdentityQueryExecuteAsynchronously.Value, Native.Library, "CSIdentityQueryExecuteAsynchronously"), query, flags, clientContext, runLoop, runLoopMode, "CSIdentityQueryExecuteAsynchronously");
     private static class Cache_CSIdentityQueryStop { internal static nint Value; }
     public static void CSIdentityQueryStop(CoreServices.CSIdentityQueryRef query) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentityQueryStop.Value, Native.Library, "CSIdentityQueryStop"), query, "CSIdentityQueryStop");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CSIdentityQueryStop.Value, Native.Library, "CSIdentityQueryStop"), query, "CSIdentityQueryStop");
     private static class Cache_NewSleepQUPP { internal static nint Value; }
     public static void* NewSleepQUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewSleepQUPP.Value, Native.Library, "NewSleepQUPP"), userRoutine, "NewSleepQUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewSleepQUPP.Value, Native.Library, "NewSleepQUPP"), userRoutine, "NewSleepQUPP");
     private static class Cache_DisposeSleepQUPP { internal static nint Value; }
     public static void DisposeSleepQUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeSleepQUPP.Value, Native.Library, "DisposeSleepQUPP"), userUPP, "DisposeSleepQUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeSleepQUPP.Value, Native.Library, "DisposeSleepQUPP"), userUPP, "DisposeSleepQUPP");
     private static class Cache_InvokeSleepQUPP { internal static nint Value; }
     public static long InvokeSleepQUPP(long message, CoreServices.SleepQRec* qRecPtr, void* userUPP) =>
-        PommeDispatch.call_long_ptr_ptr_long(ObjCRuntime.Export(ref Cache_InvokeSleepQUPP.Value, Native.Library, "InvokeSleepQUPP"), message, qRecPtr, userUPP, "InvokeSleepQUPP");
+        PommeCoreServicesDispatch.call_long_ptr_ptr_long(ObjCRuntime.Export(ref Cache_InvokeSleepQUPP.Value, Native.Library, "InvokeSleepQUPP"), message, qRecPtr, userUPP, "InvokeSleepQUPP");
     private static class Cache_GetCPUSpeed { internal static nint Value; }
     public static long GetCPUSpeed() =>
-        PommeDispatch.call_long(ObjCRuntime.Export(ref Cache_GetCPUSpeed.Value, Native.Library, "GetCPUSpeed"), "GetCPUSpeed");
+        PommeCoreServicesDispatch.call_long(ObjCRuntime.Export(ref Cache_GetCPUSpeed.Value, Native.Library, "GetCPUSpeed"), "GetCPUSpeed");
     private static class Cache_SleepQInstall { internal static nint Value; }
     public static void SleepQInstall(CoreServices.SleepQRec* qRecPtr) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_SleepQInstall.Value, Native.Library, "SleepQInstall"), qRecPtr, "SleepQInstall");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_SleepQInstall.Value, Native.Library, "SleepQInstall"), qRecPtr, "SleepQInstall");
     private static class Cache_SleepQRemove { internal static nint Value; }
     public static void SleepQRemove(CoreServices.SleepQRec* qRecPtr) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_SleepQRemove.Value, Native.Library, "SleepQRemove"), qRecPtr, "SleepQRemove");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_SleepQRemove.Value, Native.Library, "SleepQRemove"), qRecPtr, "SleepQRemove");
     private static class Cache_MaximumProcessorSpeed { internal static nint Value; }
     public static short MaximumProcessorSpeed() =>
-        PommeDispatch.call_short(ObjCRuntime.Export(ref Cache_MaximumProcessorSpeed.Value, Native.Library, "MaximumProcessorSpeed"), "MaximumProcessorSpeed");
+        PommeCoreServicesDispatch.call_short(ObjCRuntime.Export(ref Cache_MaximumProcessorSpeed.Value, Native.Library, "MaximumProcessorSpeed"), "MaximumProcessorSpeed");
     private static class Cache_MinimumProcessorSpeed { internal static nint Value; }
     public static short MinimumProcessorSpeed() =>
-        PommeDispatch.call_short(ObjCRuntime.Export(ref Cache_MinimumProcessorSpeed.Value, Native.Library, "MinimumProcessorSpeed"), "MinimumProcessorSpeed");
+        PommeCoreServicesDispatch.call_short(ObjCRuntime.Export(ref Cache_MinimumProcessorSpeed.Value, Native.Library, "MinimumProcessorSpeed"), "MinimumProcessorSpeed");
     private static class Cache_CurrentProcessorSpeed { internal static nint Value; }
     public static short CurrentProcessorSpeed() =>
-        PommeDispatch.call_short(ObjCRuntime.Export(ref Cache_CurrentProcessorSpeed.Value, Native.Library, "CurrentProcessorSpeed"), "CurrentProcessorSpeed");
+        PommeCoreServicesDispatch.call_short(ObjCRuntime.Export(ref Cache_CurrentProcessorSpeed.Value, Native.Library, "CurrentProcessorSpeed"), "CurrentProcessorSpeed");
     private static class Cache_BatteryCount { internal static nint Value; }
     public static short BatteryCount() =>
-        PommeDispatch.call_short(ObjCRuntime.Export(ref Cache_BatteryCount.Value, Native.Library, "BatteryCount"), "BatteryCount");
+        PommeCoreServicesDispatch.call_short(ObjCRuntime.Export(ref Cache_BatteryCount.Value, Native.Library, "BatteryCount"), "BatteryCount");
     private static class Cache_UpdateSystemActivity { internal static nint Value; }
     public static short UpdateSystemActivity(byte activity) =>
-        PommeDispatch.call_byte_short(ObjCRuntime.Export(ref Cache_UpdateSystemActivity.Value, Native.Library, "UpdateSystemActivity"), activity, "UpdateSystemActivity");
+        PommeCoreServicesDispatch.call_byte_short(ObjCRuntime.Export(ref Cache_UpdateSystemActivity.Value, Native.Library, "UpdateSystemActivity"), activity, "UpdateSystemActivity");
     private static class Cache_KCGetKeychainManagerVersion { internal static nint Value; }
     public static int KCGetKeychainManagerVersion(uint* returnVers) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCGetKeychainManagerVersion.Value, Native.Library, "KCGetKeychainManagerVersion"), returnVers, "KCGetKeychainManagerVersion");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCGetKeychainManagerVersion.Value, Native.Library, "KCGetKeychainManagerVersion"), returnVers, "KCGetKeychainManagerVersion");
     private static class Cache_KCSetInteractionAllowed { internal static nint Value; }
     public static int KCSetInteractionAllowed(byte state) =>
-        PommeDispatch.call_byte_int(ObjCRuntime.Export(ref Cache_KCSetInteractionAllowed.Value, Native.Library, "KCSetInteractionAllowed"), state, "KCSetInteractionAllowed");
+        PommeCoreServicesDispatch.call_byte_int(ObjCRuntime.Export(ref Cache_KCSetInteractionAllowed.Value, Native.Library, "KCSetInteractionAllowed"), state, "KCSetInteractionAllowed");
     private static class Cache_KCIsInteractionAllowed { internal static nint Value; }
     public static byte KCIsInteractionAllowed() =>
-        PommeDispatch.call_byte(ObjCRuntime.Export(ref Cache_KCIsInteractionAllowed.Value, Native.Library, "KCIsInteractionAllowed"), "KCIsInteractionAllowed");
+        PommeCoreServicesDispatch.call_byte(ObjCRuntime.Export(ref Cache_KCIsInteractionAllowed.Value, Native.Library, "KCIsInteractionAllowed"), "KCIsInteractionAllowed");
     private static class Cache_KCMakeKCRefFromFSRef { internal static nint Value; }
-    public static int KCMakeKCRefFromFSRef(CoreServices.FSRef* keychainFSRef, Security.SecKeychainRef* keychain) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCMakeKCRefFromFSRef.Value, Native.Library, "KCMakeKCRefFromFSRef"), keychainFSRef, keychain, "KCMakeKCRefFromFSRef");
+    public static int KCMakeKCRefFromFSRef(CoreFoundation.FSRef* keychainFSRef, Security.SecKeychainRef* keychain) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCMakeKCRefFromFSRef.Value, Native.Library, "KCMakeKCRefFromFSRef"), keychainFSRef, keychain, "KCMakeKCRefFromFSRef");
     private static class Cache_KCMakeKCRefFromAlias { internal static nint Value; }
     public static int KCMakeKCRefFromAlias(CoreServices.AliasRecord** keychainAlias, Security.SecKeychainRef* keychain) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCMakeKCRefFromAlias.Value, Native.Library, "KCMakeKCRefFromAlias"), keychainAlias, keychain, "KCMakeKCRefFromAlias");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCMakeKCRefFromAlias.Value, Native.Library, "KCMakeKCRefFromAlias"), keychainAlias, keychain, "KCMakeKCRefFromAlias");
     private static class Cache_KCMakeAliasFromKCRef { internal static nint Value; }
     public static int KCMakeAliasFromKCRef(Security.SecKeychainRef keychain, CoreServices.AliasRecord*** keychainAlias) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCMakeAliasFromKCRef.Value, Native.Library, "KCMakeAliasFromKCRef"), keychain, keychainAlias, "KCMakeAliasFromKCRef");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCMakeAliasFromKCRef.Value, Native.Library, "KCMakeAliasFromKCRef"), keychain, keychainAlias, "KCMakeAliasFromKCRef");
     private static class Cache_KCReleaseKeychain { internal static nint Value; }
     public static int KCReleaseKeychain(Security.SecKeychainRef* keychain) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCReleaseKeychain.Value, Native.Library, "KCReleaseKeychain"), keychain, "KCReleaseKeychain");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCReleaseKeychain.Value, Native.Library, "KCReleaseKeychain"), keychain, "KCReleaseKeychain");
     private static class Cache_KCGetDefaultKeychain { internal static nint Value; }
     public static int KCGetDefaultKeychain(Security.SecKeychainRef* keychain) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCGetDefaultKeychain.Value, Native.Library, "KCGetDefaultKeychain"), keychain, "KCGetDefaultKeychain");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCGetDefaultKeychain.Value, Native.Library, "KCGetDefaultKeychain"), keychain, "KCGetDefaultKeychain");
     private static class Cache_KCSetDefaultKeychain { internal static nint Value; }
     public static int KCSetDefaultKeychain(Security.SecKeychainRef keychain) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCSetDefaultKeychain.Value, Native.Library, "KCSetDefaultKeychain"), keychain, "KCSetDefaultKeychain");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCSetDefaultKeychain.Value, Native.Library, "KCSetDefaultKeychain"), keychain, "KCSetDefaultKeychain");
     private static class Cache_KCGetStatus { internal static nint Value; }
     public static int KCGetStatus(Security.SecKeychainRef keychain, uint* keychainStatus) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCGetStatus.Value, Native.Library, "KCGetStatus"), keychain, keychainStatus, "KCGetStatus");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCGetStatus.Value, Native.Library, "KCGetStatus"), keychain, keychainStatus, "KCGetStatus");
     private static class Cache_KCGetKeychain { internal static nint Value; }
     public static int KCGetKeychain(Security.SecKeychainItemRef item, Security.SecKeychainRef* keychain) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCGetKeychain.Value, Native.Library, "KCGetKeychain"), item, keychain, "KCGetKeychain");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCGetKeychain.Value, Native.Library, "KCGetKeychain"), item, keychain, "KCGetKeychain");
     private static class Cache_KCGetKeychainName { internal static nint Value; }
     public static int KCGetKeychainName(Security.SecKeychainRef keychain, byte* keychainName) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCGetKeychainName.Value, Native.Library, "KCGetKeychainName"), keychain, keychainName, "KCGetKeychainName");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCGetKeychainName.Value, Native.Library, "KCGetKeychainName"), keychain, keychainName, "KCGetKeychainName");
     private static class Cache_KCCountKeychains { internal static nint Value; }
     public static ushort KCCountKeychains() =>
-        PommeDispatch.call_ushort(ObjCRuntime.Export(ref Cache_KCCountKeychains.Value, Native.Library, "KCCountKeychains"), "KCCountKeychains");
+        PommeCoreServicesDispatch.call_ushort(ObjCRuntime.Export(ref Cache_KCCountKeychains.Value, Native.Library, "KCCountKeychains"), "KCCountKeychains");
     private static class Cache_KCGetIndKeychain { internal static nint Value; }
     public static int KCGetIndKeychain(ushort index, Security.SecKeychainRef* keychain) =>
-        PommeDispatch.call_ushort_ptr_int(ObjCRuntime.Export(ref Cache_KCGetIndKeychain.Value, Native.Library, "KCGetIndKeychain"), index, keychain, "KCGetIndKeychain");
+        PommeCoreServicesDispatch.call_ushort_ptr_int(ObjCRuntime.Export(ref Cache_KCGetIndKeychain.Value, Native.Library, "KCGetIndKeychain"), index, keychain, "KCGetIndKeychain");
     private static class Cache_NewKCCallbackUPP { internal static nint Value; }
     public static void* NewKCCallbackUPP(void* userRoutine) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewKCCallbackUPP.Value, Native.Library, "NewKCCallbackUPP"), userRoutine, "NewKCCallbackUPP");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NewKCCallbackUPP.Value, Native.Library, "NewKCCallbackUPP"), userRoutine, "NewKCCallbackUPP");
     private static class Cache_DisposeKCCallbackUPP { internal static nint Value; }
     public static void DisposeKCCallbackUPP(void* userUPP) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeKCCallbackUPP.Value, Native.Library, "DisposeKCCallbackUPP"), userUPP, "DisposeKCCallbackUPP");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DisposeKCCallbackUPP.Value, Native.Library, "DisposeKCCallbackUPP"), userUPP, "DisposeKCCallbackUPP");
     private static class Cache_InvokeKCCallbackUPP { internal static nint Value; }
     public static int InvokeKCCallbackUPP(ushort keychainEvent, CoreServices.KCCallbackInfo* info, void* userContext, void* userUPP) =>
-        PommeDispatch.call_ushort_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_InvokeKCCallbackUPP.Value, Native.Library, "InvokeKCCallbackUPP"), keychainEvent, info, userContext, userUPP, "InvokeKCCallbackUPP");
+        PommeCoreServicesDispatch.call_ushort_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_InvokeKCCallbackUPP.Value, Native.Library, "InvokeKCCallbackUPP"), keychainEvent, info, userContext, userUPP, "InvokeKCCallbackUPP");
     private static class Cache_KCFindAppleSharePassword { internal static nint Value; }
     public static int KCFindAppleSharePassword(byte** serverSignature, byte* serverAddress, byte* serverName, byte* volumeName, byte* accountName, uint maxLength, void* passwordData, uint* actualLength, Security.SecKeychainItemRef* item) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCFindAppleSharePassword.Value, Native.Library, "KCFindAppleSharePassword"), serverSignature, serverAddress, serverName, volumeName, accountName, maxLength, passwordData, actualLength, item, "KCFindAppleSharePassword");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCFindAppleSharePassword.Value, Native.Library, "KCFindAppleSharePassword"), serverSignature, serverAddress, serverName, volumeName, accountName, maxLength, passwordData, actualLength, item, "KCFindAppleSharePassword");
     private static class Cache_KCFindInternetPassword { internal static nint Value; }
     public static int KCFindInternetPassword(byte* serverName, byte* securityDomain, byte* accountName, ushort port, uint protocol, uint authType, uint maxLength, void* passwordData, uint* actualLength, Security.SecKeychainItemRef* item) =>
-        PommeDispatch.call_ptr_ptr_ptr_ushort_uint_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCFindInternetPassword.Value, Native.Library, "KCFindInternetPassword"), serverName, securityDomain, accountName, port, protocol, authType, maxLength, passwordData, actualLength, item, "KCFindInternetPassword");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ushort_uint_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCFindInternetPassword.Value, Native.Library, "KCFindInternetPassword"), serverName, securityDomain, accountName, port, protocol, authType, maxLength, passwordData, actualLength, item, "KCFindInternetPassword");
     private static class Cache_KCFindInternetPasswordWithPath { internal static nint Value; }
     public static int KCFindInternetPasswordWithPath(byte* serverName, byte* securityDomain, byte* accountName, byte* path, ushort port, uint protocol, uint authType, uint maxLength, void* passwordData, uint* actualLength, Security.SecKeychainItemRef* item) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ushort_uint_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCFindInternetPasswordWithPath.Value, Native.Library, "KCFindInternetPasswordWithPath"), serverName, securityDomain, accountName, path, port, protocol, authType, maxLength, passwordData, actualLength, item, "KCFindInternetPasswordWithPath");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ushort_uint_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCFindInternetPasswordWithPath.Value, Native.Library, "KCFindInternetPasswordWithPath"), serverName, securityDomain, accountName, path, port, protocol, authType, maxLength, passwordData, actualLength, item, "KCFindInternetPasswordWithPath");
     private static class Cache_KCFindGenericPassword { internal static nint Value; }
     public static int KCFindGenericPassword(byte* serviceName, byte* accountName, uint maxLength, void* passwordData, uint* actualLength, Security.SecKeychainItemRef* item) =>
-        PommeDispatch.call_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCFindGenericPassword.Value, Native.Library, "KCFindGenericPassword"), serviceName, accountName, maxLength, passwordData, actualLength, item, "KCFindGenericPassword");
+        PommeCoreServicesDispatch.call_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCFindGenericPassword.Value, Native.Library, "KCFindGenericPassword"), serviceName, accountName, maxLength, passwordData, actualLength, item, "KCFindGenericPassword");
     private static class Cache_KCAddCallback { internal static nint Value; }
     public static int KCAddCallback(void* callbackProc, ushort eventMask, void* userContext) =>
-        PommeDispatch.call_ptr_ushort_ptr_int(ObjCRuntime.Export(ref Cache_KCAddCallback.Value, Native.Library, "KCAddCallback"), callbackProc, eventMask, userContext, "KCAddCallback");
+        PommeCoreServicesDispatch.call_ptr_ushort_ptr_int(ObjCRuntime.Export(ref Cache_KCAddCallback.Value, Native.Library, "KCAddCallback"), callbackProc, eventMask, userContext, "KCAddCallback");
     private static class Cache_KCRemoveCallback { internal static nint Value; }
     public static int KCRemoveCallback(void* callbackProc) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCRemoveCallback.Value, Native.Library, "KCRemoveCallback"), callbackProc, "KCRemoveCallback");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCRemoveCallback.Value, Native.Library, "KCRemoveCallback"), callbackProc, "KCRemoveCallback");
     private static class Cache_KCNewItem { internal static nint Value; }
     public static int KCNewItem(uint itemClass, uint itemCreator, uint length, void* data, Security.SecKeychainItemRef* item) =>
-        PommeDispatch.call_uint_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCNewItem.Value, Native.Library, "KCNewItem"), itemClass, itemCreator, length, data, item, "KCNewItem");
+        PommeCoreServicesDispatch.call_uint_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCNewItem.Value, Native.Library, "KCNewItem"), itemClass, itemCreator, length, data, item, "KCNewItem");
     private static class Cache_KCSetAttribute { internal static nint Value; }
     public static int KCSetAttribute(Security.SecKeychainItemRef item, Security.SecKeychainAttribute* attr) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCSetAttribute.Value, Native.Library, "KCSetAttribute"), item, attr, "KCSetAttribute");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCSetAttribute.Value, Native.Library, "KCSetAttribute"), item, attr, "KCSetAttribute");
     private static class Cache_KCGetAttribute { internal static nint Value; }
     public static int KCGetAttribute(Security.SecKeychainItemRef item, Security.SecKeychainAttribute* attr, uint* actualLength) =>
-        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCGetAttribute.Value, Native.Library, "KCGetAttribute"), item, attr, actualLength, "KCGetAttribute");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCGetAttribute.Value, Native.Library, "KCGetAttribute"), item, attr, actualLength, "KCGetAttribute");
     private static class Cache_KCSetData { internal static nint Value; }
     public static int KCSetData(Security.SecKeychainItemRef item, uint length, void* data) =>
-        PommeDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_KCSetData.Value, Native.Library, "KCSetData"), item, length, data, "KCSetData");
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_KCSetData.Value, Native.Library, "KCSetData"), item, length, data, "KCSetData");
     private static class Cache_KCUpdateItem { internal static nint Value; }
     public static int KCUpdateItem(Security.SecKeychainItemRef item) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCUpdateItem.Value, Native.Library, "KCUpdateItem"), item, "KCUpdateItem");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCUpdateItem.Value, Native.Library, "KCUpdateItem"), item, "KCUpdateItem");
     private static class Cache_KCReleaseItem { internal static nint Value; }
     public static int KCReleaseItem(Security.SecKeychainItemRef* item) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCReleaseItem.Value, Native.Library, "KCReleaseItem"), item, "KCReleaseItem");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCReleaseItem.Value, Native.Library, "KCReleaseItem"), item, "KCReleaseItem");
     private static class Cache_KCCopyItem { internal static nint Value; }
     public static int KCCopyItem(Security.SecKeychainItemRef item, Security.SecKeychainRef destKeychain, Security.SecKeychainItemRef* copy) =>
-        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCCopyItem.Value, Native.Library, "KCCopyItem"), item, destKeychain, copy, "KCCopyItem");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCCopyItem.Value, Native.Library, "KCCopyItem"), item, destKeychain, copy, "KCCopyItem");
     private static class Cache_KCFindFirstItem { internal static nint Value; }
     public static int KCFindFirstItem(Security.SecKeychainRef keychain, Security.SecKeychainAttributeList* attrList, Security.SecKeychainSearchRef* search, Security.SecKeychainItemRef* item) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCFindFirstItem.Value, Native.Library, "KCFindFirstItem"), keychain, attrList, search, item, "KCFindFirstItem");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCFindFirstItem.Value, Native.Library, "KCFindFirstItem"), keychain, attrList, search, item, "KCFindFirstItem");
     private static class Cache_KCFindNextItem { internal static nint Value; }
     public static int KCFindNextItem(Security.SecKeychainSearchRef search, Security.SecKeychainItemRef* item) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCFindNextItem.Value, Native.Library, "KCFindNextItem"), search, item, "KCFindNextItem");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCFindNextItem.Value, Native.Library, "KCFindNextItem"), search, item, "KCFindNextItem");
     private static class Cache_KCReleaseSearch { internal static nint Value; }
     public static int KCReleaseSearch(Security.SecKeychainSearchRef* search) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCReleaseSearch.Value, Native.Library, "KCReleaseSearch"), search, "KCReleaseSearch");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCReleaseSearch.Value, Native.Library, "KCReleaseSearch"), search, "KCReleaseSearch");
     private static class Cache_KCDeleteItem { internal static nint Value; }
     public static int KCDeleteItem(Security.SecKeychainItemRef item) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCDeleteItem.Value, Native.Library, "KCDeleteItem"), item, "KCDeleteItem");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCDeleteItem.Value, Native.Library, "KCDeleteItem"), item, "KCDeleteItem");
     private static class Cache_KCGetData { internal static nint Value; }
     public static int KCGetData(Security.SecKeychainItemRef item, uint maxLength, void* data, uint* actualLength) =>
-        PommeDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCGetData.Value, Native.Library, "KCGetData"), item, maxLength, data, actualLength, "KCGetData");
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCGetData.Value, Native.Library, "KCGetData"), item, maxLength, data, actualLength, "KCGetData");
     private static class Cache_KCLock { internal static nint Value; }
     public static int KCLock(Security.SecKeychainRef keychain) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCLock.Value, Native.Library, "KCLock"), keychain, "KCLock");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_KCLock.Value, Native.Library, "KCLock"), keychain, "KCLock");
     private static class Cache_kcgetkeychainname { internal static nint Value; }
     public static int kcgetkeychainname(Security.SecKeychainRef keychain, sbyte* keychainName) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_kcgetkeychainname.Value, Native.Library, "kcgetkeychainname"), keychain, keychainName, "kcgetkeychainname");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_kcgetkeychainname.Value, Native.Library, "kcgetkeychainname"), keychain, keychainName, "kcgetkeychainname");
     private static class Cache_kcfindapplesharepassword { internal static nint Value; }
     public static int kcfindapplesharepassword(byte** serverSignature, sbyte* serverAddress, sbyte* serverName, sbyte* volumeName, sbyte* accountName, uint maxLength, void* passwordData, uint* actualLength, Security.SecKeychainItemRef* item) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_kcfindapplesharepassword.Value, Native.Library, "kcfindapplesharepassword"), serverSignature, serverAddress, serverName, volumeName, accountName, maxLength, passwordData, actualLength, item, "kcfindapplesharepassword");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_kcfindapplesharepassword.Value, Native.Library, "kcfindapplesharepassword"), serverSignature, serverAddress, serverName, volumeName, accountName, maxLength, passwordData, actualLength, item, "kcfindapplesharepassword");
     private static class Cache_kcfindinternetpassword { internal static nint Value; }
     public static int kcfindinternetpassword(sbyte* serverName, sbyte* securityDomain, sbyte* accountName, ushort port, uint protocol, uint authType, uint maxLength, void* passwordData, uint* actualLength, Security.SecKeychainItemRef* item) =>
-        PommeDispatch.call_ptr_ptr_ptr_ushort_uint_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_kcfindinternetpassword.Value, Native.Library, "kcfindinternetpassword"), serverName, securityDomain, accountName, port, protocol, authType, maxLength, passwordData, actualLength, item, "kcfindinternetpassword");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ushort_uint_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_kcfindinternetpassword.Value, Native.Library, "kcfindinternetpassword"), serverName, securityDomain, accountName, port, protocol, authType, maxLength, passwordData, actualLength, item, "kcfindinternetpassword");
     private static class Cache_kcfindinternetpasswordwithpath { internal static nint Value; }
     public static int kcfindinternetpasswordwithpath(sbyte* serverName, sbyte* securityDomain, sbyte* accountName, sbyte* path, ushort port, uint protocol, uint authType, uint maxLength, void* passwordData, uint* actualLength, Security.SecKeychainItemRef* item) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ushort_uint_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_kcfindinternetpasswordwithpath.Value, Native.Library, "kcfindinternetpasswordwithpath"), serverName, securityDomain, accountName, path, port, protocol, authType, maxLength, passwordData, actualLength, item, "kcfindinternetpasswordwithpath");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ushort_uint_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_kcfindinternetpasswordwithpath.Value, Native.Library, "kcfindinternetpasswordwithpath"), serverName, securityDomain, accountName, path, port, protocol, authType, maxLength, passwordData, actualLength, item, "kcfindinternetpasswordwithpath");
     private static class Cache_kcfindgenericpassword { internal static nint Value; }
     public static int kcfindgenericpassword(sbyte* serviceName, sbyte* accountName, uint maxLength, void* passwordData, uint* actualLength, Security.SecKeychainItemRef* item) =>
-        PommeDispatch.call_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_kcfindgenericpassword.Value, Native.Library, "kcfindgenericpassword"), serviceName, accountName, maxLength, passwordData, actualLength, item, "kcfindgenericpassword");
+        PommeCoreServicesDispatch.call_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_kcfindgenericpassword.Value, Native.Library, "kcfindgenericpassword"), serviceName, accountName, maxLength, passwordData, actualLength, item, "kcfindgenericpassword");
     private static class Cache_WSGetWSTypeIDFromCFType { internal static nint Value; }
     public static CoreServices.WSTypeID WSGetWSTypeIDFromCFType(void* @ref) =>
-        (CoreServices.WSTypeID)PommeDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_WSGetWSTypeIDFromCFType.Value, Native.Library, "WSGetWSTypeIDFromCFType"), @ref, "WSGetWSTypeIDFromCFType");
+        (CoreServices.WSTypeID)PommeCoreServicesDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_WSGetWSTypeIDFromCFType.Value, Native.Library, "WSGetWSTypeIDFromCFType"), @ref, "WSGetWSTypeIDFromCFType");
     private static class Cache_WSGetCFTypeIDFromWSTypeID { internal static nint Value; }
     public static ulong WSGetCFTypeIDFromWSTypeID(CoreServices.WSTypeID typeID) =>
-        PommeDispatch.call_uint_ulong(ObjCRuntime.Export(ref Cache_WSGetCFTypeIDFromWSTypeID.Value, Native.Library, "WSGetCFTypeIDFromWSTypeID"), (uint)typeID, "WSGetCFTypeIDFromWSTypeID");
+        PommeCoreServicesDispatch.call_uint_ulong(ObjCRuntime.Export(ref Cache_WSGetCFTypeIDFromWSTypeID.Value, Native.Library, "WSGetCFTypeIDFromWSTypeID"), (uint)typeID, "WSGetCFTypeIDFromWSTypeID");
     private static class Cache_WSMethodInvocationGetTypeID { internal static nint Value; }
     public static ulong WSMethodInvocationGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_WSMethodInvocationGetTypeID.Value, Native.Library, "WSMethodInvocationGetTypeID"), "WSMethodInvocationGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_WSMethodInvocationGetTypeID.Value, Native.Library, "WSMethodInvocationGetTypeID"), "WSMethodInvocationGetTypeID");
     private static class Cache_WSMethodInvocationCreate { internal static nint Value; }
     public static CoreServices.WSMethodInvocationRef WSMethodInvocationCreate(CoreFoundation.CFURLRef url, CoreFoundation.CFStringRef methodName, CoreFoundation.CFStringRef protocol) =>
-        (CoreServices.WSMethodInvocationRef)PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSMethodInvocationCreate.Value, Native.Library, "WSMethodInvocationCreate"), url, methodName, protocol, "WSMethodInvocationCreate");
+        (CoreServices.WSMethodInvocationRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSMethodInvocationCreate.Value, Native.Library, "WSMethodInvocationCreate"), url, methodName, protocol, "WSMethodInvocationCreate");
     private static class Cache_WSMethodInvocationCreateFromSerialization { internal static nint Value; }
     public static CoreServices.WSMethodInvocationRef WSMethodInvocationCreateFromSerialization(CoreFoundation.CFDataRef contract) =>
-        (CoreServices.WSMethodInvocationRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_WSMethodInvocationCreateFromSerialization.Value, Native.Library, "WSMethodInvocationCreateFromSerialization"), contract, "WSMethodInvocationCreateFromSerialization");
+        (CoreServices.WSMethodInvocationRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_WSMethodInvocationCreateFromSerialization.Value, Native.Library, "WSMethodInvocationCreateFromSerialization"), contract, "WSMethodInvocationCreateFromSerialization");
     private static class Cache_WSMethodInvocationCopySerialization { internal static nint Value; }
     public static CoreFoundation.CFDataRef WSMethodInvocationCopySerialization(CoreServices.WSMethodInvocationRef invocation) =>
-        (CoreFoundation.CFDataRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_WSMethodInvocationCopySerialization.Value, Native.Library, "WSMethodInvocationCopySerialization"), invocation, "WSMethodInvocationCopySerialization");
+        (CoreFoundation.CFDataRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_WSMethodInvocationCopySerialization.Value, Native.Library, "WSMethodInvocationCopySerialization"), invocation, "WSMethodInvocationCopySerialization");
     private static class Cache_WSMethodInvocationSetParameters { internal static nint Value; }
     public static void WSMethodInvocationSetParameters(CoreServices.WSMethodInvocationRef invocation, CoreFoundation.CFDictionaryRef parameters, CoreFoundation.CFArrayRef parameterOrder) =>
-        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSMethodInvocationSetParameters.Value, Native.Library, "WSMethodInvocationSetParameters"), invocation, parameters, parameterOrder, "WSMethodInvocationSetParameters");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSMethodInvocationSetParameters.Value, Native.Library, "WSMethodInvocationSetParameters"), invocation, parameters, parameterOrder, "WSMethodInvocationSetParameters");
     private static class Cache_WSMethodInvocationCopyParameters { internal static nint Value; }
     public static CoreFoundation.CFDictionaryRef WSMethodInvocationCopyParameters(CoreServices.WSMethodInvocationRef invocation, CoreFoundation.CFArrayRef* parameterOrder) =>
-        (CoreFoundation.CFDictionaryRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSMethodInvocationCopyParameters.Value, Native.Library, "WSMethodInvocationCopyParameters"), invocation, parameterOrder, "WSMethodInvocationCopyParameters");
+        (CoreFoundation.CFDictionaryRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSMethodInvocationCopyParameters.Value, Native.Library, "WSMethodInvocationCopyParameters"), invocation, parameterOrder, "WSMethodInvocationCopyParameters");
     private static class Cache_WSMethodInvocationSetProperty { internal static nint Value; }
     public static void WSMethodInvocationSetProperty(CoreServices.WSMethodInvocationRef invocation, CoreFoundation.CFStringRef propertyName, void* propertyValue) =>
-        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSMethodInvocationSetProperty.Value, Native.Library, "WSMethodInvocationSetProperty"), invocation, propertyName, propertyValue, "WSMethodInvocationSetProperty");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSMethodInvocationSetProperty.Value, Native.Library, "WSMethodInvocationSetProperty"), invocation, propertyName, propertyValue, "WSMethodInvocationSetProperty");
     private static class Cache_WSMethodInvocationCopyProperty { internal static nint Value; }
     public static void* WSMethodInvocationCopyProperty(CoreServices.WSMethodInvocationRef invocation, CoreFoundation.CFStringRef propertyName) =>
-        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSMethodInvocationCopyProperty.Value, Native.Library, "WSMethodInvocationCopyProperty"), invocation, propertyName, "WSMethodInvocationCopyProperty");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSMethodInvocationCopyProperty.Value, Native.Library, "WSMethodInvocationCopyProperty"), invocation, propertyName, "WSMethodInvocationCopyProperty");
     private static class Cache_WSMethodInvocationInvoke { internal static nint Value; }
     public static CoreFoundation.CFDictionaryRef WSMethodInvocationInvoke(CoreServices.WSMethodInvocationRef invocation) =>
-        (CoreFoundation.CFDictionaryRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_WSMethodInvocationInvoke.Value, Native.Library, "WSMethodInvocationInvoke"), invocation, "WSMethodInvocationInvoke");
+        (CoreFoundation.CFDictionaryRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_WSMethodInvocationInvoke.Value, Native.Library, "WSMethodInvocationInvoke"), invocation, "WSMethodInvocationInvoke");
     private static class Cache_WSMethodInvocationSetCallBack { internal static nint Value; }
     public static void WSMethodInvocationSetCallBack(CoreServices.WSMethodInvocationRef invocation, void* clientCB, CoreServices.WSClientContext* context) =>
-        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSMethodInvocationSetCallBack.Value, Native.Library, "WSMethodInvocationSetCallBack"), invocation, clientCB, context, "WSMethodInvocationSetCallBack");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSMethodInvocationSetCallBack.Value, Native.Library, "WSMethodInvocationSetCallBack"), invocation, clientCB, context, "WSMethodInvocationSetCallBack");
     private static class Cache_WSMethodInvocationScheduleWithRunLoop { internal static nint Value; }
     public static void WSMethodInvocationScheduleWithRunLoop(CoreServices.WSMethodInvocationRef invocation, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
-        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSMethodInvocationScheduleWithRunLoop.Value, Native.Library, "WSMethodInvocationScheduleWithRunLoop"), invocation, runLoop, runLoopMode, "WSMethodInvocationScheduleWithRunLoop");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSMethodInvocationScheduleWithRunLoop.Value, Native.Library, "WSMethodInvocationScheduleWithRunLoop"), invocation, runLoop, runLoopMode, "WSMethodInvocationScheduleWithRunLoop");
     private static class Cache_WSMethodInvocationUnscheduleFromRunLoop { internal static nint Value; }
     public static void WSMethodInvocationUnscheduleFromRunLoop(CoreServices.WSMethodInvocationRef invocation, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
-        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSMethodInvocationUnscheduleFromRunLoop.Value, Native.Library, "WSMethodInvocationUnscheduleFromRunLoop"), invocation, runLoop, runLoopMode, "WSMethodInvocationUnscheduleFromRunLoop");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSMethodInvocationUnscheduleFromRunLoop.Value, Native.Library, "WSMethodInvocationUnscheduleFromRunLoop"), invocation, runLoop, runLoopMode, "WSMethodInvocationUnscheduleFromRunLoop");
     private static class Cache_WSMethodResultIsFault { internal static nint Value; }
     public static byte WSMethodResultIsFault(CoreFoundation.CFDictionaryRef methodResult) =>
-        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_WSMethodResultIsFault.Value, Native.Library, "WSMethodResultIsFault"), methodResult, "WSMethodResultIsFault");
+        PommeCoreServicesDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_WSMethodResultIsFault.Value, Native.Library, "WSMethodResultIsFault"), methodResult, "WSMethodResultIsFault");
     private static class Cache_WSMethodInvocationAddSerializationOverride { internal static nint Value; }
     public static void WSMethodInvocationAddSerializationOverride(CoreServices.WSMethodInvocationRef invocation, ulong objType, void* serializationProc, CoreServices.WSClientContext* context) =>
-        PommeDispatch.call_ptr_ulong_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSMethodInvocationAddSerializationOverride.Value, Native.Library, "WSMethodInvocationAddSerializationOverride"), invocation, objType, serializationProc, context, "WSMethodInvocationAddSerializationOverride");
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSMethodInvocationAddSerializationOverride.Value, Native.Library, "WSMethodInvocationAddSerializationOverride"), invocation, objType, serializationProc, context, "WSMethodInvocationAddSerializationOverride");
     private static class Cache_WSMethodInvocationAddDeserializationOverride { internal static nint Value; }
     public static void WSMethodInvocationAddDeserializationOverride(CoreServices.WSMethodInvocationRef invocation, CoreFoundation.CFStringRef typeNamespace, CoreFoundation.CFStringRef typeName, void* deserializationProc, CoreServices.WSClientContext* context) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSMethodInvocationAddDeserializationOverride.Value, Native.Library, "WSMethodInvocationAddDeserializationOverride"), invocation, typeNamespace, typeName, deserializationProc, context, "WSMethodInvocationAddDeserializationOverride");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSMethodInvocationAddDeserializationOverride.Value, Native.Library, "WSMethodInvocationAddDeserializationOverride"), invocation, typeNamespace, typeName, deserializationProc, context, "WSMethodInvocationAddDeserializationOverride");
     private static class Cache_WSProtocolHandlerGetTypeID { internal static nint Value; }
     public static ulong WSProtocolHandlerGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_WSProtocolHandlerGetTypeID.Value, Native.Library, "WSProtocolHandlerGetTypeID"), "WSProtocolHandlerGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_WSProtocolHandlerGetTypeID.Value, Native.Library, "WSProtocolHandlerGetTypeID"), "WSProtocolHandlerGetTypeID");
     private static class Cache_WSProtocolHandlerCreate { internal static nint Value; }
     public static CoreServices.WSProtocolHandlerRef WSProtocolHandlerCreate(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef protocol) =>
-        (CoreServices.WSProtocolHandlerRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSProtocolHandlerCreate.Value, Native.Library, "WSProtocolHandlerCreate"), allocator, protocol, "WSProtocolHandlerCreate");
+        (CoreServices.WSProtocolHandlerRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSProtocolHandlerCreate.Value, Native.Library, "WSProtocolHandlerCreate"), allocator, protocol, "WSProtocolHandlerCreate");
     private static class Cache_WSProtocolHandlerCopyRequestDictionary { internal static nint Value; }
     public static CoreFoundation.CFDictionaryRef WSProtocolHandlerCopyRequestDictionary(CoreServices.WSProtocolHandlerRef @ref, CoreFoundation.CFDataRef data) =>
-        (CoreFoundation.CFDictionaryRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSProtocolHandlerCopyRequestDictionary.Value, Native.Library, "WSProtocolHandlerCopyRequestDictionary"), @ref, data, "WSProtocolHandlerCopyRequestDictionary");
+        (CoreFoundation.CFDictionaryRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSProtocolHandlerCopyRequestDictionary.Value, Native.Library, "WSProtocolHandlerCopyRequestDictionary"), @ref, data, "WSProtocolHandlerCopyRequestDictionary");
     private static class Cache_WSProtocolHandlerCopyReplyDictionary { internal static nint Value; }
     public static CoreFoundation.CFDictionaryRef WSProtocolHandlerCopyReplyDictionary(CoreServices.WSProtocolHandlerRef @ref, CoreFoundation.CFStringRef methodName, CoreFoundation.CFDataRef data) =>
-        (CoreFoundation.CFDictionaryRef)PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSProtocolHandlerCopyReplyDictionary.Value, Native.Library, "WSProtocolHandlerCopyReplyDictionary"), @ref, methodName, data, "WSProtocolHandlerCopyReplyDictionary");
+        (CoreFoundation.CFDictionaryRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSProtocolHandlerCopyReplyDictionary.Value, Native.Library, "WSProtocolHandlerCopyReplyDictionary"), @ref, methodName, data, "WSProtocolHandlerCopyReplyDictionary");
     private static class Cache_WSProtocolHandlerCopyReplyDocument { internal static nint Value; }
     public static CoreFoundation.CFDataRef WSProtocolHandlerCopyReplyDocument(CoreServices.WSProtocolHandlerRef @ref, CoreFoundation.CFDictionaryRef methodContext, void* resultValue) =>
-        (CoreFoundation.CFDataRef)PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSProtocolHandlerCopyReplyDocument.Value, Native.Library, "WSProtocolHandlerCopyReplyDocument"), @ref, methodContext, resultValue, "WSProtocolHandlerCopyReplyDocument");
+        (CoreFoundation.CFDataRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSProtocolHandlerCopyReplyDocument.Value, Native.Library, "WSProtocolHandlerCopyReplyDocument"), @ref, methodContext, resultValue, "WSProtocolHandlerCopyReplyDocument");
     private static class Cache_WSProtocolHandlerCopyFaultDocument { internal static nint Value; }
     public static CoreFoundation.CFDataRef WSProtocolHandlerCopyFaultDocument(CoreServices.WSProtocolHandlerRef @ref, CoreFoundation.CFDictionaryRef methodContext, CoreFoundation.CFDictionaryRef faultDict) =>
-        (CoreFoundation.CFDataRef)PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSProtocolHandlerCopyFaultDocument.Value, Native.Library, "WSProtocolHandlerCopyFaultDocument"), @ref, methodContext, faultDict, "WSProtocolHandlerCopyFaultDocument");
+        (CoreFoundation.CFDataRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSProtocolHandlerCopyFaultDocument.Value, Native.Library, "WSProtocolHandlerCopyFaultDocument"), @ref, methodContext, faultDict, "WSProtocolHandlerCopyFaultDocument");
     private static class Cache_WSProtocolHandlerCopyRequestDocument { internal static nint Value; }
     public static CoreFoundation.CFDataRef WSProtocolHandlerCopyRequestDocument(CoreServices.WSProtocolHandlerRef @ref, CoreFoundation.CFStringRef methodName, CoreFoundation.CFDictionaryRef methodParams, CoreFoundation.CFArrayRef methodParamOrder, CoreFoundation.CFDictionaryRef methodExtras) =>
-        (CoreFoundation.CFDataRef)PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSProtocolHandlerCopyRequestDocument.Value, Native.Library, "WSProtocolHandlerCopyRequestDocument"), @ref, methodName, methodParams, methodParamOrder, methodExtras, "WSProtocolHandlerCopyRequestDocument");
+        (CoreFoundation.CFDataRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSProtocolHandlerCopyRequestDocument.Value, Native.Library, "WSProtocolHandlerCopyRequestDocument"), @ref, methodName, methodParams, methodParamOrder, methodExtras, "WSProtocolHandlerCopyRequestDocument");
     private static class Cache_WSProtocolHandlerCopyProperty { internal static nint Value; }
     public static void* WSProtocolHandlerCopyProperty(CoreServices.WSProtocolHandlerRef @ref, CoreFoundation.CFStringRef propertyName) =>
-        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSProtocolHandlerCopyProperty.Value, Native.Library, "WSProtocolHandlerCopyProperty"), @ref, propertyName, "WSProtocolHandlerCopyProperty");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_WSProtocolHandlerCopyProperty.Value, Native.Library, "WSProtocolHandlerCopyProperty"), @ref, propertyName, "WSProtocolHandlerCopyProperty");
     private static class Cache_WSProtocolHandlerSetProperty { internal static nint Value; }
     public static void WSProtocolHandlerSetProperty(CoreServices.WSProtocolHandlerRef @ref, CoreFoundation.CFStringRef propertyName, void* propertyValue) =>
-        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSProtocolHandlerSetProperty.Value, Native.Library, "WSProtocolHandlerSetProperty"), @ref, propertyName, propertyValue, "WSProtocolHandlerSetProperty");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSProtocolHandlerSetProperty.Value, Native.Library, "WSProtocolHandlerSetProperty"), @ref, propertyName, propertyValue, "WSProtocolHandlerSetProperty");
     private static class Cache_WSProtocolHandlerSetSerializationOverride { internal static nint Value; }
     public static void WSProtocolHandlerSetSerializationOverride(CoreServices.WSProtocolHandlerRef protocol, ulong objType, void* serializationProc, CoreServices.WSClientContext* context) =>
-        PommeDispatch.call_ptr_ulong_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSProtocolHandlerSetSerializationOverride.Value, Native.Library, "WSProtocolHandlerSetSerializationOverride"), protocol, objType, serializationProc, context, "WSProtocolHandlerSetSerializationOverride");
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSProtocolHandlerSetSerializationOverride.Value, Native.Library, "WSProtocolHandlerSetSerializationOverride"), protocol, objType, serializationProc, context, "WSProtocolHandlerSetSerializationOverride");
     private static class Cache_WSProtocolHandlerSetDeserializationOverride { internal static nint Value; }
     public static void WSProtocolHandlerSetDeserializationOverride(CoreServices.WSProtocolHandlerRef protocol, CoreFoundation.CFStringRef typeNamespace, CoreFoundation.CFStringRef typeName, void* deserializationProc, CoreServices.WSClientContext* context) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSProtocolHandlerSetDeserializationOverride.Value, Native.Library, "WSProtocolHandlerSetDeserializationOverride"), protocol, typeNamespace, typeName, deserializationProc, context, "WSProtocolHandlerSetDeserializationOverride");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_WSProtocolHandlerSetDeserializationOverride.Value, Native.Library, "WSProtocolHandlerSetDeserializationOverride"), protocol, typeNamespace, typeName, deserializationProc, context, "WSProtocolHandlerSetDeserializationOverride");
     private static class Cache_GetIconRefOwners { internal static nint Value; }
     public static short GetIconRefOwners(CoreServices.IconRef theIconRef, ushort* owners) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetIconRefOwners.Value, Native.Library, "GetIconRefOwners"), theIconRef, owners, "GetIconRefOwners");
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_GetIconRefOwners.Value, Native.Library, "GetIconRefOwners"), theIconRef, owners, "GetIconRefOwners");
     private static class Cache_AcquireIconRef { internal static nint Value; }
     public static short AcquireIconRef(CoreServices.IconRef theIconRef) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_AcquireIconRef.Value, Native.Library, "AcquireIconRef"), theIconRef, "AcquireIconRef");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_AcquireIconRef.Value, Native.Library, "AcquireIconRef"), theIconRef, "AcquireIconRef");
     private static class Cache_ReleaseIconRef { internal static nint Value; }
     public static short ReleaseIconRef(CoreServices.IconRef theIconRef) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ReleaseIconRef.Value, Native.Library, "ReleaseIconRef"), theIconRef, "ReleaseIconRef");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ReleaseIconRef.Value, Native.Library, "ReleaseIconRef"), theIconRef, "ReleaseIconRef");
     private static class Cache_GetIconRef { internal static nint Value; }
     public static short GetIconRef(short vRefNum, uint creator, uint iconType, CoreServices.IconRef* theIconRef) =>
-        PommeDispatch.call_short_uint_uint_ptr_short(ObjCRuntime.Export(ref Cache_GetIconRef.Value, Native.Library, "GetIconRef"), vRefNum, creator, iconType, theIconRef, "GetIconRef");
+        PommeCoreServicesDispatch.call_short_uint_uint_ptr_short(ObjCRuntime.Export(ref Cache_GetIconRef.Value, Native.Library, "GetIconRef"), vRefNum, creator, iconType, theIconRef, "GetIconRef");
     private static class Cache_GetIconRefFromFolder { internal static nint Value; }
     public static short GetIconRefFromFolder(short vRefNum, int parentFolderID, int folderID, sbyte attributes, sbyte accessPrivileges, CoreServices.IconRef* theIconRef) =>
-        PommeDispatch.call_short_int_int_sbyte_sbyte_ptr_short(ObjCRuntime.Export(ref Cache_GetIconRefFromFolder.Value, Native.Library, "GetIconRefFromFolder"), vRefNum, parentFolderID, folderID, attributes, accessPrivileges, theIconRef, "GetIconRefFromFolder");
+        PommeCoreServicesDispatch.call_short_int_int_sbyte_sbyte_ptr_short(ObjCRuntime.Export(ref Cache_GetIconRefFromFolder.Value, Native.Library, "GetIconRefFromFolder"), vRefNum, parentFolderID, folderID, attributes, accessPrivileges, theIconRef, "GetIconRefFromFolder");
     private static class Cache_GetIconRefFromFileInfo { internal static nint Value; }
-    public static int GetIconRefFromFileInfo(CoreServices.FSRef* inRef, ulong inFileNameLength, ushort* inFileName, uint inWhichInfo, CoreServices.FSCatalogInfo* inCatalogInfo, uint inUsageFlags, CoreServices.IconRef* outIconRef, short* outLabel) =>
-        PommeDispatch.call_ptr_ulong_ptr_uint_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_GetIconRefFromFileInfo.Value, Native.Library, "GetIconRefFromFileInfo"), inRef, inFileNameLength, inFileName, inWhichInfo, inCatalogInfo, inUsageFlags, outIconRef, outLabel, "GetIconRefFromFileInfo");
+    public static int GetIconRefFromFileInfo(CoreFoundation.FSRef* inRef, ulong inFileNameLength, ushort* inFileName, uint inWhichInfo, CoreServices.FSCatalogInfo* inCatalogInfo, uint inUsageFlags, CoreServices.IconRef* outIconRef, short* outLabel) =>
+        PommeCoreServicesDispatch.call_ptr_ulong_ptr_uint_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_GetIconRefFromFileInfo.Value, Native.Library, "GetIconRefFromFileInfo"), inRef, inFileNameLength, inFileName, inWhichInfo, inCatalogInfo, inUsageFlags, outIconRef, outLabel, "GetIconRefFromFileInfo");
     private static class Cache_GetIconRefFromTypeInfo { internal static nint Value; }
     public static short GetIconRefFromTypeInfo(uint inCreator, uint inType, CoreFoundation.CFStringRef inExtension, CoreFoundation.CFStringRef inMIMEType, uint inUsageFlags, CoreServices.IconRef* outIconRef) =>
-        PommeDispatch.call_uint_uint_ptr_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_GetIconRefFromTypeInfo.Value, Native.Library, "GetIconRefFromTypeInfo"), inCreator, inType, inExtension, inMIMEType, inUsageFlags, outIconRef, "GetIconRefFromTypeInfo");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_GetIconRefFromTypeInfo.Value, Native.Library, "GetIconRefFromTypeInfo"), inCreator, inType, inExtension, inMIMEType, inUsageFlags, outIconRef, "GetIconRefFromTypeInfo");
     private static class Cache_GetIconRefFromIconFamilyPtr { internal static nint Value; }
     public static int GetIconRefFromIconFamilyPtr(CoreServices.IconFamilyResource* inIconFamilyPtr, long inSize, CoreServices.IconRef* outIconRef) =>
-        PommeDispatch.call_ptr_long_ptr_int(ObjCRuntime.Export(ref Cache_GetIconRefFromIconFamilyPtr.Value, Native.Library, "GetIconRefFromIconFamilyPtr"), inIconFamilyPtr, inSize, outIconRef, "GetIconRefFromIconFamilyPtr");
+        PommeCoreServicesDispatch.call_ptr_long_ptr_int(ObjCRuntime.Export(ref Cache_GetIconRefFromIconFamilyPtr.Value, Native.Library, "GetIconRefFromIconFamilyPtr"), inIconFamilyPtr, inSize, outIconRef, "GetIconRefFromIconFamilyPtr");
     private static class Cache_GetIconRefFromComponent { internal static nint Value; }
     public static int GetIconRefFromComponent(CoreServices.ComponentRecord* inComponent, CoreServices.IconRef* outIconRef) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_GetIconRefFromComponent.Value, Native.Library, "GetIconRefFromComponent"), inComponent, outIconRef, "GetIconRefFromComponent");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_GetIconRefFromComponent.Value, Native.Library, "GetIconRefFromComponent"), inComponent, outIconRef, "GetIconRefFromComponent");
     private static class Cache_RegisterIconRefFromIconFamily { internal static nint Value; }
     public static short RegisterIconRefFromIconFamily(uint creator, uint iconType, CoreServices.IconFamilyResource** iconFamily, CoreServices.IconRef* theIconRef) =>
-        PommeDispatch.call_uint_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_RegisterIconRefFromIconFamily.Value, Native.Library, "RegisterIconRefFromIconFamily"), creator, iconType, iconFamily, theIconRef, "RegisterIconRefFromIconFamily");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_ptr_short(ObjCRuntime.Export(ref Cache_RegisterIconRefFromIconFamily.Value, Native.Library, "RegisterIconRefFromIconFamily"), creator, iconType, iconFamily, theIconRef, "RegisterIconRefFromIconFamily");
     private static class Cache_RegisterIconRefFromFSRef { internal static nint Value; }
-    public static int RegisterIconRefFromFSRef(uint creator, uint iconType, CoreServices.FSRef* iconFile, CoreServices.IconRef* theIconRef) =>
-        PommeDispatch.call_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_RegisterIconRefFromFSRef.Value, Native.Library, "RegisterIconRefFromFSRef"), creator, iconType, iconFile, theIconRef, "RegisterIconRefFromFSRef");
+    public static int RegisterIconRefFromFSRef(uint creator, uint iconType, CoreFoundation.FSRef* iconFile, CoreServices.IconRef* theIconRef) =>
+        PommeCoreServicesDispatch.call_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_RegisterIconRefFromFSRef.Value, Native.Library, "RegisterIconRefFromFSRef"), creator, iconType, iconFile, theIconRef, "RegisterIconRefFromFSRef");
     private static class Cache_UnregisterIconRef { internal static nint Value; }
     public static short UnregisterIconRef(uint creator, uint iconType) =>
-        PommeDispatch.call_uint_uint_short(ObjCRuntime.Export(ref Cache_UnregisterIconRef.Value, Native.Library, "UnregisterIconRef"), creator, iconType, "UnregisterIconRef");
+        PommeCoreServicesDispatch.call_uint_uint_short(ObjCRuntime.Export(ref Cache_UnregisterIconRef.Value, Native.Library, "UnregisterIconRef"), creator, iconType, "UnregisterIconRef");
     private static class Cache_UpdateIconRef { internal static nint Value; }
     public static short UpdateIconRef(CoreServices.IconRef theIconRef) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_UpdateIconRef.Value, Native.Library, "UpdateIconRef"), theIconRef, "UpdateIconRef");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_UpdateIconRef.Value, Native.Library, "UpdateIconRef"), theIconRef, "UpdateIconRef");
     private static class Cache_OverrideIconRef { internal static nint Value; }
     public static short OverrideIconRef(CoreServices.IconRef oldIconRef, CoreServices.IconRef newIconRef) =>
-        PommeDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_OverrideIconRef.Value, Native.Library, "OverrideIconRef"), oldIconRef, newIconRef, "OverrideIconRef");
+        PommeCoreServicesDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_OverrideIconRef.Value, Native.Library, "OverrideIconRef"), oldIconRef, newIconRef, "OverrideIconRef");
     private static class Cache_RemoveIconRefOverride { internal static nint Value; }
     public static short RemoveIconRefOverride(CoreServices.IconRef theIconRef) =>
-        PommeDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_RemoveIconRefOverride.Value, Native.Library, "RemoveIconRefOverride"), theIconRef, "RemoveIconRefOverride");
+        PommeCoreServicesDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_RemoveIconRefOverride.Value, Native.Library, "RemoveIconRefOverride"), theIconRef, "RemoveIconRefOverride");
     private static class Cache_CompositeIconRef { internal static nint Value; }
     public static short CompositeIconRef(CoreServices.IconRef backgroundIconRef, CoreServices.IconRef foregroundIconRef, CoreServices.IconRef* compositeIconRef) =>
-        PommeDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_CompositeIconRef.Value, Native.Library, "CompositeIconRef"), backgroundIconRef, foregroundIconRef, compositeIconRef, "CompositeIconRef");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_CompositeIconRef.Value, Native.Library, "CompositeIconRef"), backgroundIconRef, foregroundIconRef, compositeIconRef, "CompositeIconRef");
     private static class Cache_IsIconRefComposite { internal static nint Value; }
     public static short IsIconRefComposite(CoreServices.IconRef compositeIconRef, CoreServices.IconRef* backgroundIconRef, CoreServices.IconRef* foregroundIconRef) =>
-        PommeDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_IsIconRefComposite.Value, Native.Library, "IsIconRefComposite"), compositeIconRef, backgroundIconRef, foregroundIconRef, "IsIconRefComposite");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_IsIconRefComposite.Value, Native.Library, "IsIconRefComposite"), compositeIconRef, backgroundIconRef, foregroundIconRef, "IsIconRefComposite");
     private static class Cache_IsValidIconRef { internal static nint Value; }
     public static byte IsValidIconRef(CoreServices.IconRef theIconRef) =>
-        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_IsValidIconRef.Value, Native.Library, "IsValidIconRef"), theIconRef, "IsValidIconRef");
+        PommeCoreServicesDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_IsValidIconRef.Value, Native.Library, "IsValidIconRef"), theIconRef, "IsValidIconRef");
     private static class Cache_IsDataAvailableInIconRef { internal static nint Value; }
     public static byte IsDataAvailableInIconRef(uint inIconKind, CoreServices.IconRef inIconRef) =>
-        PommeDispatch.call_uint_ptr_byte(ObjCRuntime.Export(ref Cache_IsDataAvailableInIconRef.Value, Native.Library, "IsDataAvailableInIconRef"), inIconKind, inIconRef, "IsDataAvailableInIconRef");
+        PommeCoreServicesDispatch.call_uint_ptr_byte(ObjCRuntime.Export(ref Cache_IsDataAvailableInIconRef.Value, Native.Library, "IsDataAvailableInIconRef"), inIconKind, inIconRef, "IsDataAvailableInIconRef");
     private static class Cache_SetCustomIconsEnabled { internal static nint Value; }
     public static short SetCustomIconsEnabled(short vRefNum, byte enableCustomIcons) =>
-        PommeDispatch.call_short_byte_short(ObjCRuntime.Export(ref Cache_SetCustomIconsEnabled.Value, Native.Library, "SetCustomIconsEnabled"), vRefNum, enableCustomIcons, "SetCustomIconsEnabled");
+        PommeCoreServicesDispatch.call_short_byte_short(ObjCRuntime.Export(ref Cache_SetCustomIconsEnabled.Value, Native.Library, "SetCustomIconsEnabled"), vRefNum, enableCustomIcons, "SetCustomIconsEnabled");
     private static class Cache_GetCustomIconsEnabled { internal static nint Value; }
     public static short GetCustomIconsEnabled(short vRefNum, byte* customIconsEnabled) =>
-        PommeDispatch.call_short_ptr_short(ObjCRuntime.Export(ref Cache_GetCustomIconsEnabled.Value, Native.Library, "GetCustomIconsEnabled"), vRefNum, customIconsEnabled, "GetCustomIconsEnabled");
+        PommeCoreServicesDispatch.call_short_ptr_short(ObjCRuntime.Export(ref Cache_GetCustomIconsEnabled.Value, Native.Library, "GetCustomIconsEnabled"), vRefNum, customIconsEnabled, "GetCustomIconsEnabled");
     private static class Cache_ReadIconFromFSRef { internal static nint Value; }
-    public static int ReadIconFromFSRef(CoreServices.FSRef* @ref, CoreServices.IconFamilyResource*** iconFamily) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ReadIconFromFSRef.Value, Native.Library, "ReadIconFromFSRef"), @ref, iconFamily, "ReadIconFromFSRef");
+    public static int ReadIconFromFSRef(CoreFoundation.FSRef* @ref, CoreServices.IconFamilyResource*** iconFamily) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_ReadIconFromFSRef.Value, Native.Library, "ReadIconFromFSRef"), @ref, iconFamily, "ReadIconFromFSRef");
     private static class Cache_LSCopyDefaultApplicationURLForURL { internal static nint Value; }
     public static CoreFoundation.CFURLRef LSCopyDefaultApplicationURLForURL(CoreFoundation.CFURLRef inURL, CoreServices.LSRolesMask inRoleMask, CoreFoundation.CFErrorRef* outError) =>
-        (CoreFoundation.CFURLRef)PommeDispatch.call_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_LSCopyDefaultApplicationURLForURL.Value, Native.Library, "LSCopyDefaultApplicationURLForURL"), inURL, (uint)inRoleMask, outError, "LSCopyDefaultApplicationURLForURL");
+        (CoreFoundation.CFURLRef)PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_LSCopyDefaultApplicationURLForURL.Value, Native.Library, "LSCopyDefaultApplicationURLForURL"), inURL, (uint)inRoleMask, outError, "LSCopyDefaultApplicationURLForURL");
     private static class Cache_LSCopyDefaultApplicationURLForContentType { internal static nint Value; }
     public static CoreFoundation.CFURLRef LSCopyDefaultApplicationURLForContentType(CoreFoundation.CFStringRef inContentType, CoreServices.LSRolesMask inRoleMask, CoreFoundation.CFErrorRef* outError) =>
-        (CoreFoundation.CFURLRef)PommeDispatch.call_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_LSCopyDefaultApplicationURLForContentType.Value, Native.Library, "LSCopyDefaultApplicationURLForContentType"), inContentType, (uint)inRoleMask, outError, "LSCopyDefaultApplicationURLForContentType");
+        (CoreFoundation.CFURLRef)PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_LSCopyDefaultApplicationURLForContentType.Value, Native.Library, "LSCopyDefaultApplicationURLForContentType"), inContentType, (uint)inRoleMask, outError, "LSCopyDefaultApplicationURLForContentType");
     private static class Cache_LSCopyApplicationURLsForBundleIdentifier { internal static nint Value; }
     public static CoreFoundation.CFArrayRef LSCopyApplicationURLsForBundleIdentifier(CoreFoundation.CFStringRef inBundleIdentifier, CoreFoundation.CFErrorRef* outError) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_LSCopyApplicationURLsForBundleIdentifier.Value, Native.Library, "LSCopyApplicationURLsForBundleIdentifier"), inBundleIdentifier, outError, "LSCopyApplicationURLsForBundleIdentifier");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_LSCopyApplicationURLsForBundleIdentifier.Value, Native.Library, "LSCopyApplicationURLsForBundleIdentifier"), inBundleIdentifier, outError, "LSCopyApplicationURLsForBundleIdentifier");
     private static class Cache_LSCopyApplicationURLsForURL { internal static nint Value; }
     public static CoreFoundation.CFArrayRef LSCopyApplicationURLsForURL(CoreFoundation.CFURLRef inURL, CoreServices.LSRolesMask inRoleMask) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_LSCopyApplicationURLsForURL.Value, Native.Library, "LSCopyApplicationURLsForURL"), inURL, (uint)inRoleMask, "LSCopyApplicationURLsForURL");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_LSCopyApplicationURLsForURL.Value, Native.Library, "LSCopyApplicationURLsForURL"), inURL, (uint)inRoleMask, "LSCopyApplicationURLsForURL");
     private static class Cache_LSCanURLAcceptURL { internal static nint Value; }
     public static int LSCanURLAcceptURL(CoreFoundation.CFURLRef inItemURL, CoreFoundation.CFURLRef inTargetURL, CoreServices.LSRolesMask inRoleMask, CoreServices.LSAcceptanceFlags inFlags, byte* outAcceptsItem) =>
-        PommeDispatch.call_ptr_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_LSCanURLAcceptURL.Value, Native.Library, "LSCanURLAcceptURL"), inItemURL, inTargetURL, (uint)inRoleMask, (uint)inFlags, outAcceptsItem, "LSCanURLAcceptURL");
+        PommeCoreServicesDispatch.call_ptr_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_LSCanURLAcceptURL.Value, Native.Library, "LSCanURLAcceptURL"), inItemURL, inTargetURL, (uint)inRoleMask, (uint)inFlags, outAcceptsItem, "LSCanURLAcceptURL");
     private static class Cache_LSRegisterURL { internal static nint Value; }
     public static int LSRegisterURL(CoreFoundation.CFURLRef inURL, byte inUpdate) =>
-        PommeDispatch.call_ptr_byte_int(ObjCRuntime.Export(ref Cache_LSRegisterURL.Value, Native.Library, "LSRegisterURL"), inURL, inUpdate, "LSRegisterURL");
+        PommeCoreServicesDispatch.call_ptr_byte_int(ObjCRuntime.Export(ref Cache_LSRegisterURL.Value, Native.Library, "LSRegisterURL"), inURL, inUpdate, "LSRegisterURL");
     private static class Cache_LSCopyDefaultRoleHandlerForContentType { internal static nint Value; }
     public static CoreFoundation.CFStringRef LSCopyDefaultRoleHandlerForContentType(CoreFoundation.CFStringRef inContentType, CoreServices.LSRolesMask inRole) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_LSCopyDefaultRoleHandlerForContentType.Value, Native.Library, "LSCopyDefaultRoleHandlerForContentType"), inContentType, (uint)inRole, "LSCopyDefaultRoleHandlerForContentType");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_LSCopyDefaultRoleHandlerForContentType.Value, Native.Library, "LSCopyDefaultRoleHandlerForContentType"), inContentType, (uint)inRole, "LSCopyDefaultRoleHandlerForContentType");
     private static class Cache_LSCopyAllRoleHandlersForContentType { internal static nint Value; }
     public static CoreFoundation.CFArrayRef LSCopyAllRoleHandlersForContentType(CoreFoundation.CFStringRef inContentType, CoreServices.LSRolesMask inRole) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_LSCopyAllRoleHandlersForContentType.Value, Native.Library, "LSCopyAllRoleHandlersForContentType"), inContentType, (uint)inRole, "LSCopyAllRoleHandlersForContentType");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_LSCopyAllRoleHandlersForContentType.Value, Native.Library, "LSCopyAllRoleHandlersForContentType"), inContentType, (uint)inRole, "LSCopyAllRoleHandlersForContentType");
     private static class Cache_LSSetDefaultRoleHandlerForContentType { internal static nint Value; }
     public static int LSSetDefaultRoleHandlerForContentType(CoreFoundation.CFStringRef inContentType, CoreServices.LSRolesMask inRole, CoreFoundation.CFStringRef inHandlerBundleID) =>
-        PommeDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_LSSetDefaultRoleHandlerForContentType.Value, Native.Library, "LSSetDefaultRoleHandlerForContentType"), inContentType, (uint)inRole, inHandlerBundleID, "LSSetDefaultRoleHandlerForContentType");
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_LSSetDefaultRoleHandlerForContentType.Value, Native.Library, "LSSetDefaultRoleHandlerForContentType"), inContentType, (uint)inRole, inHandlerBundleID, "LSSetDefaultRoleHandlerForContentType");
     private static class Cache_LSCopyDefaultHandlerForURLScheme { internal static nint Value; }
     public static CoreFoundation.CFStringRef LSCopyDefaultHandlerForURLScheme(CoreFoundation.CFStringRef inURLScheme) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_LSCopyDefaultHandlerForURLScheme.Value, Native.Library, "LSCopyDefaultHandlerForURLScheme"), inURLScheme, "LSCopyDefaultHandlerForURLScheme");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_LSCopyDefaultHandlerForURLScheme.Value, Native.Library, "LSCopyDefaultHandlerForURLScheme"), inURLScheme, "LSCopyDefaultHandlerForURLScheme");
     private static class Cache_LSCopyAllHandlersForURLScheme { internal static nint Value; }
     public static CoreFoundation.CFArrayRef LSCopyAllHandlersForURLScheme(CoreFoundation.CFStringRef inURLScheme) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_LSCopyAllHandlersForURLScheme.Value, Native.Library, "LSCopyAllHandlersForURLScheme"), inURLScheme, "LSCopyAllHandlersForURLScheme");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_LSCopyAllHandlersForURLScheme.Value, Native.Library, "LSCopyAllHandlersForURLScheme"), inURLScheme, "LSCopyAllHandlersForURLScheme");
     private static class Cache_LSSetDefaultHandlerForURLScheme { internal static nint Value; }
     public static int LSSetDefaultHandlerForURLScheme(CoreFoundation.CFStringRef inURLScheme, CoreFoundation.CFStringRef inHandlerBundleID) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSSetDefaultHandlerForURLScheme.Value, Native.Library, "LSSetDefaultHandlerForURLScheme"), inURLScheme, inHandlerBundleID, "LSSetDefaultHandlerForURLScheme");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSSetDefaultHandlerForURLScheme.Value, Native.Library, "LSSetDefaultHandlerForURLScheme"), inURLScheme, inHandlerBundleID, "LSSetDefaultHandlerForURLScheme");
     private static class Cache_LSCopyItemInfoForURL { internal static nint Value; }
     public static int LSCopyItemInfoForURL(CoreFoundation.CFURLRef inURL, CoreServices.LSRequestedInfo inWhichInfo, CoreServices.LSItemInfoRecord* outItemInfo) =>
-        PommeDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyItemInfoForURL.Value, Native.Library, "LSCopyItemInfoForURL"), inURL, (uint)inWhichInfo, outItemInfo, "LSCopyItemInfoForURL");
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyItemInfoForURL.Value, Native.Library, "LSCopyItemInfoForURL"), inURL, (uint)inWhichInfo, outItemInfo, "LSCopyItemInfoForURL");
     private static class Cache_LSCopyItemInfoForRef { internal static nint Value; }
-    public static int LSCopyItemInfoForRef(CoreServices.FSRef* inItemRef, CoreServices.LSRequestedInfo inWhichInfo, CoreServices.LSItemInfoRecord* outItemInfo) =>
-        PommeDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyItemInfoForRef.Value, Native.Library, "LSCopyItemInfoForRef"), inItemRef, (uint)inWhichInfo, outItemInfo, "LSCopyItemInfoForRef");
+    public static int LSCopyItemInfoForRef(CoreFoundation.FSRef* inItemRef, CoreServices.LSRequestedInfo inWhichInfo, CoreServices.LSItemInfoRecord* outItemInfo) =>
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyItemInfoForRef.Value, Native.Library, "LSCopyItemInfoForRef"), inItemRef, (uint)inWhichInfo, outItemInfo, "LSCopyItemInfoForRef");
     private static class Cache_LSGetExtensionInfo { internal static nint Value; }
     public static int LSGetExtensionInfo(ulong inNameLen, ushort* inNameBuffer, ulong* outExtStartIndex) =>
-        PommeDispatch.call_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSGetExtensionInfo.Value, Native.Library, "LSGetExtensionInfo"), inNameLen, inNameBuffer, outExtStartIndex, "LSGetExtensionInfo");
+        PommeCoreServicesDispatch.call_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSGetExtensionInfo.Value, Native.Library, "LSGetExtensionInfo"), inNameLen, inNameBuffer, outExtStartIndex, "LSGetExtensionInfo");
     private static class Cache_LSCopyDisplayNameForRef { internal static nint Value; }
-    public static int LSCopyDisplayNameForRef(CoreServices.FSRef* inRef, CoreFoundation.CFStringRef* outDisplayName) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyDisplayNameForRef.Value, Native.Library, "LSCopyDisplayNameForRef"), inRef, outDisplayName, "LSCopyDisplayNameForRef");
+    public static int LSCopyDisplayNameForRef(CoreFoundation.FSRef* inRef, CoreFoundation.CFStringRef* outDisplayName) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyDisplayNameForRef.Value, Native.Library, "LSCopyDisplayNameForRef"), inRef, outDisplayName, "LSCopyDisplayNameForRef");
     private static class Cache_LSCopyDisplayNameForURL { internal static nint Value; }
     public static int LSCopyDisplayNameForURL(CoreFoundation.CFURLRef inURL, CoreFoundation.CFStringRef* outDisplayName) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyDisplayNameForURL.Value, Native.Library, "LSCopyDisplayNameForURL"), inURL, outDisplayName, "LSCopyDisplayNameForURL");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyDisplayNameForURL.Value, Native.Library, "LSCopyDisplayNameForURL"), inURL, outDisplayName, "LSCopyDisplayNameForURL");
     private static class Cache_LSSetExtensionHiddenForRef { internal static nint Value; }
-    public static int LSSetExtensionHiddenForRef(CoreServices.FSRef* inRef, byte inHide) =>
-        PommeDispatch.call_ptr_byte_int(ObjCRuntime.Export(ref Cache_LSSetExtensionHiddenForRef.Value, Native.Library, "LSSetExtensionHiddenForRef"), inRef, inHide, "LSSetExtensionHiddenForRef");
+    public static int LSSetExtensionHiddenForRef(CoreFoundation.FSRef* inRef, byte inHide) =>
+        PommeCoreServicesDispatch.call_ptr_byte_int(ObjCRuntime.Export(ref Cache_LSSetExtensionHiddenForRef.Value, Native.Library, "LSSetExtensionHiddenForRef"), inRef, inHide, "LSSetExtensionHiddenForRef");
     private static class Cache_LSSetExtensionHiddenForURL { internal static nint Value; }
     public static int LSSetExtensionHiddenForURL(CoreFoundation.CFURLRef inURL, byte inHide) =>
-        PommeDispatch.call_ptr_byte_int(ObjCRuntime.Export(ref Cache_LSSetExtensionHiddenForURL.Value, Native.Library, "LSSetExtensionHiddenForURL"), inURL, inHide, "LSSetExtensionHiddenForURL");
+        PommeCoreServicesDispatch.call_ptr_byte_int(ObjCRuntime.Export(ref Cache_LSSetExtensionHiddenForURL.Value, Native.Library, "LSSetExtensionHiddenForURL"), inURL, inHide, "LSSetExtensionHiddenForURL");
     private static class Cache_LSCopyKindStringForRef { internal static nint Value; }
-    public static int LSCopyKindStringForRef(CoreServices.FSRef* inFSRef, CoreFoundation.CFStringRef* outKindString) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyKindStringForRef.Value, Native.Library, "LSCopyKindStringForRef"), inFSRef, outKindString, "LSCopyKindStringForRef");
+    public static int LSCopyKindStringForRef(CoreFoundation.FSRef* inFSRef, CoreFoundation.CFStringRef* outKindString) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyKindStringForRef.Value, Native.Library, "LSCopyKindStringForRef"), inFSRef, outKindString, "LSCopyKindStringForRef");
     private static class Cache_LSCopyKindStringForURL { internal static nint Value; }
     public static int LSCopyKindStringForURL(CoreFoundation.CFURLRef inURL, CoreFoundation.CFStringRef* outKindString) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyKindStringForURL.Value, Native.Library, "LSCopyKindStringForURL"), inURL, outKindString, "LSCopyKindStringForURL");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyKindStringForURL.Value, Native.Library, "LSCopyKindStringForURL"), inURL, outKindString, "LSCopyKindStringForURL");
     private static class Cache_LSCopyKindStringForTypeInfo { internal static nint Value; }
     public static int LSCopyKindStringForTypeInfo(uint inType, uint inCreator, CoreFoundation.CFStringRef inExtension, CoreFoundation.CFStringRef* outKindString) =>
-        PommeDispatch.call_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyKindStringForTypeInfo.Value, Native.Library, "LSCopyKindStringForTypeInfo"), inType, inCreator, inExtension, outKindString, "LSCopyKindStringForTypeInfo");
+        PommeCoreServicesDispatch.call_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyKindStringForTypeInfo.Value, Native.Library, "LSCopyKindStringForTypeInfo"), inType, inCreator, inExtension, outKindString, "LSCopyKindStringForTypeInfo");
     private static class Cache_LSCopyKindStringForMIMEType { internal static nint Value; }
     public static int LSCopyKindStringForMIMEType(CoreFoundation.CFStringRef inMIMEType, CoreFoundation.CFStringRef* outKindString) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyKindStringForMIMEType.Value, Native.Library, "LSCopyKindStringForMIMEType"), inMIMEType, outKindString, "LSCopyKindStringForMIMEType");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyKindStringForMIMEType.Value, Native.Library, "LSCopyKindStringForMIMEType"), inMIMEType, outKindString, "LSCopyKindStringForMIMEType");
     private static class Cache_LSGetApplicationForItem { internal static nint Value; }
-    public static int LSGetApplicationForItem(CoreServices.FSRef* inItemRef, CoreServices.LSRolesMask inRoleMask, CoreServices.FSRef* outAppRef, CoreFoundation.CFURLRef* outAppURL) =>
-        PommeDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSGetApplicationForItem.Value, Native.Library, "LSGetApplicationForItem"), inItemRef, (uint)inRoleMask, outAppRef, outAppURL, "LSGetApplicationForItem");
+    public static int LSGetApplicationForItem(CoreFoundation.FSRef* inItemRef, CoreServices.LSRolesMask inRoleMask, CoreFoundation.FSRef* outAppRef, CoreFoundation.CFURLRef* outAppURL) =>
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSGetApplicationForItem.Value, Native.Library, "LSGetApplicationForItem"), inItemRef, (uint)inRoleMask, outAppRef, outAppURL, "LSGetApplicationForItem");
     private static class Cache_LSGetApplicationForInfo { internal static nint Value; }
-    public static int LSGetApplicationForInfo(uint inType, uint inCreator, CoreFoundation.CFStringRef inExtension, CoreServices.LSRolesMask inRoleMask, CoreServices.FSRef* outAppRef, CoreFoundation.CFURLRef* outAppURL) =>
-        PommeDispatch.call_uint_uint_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSGetApplicationForInfo.Value, Native.Library, "LSGetApplicationForInfo"), inType, inCreator, inExtension, (uint)inRoleMask, outAppRef, outAppURL, "LSGetApplicationForInfo");
+    public static int LSGetApplicationForInfo(uint inType, uint inCreator, CoreFoundation.CFStringRef inExtension, CoreServices.LSRolesMask inRoleMask, CoreFoundation.FSRef* outAppRef, CoreFoundation.CFURLRef* outAppURL) =>
+        PommeCoreServicesDispatch.call_uint_uint_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSGetApplicationForInfo.Value, Native.Library, "LSGetApplicationForInfo"), inType, inCreator, inExtension, (uint)inRoleMask, outAppRef, outAppURL, "LSGetApplicationForInfo");
     private static class Cache_LSCopyApplicationForMIMEType { internal static nint Value; }
     public static int LSCopyApplicationForMIMEType(CoreFoundation.CFStringRef inMIMEType, CoreServices.LSRolesMask inRoleMask, CoreFoundation.CFURLRef* outAppURL) =>
-        PommeDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyApplicationForMIMEType.Value, Native.Library, "LSCopyApplicationForMIMEType"), inMIMEType, (uint)inRoleMask, outAppURL, "LSCopyApplicationForMIMEType");
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyApplicationForMIMEType.Value, Native.Library, "LSCopyApplicationForMIMEType"), inMIMEType, (uint)inRoleMask, outAppURL, "LSCopyApplicationForMIMEType");
     private static class Cache_LSGetApplicationForURL { internal static nint Value; }
-    public static int LSGetApplicationForURL(CoreFoundation.CFURLRef inURL, CoreServices.LSRolesMask inRoleMask, CoreServices.FSRef* outAppRef, CoreFoundation.CFURLRef* outAppURL) =>
-        PommeDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSGetApplicationForURL.Value, Native.Library, "LSGetApplicationForURL"), inURL, (uint)inRoleMask, outAppRef, outAppURL, "LSGetApplicationForURL");
+    public static int LSGetApplicationForURL(CoreFoundation.CFURLRef inURL, CoreServices.LSRolesMask inRoleMask, CoreFoundation.FSRef* outAppRef, CoreFoundation.CFURLRef* outAppURL) =>
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSGetApplicationForURL.Value, Native.Library, "LSGetApplicationForURL"), inURL, (uint)inRoleMask, outAppRef, outAppURL, "LSGetApplicationForURL");
     private static class Cache_LSFindApplicationForInfo { internal static nint Value; }
-    public static int LSFindApplicationForInfo(uint inCreator, CoreFoundation.CFStringRef inBundleID, CoreFoundation.CFStringRef inName, CoreServices.FSRef* outAppRef, CoreFoundation.CFURLRef* outAppURL) =>
-        PommeDispatch.call_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSFindApplicationForInfo.Value, Native.Library, "LSFindApplicationForInfo"), inCreator, inBundleID, inName, outAppRef, outAppURL, "LSFindApplicationForInfo");
+    public static int LSFindApplicationForInfo(uint inCreator, CoreFoundation.CFStringRef inBundleID, CoreFoundation.CFStringRef inName, CoreFoundation.FSRef* outAppRef, CoreFoundation.CFURLRef* outAppURL) =>
+        PommeCoreServicesDispatch.call_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSFindApplicationForInfo.Value, Native.Library, "LSFindApplicationForInfo"), inCreator, inBundleID, inName, outAppRef, outAppURL, "LSFindApplicationForInfo");
     private static class Cache_LSCanRefAcceptItem { internal static nint Value; }
-    public static int LSCanRefAcceptItem(CoreServices.FSRef* inItemFSRef, CoreServices.FSRef* inTargetRef, CoreServices.LSRolesMask inRoleMask, CoreServices.LSAcceptanceFlags inFlags, byte* outAcceptsItem) =>
-        PommeDispatch.call_ptr_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_LSCanRefAcceptItem.Value, Native.Library, "LSCanRefAcceptItem"), inItemFSRef, inTargetRef, (uint)inRoleMask, (uint)inFlags, outAcceptsItem, "LSCanRefAcceptItem");
+    public static int LSCanRefAcceptItem(CoreFoundation.FSRef* inItemFSRef, CoreFoundation.FSRef* inTargetRef, CoreServices.LSRolesMask inRoleMask, CoreServices.LSAcceptanceFlags inFlags, byte* outAcceptsItem) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_LSCanRefAcceptItem.Value, Native.Library, "LSCanRefAcceptItem"), inItemFSRef, inTargetRef, (uint)inRoleMask, (uint)inFlags, outAcceptsItem, "LSCanRefAcceptItem");
     private static class Cache_LSRegisterFSRef { internal static nint Value; }
-    public static int LSRegisterFSRef(CoreServices.FSRef* inRef, byte inUpdate) =>
-        PommeDispatch.call_ptr_byte_int(ObjCRuntime.Export(ref Cache_LSRegisterFSRef.Value, Native.Library, "LSRegisterFSRef"), inRef, inUpdate, "LSRegisterFSRef");
+    public static int LSRegisterFSRef(CoreFoundation.FSRef* inRef, byte inUpdate) =>
+        PommeCoreServicesDispatch.call_ptr_byte_int(ObjCRuntime.Export(ref Cache_LSRegisterFSRef.Value, Native.Library, "LSRegisterFSRef"), inRef, inUpdate, "LSRegisterFSRef");
     private static class Cache_LSCopyItemAttribute { internal static nint Value; }
-    public static int LSCopyItemAttribute(CoreServices.FSRef* inItem, CoreServices.LSRolesMask inRoles, CoreFoundation.CFStringRef inAttributeName, void** outValue) =>
-        PommeDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyItemAttribute.Value, Native.Library, "LSCopyItemAttribute"), inItem, (uint)inRoles, inAttributeName, outValue, "LSCopyItemAttribute");
+    public static int LSCopyItemAttribute(CoreFoundation.FSRef* inItem, CoreServices.LSRolesMask inRoles, CoreFoundation.CFStringRef inAttributeName, void** outValue) =>
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyItemAttribute.Value, Native.Library, "LSCopyItemAttribute"), inItem, (uint)inRoles, inAttributeName, outValue, "LSCopyItemAttribute");
     private static class Cache_LSCopyItemAttributes { internal static nint Value; }
-    public static int LSCopyItemAttributes(CoreServices.FSRef* inItem, CoreServices.LSRolesMask inRoles, CoreFoundation.CFArrayRef inAttributeNames, CoreFoundation.CFDictionaryRef* outValues) =>
-        PommeDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyItemAttributes.Value, Native.Library, "LSCopyItemAttributes"), inItem, (uint)inRoles, inAttributeNames, outValues, "LSCopyItemAttributes");
+    public static int LSCopyItemAttributes(CoreFoundation.FSRef* inItem, CoreServices.LSRolesMask inRoles, CoreFoundation.CFArrayRef inAttributeNames, CoreFoundation.CFDictionaryRef* outValues) =>
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSCopyItemAttributes.Value, Native.Library, "LSCopyItemAttributes"), inItem, (uint)inRoles, inAttributeNames, outValues, "LSCopyItemAttributes");
     private static class Cache_LSSetItemAttribute { internal static nint Value; }
-    public static int LSSetItemAttribute(CoreServices.FSRef* inItem, CoreServices.LSRolesMask inRoles, CoreFoundation.CFStringRef inAttributeName, void* inValue) =>
-        PommeDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSSetItemAttribute.Value, Native.Library, "LSSetItemAttribute"), inItem, (uint)inRoles, inAttributeName, inValue, "LSSetItemAttribute");
+    public static int LSSetItemAttribute(CoreFoundation.FSRef* inItem, CoreServices.LSRolesMask inRoles, CoreFoundation.CFStringRef inAttributeName, void* inValue) =>
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSSetItemAttribute.Value, Native.Library, "LSSetItemAttribute"), inItem, (uint)inRoles, inAttributeName, inValue, "LSSetItemAttribute");
     private static class Cache_LSGetHandlerOptionsForContentType { internal static nint Value; }
     public static CoreServices.LSHandlerOptions LSGetHandlerOptionsForContentType(CoreFoundation.CFStringRef inContentType) =>
-        (CoreServices.LSHandlerOptions)PommeDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_LSGetHandlerOptionsForContentType.Value, Native.Library, "LSGetHandlerOptionsForContentType"), inContentType, "LSGetHandlerOptionsForContentType");
+        (CoreServices.LSHandlerOptions)PommeCoreServicesDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_LSGetHandlerOptionsForContentType.Value, Native.Library, "LSGetHandlerOptionsForContentType"), inContentType, "LSGetHandlerOptionsForContentType");
     private static class Cache_LSSetHandlerOptionsForContentType { internal static nint Value; }
     public static int LSSetHandlerOptionsForContentType(CoreFoundation.CFStringRef inContentType, CoreServices.LSHandlerOptions inOptions) =>
-        PommeDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_LSSetHandlerOptionsForContentType.Value, Native.Library, "LSSetHandlerOptionsForContentType"), inContentType, (uint)inOptions, "LSSetHandlerOptionsForContentType");
+        PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_LSSetHandlerOptionsForContentType.Value, Native.Library, "LSSetHandlerOptionsForContentType"), inContentType, (uint)inOptions, "LSSetHandlerOptionsForContentType");
     private static class Cache_LSOpenCFURLRef { internal static nint Value; }
     public static int LSOpenCFURLRef(CoreFoundation.CFURLRef inURL, CoreFoundation.CFURLRef* outLaunchedURL) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSOpenCFURLRef.Value, Native.Library, "LSOpenCFURLRef"), inURL, outLaunchedURL, "LSOpenCFURLRef");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSOpenCFURLRef.Value, Native.Library, "LSOpenCFURLRef"), inURL, outLaunchedURL, "LSOpenCFURLRef");
     private static class Cache_LSOpenFromURLSpec { internal static nint Value; }
     public static int LSOpenFromURLSpec(CoreServices.LSLaunchURLSpec* inLaunchSpec, CoreFoundation.CFURLRef* outLaunchedURL) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSOpenFromURLSpec.Value, Native.Library, "LSOpenFromURLSpec"), inLaunchSpec, outLaunchedURL, "LSOpenFromURLSpec");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSOpenFromURLSpec.Value, Native.Library, "LSOpenFromURLSpec"), inLaunchSpec, outLaunchedURL, "LSOpenFromURLSpec");
     private static class Cache_LSOpenFSRef { internal static nint Value; }
-    public static int LSOpenFSRef(CoreServices.FSRef* inRef, CoreServices.FSRef* outLaunchedRef) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSOpenFSRef.Value, Native.Library, "LSOpenFSRef"), inRef, outLaunchedRef, "LSOpenFSRef");
+    public static int LSOpenFSRef(CoreFoundation.FSRef* inRef, CoreFoundation.FSRef* outLaunchedRef) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSOpenFSRef.Value, Native.Library, "LSOpenFSRef"), inRef, outLaunchedRef, "LSOpenFSRef");
     private static class Cache_LSOpenFromRefSpec { internal static nint Value; }
-    public static int LSOpenFromRefSpec(CoreServices.LSLaunchFSRefSpec* inLaunchSpec, CoreServices.FSRef* outLaunchedRef) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSOpenFromRefSpec.Value, Native.Library, "LSOpenFromRefSpec"), inLaunchSpec, outLaunchedRef, "LSOpenFromRefSpec");
+    public static int LSOpenFromRefSpec(CoreServices.LSLaunchFSRefSpec* inLaunchSpec, CoreFoundation.FSRef* outLaunchedRef) =>
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSOpenFromRefSpec.Value, Native.Library, "LSOpenFromRefSpec"), inLaunchSpec, outLaunchedRef, "LSOpenFromRefSpec");
     private static class Cache_LSOpenApplication { internal static nint Value; }
     public static int LSOpenApplication(CoreServices.LSApplicationParameters* appParams, void* outPSN) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSOpenApplication.Value, Native.Library, "LSOpenApplication"), appParams, outPSN, "LSOpenApplication");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSOpenApplication.Value, Native.Library, "LSOpenApplication"), appParams, outPSN, "LSOpenApplication");
     private static class Cache_LSOpenItemsWithRole { internal static nint Value; }
-    public static int LSOpenItemsWithRole(CoreServices.FSRef* inItems, long inItemCount, CoreServices.LSRolesMask inRole, CoreServices.AEKeyDesc* inAEParam, CoreServices.LSApplicationParameters* inAppParams, void* outPSNs, long inMaxPSNCount) =>
-        PommeDispatch.call_ptr_long_uint_ptr_ptr_ptr_long_int(ObjCRuntime.Export(ref Cache_LSOpenItemsWithRole.Value, Native.Library, "LSOpenItemsWithRole"), inItems, inItemCount, (uint)inRole, inAEParam, inAppParams, outPSNs, inMaxPSNCount, "LSOpenItemsWithRole");
+    public static int LSOpenItemsWithRole(CoreFoundation.FSRef* inItems, long inItemCount, CoreServices.LSRolesMask inRole, CoreServices.AEKeyDesc* inAEParam, CoreServices.LSApplicationParameters* inAppParams, void* outPSNs, long inMaxPSNCount) =>
+        PommeCoreServicesDispatch.call_ptr_long_uint_ptr_ptr_ptr_long_int(ObjCRuntime.Export(ref Cache_LSOpenItemsWithRole.Value, Native.Library, "LSOpenItemsWithRole"), inItems, inItemCount, (uint)inRole, inAEParam, inAppParams, outPSNs, inMaxPSNCount, "LSOpenItemsWithRole");
     private static class Cache_LSOpenURLsWithRole { internal static nint Value; }
     public static int LSOpenURLsWithRole(CoreFoundation.CFArrayRef inURLs, CoreServices.LSRolesMask inRole, CoreServices.AEKeyDesc* inAEParam, CoreServices.LSApplicationParameters* inAppParams, void* outPSNs, long inMaxPSNCount) =>
-        PommeDispatch.call_ptr_uint_ptr_ptr_ptr_long_int(ObjCRuntime.Export(ref Cache_LSOpenURLsWithRole.Value, Native.Library, "LSOpenURLsWithRole"), inURLs, (uint)inRole, inAEParam, inAppParams, outPSNs, inMaxPSNCount, "LSOpenURLsWithRole");
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_ptr_long_int(ObjCRuntime.Export(ref Cache_LSOpenURLsWithRole.Value, Native.Library, "LSOpenURLsWithRole"), inURLs, (uint)inRole, inAEParam, inAppParams, outPSNs, inMaxPSNCount, "LSOpenURLsWithRole");
     private static class Cache_UTTypeCreatePreferredIdentifierForTag { internal static nint Value; }
     public static CoreFoundation.CFStringRef UTTypeCreatePreferredIdentifierForTag(CoreFoundation.CFStringRef inTagClass, CoreFoundation.CFStringRef inTag, CoreFoundation.CFStringRef inConformingToUTI) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_UTTypeCreatePreferredIdentifierForTag.Value, Native.Library, "UTTypeCreatePreferredIdentifierForTag"), inTagClass, inTag, inConformingToUTI, "UTTypeCreatePreferredIdentifierForTag");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_UTTypeCreatePreferredIdentifierForTag.Value, Native.Library, "UTTypeCreatePreferredIdentifierForTag"), inTagClass, inTag, inConformingToUTI, "UTTypeCreatePreferredIdentifierForTag");
     private static class Cache_UTTypeCreateAllIdentifiersForTag { internal static nint Value; }
     public static CoreFoundation.CFArrayRef UTTypeCreateAllIdentifiersForTag(CoreFoundation.CFStringRef inTagClass, CoreFoundation.CFStringRef inTag, CoreFoundation.CFStringRef inConformingToUTI) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_UTTypeCreateAllIdentifiersForTag.Value, Native.Library, "UTTypeCreateAllIdentifiersForTag"), inTagClass, inTag, inConformingToUTI, "UTTypeCreateAllIdentifiersForTag");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_UTTypeCreateAllIdentifiersForTag.Value, Native.Library, "UTTypeCreateAllIdentifiersForTag"), inTagClass, inTag, inConformingToUTI, "UTTypeCreateAllIdentifiersForTag");
     private static class Cache_UTTypeCopyPreferredTagWithClass { internal static nint Value; }
     public static CoreFoundation.CFStringRef UTTypeCopyPreferredTagWithClass(CoreFoundation.CFStringRef inUTI, CoreFoundation.CFStringRef inTagClass) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_UTTypeCopyPreferredTagWithClass.Value, Native.Library, "UTTypeCopyPreferredTagWithClass"), inUTI, inTagClass, "UTTypeCopyPreferredTagWithClass");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_UTTypeCopyPreferredTagWithClass.Value, Native.Library, "UTTypeCopyPreferredTagWithClass"), inUTI, inTagClass, "UTTypeCopyPreferredTagWithClass");
     private static class Cache_UTTypeCopyAllTagsWithClass { internal static nint Value; }
     public static CoreFoundation.CFArrayRef UTTypeCopyAllTagsWithClass(CoreFoundation.CFStringRef inUTI, CoreFoundation.CFStringRef inTagClass) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_UTTypeCopyAllTagsWithClass.Value, Native.Library, "UTTypeCopyAllTagsWithClass"), inUTI, inTagClass, "UTTypeCopyAllTagsWithClass");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_UTTypeCopyAllTagsWithClass.Value, Native.Library, "UTTypeCopyAllTagsWithClass"), inUTI, inTagClass, "UTTypeCopyAllTagsWithClass");
     private static class Cache_UTTypeEqual { internal static nint Value; }
     public static byte UTTypeEqual(CoreFoundation.CFStringRef inUTI1, CoreFoundation.CFStringRef inUTI2) =>
-        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_UTTypeEqual.Value, Native.Library, "UTTypeEqual"), inUTI1, inUTI2, "UTTypeEqual");
+        PommeCoreServicesDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_UTTypeEqual.Value, Native.Library, "UTTypeEqual"), inUTI1, inUTI2, "UTTypeEqual");
     private static class Cache_UTTypeConformsTo { internal static nint Value; }
     public static byte UTTypeConformsTo(CoreFoundation.CFStringRef inUTI, CoreFoundation.CFStringRef inConformsToUTI) =>
-        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_UTTypeConformsTo.Value, Native.Library, "UTTypeConformsTo"), inUTI, inConformsToUTI, "UTTypeConformsTo");
+        PommeCoreServicesDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_UTTypeConformsTo.Value, Native.Library, "UTTypeConformsTo"), inUTI, inConformsToUTI, "UTTypeConformsTo");
     private static class Cache_UTTypeCopyDescription { internal static nint Value; }
     public static CoreFoundation.CFStringRef UTTypeCopyDescription(CoreFoundation.CFStringRef inUTI) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_UTTypeCopyDescription.Value, Native.Library, "UTTypeCopyDescription"), inUTI, "UTTypeCopyDescription");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_UTTypeCopyDescription.Value, Native.Library, "UTTypeCopyDescription"), inUTI, "UTTypeCopyDescription");
     private static class Cache_UTTypeIsDeclared { internal static nint Value; }
     public static byte UTTypeIsDeclared(CoreFoundation.CFStringRef inUTI) =>
-        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_UTTypeIsDeclared.Value, Native.Library, "UTTypeIsDeclared"), inUTI, "UTTypeIsDeclared");
+        PommeCoreServicesDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_UTTypeIsDeclared.Value, Native.Library, "UTTypeIsDeclared"), inUTI, "UTTypeIsDeclared");
     private static class Cache_UTTypeIsDynamic { internal static nint Value; }
     public static byte UTTypeIsDynamic(CoreFoundation.CFStringRef inUTI) =>
-        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_UTTypeIsDynamic.Value, Native.Library, "UTTypeIsDynamic"), inUTI, "UTTypeIsDynamic");
+        PommeCoreServicesDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_UTTypeIsDynamic.Value, Native.Library, "UTTypeIsDynamic"), inUTI, "UTTypeIsDynamic");
     private static class Cache_UTTypeCopyDeclaration { internal static nint Value; }
     public static CoreFoundation.CFDictionaryRef UTTypeCopyDeclaration(CoreFoundation.CFStringRef inUTI) =>
-        (CoreFoundation.CFDictionaryRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_UTTypeCopyDeclaration.Value, Native.Library, "UTTypeCopyDeclaration"), inUTI, "UTTypeCopyDeclaration");
+        (CoreFoundation.CFDictionaryRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_UTTypeCopyDeclaration.Value, Native.Library, "UTTypeCopyDeclaration"), inUTI, "UTTypeCopyDeclaration");
     private static class Cache_UTTypeCopyDeclaringBundleURL { internal static nint Value; }
     public static CoreFoundation.CFURLRef UTTypeCopyDeclaringBundleURL(CoreFoundation.CFStringRef inUTI) =>
-        (CoreFoundation.CFURLRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_UTTypeCopyDeclaringBundleURL.Value, Native.Library, "UTTypeCopyDeclaringBundleURL"), inUTI, "UTTypeCopyDeclaringBundleURL");
+        (CoreFoundation.CFURLRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_UTTypeCopyDeclaringBundleURL.Value, Native.Library, "UTTypeCopyDeclaringBundleURL"), inUTI, "UTTypeCopyDeclaringBundleURL");
     private static class Cache_UTCreateStringForOSType { internal static nint Value; }
     public static CoreFoundation.CFStringRef UTCreateStringForOSType(uint inOSType) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_UTCreateStringForOSType.Value, Native.Library, "UTCreateStringForOSType"), inOSType, "UTCreateStringForOSType");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_UTCreateStringForOSType.Value, Native.Library, "UTCreateStringForOSType"), inOSType, "UTCreateStringForOSType");
     private static class Cache_UTGetOSTypeFromString { internal static nint Value; }
     public static uint UTGetOSTypeFromString(CoreFoundation.CFStringRef inString) =>
-        PommeDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_UTGetOSTypeFromString.Value, Native.Library, "UTGetOSTypeFromString"), inString, "UTGetOSTypeFromString");
+        PommeCoreServicesDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_UTGetOSTypeFromString.Value, Native.Library, "UTGetOSTypeFromString"), inString, "UTGetOSTypeFromString");
     private static class Cache_MDItemGetTypeID { internal static nint Value; }
     public static ulong MDItemGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_MDItemGetTypeID.Value, Native.Library, "MDItemGetTypeID"), "MDItemGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_MDItemGetTypeID.Value, Native.Library, "MDItemGetTypeID"), "MDItemGetTypeID");
     private static class Cache_MDItemCreate { internal static nint Value; }
     public static CoreServices.MDItemRef MDItemCreate(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef path) =>
-        (CoreServices.MDItemRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDItemCreate.Value, Native.Library, "MDItemCreate"), allocator, path, "MDItemCreate");
+        (CoreServices.MDItemRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDItemCreate.Value, Native.Library, "MDItemCreate"), allocator, path, "MDItemCreate");
     private static class Cache_MDItemCreateWithURL { internal static nint Value; }
     public static CoreServices.MDItemRef MDItemCreateWithURL(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFURLRef url) =>
-        (CoreServices.MDItemRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDItemCreateWithURL.Value, Native.Library, "MDItemCreateWithURL"), allocator, url, "MDItemCreateWithURL");
+        (CoreServices.MDItemRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDItemCreateWithURL.Value, Native.Library, "MDItemCreateWithURL"), allocator, url, "MDItemCreateWithURL");
     private static class Cache_MDItemsCreateWithURLs { internal static nint Value; }
     public static CoreFoundation.CFArrayRef MDItemsCreateWithURLs(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFArrayRef urls) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDItemsCreateWithURLs.Value, Native.Library, "MDItemsCreateWithURLs"), allocator, urls, "MDItemsCreateWithURLs");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDItemsCreateWithURLs.Value, Native.Library, "MDItemsCreateWithURLs"), allocator, urls, "MDItemsCreateWithURLs");
     private static class Cache_MDItemCopyAttribute { internal static nint Value; }
     public static void* MDItemCopyAttribute(CoreServices.MDItemRef item, CoreFoundation.CFStringRef name) =>
-        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDItemCopyAttribute.Value, Native.Library, "MDItemCopyAttribute"), item, name, "MDItemCopyAttribute");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDItemCopyAttribute.Value, Native.Library, "MDItemCopyAttribute"), item, name, "MDItemCopyAttribute");
     private static class Cache_MDItemCopyAttributes { internal static nint Value; }
     public static CoreFoundation.CFDictionaryRef MDItemCopyAttributes(CoreServices.MDItemRef item, CoreFoundation.CFArrayRef names) =>
-        (CoreFoundation.CFDictionaryRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDItemCopyAttributes.Value, Native.Library, "MDItemCopyAttributes"), item, names, "MDItemCopyAttributes");
+        (CoreFoundation.CFDictionaryRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDItemCopyAttributes.Value, Native.Library, "MDItemCopyAttributes"), item, names, "MDItemCopyAttributes");
     private static class Cache_MDItemCopyAttributeNames { internal static nint Value; }
     public static CoreFoundation.CFArrayRef MDItemCopyAttributeNames(CoreServices.MDItemRef item) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDItemCopyAttributeNames.Value, Native.Library, "MDItemCopyAttributeNames"), item, "MDItemCopyAttributeNames");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDItemCopyAttributeNames.Value, Native.Library, "MDItemCopyAttributeNames"), item, "MDItemCopyAttributeNames");
     private static class Cache_MDItemsCopyAttributes { internal static nint Value; }
     public static CoreFoundation.CFArrayRef MDItemsCopyAttributes(CoreFoundation.CFArrayRef items, CoreFoundation.CFArrayRef names) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDItemsCopyAttributes.Value, Native.Library, "MDItemsCopyAttributes"), items, names, "MDItemsCopyAttributes");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDItemsCopyAttributes.Value, Native.Library, "MDItemsCopyAttributes"), items, names, "MDItemsCopyAttributes");
     private static class Cache_MDItemGetCacheFileDescriptors { internal static nint Value; }
     public static void MDItemGetCacheFileDescriptors(CoreFoundation.CFArrayRef items, nint completionHandler) =>
-        PommeDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_MDItemGetCacheFileDescriptors.Value, Native.Library, "MDItemGetCacheFileDescriptors"), items, completionHandler, "MDItemGetCacheFileDescriptors");
+        PommeCoreServicesDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_MDItemGetCacheFileDescriptors.Value, Native.Library, "MDItemGetCacheFileDescriptors"), items, completionHandler, "MDItemGetCacheFileDescriptors");
     private static class Cache_MDQueryGetTypeID { internal static nint Value; }
     public static ulong MDQueryGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_MDQueryGetTypeID.Value, Native.Library, "MDQueryGetTypeID"), "MDQueryGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_MDQueryGetTypeID.Value, Native.Library, "MDQueryGetTypeID"), "MDQueryGetTypeID");
     private static class Cache_MDQueryCreate { internal static nint Value; }
     public static CoreServices.MDQueryRef MDQueryCreate(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef queryString, CoreFoundation.CFArrayRef valueListAttrs, CoreFoundation.CFArrayRef sortingAttrs) =>
-        (CoreServices.MDQueryRef)PommeDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDQueryCreate.Value, Native.Library, "MDQueryCreate"), allocator, queryString, valueListAttrs, sortingAttrs, "MDQueryCreate");
+        (CoreServices.MDQueryRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDQueryCreate.Value, Native.Library, "MDQueryCreate"), allocator, queryString, valueListAttrs, sortingAttrs, "MDQueryCreate");
     private static class Cache_MDQueryCreateSubset { internal static nint Value; }
     public static CoreServices.MDQueryRef MDQueryCreateSubset(CoreFoundation.CFAllocatorRef allocator, CoreServices.MDQueryRef query, CoreFoundation.CFStringRef queryString, CoreFoundation.CFArrayRef valueListAttrs, CoreFoundation.CFArrayRef sortingAttrs) =>
-        (CoreServices.MDQueryRef)PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDQueryCreateSubset.Value, Native.Library, "MDQueryCreateSubset"), allocator, query, queryString, valueListAttrs, sortingAttrs, "MDQueryCreateSubset");
+        (CoreServices.MDQueryRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDQueryCreateSubset.Value, Native.Library, "MDQueryCreateSubset"), allocator, query, queryString, valueListAttrs, sortingAttrs, "MDQueryCreateSubset");
     private static class Cache_MDQueryCreateForItems { internal static nint Value; }
     public static CoreServices.MDQueryRef MDQueryCreateForItems(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef queryString, CoreFoundation.CFArrayRef valueListAttrs, CoreFoundation.CFArrayRef sortingAttrs, CoreFoundation.CFArrayRef items) =>
-        (CoreServices.MDQueryRef)PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDQueryCreateForItems.Value, Native.Library, "MDQueryCreateForItems"), allocator, queryString, valueListAttrs, sortingAttrs, items, "MDQueryCreateForItems");
+        (CoreServices.MDQueryRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDQueryCreateForItems.Value, Native.Library, "MDQueryCreateForItems"), allocator, queryString, valueListAttrs, sortingAttrs, items, "MDQueryCreateForItems");
     private static class Cache_MDQueryCopyQueryString { internal static nint Value; }
     public static CoreFoundation.CFStringRef MDQueryCopyQueryString(CoreServices.MDQueryRef query) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDQueryCopyQueryString.Value, Native.Library, "MDQueryCopyQueryString"), query, "MDQueryCopyQueryString");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDQueryCopyQueryString.Value, Native.Library, "MDQueryCopyQueryString"), query, "MDQueryCopyQueryString");
     private static class Cache_MDQueryCopyValueListAttributes { internal static nint Value; }
     public static CoreFoundation.CFArrayRef MDQueryCopyValueListAttributes(CoreServices.MDQueryRef query) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDQueryCopyValueListAttributes.Value, Native.Library, "MDQueryCopyValueListAttributes"), query, "MDQueryCopyValueListAttributes");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDQueryCopyValueListAttributes.Value, Native.Library, "MDQueryCopyValueListAttributes"), query, "MDQueryCopyValueListAttributes");
     private static class Cache_MDQueryCopySortingAttributes { internal static nint Value; }
     public static CoreFoundation.CFArrayRef MDQueryCopySortingAttributes(CoreServices.MDQueryRef query) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDQueryCopySortingAttributes.Value, Native.Library, "MDQueryCopySortingAttributes"), query, "MDQueryCopySortingAttributes");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDQueryCopySortingAttributes.Value, Native.Library, "MDQueryCopySortingAttributes"), query, "MDQueryCopySortingAttributes");
     private static class Cache_MDQueryGetBatchingParameters { internal static nint Value; }
     public static CoreServices.MDQueryBatchingParams MDQueryGetBatchingParameters(CoreServices.MDQueryRef query) =>
-        PommeDispatch.call_ptr_CoreServices_MDQueryBatchingParams(ObjCRuntime.Export(ref Cache_MDQueryGetBatchingParameters.Value, Native.Library, "MDQueryGetBatchingParameters"), query, "MDQueryGetBatchingParameters");
+        PommeCoreServicesDispatch.call_ptr_CoreServices_MDQueryBatchingParams(ObjCRuntime.Export(ref Cache_MDQueryGetBatchingParameters.Value, Native.Library, "MDQueryGetBatchingParameters"), query, "MDQueryGetBatchingParameters");
     private static class Cache_MDQuerySetBatchingParameters { internal static nint Value; }
     public static void MDQuerySetBatchingParameters(CoreServices.MDQueryRef query, CoreServices.MDQueryBatchingParams @params) =>
-        PommeDispatch.call_ptr_CoreServices_MDQueryBatchingParams_void(ObjCRuntime.Export(ref Cache_MDQuerySetBatchingParameters.Value, Native.Library, "MDQuerySetBatchingParameters"), query, @params, "MDQuerySetBatchingParameters");
+        PommeCoreServicesDispatch.call_ptr_CoreServices_MDQueryBatchingParams_void(ObjCRuntime.Export(ref Cache_MDQuerySetBatchingParameters.Value, Native.Library, "MDQuerySetBatchingParameters"), query, @params, "MDQuerySetBatchingParameters");
     private static class Cache_MDQuerySetCreateResultFunction { internal static nint Value; }
     public static void MDQuerySetCreateResultFunction(CoreServices.MDQueryRef query, void* func, void* context, CoreFoundation.CFArrayCallBacks* cb) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_MDQuerySetCreateResultFunction.Value, Native.Library, "MDQuerySetCreateResultFunction"), query, func, context, cb, "MDQuerySetCreateResultFunction");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_MDQuerySetCreateResultFunction.Value, Native.Library, "MDQuerySetCreateResultFunction"), query, func, context, cb, "MDQuerySetCreateResultFunction");
     private static class Cache_MDQuerySetCreateValueFunction { internal static nint Value; }
     public static void MDQuerySetCreateValueFunction(CoreServices.MDQueryRef query, void* func, void* context, CoreFoundation.CFArrayCallBacks* cb) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_MDQuerySetCreateValueFunction.Value, Native.Library, "MDQuerySetCreateValueFunction"), query, func, context, cb, "MDQuerySetCreateValueFunction");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_MDQuerySetCreateValueFunction.Value, Native.Library, "MDQuerySetCreateValueFunction"), query, func, context, cb, "MDQuerySetCreateValueFunction");
     private static class Cache_MDQuerySetDispatchQueue { internal static nint Value; }
     public static void MDQuerySetDispatchQueue(CoreServices.MDQueryRef query, ObjCRuntime.NSObject queue) =>
-        PommeDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_MDQuerySetDispatchQueue.Value, Native.Library, "MDQuerySetDispatchQueue"), query, queue.Handle, "MDQuerySetDispatchQueue");
+        PommeCoreServicesDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_MDQuerySetDispatchQueue.Value, Native.Library, "MDQuerySetDispatchQueue"), query, queue.Handle, "MDQuerySetDispatchQueue");
     private static class Cache_MDQueryExecute { internal static nint Value; }
     public static byte MDQueryExecute(CoreServices.MDQueryRef query, ulong optionFlags) =>
-        PommeDispatch.call_ptr_ulong_byte(ObjCRuntime.Export(ref Cache_MDQueryExecute.Value, Native.Library, "MDQueryExecute"), query, optionFlags, "MDQueryExecute");
+        PommeCoreServicesDispatch.call_ptr_ulong_byte(ObjCRuntime.Export(ref Cache_MDQueryExecute.Value, Native.Library, "MDQueryExecute"), query, optionFlags, "MDQueryExecute");
     private static class Cache_MDQueryStop { internal static nint Value; }
     public static void MDQueryStop(CoreServices.MDQueryRef query) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_MDQueryStop.Value, Native.Library, "MDQueryStop"), query, "MDQueryStop");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_MDQueryStop.Value, Native.Library, "MDQueryStop"), query, "MDQueryStop");
     private static class Cache_MDQueryDisableUpdates { internal static nint Value; }
     public static void MDQueryDisableUpdates(CoreServices.MDQueryRef query) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_MDQueryDisableUpdates.Value, Native.Library, "MDQueryDisableUpdates"), query, "MDQueryDisableUpdates");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_MDQueryDisableUpdates.Value, Native.Library, "MDQueryDisableUpdates"), query, "MDQueryDisableUpdates");
     private static class Cache_MDQueryEnableUpdates { internal static nint Value; }
     public static void MDQueryEnableUpdates(CoreServices.MDQueryRef query) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_MDQueryEnableUpdates.Value, Native.Library, "MDQueryEnableUpdates"), query, "MDQueryEnableUpdates");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_MDQueryEnableUpdates.Value, Native.Library, "MDQueryEnableUpdates"), query, "MDQueryEnableUpdates");
     private static class Cache_MDQueryIsGatheringComplete { internal static nint Value; }
     public static byte MDQueryIsGatheringComplete(CoreServices.MDQueryRef query) =>
-        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_MDQueryIsGatheringComplete.Value, Native.Library, "MDQueryIsGatheringComplete"), query, "MDQueryIsGatheringComplete");
+        PommeCoreServicesDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_MDQueryIsGatheringComplete.Value, Native.Library, "MDQueryIsGatheringComplete"), query, "MDQueryIsGatheringComplete");
     private static class Cache_MDQueryGetResultCount { internal static nint Value; }
     public static long MDQueryGetResultCount(CoreServices.MDQueryRef query) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_MDQueryGetResultCount.Value, Native.Library, "MDQueryGetResultCount"), query, "MDQueryGetResultCount");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_MDQueryGetResultCount.Value, Native.Library, "MDQueryGetResultCount"), query, "MDQueryGetResultCount");
     private static class Cache_MDQueryGetResultAtIndex { internal static nint Value; }
     public static void* MDQueryGetResultAtIndex(CoreServices.MDQueryRef query, long idx) =>
-        PommeDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_MDQueryGetResultAtIndex.Value, Native.Library, "MDQueryGetResultAtIndex"), query, idx, "MDQueryGetResultAtIndex");
+        PommeCoreServicesDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_MDQueryGetResultAtIndex.Value, Native.Library, "MDQueryGetResultAtIndex"), query, idx, "MDQueryGetResultAtIndex");
     private static class Cache_MDQueryGetIndexOfResult { internal static nint Value; }
     public static long MDQueryGetIndexOfResult(CoreServices.MDQueryRef query, void* result) =>
-        PommeDispatch.call_ptr_ptr_long(ObjCRuntime.Export(ref Cache_MDQueryGetIndexOfResult.Value, Native.Library, "MDQueryGetIndexOfResult"), query, result, "MDQueryGetIndexOfResult");
+        PommeCoreServicesDispatch.call_ptr_ptr_long(ObjCRuntime.Export(ref Cache_MDQueryGetIndexOfResult.Value, Native.Library, "MDQueryGetIndexOfResult"), query, result, "MDQueryGetIndexOfResult");
     private static class Cache_MDQueryGetAttributeValueOfResultAtIndex { internal static nint Value; }
     public static void* MDQueryGetAttributeValueOfResultAtIndex(CoreServices.MDQueryRef query, CoreFoundation.CFStringRef name, long idx) =>
-        PommeDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_MDQueryGetAttributeValueOfResultAtIndex.Value, Native.Library, "MDQueryGetAttributeValueOfResultAtIndex"), query, name, idx, "MDQueryGetAttributeValueOfResultAtIndex");
+        PommeCoreServicesDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_MDQueryGetAttributeValueOfResultAtIndex.Value, Native.Library, "MDQueryGetAttributeValueOfResultAtIndex"), query, name, idx, "MDQueryGetAttributeValueOfResultAtIndex");
     private static class Cache_MDQueryCopyValuesOfAttribute { internal static nint Value; }
     public static CoreFoundation.CFArrayRef MDQueryCopyValuesOfAttribute(CoreServices.MDQueryRef query, CoreFoundation.CFStringRef name) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDQueryCopyValuesOfAttribute.Value, Native.Library, "MDQueryCopyValuesOfAttribute"), query, name, "MDQueryCopyValuesOfAttribute");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDQueryCopyValuesOfAttribute.Value, Native.Library, "MDQueryCopyValuesOfAttribute"), query, name, "MDQueryCopyValuesOfAttribute");
     private static class Cache_MDQueryGetCountOfResultsWithAttributeValue { internal static nint Value; }
     public static long MDQueryGetCountOfResultsWithAttributeValue(CoreServices.MDQueryRef query, CoreFoundation.CFStringRef name, void* value) =>
-        PommeDispatch.call_ptr_ptr_ptr_long(ObjCRuntime.Export(ref Cache_MDQueryGetCountOfResultsWithAttributeValue.Value, Native.Library, "MDQueryGetCountOfResultsWithAttributeValue"), query, name, value, "MDQueryGetCountOfResultsWithAttributeValue");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_long(ObjCRuntime.Export(ref Cache_MDQueryGetCountOfResultsWithAttributeValue.Value, Native.Library, "MDQueryGetCountOfResultsWithAttributeValue"), query, name, value, "MDQueryGetCountOfResultsWithAttributeValue");
     private static class Cache_MDQuerySetSortOrder { internal static nint Value; }
     public static byte MDQuerySetSortOrder(CoreServices.MDQueryRef query, CoreFoundation.CFArrayRef sortingAttrs) =>
-        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_MDQuerySetSortOrder.Value, Native.Library, "MDQuerySetSortOrder"), query, sortingAttrs, "MDQuerySetSortOrder");
+        PommeCoreServicesDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_MDQuerySetSortOrder.Value, Native.Library, "MDQuerySetSortOrder"), query, sortingAttrs, "MDQuerySetSortOrder");
     private static class Cache_MDQuerySetSortOptionFlagsForAttribute { internal static nint Value; }
     public static byte MDQuerySetSortOptionFlagsForAttribute(CoreServices.MDQueryRef query, CoreFoundation.CFStringRef fieldName, uint flags) =>
-        PommeDispatch.call_ptr_ptr_uint_byte(ObjCRuntime.Export(ref Cache_MDQuerySetSortOptionFlagsForAttribute.Value, Native.Library, "MDQuerySetSortOptionFlagsForAttribute"), query, fieldName, flags, "MDQuerySetSortOptionFlagsForAttribute");
+        PommeCoreServicesDispatch.call_ptr_ptr_uint_byte(ObjCRuntime.Export(ref Cache_MDQuerySetSortOptionFlagsForAttribute.Value, Native.Library, "MDQuerySetSortOptionFlagsForAttribute"), query, fieldName, flags, "MDQuerySetSortOptionFlagsForAttribute");
     private static class Cache_MDQuerySetSortComparator { internal static nint Value; }
     public static void MDQuerySetSortComparator(CoreServices.MDQueryRef query, void* comparator, void* context) =>
-        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_MDQuerySetSortComparator.Value, Native.Library, "MDQuerySetSortComparator"), query, comparator, context, "MDQuerySetSortComparator");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_MDQuerySetSortComparator.Value, Native.Library, "MDQuerySetSortComparator"), query, comparator, context, "MDQuerySetSortComparator");
     private static class Cache_MDQuerySetSortComparatorBlock { internal static nint Value; }
     public static void MDQuerySetSortComparatorBlock(CoreServices.MDQueryRef query, nint comparator) =>
-        PommeDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_MDQuerySetSortComparatorBlock.Value, Native.Library, "MDQuerySetSortComparatorBlock"), query, comparator, "MDQuerySetSortComparatorBlock");
+        PommeCoreServicesDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_MDQuerySetSortComparatorBlock.Value, Native.Library, "MDQuerySetSortComparatorBlock"), query, comparator, "MDQuerySetSortComparatorBlock");
     private static class Cache_MDQuerySetSearchScope { internal static nint Value; }
     public static void MDQuerySetSearchScope(CoreServices.MDQueryRef query, CoreFoundation.CFArrayRef scopeDirectories, uint scopeOptions) =>
-        PommeDispatch.call_ptr_ptr_uint_void(ObjCRuntime.Export(ref Cache_MDQuerySetSearchScope.Value, Native.Library, "MDQuerySetSearchScope"), query, scopeDirectories, scopeOptions, "MDQuerySetSearchScope");
+        PommeCoreServicesDispatch.call_ptr_ptr_uint_void(ObjCRuntime.Export(ref Cache_MDQuerySetSearchScope.Value, Native.Library, "MDQuerySetSearchScope"), query, scopeDirectories, scopeOptions, "MDQuerySetSearchScope");
     private static class Cache_MDQuerySetMaxCount { internal static nint Value; }
     public static void MDQuerySetMaxCount(CoreServices.MDQueryRef query, long size) =>
-        PommeDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_MDQuerySetMaxCount.Value, Native.Library, "MDQuerySetMaxCount"), query, size, "MDQuerySetMaxCount");
+        PommeCoreServicesDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_MDQuerySetMaxCount.Value, Native.Library, "MDQuerySetMaxCount"), query, size, "MDQuerySetMaxCount");
     private static class Cache_MDLabelGetTypeID { internal static nint Value; }
     public static ulong MDLabelGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_MDLabelGetTypeID.Value, Native.Library, "MDLabelGetTypeID"), "MDLabelGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_MDLabelGetTypeID.Value, Native.Library, "MDLabelGetTypeID"), "MDLabelGetTypeID");
     private static class Cache_MDItemCopyLabels { internal static nint Value; }
     public static CoreFoundation.CFArrayRef MDItemCopyLabels(CoreServices.MDItemRef item) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDItemCopyLabels.Value, Native.Library, "MDItemCopyLabels"), item, "MDItemCopyLabels");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDItemCopyLabels.Value, Native.Library, "MDItemCopyLabels"), item, "MDItemCopyLabels");
     private static class Cache_MDItemSetLabel { internal static nint Value; }
     public static byte MDItemSetLabel(CoreServices.MDItemRef item, CoreServices.MDLabelRef label) =>
-        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_MDItemSetLabel.Value, Native.Library, "MDItemSetLabel"), item, label, "MDItemSetLabel");
+        PommeCoreServicesDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_MDItemSetLabel.Value, Native.Library, "MDItemSetLabel"), item, label, "MDItemSetLabel");
     private static class Cache_MDItemRemoveLabel { internal static nint Value; }
     public static byte MDItemRemoveLabel(CoreServices.MDItemRef item, CoreServices.MDLabelRef label) =>
-        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_MDItemRemoveLabel.Value, Native.Library, "MDItemRemoveLabel"), item, label, "MDItemRemoveLabel");
+        PommeCoreServicesDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_MDItemRemoveLabel.Value, Native.Library, "MDItemRemoveLabel"), item, label, "MDItemRemoveLabel");
     private static class Cache_MDLabelCreate { internal static nint Value; }
     public static CoreServices.MDLabelRef MDLabelCreate(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef displayName, CoreFoundation.CFStringRef kind, CoreServices.MDLabelDomain domain) =>
-        (CoreServices.MDLabelRef)PommeDispatch.call_ptr_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_MDLabelCreate.Value, Native.Library, "MDLabelCreate"), allocator, displayName, kind, (uint)domain, "MDLabelCreate");
+        (CoreServices.MDLabelRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_MDLabelCreate.Value, Native.Library, "MDLabelCreate"), allocator, displayName, kind, (uint)domain, "MDLabelCreate");
     private static class Cache_MDLabelCopyAttribute { internal static nint Value; }
     public static void* MDLabelCopyAttribute(CoreServices.MDLabelRef label, CoreFoundation.CFStringRef name) =>
-        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDLabelCopyAttribute.Value, Native.Library, "MDLabelCopyAttribute"), label, name, "MDLabelCopyAttribute");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MDLabelCopyAttribute.Value, Native.Library, "MDLabelCopyAttribute"), label, name, "MDLabelCopyAttribute");
     private static class Cache_MDLabelCopyAttributeName { internal static nint Value; }
     public static CoreFoundation.CFStringRef MDLabelCopyAttributeName(CoreServices.MDLabelRef label) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDLabelCopyAttributeName.Value, Native.Library, "MDLabelCopyAttributeName"), label, "MDLabelCopyAttributeName");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDLabelCopyAttributeName.Value, Native.Library, "MDLabelCopyAttributeName"), label, "MDLabelCopyAttributeName");
     private static class Cache_MDLabelDelete { internal static nint Value; }
     public static byte MDLabelDelete(CoreServices.MDLabelRef label) =>
-        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_MDLabelDelete.Value, Native.Library, "MDLabelDelete"), label, "MDLabelDelete");
+        PommeCoreServicesDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_MDLabelDelete.Value, Native.Library, "MDLabelDelete"), label, "MDLabelDelete");
     private static class Cache_MDLabelSetAttributes { internal static nint Value; }
     public static byte MDLabelSetAttributes(CoreServices.MDLabelRef label, CoreFoundation.CFDictionaryRef attrs) =>
-        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_MDLabelSetAttributes.Value, Native.Library, "MDLabelSetAttributes"), label, attrs, "MDLabelSetAttributes");
+        PommeCoreServicesDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_MDLabelSetAttributes.Value, Native.Library, "MDLabelSetAttributes"), label, attrs, "MDLabelSetAttributes");
     private static class Cache_MDCopyLabelKinds { internal static nint Value; }
     public static CoreFoundation.CFArrayRef MDCopyLabelKinds() =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_MDCopyLabelKinds.Value, Native.Library, "MDCopyLabelKinds"), "MDCopyLabelKinds");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr(ObjCRuntime.Export(ref Cache_MDCopyLabelKinds.Value, Native.Library, "MDCopyLabelKinds"), "MDCopyLabelKinds");
     private static class Cache_MDCopyLabelsMatchingExpression { internal static nint Value; }
     public static CoreFoundation.CFArrayRef MDCopyLabelsMatchingExpression(CoreFoundation.CFStringRef simpleQueryString) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDCopyLabelsMatchingExpression.Value, Native.Library, "MDCopyLabelsMatchingExpression"), simpleQueryString, "MDCopyLabelsMatchingExpression");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDCopyLabelsMatchingExpression.Value, Native.Library, "MDCopyLabelsMatchingExpression"), simpleQueryString, "MDCopyLabelsMatchingExpression");
     private static class Cache_MDCopyLabelsWithKind { internal static nint Value; }
     public static CoreFoundation.CFArrayRef MDCopyLabelsWithKind(CoreFoundation.CFStringRef kind) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDCopyLabelsWithKind.Value, Native.Library, "MDCopyLabelsWithKind"), kind, "MDCopyLabelsWithKind");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDCopyLabelsWithKind.Value, Native.Library, "MDCopyLabelsWithKind"), kind, "MDCopyLabelsWithKind");
     private static class Cache_MDCopyLabelWithUUID { internal static nint Value; }
     public static CoreServices.MDLabelRef MDCopyLabelWithUUID(CoreFoundation.CFUUIDRef labelUUID) =>
-        (CoreServices.MDLabelRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDCopyLabelWithUUID.Value, Native.Library, "MDCopyLabelWithUUID"), labelUUID, "MDCopyLabelWithUUID");
+        (CoreServices.MDLabelRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDCopyLabelWithUUID.Value, Native.Library, "MDCopyLabelWithUUID"), labelUUID, "MDCopyLabelWithUUID");
     private static class Cache_MDSchemaCopyAttributesForContentType { internal static nint Value; }
     public static CoreFoundation.CFDictionaryRef MDSchemaCopyAttributesForContentType(CoreFoundation.CFStringRef contentTypeUTI) =>
-        (CoreFoundation.CFDictionaryRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDSchemaCopyAttributesForContentType.Value, Native.Library, "MDSchemaCopyAttributesForContentType"), contentTypeUTI, "MDSchemaCopyAttributesForContentType");
+        (CoreFoundation.CFDictionaryRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDSchemaCopyAttributesForContentType.Value, Native.Library, "MDSchemaCopyAttributesForContentType"), contentTypeUTI, "MDSchemaCopyAttributesForContentType");
     private static class Cache_MDSchemaCopyMetaAttributesForAttribute { internal static nint Value; }
     public static CoreFoundation.CFDictionaryRef MDSchemaCopyMetaAttributesForAttribute(CoreFoundation.CFStringRef name) =>
-        (CoreFoundation.CFDictionaryRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDSchemaCopyMetaAttributesForAttribute.Value, Native.Library, "MDSchemaCopyMetaAttributesForAttribute"), name, "MDSchemaCopyMetaAttributesForAttribute");
+        (CoreFoundation.CFDictionaryRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDSchemaCopyMetaAttributesForAttribute.Value, Native.Library, "MDSchemaCopyMetaAttributesForAttribute"), name, "MDSchemaCopyMetaAttributesForAttribute");
     private static class Cache_MDSchemaCopyAllAttributes { internal static nint Value; }
     public static CoreFoundation.CFArrayRef MDSchemaCopyAllAttributes() =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr(ObjCRuntime.Export(ref Cache_MDSchemaCopyAllAttributes.Value, Native.Library, "MDSchemaCopyAllAttributes"), "MDSchemaCopyAllAttributes");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr(ObjCRuntime.Export(ref Cache_MDSchemaCopyAllAttributes.Value, Native.Library, "MDSchemaCopyAllAttributes"), "MDSchemaCopyAllAttributes");
     private static class Cache_MDSchemaCopyDisplayNameForAttribute { internal static nint Value; }
     public static CoreFoundation.CFStringRef MDSchemaCopyDisplayNameForAttribute(CoreFoundation.CFStringRef name) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDSchemaCopyDisplayNameForAttribute.Value, Native.Library, "MDSchemaCopyDisplayNameForAttribute"), name, "MDSchemaCopyDisplayNameForAttribute");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDSchemaCopyDisplayNameForAttribute.Value, Native.Library, "MDSchemaCopyDisplayNameForAttribute"), name, "MDSchemaCopyDisplayNameForAttribute");
     private static class Cache_MDSchemaCopyDisplayDescriptionForAttribute { internal static nint Value; }
     public static CoreFoundation.CFStringRef MDSchemaCopyDisplayDescriptionForAttribute(CoreFoundation.CFStringRef name) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDSchemaCopyDisplayDescriptionForAttribute.Value, Native.Library, "MDSchemaCopyDisplayDescriptionForAttribute"), name, "MDSchemaCopyDisplayDescriptionForAttribute");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MDSchemaCopyDisplayDescriptionForAttribute.Value, Native.Library, "MDSchemaCopyDisplayDescriptionForAttribute"), name, "MDSchemaCopyDisplayDescriptionForAttribute");
     private static class Cache_SKDocumentGetTypeID { internal static nint Value; }
     public static ulong SKDocumentGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SKDocumentGetTypeID.Value, Native.Library, "SKDocumentGetTypeID"), "SKDocumentGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SKDocumentGetTypeID.Value, Native.Library, "SKDocumentGetTypeID"), "SKDocumentGetTypeID");
     private static class Cache_SKDocumentCreateWithURL { internal static nint Value; }
     public static void* SKDocumentCreateWithURL(CoreFoundation.CFURLRef inURL) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKDocumentCreateWithURL.Value, Native.Library, "SKDocumentCreateWithURL"), inURL, "SKDocumentCreateWithURL");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKDocumentCreateWithURL.Value, Native.Library, "SKDocumentCreateWithURL"), inURL, "SKDocumentCreateWithURL");
     private static class Cache_SKDocumentCopyURL { internal static nint Value; }
     public static CoreFoundation.CFURLRef SKDocumentCopyURL(void* inDocument) =>
-        (CoreFoundation.CFURLRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKDocumentCopyURL.Value, Native.Library, "SKDocumentCopyURL"), inDocument, "SKDocumentCopyURL");
+        (CoreFoundation.CFURLRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKDocumentCopyURL.Value, Native.Library, "SKDocumentCopyURL"), inDocument, "SKDocumentCopyURL");
     private static class Cache_SKDocumentCreate { internal static nint Value; }
     public static void* SKDocumentCreate(CoreFoundation.CFStringRef inScheme, void* inParent, CoreFoundation.CFStringRef inName) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SKDocumentCreate.Value, Native.Library, "SKDocumentCreate"), inScheme, inParent, inName, "SKDocumentCreate");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SKDocumentCreate.Value, Native.Library, "SKDocumentCreate"), inScheme, inParent, inName, "SKDocumentCreate");
     private static class Cache_SKDocumentGetSchemeName { internal static nint Value; }
     public static CoreFoundation.CFStringRef SKDocumentGetSchemeName(void* inDocument) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKDocumentGetSchemeName.Value, Native.Library, "SKDocumentGetSchemeName"), inDocument, "SKDocumentGetSchemeName");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKDocumentGetSchemeName.Value, Native.Library, "SKDocumentGetSchemeName"), inDocument, "SKDocumentGetSchemeName");
     private static class Cache_SKDocumentGetName { internal static nint Value; }
     public static CoreFoundation.CFStringRef SKDocumentGetName(void* inDocument) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKDocumentGetName.Value, Native.Library, "SKDocumentGetName"), inDocument, "SKDocumentGetName");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKDocumentGetName.Value, Native.Library, "SKDocumentGetName"), inDocument, "SKDocumentGetName");
     private static class Cache_SKDocumentGetParent { internal static nint Value; }
     public static void* SKDocumentGetParent(void* inDocument) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKDocumentGetParent.Value, Native.Library, "SKDocumentGetParent"), inDocument, "SKDocumentGetParent");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKDocumentGetParent.Value, Native.Library, "SKDocumentGetParent"), inDocument, "SKDocumentGetParent");
     private static class Cache_SKIndexGetTypeID { internal static nint Value; }
     public static ulong SKIndexGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SKIndexGetTypeID.Value, Native.Library, "SKIndexGetTypeID"), "SKIndexGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SKIndexGetTypeID.Value, Native.Library, "SKIndexGetTypeID"), "SKIndexGetTypeID");
     private static class Cache_SKIndexDocumentIteratorGetTypeID { internal static nint Value; }
     public static ulong SKIndexDocumentIteratorGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SKIndexDocumentIteratorGetTypeID.Value, Native.Library, "SKIndexDocumentIteratorGetTypeID"), "SKIndexDocumentIteratorGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SKIndexDocumentIteratorGetTypeID.Value, Native.Library, "SKIndexDocumentIteratorGetTypeID"), "SKIndexDocumentIteratorGetTypeID");
     private static class Cache_SKIndexCreateWithURL { internal static nint Value; }
     public static CoreServices.SKIndexRef SKIndexCreateWithURL(CoreFoundation.CFURLRef inURL, CoreFoundation.CFStringRef inIndexName, CoreServices.SKIndexType inIndexType, CoreFoundation.CFDictionaryRef inAnalysisProperties) =>
-        (CoreServices.SKIndexRef)PommeDispatch.call_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_SKIndexCreateWithURL.Value, Native.Library, "SKIndexCreateWithURL"), inURL, inIndexName, (uint)inIndexType, inAnalysisProperties, "SKIndexCreateWithURL");
+        (CoreServices.SKIndexRef)PommeCoreServicesDispatch.call_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_SKIndexCreateWithURL.Value, Native.Library, "SKIndexCreateWithURL"), inURL, inIndexName, (uint)inIndexType, inAnalysisProperties, "SKIndexCreateWithURL");
     private static class Cache_SKIndexOpenWithURL { internal static nint Value; }
     public static CoreServices.SKIndexRef SKIndexOpenWithURL(CoreFoundation.CFURLRef inURL, CoreFoundation.CFStringRef inIndexName, byte inWriteAccess) =>
-        (CoreServices.SKIndexRef)PommeDispatch.call_ptr_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_SKIndexOpenWithURL.Value, Native.Library, "SKIndexOpenWithURL"), inURL, inIndexName, inWriteAccess, "SKIndexOpenWithURL");
+        (CoreServices.SKIndexRef)PommeCoreServicesDispatch.call_ptr_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_SKIndexOpenWithURL.Value, Native.Library, "SKIndexOpenWithURL"), inURL, inIndexName, inWriteAccess, "SKIndexOpenWithURL");
     private static class Cache_SKIndexCreateWithMutableData { internal static nint Value; }
     public static CoreServices.SKIndexRef SKIndexCreateWithMutableData(CoreFoundation.CFMutableDataRef inData, CoreFoundation.CFStringRef inIndexName, CoreServices.SKIndexType inIndexType, CoreFoundation.CFDictionaryRef inAnalysisProperties) =>
-        (CoreServices.SKIndexRef)PommeDispatch.call_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_SKIndexCreateWithMutableData.Value, Native.Library, "SKIndexCreateWithMutableData"), inData, inIndexName, (uint)inIndexType, inAnalysisProperties, "SKIndexCreateWithMutableData");
+        (CoreServices.SKIndexRef)PommeCoreServicesDispatch.call_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_SKIndexCreateWithMutableData.Value, Native.Library, "SKIndexCreateWithMutableData"), inData, inIndexName, (uint)inIndexType, inAnalysisProperties, "SKIndexCreateWithMutableData");
     private static class Cache_SKIndexOpenWithData { internal static nint Value; }
     public static CoreServices.SKIndexRef SKIndexOpenWithData(CoreFoundation.CFDataRef inData, CoreFoundation.CFStringRef inIndexName) =>
-        (CoreServices.SKIndexRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SKIndexOpenWithData.Value, Native.Library, "SKIndexOpenWithData"), inData, inIndexName, "SKIndexOpenWithData");
+        (CoreServices.SKIndexRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SKIndexOpenWithData.Value, Native.Library, "SKIndexOpenWithData"), inData, inIndexName, "SKIndexOpenWithData");
     private static class Cache_SKIndexOpenWithMutableData { internal static nint Value; }
     public static CoreServices.SKIndexRef SKIndexOpenWithMutableData(CoreFoundation.CFMutableDataRef inData, CoreFoundation.CFStringRef inIndexName) =>
-        (CoreServices.SKIndexRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SKIndexOpenWithMutableData.Value, Native.Library, "SKIndexOpenWithMutableData"), inData, inIndexName, "SKIndexOpenWithMutableData");
+        (CoreServices.SKIndexRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SKIndexOpenWithMutableData.Value, Native.Library, "SKIndexOpenWithMutableData"), inData, inIndexName, "SKIndexOpenWithMutableData");
     private static class Cache_SKIndexFlush { internal static nint Value; }
     public static byte SKIndexFlush(CoreServices.SKIndexRef inIndex) =>
-        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_SKIndexFlush.Value, Native.Library, "SKIndexFlush"), inIndex, "SKIndexFlush");
+        PommeCoreServicesDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_SKIndexFlush.Value, Native.Library, "SKIndexFlush"), inIndex, "SKIndexFlush");
     private static class Cache_SKIndexSetMaximumBytesBeforeFlush { internal static nint Value; }
     public static void SKIndexSetMaximumBytesBeforeFlush(CoreServices.SKIndexRef inIndex, long inBytesForUpdate) =>
-        PommeDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_SKIndexSetMaximumBytesBeforeFlush.Value, Native.Library, "SKIndexSetMaximumBytesBeforeFlush"), inIndex, inBytesForUpdate, "SKIndexSetMaximumBytesBeforeFlush");
+        PommeCoreServicesDispatch.call_ptr_long_void(ObjCRuntime.Export(ref Cache_SKIndexSetMaximumBytesBeforeFlush.Value, Native.Library, "SKIndexSetMaximumBytesBeforeFlush"), inIndex, inBytesForUpdate, "SKIndexSetMaximumBytesBeforeFlush");
     private static class Cache_SKIndexGetMaximumBytesBeforeFlush { internal static nint Value; }
     public static long SKIndexGetMaximumBytesBeforeFlush(CoreServices.SKIndexRef inIndex) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_SKIndexGetMaximumBytesBeforeFlush.Value, Native.Library, "SKIndexGetMaximumBytesBeforeFlush"), inIndex, "SKIndexGetMaximumBytesBeforeFlush");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_SKIndexGetMaximumBytesBeforeFlush.Value, Native.Library, "SKIndexGetMaximumBytesBeforeFlush"), inIndex, "SKIndexGetMaximumBytesBeforeFlush");
     private static class Cache_SKIndexCompact { internal static nint Value; }
     public static byte SKIndexCompact(CoreServices.SKIndexRef inIndex) =>
-        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_SKIndexCompact.Value, Native.Library, "SKIndexCompact"), inIndex, "SKIndexCompact");
+        PommeCoreServicesDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_SKIndexCompact.Value, Native.Library, "SKIndexCompact"), inIndex, "SKIndexCompact");
     private static class Cache_SKIndexGetIndexType { internal static nint Value; }
     public static CoreServices.SKIndexType SKIndexGetIndexType(CoreServices.SKIndexRef inIndex) =>
-        (CoreServices.SKIndexType)PommeDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_SKIndexGetIndexType.Value, Native.Library, "SKIndexGetIndexType"), inIndex, "SKIndexGetIndexType");
+        (CoreServices.SKIndexType)PommeCoreServicesDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_SKIndexGetIndexType.Value, Native.Library, "SKIndexGetIndexType"), inIndex, "SKIndexGetIndexType");
     private static class Cache_SKIndexGetAnalysisProperties { internal static nint Value; }
     public static CoreFoundation.CFDictionaryRef SKIndexGetAnalysisProperties(CoreServices.SKIndexRef inIndex) =>
-        (CoreFoundation.CFDictionaryRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKIndexGetAnalysisProperties.Value, Native.Library, "SKIndexGetAnalysisProperties"), inIndex, "SKIndexGetAnalysisProperties");
+        (CoreFoundation.CFDictionaryRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKIndexGetAnalysisProperties.Value, Native.Library, "SKIndexGetAnalysisProperties"), inIndex, "SKIndexGetAnalysisProperties");
     private static class Cache_SKIndexGetDocumentCount { internal static nint Value; }
     public static long SKIndexGetDocumentCount(CoreServices.SKIndexRef inIndex) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_SKIndexGetDocumentCount.Value, Native.Library, "SKIndexGetDocumentCount"), inIndex, "SKIndexGetDocumentCount");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_SKIndexGetDocumentCount.Value, Native.Library, "SKIndexGetDocumentCount"), inIndex, "SKIndexGetDocumentCount");
     private static class Cache_SKIndexClose { internal static nint Value; }
     public static void SKIndexClose(CoreServices.SKIndexRef inIndex) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_SKIndexClose.Value, Native.Library, "SKIndexClose"), inIndex, "SKIndexClose");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_SKIndexClose.Value, Native.Library, "SKIndexClose"), inIndex, "SKIndexClose");
     private static class Cache_SKIndexAddDocumentWithText { internal static nint Value; }
     public static byte SKIndexAddDocumentWithText(CoreServices.SKIndexRef inIndex, void* inDocument, CoreFoundation.CFStringRef inDocumentText, byte inCanReplace) =>
-        PommeDispatch.call_ptr_ptr_ptr_byte_byte(ObjCRuntime.Export(ref Cache_SKIndexAddDocumentWithText.Value, Native.Library, "SKIndexAddDocumentWithText"), inIndex, inDocument, inDocumentText, inCanReplace, "SKIndexAddDocumentWithText");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_byte_byte(ObjCRuntime.Export(ref Cache_SKIndexAddDocumentWithText.Value, Native.Library, "SKIndexAddDocumentWithText"), inIndex, inDocument, inDocumentText, inCanReplace, "SKIndexAddDocumentWithText");
     private static class Cache_SKIndexAddDocument { internal static nint Value; }
     public static byte SKIndexAddDocument(CoreServices.SKIndexRef inIndex, void* inDocument, CoreFoundation.CFStringRef inMIMETypeHint, byte inCanReplace) =>
-        PommeDispatch.call_ptr_ptr_ptr_byte_byte(ObjCRuntime.Export(ref Cache_SKIndexAddDocument.Value, Native.Library, "SKIndexAddDocument"), inIndex, inDocument, inMIMETypeHint, inCanReplace, "SKIndexAddDocument");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_byte_byte(ObjCRuntime.Export(ref Cache_SKIndexAddDocument.Value, Native.Library, "SKIndexAddDocument"), inIndex, inDocument, inMIMETypeHint, inCanReplace, "SKIndexAddDocument");
     private static class Cache_SKIndexRemoveDocument { internal static nint Value; }
     public static byte SKIndexRemoveDocument(CoreServices.SKIndexRef inIndex, void* inDocument) =>
-        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SKIndexRemoveDocument.Value, Native.Library, "SKIndexRemoveDocument"), inIndex, inDocument, "SKIndexRemoveDocument");
+        PommeCoreServicesDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SKIndexRemoveDocument.Value, Native.Library, "SKIndexRemoveDocument"), inIndex, inDocument, "SKIndexRemoveDocument");
     private static class Cache_SKIndexCopyDocumentProperties { internal static nint Value; }
     public static CoreFoundation.CFDictionaryRef SKIndexCopyDocumentProperties(CoreServices.SKIndexRef inIndex, void* inDocument) =>
-        (CoreFoundation.CFDictionaryRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SKIndexCopyDocumentProperties.Value, Native.Library, "SKIndexCopyDocumentProperties"), inIndex, inDocument, "SKIndexCopyDocumentProperties");
+        (CoreFoundation.CFDictionaryRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SKIndexCopyDocumentProperties.Value, Native.Library, "SKIndexCopyDocumentProperties"), inIndex, inDocument, "SKIndexCopyDocumentProperties");
     private static class Cache_SKIndexSetDocumentProperties { internal static nint Value; }
     public static void SKIndexSetDocumentProperties(CoreServices.SKIndexRef inIndex, void* inDocument, CoreFoundation.CFDictionaryRef inProperties) =>
-        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_SKIndexSetDocumentProperties.Value, Native.Library, "SKIndexSetDocumentProperties"), inIndex, inDocument, inProperties, "SKIndexSetDocumentProperties");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_SKIndexSetDocumentProperties.Value, Native.Library, "SKIndexSetDocumentProperties"), inIndex, inDocument, inProperties, "SKIndexSetDocumentProperties");
     private static class Cache_SKIndexGetDocumentState { internal static nint Value; }
     public static CoreServices.SKDocumentIndexState SKIndexGetDocumentState(CoreServices.SKIndexRef inIndex, void* inDocument) =>
-        (CoreServices.SKDocumentIndexState)PommeDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_SKIndexGetDocumentState.Value, Native.Library, "SKIndexGetDocumentState"), inIndex, inDocument, "SKIndexGetDocumentState");
+        (CoreServices.SKDocumentIndexState)PommeCoreServicesDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_SKIndexGetDocumentState.Value, Native.Library, "SKIndexGetDocumentState"), inIndex, inDocument, "SKIndexGetDocumentState");
     private static class Cache_SKIndexGetDocumentID { internal static nint Value; }
     public static long SKIndexGetDocumentID(CoreServices.SKIndexRef inIndex, void* inDocument) =>
-        PommeDispatch.call_ptr_ptr_long(ObjCRuntime.Export(ref Cache_SKIndexGetDocumentID.Value, Native.Library, "SKIndexGetDocumentID"), inIndex, inDocument, "SKIndexGetDocumentID");
+        PommeCoreServicesDispatch.call_ptr_ptr_long(ObjCRuntime.Export(ref Cache_SKIndexGetDocumentID.Value, Native.Library, "SKIndexGetDocumentID"), inIndex, inDocument, "SKIndexGetDocumentID");
     private static class Cache_SKIndexCopyDocumentForDocumentID { internal static nint Value; }
     public static void* SKIndexCopyDocumentForDocumentID(CoreServices.SKIndexRef inIndex, long inDocumentID) =>
-        PommeDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SKIndexCopyDocumentForDocumentID.Value, Native.Library, "SKIndexCopyDocumentForDocumentID"), inIndex, inDocumentID, "SKIndexCopyDocumentForDocumentID");
+        PommeCoreServicesDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SKIndexCopyDocumentForDocumentID.Value, Native.Library, "SKIndexCopyDocumentForDocumentID"), inIndex, inDocumentID, "SKIndexCopyDocumentForDocumentID");
     private static class Cache_SKIndexRenameDocument { internal static nint Value; }
     public static byte SKIndexRenameDocument(CoreServices.SKIndexRef inIndex, void* inDocument, CoreFoundation.CFStringRef inNewName) =>
-        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SKIndexRenameDocument.Value, Native.Library, "SKIndexRenameDocument"), inIndex, inDocument, inNewName, "SKIndexRenameDocument");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SKIndexRenameDocument.Value, Native.Library, "SKIndexRenameDocument"), inIndex, inDocument, inNewName, "SKIndexRenameDocument");
     private static class Cache_SKIndexMoveDocument { internal static nint Value; }
     public static byte SKIndexMoveDocument(CoreServices.SKIndexRef inIndex, void* inDocument, void* inNewParent) =>
-        PommeDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SKIndexMoveDocument.Value, Native.Library, "SKIndexMoveDocument"), inIndex, inDocument, inNewParent, "SKIndexMoveDocument");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SKIndexMoveDocument.Value, Native.Library, "SKIndexMoveDocument"), inIndex, inDocument, inNewParent, "SKIndexMoveDocument");
     private static class Cache_SKIndexDocumentIteratorCreate { internal static nint Value; }
     public static CoreServices.SKIndexDocumentIteratorRef SKIndexDocumentIteratorCreate(CoreServices.SKIndexRef inIndex, void* inParentDocument) =>
-        (CoreServices.SKIndexDocumentIteratorRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SKIndexDocumentIteratorCreate.Value, Native.Library, "SKIndexDocumentIteratorCreate"), inIndex, inParentDocument, "SKIndexDocumentIteratorCreate");
+        (CoreServices.SKIndexDocumentIteratorRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SKIndexDocumentIteratorCreate.Value, Native.Library, "SKIndexDocumentIteratorCreate"), inIndex, inParentDocument, "SKIndexDocumentIteratorCreate");
     private static class Cache_SKIndexDocumentIteratorCopyNext { internal static nint Value; }
     public static void* SKIndexDocumentIteratorCopyNext(CoreServices.SKIndexDocumentIteratorRef inIterator) =>
-        PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKIndexDocumentIteratorCopyNext.Value, Native.Library, "SKIndexDocumentIteratorCopyNext"), inIterator, "SKIndexDocumentIteratorCopyNext");
+        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKIndexDocumentIteratorCopyNext.Value, Native.Library, "SKIndexDocumentIteratorCopyNext"), inIterator, "SKIndexDocumentIteratorCopyNext");
     private static class Cache_SKIndexGetMaximumDocumentID { internal static nint Value; }
     public static long SKIndexGetMaximumDocumentID(CoreServices.SKIndexRef inIndex) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_SKIndexGetMaximumDocumentID.Value, Native.Library, "SKIndexGetMaximumDocumentID"), inIndex, "SKIndexGetMaximumDocumentID");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_SKIndexGetMaximumDocumentID.Value, Native.Library, "SKIndexGetMaximumDocumentID"), inIndex, "SKIndexGetMaximumDocumentID");
     private static class Cache_SKIndexGetDocumentTermCount { internal static nint Value; }
     public static long SKIndexGetDocumentTermCount(CoreServices.SKIndexRef inIndex, long inDocumentID) =>
-        PommeDispatch.call_ptr_long_long(ObjCRuntime.Export(ref Cache_SKIndexGetDocumentTermCount.Value, Native.Library, "SKIndexGetDocumentTermCount"), inIndex, inDocumentID, "SKIndexGetDocumentTermCount");
+        PommeCoreServicesDispatch.call_ptr_long_long(ObjCRuntime.Export(ref Cache_SKIndexGetDocumentTermCount.Value, Native.Library, "SKIndexGetDocumentTermCount"), inIndex, inDocumentID, "SKIndexGetDocumentTermCount");
     private static class Cache_SKIndexCopyTermIDArrayForDocumentID { internal static nint Value; }
     public static CoreFoundation.CFArrayRef SKIndexCopyTermIDArrayForDocumentID(CoreServices.SKIndexRef inIndex, long inDocumentID) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SKIndexCopyTermIDArrayForDocumentID.Value, Native.Library, "SKIndexCopyTermIDArrayForDocumentID"), inIndex, inDocumentID, "SKIndexCopyTermIDArrayForDocumentID");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SKIndexCopyTermIDArrayForDocumentID.Value, Native.Library, "SKIndexCopyTermIDArrayForDocumentID"), inIndex, inDocumentID, "SKIndexCopyTermIDArrayForDocumentID");
     private static class Cache_SKIndexGetDocumentTermFrequency { internal static nint Value; }
     public static long SKIndexGetDocumentTermFrequency(CoreServices.SKIndexRef inIndex, long inDocumentID, long inTermID) =>
-        PommeDispatch.call_ptr_long_long_long(ObjCRuntime.Export(ref Cache_SKIndexGetDocumentTermFrequency.Value, Native.Library, "SKIndexGetDocumentTermFrequency"), inIndex, inDocumentID, inTermID, "SKIndexGetDocumentTermFrequency");
+        PommeCoreServicesDispatch.call_ptr_long_long_long(ObjCRuntime.Export(ref Cache_SKIndexGetDocumentTermFrequency.Value, Native.Library, "SKIndexGetDocumentTermFrequency"), inIndex, inDocumentID, inTermID, "SKIndexGetDocumentTermFrequency");
     private static class Cache_SKIndexGetMaximumTermID { internal static nint Value; }
     public static long SKIndexGetMaximumTermID(CoreServices.SKIndexRef inIndex) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_SKIndexGetMaximumTermID.Value, Native.Library, "SKIndexGetMaximumTermID"), inIndex, "SKIndexGetMaximumTermID");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_SKIndexGetMaximumTermID.Value, Native.Library, "SKIndexGetMaximumTermID"), inIndex, "SKIndexGetMaximumTermID");
     private static class Cache_SKIndexGetTermDocumentCount { internal static nint Value; }
     public static long SKIndexGetTermDocumentCount(CoreServices.SKIndexRef inIndex, long inTermID) =>
-        PommeDispatch.call_ptr_long_long(ObjCRuntime.Export(ref Cache_SKIndexGetTermDocumentCount.Value, Native.Library, "SKIndexGetTermDocumentCount"), inIndex, inTermID, "SKIndexGetTermDocumentCount");
+        PommeCoreServicesDispatch.call_ptr_long_long(ObjCRuntime.Export(ref Cache_SKIndexGetTermDocumentCount.Value, Native.Library, "SKIndexGetTermDocumentCount"), inIndex, inTermID, "SKIndexGetTermDocumentCount");
     private static class Cache_SKIndexCopyDocumentIDArrayForTermID { internal static nint Value; }
     public static CoreFoundation.CFArrayRef SKIndexCopyDocumentIDArrayForTermID(CoreServices.SKIndexRef inIndex, long inTermID) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SKIndexCopyDocumentIDArrayForTermID.Value, Native.Library, "SKIndexCopyDocumentIDArrayForTermID"), inIndex, inTermID, "SKIndexCopyDocumentIDArrayForTermID");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SKIndexCopyDocumentIDArrayForTermID.Value, Native.Library, "SKIndexCopyDocumentIDArrayForTermID"), inIndex, inTermID, "SKIndexCopyDocumentIDArrayForTermID");
     private static class Cache_SKIndexCopyTermStringForTermID { internal static nint Value; }
     public static CoreFoundation.CFStringRef SKIndexCopyTermStringForTermID(CoreServices.SKIndexRef inIndex, long inTermID) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SKIndexCopyTermStringForTermID.Value, Native.Library, "SKIndexCopyTermStringForTermID"), inIndex, inTermID, "SKIndexCopyTermStringForTermID");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SKIndexCopyTermStringForTermID.Value, Native.Library, "SKIndexCopyTermStringForTermID"), inIndex, inTermID, "SKIndexCopyTermStringForTermID");
     private static class Cache_SKIndexGetTermIDForTermString { internal static nint Value; }
     public static long SKIndexGetTermIDForTermString(CoreServices.SKIndexRef inIndex, CoreFoundation.CFStringRef inTermString) =>
-        PommeDispatch.call_ptr_ptr_long(ObjCRuntime.Export(ref Cache_SKIndexGetTermIDForTermString.Value, Native.Library, "SKIndexGetTermIDForTermString"), inIndex, inTermString, "SKIndexGetTermIDForTermString");
+        PommeCoreServicesDispatch.call_ptr_ptr_long(ObjCRuntime.Export(ref Cache_SKIndexGetTermIDForTermString.Value, Native.Library, "SKIndexGetTermIDForTermString"), inIndex, inTermString, "SKIndexGetTermIDForTermString");
     private static class Cache_SKLoadDefaultExtractorPlugIns { internal static nint Value; }
     public static void SKLoadDefaultExtractorPlugIns() =>
-        PommeDispatch.call_void(ObjCRuntime.Export(ref Cache_SKLoadDefaultExtractorPlugIns.Value, Native.Library, "SKLoadDefaultExtractorPlugIns"), "SKLoadDefaultExtractorPlugIns");
+        PommeCoreServicesDispatch.call_void(ObjCRuntime.Export(ref Cache_SKLoadDefaultExtractorPlugIns.Value, Native.Library, "SKLoadDefaultExtractorPlugIns"), "SKLoadDefaultExtractorPlugIns");
     private static class Cache_SKSearchGetTypeID { internal static nint Value; }
     public static ulong SKSearchGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SKSearchGetTypeID.Value, Native.Library, "SKSearchGetTypeID"), "SKSearchGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SKSearchGetTypeID.Value, Native.Library, "SKSearchGetTypeID"), "SKSearchGetTypeID");
     private static class Cache_SKSearchCreate { internal static nint Value; }
     public static CoreServices.SKSearchRef SKSearchCreate(CoreServices.SKIndexRef inIndex, CoreFoundation.CFStringRef inQuery, uint inSearchOptions) =>
-        (CoreServices.SKSearchRef)PommeDispatch.call_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_SKSearchCreate.Value, Native.Library, "SKSearchCreate"), inIndex, inQuery, inSearchOptions, "SKSearchCreate");
+        (CoreServices.SKSearchRef)PommeCoreServicesDispatch.call_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_SKSearchCreate.Value, Native.Library, "SKSearchCreate"), inIndex, inQuery, inSearchOptions, "SKSearchCreate");
     private static class Cache_SKSearchCancel { internal static nint Value; }
     public static void SKSearchCancel(CoreServices.SKSearchRef inSearch) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_SKSearchCancel.Value, Native.Library, "SKSearchCancel"), inSearch, "SKSearchCancel");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_SKSearchCancel.Value, Native.Library, "SKSearchCancel"), inSearch, "SKSearchCancel");
     private static class Cache_SKSearchFindMatches { internal static nint Value; }
     public static byte SKSearchFindMatches(CoreServices.SKSearchRef inSearch, long inMaximumCount, long* outDocumentIDsArray, float* outScoresArray, double maximumTime, long* outFoundCount) =>
-        PommeDispatch.call_ptr_long_ptr_ptr_double_ptr_byte(ObjCRuntime.Export(ref Cache_SKSearchFindMatches.Value, Native.Library, "SKSearchFindMatches"), inSearch, inMaximumCount, outDocumentIDsArray, outScoresArray, maximumTime, outFoundCount, "SKSearchFindMatches");
+        PommeCoreServicesDispatch.call_ptr_long_ptr_ptr_double_ptr_byte(ObjCRuntime.Export(ref Cache_SKSearchFindMatches.Value, Native.Library, "SKSearchFindMatches"), inSearch, inMaximumCount, outDocumentIDsArray, outScoresArray, maximumTime, outFoundCount, "SKSearchFindMatches");
     private static class Cache_SKIndexCopyInfoForDocumentIDs { internal static nint Value; }
     public static void SKIndexCopyInfoForDocumentIDs(CoreServices.SKIndexRef inIndex, long inCount, long* inDocumentIDsArray, CoreFoundation.CFStringRef* outNamesArray, long* outParentIDsArray) =>
-        PommeDispatch.call_ptr_long_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_SKIndexCopyInfoForDocumentIDs.Value, Native.Library, "SKIndexCopyInfoForDocumentIDs"), inIndex, inCount, inDocumentIDsArray, outNamesArray, outParentIDsArray, "SKIndexCopyInfoForDocumentIDs");
+        PommeCoreServicesDispatch.call_ptr_long_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_SKIndexCopyInfoForDocumentIDs.Value, Native.Library, "SKIndexCopyInfoForDocumentIDs"), inIndex, inCount, inDocumentIDsArray, outNamesArray, outParentIDsArray, "SKIndexCopyInfoForDocumentIDs");
     private static class Cache_SKIndexCopyDocumentRefsForDocumentIDs { internal static nint Value; }
     public static void SKIndexCopyDocumentRefsForDocumentIDs(CoreServices.SKIndexRef inIndex, long inCount, long* inDocumentIDsArray, void** outDocumentRefsArray) =>
-        PommeDispatch.call_ptr_long_ptr_ptr_void(ObjCRuntime.Export(ref Cache_SKIndexCopyDocumentRefsForDocumentIDs.Value, Native.Library, "SKIndexCopyDocumentRefsForDocumentIDs"), inIndex, inCount, inDocumentIDsArray, outDocumentRefsArray, "SKIndexCopyDocumentRefsForDocumentIDs");
+        PommeCoreServicesDispatch.call_ptr_long_ptr_ptr_void(ObjCRuntime.Export(ref Cache_SKIndexCopyDocumentRefsForDocumentIDs.Value, Native.Library, "SKIndexCopyDocumentRefsForDocumentIDs"), inIndex, inCount, inDocumentIDsArray, outDocumentRefsArray, "SKIndexCopyDocumentRefsForDocumentIDs");
     private static class Cache_SKIndexCopyDocumentURLsForDocumentIDs { internal static nint Value; }
     public static void SKIndexCopyDocumentURLsForDocumentIDs(CoreServices.SKIndexRef inIndex, long inCount, long* inDocumentIDsArray, CoreFoundation.CFURLRef* outDocumentURLsArray) =>
-        PommeDispatch.call_ptr_long_ptr_ptr_void(ObjCRuntime.Export(ref Cache_SKIndexCopyDocumentURLsForDocumentIDs.Value, Native.Library, "SKIndexCopyDocumentURLsForDocumentIDs"), inIndex, inCount, inDocumentIDsArray, outDocumentURLsArray, "SKIndexCopyDocumentURLsForDocumentIDs");
+        PommeCoreServicesDispatch.call_ptr_long_ptr_ptr_void(ObjCRuntime.Export(ref Cache_SKIndexCopyDocumentURLsForDocumentIDs.Value, Native.Library, "SKIndexCopyDocumentURLsForDocumentIDs"), inIndex, inCount, inDocumentIDsArray, outDocumentURLsArray, "SKIndexCopyDocumentURLsForDocumentIDs");
     private static class Cache_SKSearchGroupGetTypeID { internal static nint Value; }
     public static ulong SKSearchGroupGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SKSearchGroupGetTypeID.Value, Native.Library, "SKSearchGroupGetTypeID"), "SKSearchGroupGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SKSearchGroupGetTypeID.Value, Native.Library, "SKSearchGroupGetTypeID"), "SKSearchGroupGetTypeID");
     private static class Cache_SKSearchResultsGetTypeID { internal static nint Value; }
     public static ulong SKSearchResultsGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SKSearchResultsGetTypeID.Value, Native.Library, "SKSearchResultsGetTypeID"), "SKSearchResultsGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SKSearchResultsGetTypeID.Value, Native.Library, "SKSearchResultsGetTypeID"), "SKSearchResultsGetTypeID");
     private static class Cache_SKSearchGroupCreate { internal static nint Value; }
     public static CoreServices.SKSearchGroupRef SKSearchGroupCreate(CoreFoundation.CFArrayRef inArrayOfInIndexes) =>
-        (CoreServices.SKSearchGroupRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKSearchGroupCreate.Value, Native.Library, "SKSearchGroupCreate"), inArrayOfInIndexes, "SKSearchGroupCreate");
+        (CoreServices.SKSearchGroupRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKSearchGroupCreate.Value, Native.Library, "SKSearchGroupCreate"), inArrayOfInIndexes, "SKSearchGroupCreate");
     private static class Cache_SKSearchGroupCopyIndexes { internal static nint Value; }
     public static CoreFoundation.CFArrayRef SKSearchGroupCopyIndexes(CoreServices.SKSearchGroupRef inSearchGroup) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKSearchGroupCopyIndexes.Value, Native.Library, "SKSearchGroupCopyIndexes"), inSearchGroup, "SKSearchGroupCopyIndexes");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKSearchGroupCopyIndexes.Value, Native.Library, "SKSearchGroupCopyIndexes"), inSearchGroup, "SKSearchGroupCopyIndexes");
     private static class Cache_SKSearchResultsCreateWithQuery { internal static nint Value; }
     public static CoreServices.SKSearchResultsRef SKSearchResultsCreateWithQuery(CoreServices.SKSearchGroupRef inSearchGroup, CoreFoundation.CFStringRef inQuery, CoreServices.SKSearchType inSearchType, long inMaxFoundDocuments, void* inContext, void* inFilterCallBack) =>
-        (CoreServices.SKSearchResultsRef)PommeDispatch.call_ptr_ptr_uint_long_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SKSearchResultsCreateWithQuery.Value, Native.Library, "SKSearchResultsCreateWithQuery"), inSearchGroup, inQuery, (uint)inSearchType, inMaxFoundDocuments, inContext, inFilterCallBack, "SKSearchResultsCreateWithQuery");
+        (CoreServices.SKSearchResultsRef)PommeCoreServicesDispatch.call_ptr_ptr_uint_long_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SKSearchResultsCreateWithQuery.Value, Native.Library, "SKSearchResultsCreateWithQuery"), inSearchGroup, inQuery, (uint)inSearchType, inMaxFoundDocuments, inContext, inFilterCallBack, "SKSearchResultsCreateWithQuery");
     private static class Cache_SKSearchResultsCreateWithDocuments { internal static nint Value; }
     public static CoreServices.SKSearchResultsRef SKSearchResultsCreateWithDocuments(CoreServices.SKSearchGroupRef inSearchGroup, CoreFoundation.CFArrayRef inExampleDocuments, long inMaxFoundDocuments, void* inContext, void* inFilterCallBack) =>
-        (CoreServices.SKSearchResultsRef)PommeDispatch.call_ptr_ptr_long_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SKSearchResultsCreateWithDocuments.Value, Native.Library, "SKSearchResultsCreateWithDocuments"), inSearchGroup, inExampleDocuments, inMaxFoundDocuments, inContext, inFilterCallBack, "SKSearchResultsCreateWithDocuments");
+        (CoreServices.SKSearchResultsRef)PommeCoreServicesDispatch.call_ptr_ptr_long_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SKSearchResultsCreateWithDocuments.Value, Native.Library, "SKSearchResultsCreateWithDocuments"), inSearchGroup, inExampleDocuments, inMaxFoundDocuments, inContext, inFilterCallBack, "SKSearchResultsCreateWithDocuments");
     private static class Cache_SKSearchResultsGetCount { internal static nint Value; }
     public static long SKSearchResultsGetCount(CoreServices.SKSearchResultsRef inSearchResults) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_SKSearchResultsGetCount.Value, Native.Library, "SKSearchResultsGetCount"), inSearchResults, "SKSearchResultsGetCount");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_SKSearchResultsGetCount.Value, Native.Library, "SKSearchResultsGetCount"), inSearchResults, "SKSearchResultsGetCount");
     private static class Cache_SKSearchResultsGetInfoInRange { internal static nint Value; }
     public static long SKSearchResultsGetInfoInRange(CoreServices.SKSearchResultsRef inSearchResults, CoreFoundation.CFRange inRange, void** outDocumentsArray, CoreServices.SKIndexRef* outIndexesArray, float* outScoresArray) =>
-        PommeDispatch.call_ptr_CoreFoundation_CFRange_ptr_ptr_ptr_long(ObjCRuntime.Export(ref Cache_SKSearchResultsGetInfoInRange.Value, Native.Library, "SKSearchResultsGetInfoInRange"), inSearchResults, inRange, outDocumentsArray, outIndexesArray, outScoresArray, "SKSearchResultsGetInfoInRange");
+        PommeCoreServicesDispatch.call_ptr_CoreFoundation_CFRange_ptr_ptr_ptr_long(ObjCRuntime.Export(ref Cache_SKSearchResultsGetInfoInRange.Value, Native.Library, "SKSearchResultsGetInfoInRange"), inSearchResults, inRange, outDocumentsArray, outIndexesArray, outScoresArray, "SKSearchResultsGetInfoInRange");
     private static class Cache_SKSearchResultsCopyMatchingTerms { internal static nint Value; }
     public static CoreFoundation.CFArrayRef SKSearchResultsCopyMatchingTerms(CoreServices.SKSearchResultsRef inSearchResults, long inItem) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SKSearchResultsCopyMatchingTerms.Value, Native.Library, "SKSearchResultsCopyMatchingTerms"), inSearchResults, inItem, "SKSearchResultsCopyMatchingTerms");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SKSearchResultsCopyMatchingTerms.Value, Native.Library, "SKSearchResultsCopyMatchingTerms"), inSearchResults, inItem, "SKSearchResultsCopyMatchingTerms");
     private static class Cache_SKSummaryGetTypeID { internal static nint Value; }
     public static ulong SKSummaryGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SKSummaryGetTypeID.Value, Native.Library, "SKSummaryGetTypeID"), "SKSummaryGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SKSummaryGetTypeID.Value, Native.Library, "SKSummaryGetTypeID"), "SKSummaryGetTypeID");
     private static class Cache_SKSummaryCreateWithString { internal static nint Value; }
     public static CoreServices.SKSummaryRef SKSummaryCreateWithString(CoreFoundation.CFStringRef inString) =>
-        (CoreServices.SKSummaryRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKSummaryCreateWithString.Value, Native.Library, "SKSummaryCreateWithString"), inString, "SKSummaryCreateWithString");
+        (CoreServices.SKSummaryRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SKSummaryCreateWithString.Value, Native.Library, "SKSummaryCreateWithString"), inString, "SKSummaryCreateWithString");
     private static class Cache_SKSummaryGetSentenceCount { internal static nint Value; }
     public static long SKSummaryGetSentenceCount(CoreServices.SKSummaryRef summary) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_SKSummaryGetSentenceCount.Value, Native.Library, "SKSummaryGetSentenceCount"), summary, "SKSummaryGetSentenceCount");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_SKSummaryGetSentenceCount.Value, Native.Library, "SKSummaryGetSentenceCount"), summary, "SKSummaryGetSentenceCount");
     private static class Cache_SKSummaryGetParagraphCount { internal static nint Value; }
     public static long SKSummaryGetParagraphCount(CoreServices.SKSummaryRef summary) =>
-        PommeDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_SKSummaryGetParagraphCount.Value, Native.Library, "SKSummaryGetParagraphCount"), summary, "SKSummaryGetParagraphCount");
+        PommeCoreServicesDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_SKSummaryGetParagraphCount.Value, Native.Library, "SKSummaryGetParagraphCount"), summary, "SKSummaryGetParagraphCount");
     private static class Cache_SKSummaryCopySentenceAtIndex { internal static nint Value; }
     public static CoreFoundation.CFStringRef SKSummaryCopySentenceAtIndex(CoreServices.SKSummaryRef summary, long i) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SKSummaryCopySentenceAtIndex.Value, Native.Library, "SKSummaryCopySentenceAtIndex"), summary, i, "SKSummaryCopySentenceAtIndex");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SKSummaryCopySentenceAtIndex.Value, Native.Library, "SKSummaryCopySentenceAtIndex"), summary, i, "SKSummaryCopySentenceAtIndex");
     private static class Cache_SKSummaryCopyParagraphAtIndex { internal static nint Value; }
     public static CoreFoundation.CFStringRef SKSummaryCopyParagraphAtIndex(CoreServices.SKSummaryRef summary, long i) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SKSummaryCopyParagraphAtIndex.Value, Native.Library, "SKSummaryCopyParagraphAtIndex"), summary, i, "SKSummaryCopyParagraphAtIndex");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SKSummaryCopyParagraphAtIndex.Value, Native.Library, "SKSummaryCopyParagraphAtIndex"), summary, i, "SKSummaryCopyParagraphAtIndex");
     private static class Cache_SKSummaryCopySentenceSummaryString { internal static nint Value; }
     public static CoreFoundation.CFStringRef SKSummaryCopySentenceSummaryString(CoreServices.SKSummaryRef summary, long numSentences) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SKSummaryCopySentenceSummaryString.Value, Native.Library, "SKSummaryCopySentenceSummaryString"), summary, numSentences, "SKSummaryCopySentenceSummaryString");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SKSummaryCopySentenceSummaryString.Value, Native.Library, "SKSummaryCopySentenceSummaryString"), summary, numSentences, "SKSummaryCopySentenceSummaryString");
     private static class Cache_SKSummaryCopyParagraphSummaryString { internal static nint Value; }
     public static CoreFoundation.CFStringRef SKSummaryCopyParagraphSummaryString(CoreServices.SKSummaryRef summary, long numParagraphs) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SKSummaryCopyParagraphSummaryString.Value, Native.Library, "SKSummaryCopyParagraphSummaryString"), summary, numParagraphs, "SKSummaryCopyParagraphSummaryString");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SKSummaryCopyParagraphSummaryString.Value, Native.Library, "SKSummaryCopyParagraphSummaryString"), summary, numParagraphs, "SKSummaryCopyParagraphSummaryString");
     private static class Cache_SKSummaryGetSentenceSummaryInfo { internal static nint Value; }
     public static long SKSummaryGetSentenceSummaryInfo(CoreServices.SKSummaryRef summary, long numSentencesInSummary, long* outRankOrderOfSentences, long* outSentenceIndexOfSentences, long* outParagraphIndexOfSentences) =>
-        PommeDispatch.call_ptr_long_ptr_ptr_ptr_long(ObjCRuntime.Export(ref Cache_SKSummaryGetSentenceSummaryInfo.Value, Native.Library, "SKSummaryGetSentenceSummaryInfo"), summary, numSentencesInSummary, outRankOrderOfSentences, outSentenceIndexOfSentences, outParagraphIndexOfSentences, "SKSummaryGetSentenceSummaryInfo");
+        PommeCoreServicesDispatch.call_ptr_long_ptr_ptr_ptr_long(ObjCRuntime.Export(ref Cache_SKSummaryGetSentenceSummaryInfo.Value, Native.Library, "SKSummaryGetSentenceSummaryInfo"), summary, numSentencesInSummary, outRankOrderOfSentences, outSentenceIndexOfSentences, outParagraphIndexOfSentences, "SKSummaryGetSentenceSummaryInfo");
     private static class Cache_SKSummaryGetParagraphSummaryInfo { internal static nint Value; }
     public static long SKSummaryGetParagraphSummaryInfo(CoreServices.SKSummaryRef summary, long numParagraphsInSummary, long* outRankOrderOfParagraphs, long* outParagraphIndexOfParagraphs) =>
-        PommeDispatch.call_ptr_long_ptr_ptr_long(ObjCRuntime.Export(ref Cache_SKSummaryGetParagraphSummaryInfo.Value, Native.Library, "SKSummaryGetParagraphSummaryInfo"), summary, numParagraphsInSummary, outRankOrderOfParagraphs, outParagraphIndexOfParagraphs, "SKSummaryGetParagraphSummaryInfo");
+        PommeCoreServicesDispatch.call_ptr_long_ptr_ptr_long(ObjCRuntime.Export(ref Cache_SKSummaryGetParagraphSummaryInfo.Value, Native.Library, "SKSummaryGetParagraphSummaryInfo"), summary, numParagraphsInSummary, outRankOrderOfParagraphs, outParagraphIndexOfParagraphs, "SKSummaryGetParagraphSummaryInfo");
     private static class Cache_FSEventStreamCreate { internal static nint Value; }
     public static CoreServices.FSEventStreamRef FSEventStreamCreate(CoreFoundation.CFAllocatorRef allocator, void* callback, CoreServices.FSEventStreamContext* context, CoreFoundation.CFArrayRef pathsToWatch, ulong sinceWhen, double latency, uint flags) =>
-        (CoreServices.FSEventStreamRef)PommeDispatch.call_ptr_ptr_ptr_ptr_ulong_double_uint_ptr(ObjCRuntime.Export(ref Cache_FSEventStreamCreate.Value, Native.Library, "FSEventStreamCreate"), allocator, callback, context, pathsToWatch, sinceWhen, latency, flags, "FSEventStreamCreate");
+        (CoreServices.FSEventStreamRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ulong_double_uint_ptr(ObjCRuntime.Export(ref Cache_FSEventStreamCreate.Value, Native.Library, "FSEventStreamCreate"), allocator, callback, context, pathsToWatch, sinceWhen, latency, flags, "FSEventStreamCreate");
     private static class Cache_FSEventStreamCreateRelativeToDevice { internal static nint Value; }
     public static CoreServices.FSEventStreamRef FSEventStreamCreateRelativeToDevice(CoreFoundation.CFAllocatorRef allocator, void* callback, CoreServices.FSEventStreamContext* context, int deviceToWatch, CoreFoundation.CFArrayRef pathsToWatchRelativeToDevice, ulong sinceWhen, double latency, uint flags) =>
-        (CoreServices.FSEventStreamRef)PommeDispatch.call_ptr_ptr_ptr_int_ptr_ulong_double_uint_ptr(ObjCRuntime.Export(ref Cache_FSEventStreamCreateRelativeToDevice.Value, Native.Library, "FSEventStreamCreateRelativeToDevice"), allocator, callback, context, deviceToWatch, pathsToWatchRelativeToDevice, sinceWhen, latency, flags, "FSEventStreamCreateRelativeToDevice");
+        (CoreServices.FSEventStreamRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_int_ptr_ulong_double_uint_ptr(ObjCRuntime.Export(ref Cache_FSEventStreamCreateRelativeToDevice.Value, Native.Library, "FSEventStreamCreateRelativeToDevice"), allocator, callback, context, deviceToWatch, pathsToWatchRelativeToDevice, sinceWhen, latency, flags, "FSEventStreamCreateRelativeToDevice");
     private static class Cache_FSEventStreamGetLatestEventId { internal static nint Value; }
     public static ulong FSEventStreamGetLatestEventId(CoreServices.ConstFSEventStreamRef streamRef) =>
-        PommeDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_FSEventStreamGetLatestEventId.Value, Native.Library, "FSEventStreamGetLatestEventId"), streamRef, "FSEventStreamGetLatestEventId");
+        PommeCoreServicesDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_FSEventStreamGetLatestEventId.Value, Native.Library, "FSEventStreamGetLatestEventId"), streamRef, "FSEventStreamGetLatestEventId");
     private static class Cache_FSEventStreamGetDeviceBeingWatched { internal static nint Value; }
     public static int FSEventStreamGetDeviceBeingWatched(CoreServices.ConstFSEventStreamRef streamRef) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_FSEventStreamGetDeviceBeingWatched.Value, Native.Library, "FSEventStreamGetDeviceBeingWatched"), streamRef, "FSEventStreamGetDeviceBeingWatched");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_FSEventStreamGetDeviceBeingWatched.Value, Native.Library, "FSEventStreamGetDeviceBeingWatched"), streamRef, "FSEventStreamGetDeviceBeingWatched");
     private static class Cache_FSEventStreamCopyPathsBeingWatched { internal static nint Value; }
     public static CoreFoundation.CFArrayRef FSEventStreamCopyPathsBeingWatched(CoreServices.ConstFSEventStreamRef streamRef) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_FSEventStreamCopyPathsBeingWatched.Value, Native.Library, "FSEventStreamCopyPathsBeingWatched"), streamRef, "FSEventStreamCopyPathsBeingWatched");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_FSEventStreamCopyPathsBeingWatched.Value, Native.Library, "FSEventStreamCopyPathsBeingWatched"), streamRef, "FSEventStreamCopyPathsBeingWatched");
     private static class Cache_FSEventsGetCurrentEventId { internal static nint Value; }
     public static ulong FSEventsGetCurrentEventId() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_FSEventsGetCurrentEventId.Value, Native.Library, "FSEventsGetCurrentEventId"), "FSEventsGetCurrentEventId");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_FSEventsGetCurrentEventId.Value, Native.Library, "FSEventsGetCurrentEventId"), "FSEventsGetCurrentEventId");
     private static class Cache_FSEventsCopyUUIDForDevice { internal static nint Value; }
     public static CoreFoundation.CFUUIDRef FSEventsCopyUUIDForDevice(int dev) =>
-        (CoreFoundation.CFUUIDRef)PommeDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_FSEventsCopyUUIDForDevice.Value, Native.Library, "FSEventsCopyUUIDForDevice"), dev, "FSEventsCopyUUIDForDevice");
+        (CoreFoundation.CFUUIDRef)PommeCoreServicesDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_FSEventsCopyUUIDForDevice.Value, Native.Library, "FSEventsCopyUUIDForDevice"), dev, "FSEventsCopyUUIDForDevice");
     private static class Cache_FSEventsGetLastEventIdForDeviceBeforeTime { internal static nint Value; }
     public static ulong FSEventsGetLastEventIdForDeviceBeforeTime(int dev, double time) =>
-        PommeDispatch.call_int_double_ulong(ObjCRuntime.Export(ref Cache_FSEventsGetLastEventIdForDeviceBeforeTime.Value, Native.Library, "FSEventsGetLastEventIdForDeviceBeforeTime"), dev, time, "FSEventsGetLastEventIdForDeviceBeforeTime");
+        PommeCoreServicesDispatch.call_int_double_ulong(ObjCRuntime.Export(ref Cache_FSEventsGetLastEventIdForDeviceBeforeTime.Value, Native.Library, "FSEventsGetLastEventIdForDeviceBeforeTime"), dev, time, "FSEventsGetLastEventIdForDeviceBeforeTime");
     private static class Cache_FSEventsPurgeEventsForDeviceUpToEventId { internal static nint Value; }
     public static byte FSEventsPurgeEventsForDeviceUpToEventId(int dev, ulong eventId) =>
-        PommeDispatch.call_int_ulong_byte(ObjCRuntime.Export(ref Cache_FSEventsPurgeEventsForDeviceUpToEventId.Value, Native.Library, "FSEventsPurgeEventsForDeviceUpToEventId"), dev, eventId, "FSEventsPurgeEventsForDeviceUpToEventId");
+        PommeCoreServicesDispatch.call_int_ulong_byte(ObjCRuntime.Export(ref Cache_FSEventsPurgeEventsForDeviceUpToEventId.Value, Native.Library, "FSEventsPurgeEventsForDeviceUpToEventId"), dev, eventId, "FSEventsPurgeEventsForDeviceUpToEventId");
     private static class Cache_FSEventStreamRetain { internal static nint Value; }
     public static void FSEventStreamRetain(CoreServices.FSEventStreamRef streamRef) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_FSEventStreamRetain.Value, Native.Library, "FSEventStreamRetain"), streamRef, "FSEventStreamRetain");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_FSEventStreamRetain.Value, Native.Library, "FSEventStreamRetain"), streamRef, "FSEventStreamRetain");
     private static class Cache_FSEventStreamRelease { internal static nint Value; }
     public static void FSEventStreamRelease(CoreServices.FSEventStreamRef streamRef) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_FSEventStreamRelease.Value, Native.Library, "FSEventStreamRelease"), streamRef, "FSEventStreamRelease");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_FSEventStreamRelease.Value, Native.Library, "FSEventStreamRelease"), streamRef, "FSEventStreamRelease");
     private static class Cache_FSEventStreamScheduleWithRunLoop { internal static nint Value; }
     public static void FSEventStreamScheduleWithRunLoop(CoreServices.FSEventStreamRef streamRef, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
-        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_FSEventStreamScheduleWithRunLoop.Value, Native.Library, "FSEventStreamScheduleWithRunLoop"), streamRef, runLoop, runLoopMode, "FSEventStreamScheduleWithRunLoop");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_FSEventStreamScheduleWithRunLoop.Value, Native.Library, "FSEventStreamScheduleWithRunLoop"), streamRef, runLoop, runLoopMode, "FSEventStreamScheduleWithRunLoop");
     private static class Cache_FSEventStreamUnscheduleFromRunLoop { internal static nint Value; }
     public static void FSEventStreamUnscheduleFromRunLoop(CoreServices.FSEventStreamRef streamRef, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
-        PommeDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_FSEventStreamUnscheduleFromRunLoop.Value, Native.Library, "FSEventStreamUnscheduleFromRunLoop"), streamRef, runLoop, runLoopMode, "FSEventStreamUnscheduleFromRunLoop");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_FSEventStreamUnscheduleFromRunLoop.Value, Native.Library, "FSEventStreamUnscheduleFromRunLoop"), streamRef, runLoop, runLoopMode, "FSEventStreamUnscheduleFromRunLoop");
     private static class Cache_FSEventStreamSetDispatchQueue { internal static nint Value; }
     public static void FSEventStreamSetDispatchQueue(CoreServices.FSEventStreamRef streamRef, ObjCRuntime.NSObject q) =>
-        PommeDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_FSEventStreamSetDispatchQueue.Value, Native.Library, "FSEventStreamSetDispatchQueue"), streamRef, q.Handle, "FSEventStreamSetDispatchQueue");
+        PommeCoreServicesDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_FSEventStreamSetDispatchQueue.Value, Native.Library, "FSEventStreamSetDispatchQueue"), streamRef, q.Handle, "FSEventStreamSetDispatchQueue");
     private static class Cache_FSEventStreamInvalidate { internal static nint Value; }
     public static void FSEventStreamInvalidate(CoreServices.FSEventStreamRef streamRef) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_FSEventStreamInvalidate.Value, Native.Library, "FSEventStreamInvalidate"), streamRef, "FSEventStreamInvalidate");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_FSEventStreamInvalidate.Value, Native.Library, "FSEventStreamInvalidate"), streamRef, "FSEventStreamInvalidate");
     private static class Cache_FSEventStreamStart { internal static nint Value; }
     public static byte FSEventStreamStart(CoreServices.FSEventStreamRef streamRef) =>
-        PommeDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_FSEventStreamStart.Value, Native.Library, "FSEventStreamStart"), streamRef, "FSEventStreamStart");
+        PommeCoreServicesDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_FSEventStreamStart.Value, Native.Library, "FSEventStreamStart"), streamRef, "FSEventStreamStart");
     private static class Cache_FSEventStreamFlushAsync { internal static nint Value; }
     public static ulong FSEventStreamFlushAsync(CoreServices.FSEventStreamRef streamRef) =>
-        PommeDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_FSEventStreamFlushAsync.Value, Native.Library, "FSEventStreamFlushAsync"), streamRef, "FSEventStreamFlushAsync");
+        PommeCoreServicesDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_FSEventStreamFlushAsync.Value, Native.Library, "FSEventStreamFlushAsync"), streamRef, "FSEventStreamFlushAsync");
     private static class Cache_FSEventStreamFlushSync { internal static nint Value; }
     public static void FSEventStreamFlushSync(CoreServices.FSEventStreamRef streamRef) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_FSEventStreamFlushSync.Value, Native.Library, "FSEventStreamFlushSync"), streamRef, "FSEventStreamFlushSync");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_FSEventStreamFlushSync.Value, Native.Library, "FSEventStreamFlushSync"), streamRef, "FSEventStreamFlushSync");
     private static class Cache_FSEventStreamStop { internal static nint Value; }
     public static void FSEventStreamStop(CoreServices.FSEventStreamRef streamRef) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_FSEventStreamStop.Value, Native.Library, "FSEventStreamStop"), streamRef, "FSEventStreamStop");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_FSEventStreamStop.Value, Native.Library, "FSEventStreamStop"), streamRef, "FSEventStreamStop");
     private static class Cache_FSEventStreamShow { internal static nint Value; }
     public static void FSEventStreamShow(CoreServices.ConstFSEventStreamRef streamRef) =>
-        PommeDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_FSEventStreamShow.Value, Native.Library, "FSEventStreamShow"), streamRef, "FSEventStreamShow");
+        PommeCoreServicesDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_FSEventStreamShow.Value, Native.Library, "FSEventStreamShow"), streamRef, "FSEventStreamShow");
     private static class Cache_FSEventStreamCopyDescription { internal static nint Value; }
     public static CoreFoundation.CFStringRef FSEventStreamCopyDescription(CoreServices.ConstFSEventStreamRef streamRef) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_FSEventStreamCopyDescription.Value, Native.Library, "FSEventStreamCopyDescription"), streamRef, "FSEventStreamCopyDescription");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_FSEventStreamCopyDescription.Value, Native.Library, "FSEventStreamCopyDescription"), streamRef, "FSEventStreamCopyDescription");
     private static class Cache_FSEventStreamSetExclusionPaths { internal static nint Value; }
     public static byte FSEventStreamSetExclusionPaths(CoreServices.FSEventStreamRef streamRef, CoreFoundation.CFArrayRef pathsToExclude) =>
-        PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_FSEventStreamSetExclusionPaths.Value, Native.Library, "FSEventStreamSetExclusionPaths"), streamRef, pathsToExclude, "FSEventStreamSetExclusionPaths");
+        PommeCoreServicesDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_FSEventStreamSetExclusionPaths.Value, Native.Library, "FSEventStreamSetExclusionPaths"), streamRef, pathsToExclude, "FSEventStreamSetExclusionPaths");
     private static class Cache_LSSharedFileListGetTypeID { internal static nint Value; }
     public static ulong LSSharedFileListGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_LSSharedFileListGetTypeID.Value, Native.Library, "LSSharedFileListGetTypeID"), "LSSharedFileListGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_LSSharedFileListGetTypeID.Value, Native.Library, "LSSharedFileListGetTypeID"), "LSSharedFileListGetTypeID");
     private static class Cache_LSSharedFileListItemGetTypeID { internal static nint Value; }
     public static ulong LSSharedFileListItemGetTypeID() =>
-        PommeDispatch.call_ulong(ObjCRuntime.Export(ref Cache_LSSharedFileListItemGetTypeID.Value, Native.Library, "LSSharedFileListItemGetTypeID"), "LSSharedFileListItemGetTypeID");
+        PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_LSSharedFileListItemGetTypeID.Value, Native.Library, "LSSharedFileListItemGetTypeID"), "LSSharedFileListItemGetTypeID");
     private static class Cache_LSSharedFileListCreate { internal static nint Value; }
     public static CoreServices.LSSharedFileListRef LSSharedFileListCreate(CoreFoundation.CFAllocatorRef inAllocator, CoreFoundation.CFStringRef inListType, void* listOptions) =>
-        (CoreServices.LSSharedFileListRef)PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_LSSharedFileListCreate.Value, Native.Library, "LSSharedFileListCreate"), inAllocator, inListType, listOptions, "LSSharedFileListCreate");
+        (CoreServices.LSSharedFileListRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_LSSharedFileListCreate.Value, Native.Library, "LSSharedFileListCreate"), inAllocator, inListType, listOptions, "LSSharedFileListCreate");
     private static class Cache_LSSharedFileListSetAuthorization { internal static nint Value; }
     public static int LSSharedFileListSetAuthorization(CoreServices.LSSharedFileListRef inList, Security.AuthorizationRef inAuthorization) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSSharedFileListSetAuthorization.Value, Native.Library, "LSSharedFileListSetAuthorization"), inList, inAuthorization, "LSSharedFileListSetAuthorization");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSSharedFileListSetAuthorization.Value, Native.Library, "LSSharedFileListSetAuthorization"), inList, inAuthorization, "LSSharedFileListSetAuthorization");
     private static class Cache_LSSharedFileListAddObserver { internal static nint Value; }
     public static void LSSharedFileListAddObserver(CoreServices.LSSharedFileListRef inList, CoreFoundation.CFRunLoopRef inRunloop, CoreFoundation.CFStringRef inRunloopMode, void* callback, void* context) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_LSSharedFileListAddObserver.Value, Native.Library, "LSSharedFileListAddObserver"), inList, inRunloop, inRunloopMode, callback, context, "LSSharedFileListAddObserver");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_LSSharedFileListAddObserver.Value, Native.Library, "LSSharedFileListAddObserver"), inList, inRunloop, inRunloopMode, callback, context, "LSSharedFileListAddObserver");
     private static class Cache_LSSharedFileListRemoveObserver { internal static nint Value; }
     public static void LSSharedFileListRemoveObserver(CoreServices.LSSharedFileListRef inList, CoreFoundation.CFRunLoopRef inRunloop, CoreFoundation.CFStringRef inRunloopMode, void* callback, void* context) =>
-        PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_LSSharedFileListRemoveObserver.Value, Native.Library, "LSSharedFileListRemoveObserver"), inList, inRunloop, inRunloopMode, callback, context, "LSSharedFileListRemoveObserver");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_LSSharedFileListRemoveObserver.Value, Native.Library, "LSSharedFileListRemoveObserver"), inList, inRunloop, inRunloopMode, callback, context, "LSSharedFileListRemoveObserver");
     private static class Cache_LSSharedFileListGetSeedValue { internal static nint Value; }
     public static uint LSSharedFileListGetSeedValue(CoreServices.LSSharedFileListRef inList) =>
-        PommeDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_LSSharedFileListGetSeedValue.Value, Native.Library, "LSSharedFileListGetSeedValue"), inList, "LSSharedFileListGetSeedValue");
+        PommeCoreServicesDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_LSSharedFileListGetSeedValue.Value, Native.Library, "LSSharedFileListGetSeedValue"), inList, "LSSharedFileListGetSeedValue");
     private static class Cache_LSSharedFileListCopyProperty { internal static nint Value; }
     public static void* LSSharedFileListCopyProperty(CoreServices.LSSharedFileListRef inList, CoreFoundation.CFStringRef inPropertyName) =>
-        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_LSSharedFileListCopyProperty.Value, Native.Library, "LSSharedFileListCopyProperty"), inList, inPropertyName, "LSSharedFileListCopyProperty");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_LSSharedFileListCopyProperty.Value, Native.Library, "LSSharedFileListCopyProperty"), inList, inPropertyName, "LSSharedFileListCopyProperty");
     private static class Cache_LSSharedFileListSetProperty { internal static nint Value; }
     public static int LSSharedFileListSetProperty(CoreServices.LSSharedFileListRef inList, CoreFoundation.CFStringRef inPropertyName, void* inPropertyData) =>
-        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSSharedFileListSetProperty.Value, Native.Library, "LSSharedFileListSetProperty"), inList, inPropertyName, inPropertyData, "LSSharedFileListSetProperty");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSSharedFileListSetProperty.Value, Native.Library, "LSSharedFileListSetProperty"), inList, inPropertyName, inPropertyData, "LSSharedFileListSetProperty");
     private static class Cache_LSSharedFileListCopySnapshot { internal static nint Value; }
     public static CoreFoundation.CFArrayRef LSSharedFileListCopySnapshot(CoreServices.LSSharedFileListRef inList, uint* outSnapshotSeed) =>
-        (CoreFoundation.CFArrayRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_LSSharedFileListCopySnapshot.Value, Native.Library, "LSSharedFileListCopySnapshot"), inList, outSnapshotSeed, "LSSharedFileListCopySnapshot");
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_LSSharedFileListCopySnapshot.Value, Native.Library, "LSSharedFileListCopySnapshot"), inList, outSnapshotSeed, "LSSharedFileListCopySnapshot");
     private static class Cache_LSSharedFileListInsertItemURL { internal static nint Value; }
     public static CoreServices.LSSharedFileListItemRef LSSharedFileListInsertItemURL(CoreServices.LSSharedFileListRef inList, CoreServices.LSSharedFileListItemRef insertAfterThisItem, CoreFoundation.CFStringRef inDisplayName, CoreServices.IconRef inIconRef, CoreFoundation.CFURLRef inURL, CoreFoundation.CFDictionaryRef inPropertiesToSet, CoreFoundation.CFArrayRef inPropertiesToClear) =>
-        (CoreServices.LSSharedFileListItemRef)PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_LSSharedFileListInsertItemURL.Value, Native.Library, "LSSharedFileListInsertItemURL"), inList, insertAfterThisItem, inDisplayName, inIconRef, inURL, inPropertiesToSet, inPropertiesToClear, "LSSharedFileListInsertItemURL");
+        (CoreServices.LSSharedFileListItemRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_LSSharedFileListInsertItemURL.Value, Native.Library, "LSSharedFileListInsertItemURL"), inList, insertAfterThisItem, inDisplayName, inIconRef, inURL, inPropertiesToSet, inPropertiesToClear, "LSSharedFileListInsertItemURL");
     private static class Cache_LSSharedFileListInsertItemFSRef { internal static nint Value; }
-    public static CoreServices.LSSharedFileListItemRef LSSharedFileListInsertItemFSRef(CoreServices.LSSharedFileListRef inList, CoreServices.LSSharedFileListItemRef insertAfterThisItem, CoreFoundation.CFStringRef inDisplayName, CoreServices.IconRef inIconRef, CoreServices.FSRef* inFSRef, CoreFoundation.CFDictionaryRef inPropertiesToSet, CoreFoundation.CFArrayRef inPropertiesToClear) =>
-        (CoreServices.LSSharedFileListItemRef)PommeDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_LSSharedFileListInsertItemFSRef.Value, Native.Library, "LSSharedFileListInsertItemFSRef"), inList, insertAfterThisItem, inDisplayName, inIconRef, inFSRef, inPropertiesToSet, inPropertiesToClear, "LSSharedFileListInsertItemFSRef");
+    public static CoreServices.LSSharedFileListItemRef LSSharedFileListInsertItemFSRef(CoreServices.LSSharedFileListRef inList, CoreServices.LSSharedFileListItemRef insertAfterThisItem, CoreFoundation.CFStringRef inDisplayName, CoreServices.IconRef inIconRef, CoreFoundation.FSRef* inFSRef, CoreFoundation.CFDictionaryRef inPropertiesToSet, CoreFoundation.CFArrayRef inPropertiesToClear) =>
+        (CoreServices.LSSharedFileListItemRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_LSSharedFileListInsertItemFSRef.Value, Native.Library, "LSSharedFileListInsertItemFSRef"), inList, insertAfterThisItem, inDisplayName, inIconRef, inFSRef, inPropertiesToSet, inPropertiesToClear, "LSSharedFileListInsertItemFSRef");
     private static class Cache_LSSharedFileListItemMove { internal static nint Value; }
     public static int LSSharedFileListItemMove(CoreServices.LSSharedFileListRef inList, CoreServices.LSSharedFileListItemRef inItem, CoreServices.LSSharedFileListItemRef inMoveAfterItem) =>
-        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSSharedFileListItemMove.Value, Native.Library, "LSSharedFileListItemMove"), inList, inItem, inMoveAfterItem, "LSSharedFileListItemMove");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSSharedFileListItemMove.Value, Native.Library, "LSSharedFileListItemMove"), inList, inItem, inMoveAfterItem, "LSSharedFileListItemMove");
     private static class Cache_LSSharedFileListItemRemove { internal static nint Value; }
     public static int LSSharedFileListItemRemove(CoreServices.LSSharedFileListRef inList, CoreServices.LSSharedFileListItemRef inItem) =>
-        PommeDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSSharedFileListItemRemove.Value, Native.Library, "LSSharedFileListItemRemove"), inList, inItem, "LSSharedFileListItemRemove");
+        PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSSharedFileListItemRemove.Value, Native.Library, "LSSharedFileListItemRemove"), inList, inItem, "LSSharedFileListItemRemove");
     private static class Cache_LSSharedFileListRemoveAllItems { internal static nint Value; }
     public static int LSSharedFileListRemoveAllItems(CoreServices.LSSharedFileListRef inList) =>
-        PommeDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_LSSharedFileListRemoveAllItems.Value, Native.Library, "LSSharedFileListRemoveAllItems"), inList, "LSSharedFileListRemoveAllItems");
+        PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_LSSharedFileListRemoveAllItems.Value, Native.Library, "LSSharedFileListRemoveAllItems"), inList, "LSSharedFileListRemoveAllItems");
     private static class Cache_LSSharedFileListItemGetID { internal static nint Value; }
     public static uint LSSharedFileListItemGetID(CoreServices.LSSharedFileListItemRef inItem) =>
-        PommeDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_LSSharedFileListItemGetID.Value, Native.Library, "LSSharedFileListItemGetID"), inItem, "LSSharedFileListItemGetID");
+        PommeCoreServicesDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_LSSharedFileListItemGetID.Value, Native.Library, "LSSharedFileListItemGetID"), inItem, "LSSharedFileListItemGetID");
     private static class Cache_LSSharedFileListItemCopyIconRef { internal static nint Value; }
     public static CoreServices.IconRef LSSharedFileListItemCopyIconRef(CoreServices.LSSharedFileListItemRef inItem) =>
-        (CoreServices.IconRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_LSSharedFileListItemCopyIconRef.Value, Native.Library, "LSSharedFileListItemCopyIconRef"), inItem, "LSSharedFileListItemCopyIconRef");
+        (CoreServices.IconRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_LSSharedFileListItemCopyIconRef.Value, Native.Library, "LSSharedFileListItemCopyIconRef"), inItem, "LSSharedFileListItemCopyIconRef");
     private static class Cache_LSSharedFileListItemCopyDisplayName { internal static nint Value; }
     public static CoreFoundation.CFStringRef LSSharedFileListItemCopyDisplayName(CoreServices.LSSharedFileListItemRef inItem) =>
-        (CoreFoundation.CFStringRef)PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_LSSharedFileListItemCopyDisplayName.Value, Native.Library, "LSSharedFileListItemCopyDisplayName"), inItem, "LSSharedFileListItemCopyDisplayName");
+        (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_LSSharedFileListItemCopyDisplayName.Value, Native.Library, "LSSharedFileListItemCopyDisplayName"), inItem, "LSSharedFileListItemCopyDisplayName");
     private static class Cache_LSSharedFileListItemResolve { internal static nint Value; }
-    public static int LSSharedFileListItemResolve(CoreServices.LSSharedFileListItemRef inItem, uint inFlags, CoreFoundation.CFURLRef* outURL, CoreServices.FSRef* outRef) =>
-        PommeDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSSharedFileListItemResolve.Value, Native.Library, "LSSharedFileListItemResolve"), inItem, inFlags, outURL, outRef, "LSSharedFileListItemResolve");
+    public static int LSSharedFileListItemResolve(CoreServices.LSSharedFileListItemRef inItem, uint inFlags, CoreFoundation.CFURLRef* outURL, CoreFoundation.FSRef* outRef) =>
+        PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSSharedFileListItemResolve.Value, Native.Library, "LSSharedFileListItemResolve"), inItem, inFlags, outURL, outRef, "LSSharedFileListItemResolve");
     private static class Cache_LSSharedFileListItemCopyResolvedURL { internal static nint Value; }
     public static CoreFoundation.CFURLRef LSSharedFileListItemCopyResolvedURL(CoreServices.LSSharedFileListItemRef inItem, uint inFlags, CoreFoundation.CFErrorRef* outError) =>
-        (CoreFoundation.CFURLRef)PommeDispatch.call_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_LSSharedFileListItemCopyResolvedURL.Value, Native.Library, "LSSharedFileListItemCopyResolvedURL"), inItem, inFlags, outError, "LSSharedFileListItemCopyResolvedURL");
+        (CoreFoundation.CFURLRef)PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_LSSharedFileListItemCopyResolvedURL.Value, Native.Library, "LSSharedFileListItemCopyResolvedURL"), inItem, inFlags, outError, "LSSharedFileListItemCopyResolvedURL");
     private static class Cache_LSSharedFileListItemCopyProperty { internal static nint Value; }
     public static void* LSSharedFileListItemCopyProperty(CoreServices.LSSharedFileListItemRef inItem, CoreFoundation.CFStringRef inPropertyName) =>
-        PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_LSSharedFileListItemCopyProperty.Value, Native.Library, "LSSharedFileListItemCopyProperty"), inItem, inPropertyName, "LSSharedFileListItemCopyProperty");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_LSSharedFileListItemCopyProperty.Value, Native.Library, "LSSharedFileListItemCopyProperty"), inItem, inPropertyName, "LSSharedFileListItemCopyProperty");
     private static class Cache_LSSharedFileListItemSetProperty { internal static nint Value; }
     public static int LSSharedFileListItemSetProperty(CoreServices.LSSharedFileListItemRef inItem, CoreFoundation.CFStringRef inPropertyName, void* inPropertyData) =>
-        PommeDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSSharedFileListItemSetProperty.Value, Native.Library, "LSSharedFileListItemSetProperty"), inItem, inPropertyName, inPropertyData, "LSSharedFileListItemSetProperty");
+        PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_LSSharedFileListItemSetProperty.Value, Native.Library, "LSSharedFileListItemSetProperty"), inItem, inPropertyName, inPropertyData, "LSSharedFileListItemSetProperty");
     private static class Cache_kFSOperationTotalBytesKey { internal static nint Value; }
     public static CoreFoundation.CFStringRef kFSOperationTotalBytesKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kFSOperationTotalBytesKey.Value, Native.Library, "kFSOperationTotalBytesKey");
     private static class Cache_kFSOperationBytesCompleteKey { internal static nint Value; }

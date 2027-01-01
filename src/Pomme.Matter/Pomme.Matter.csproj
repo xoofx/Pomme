@@ -4,6 +4,6 @@
     <Description>Matter bindings for .NET on macOS.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../Pomme/Pomme.csproj" />
+    <ProjectReference Include="../Pomme.CoreServices/Pomme.CoreServices.csproj" />
   </ItemGroup>
 </Project>

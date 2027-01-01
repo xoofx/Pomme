@@ -401,8 +401,8 @@ public static unsafe partial class WebKit
         public bool HasOnlySecureContent() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasOnlySecureContent.Value, Native.Library, "hasOnlySecureContent"u8));
         private static class Cache_ServerTrust { internal static nint Value; }
-        public Security.SecTrustRef ServerTrust() =>
-            (Security.SecTrustRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ServerTrust.Value, Native.Library, "serverTrust"u8));
+        public Foundation.SecTrustRef ServerTrust() =>
+            (Foundation.SecTrustRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ServerTrust.Value, Native.Library, "serverTrust"u8));
         private static class Cache_CanGoBack { internal static nint Value; }
         public bool CanGoBack() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanGoBack.Value, Native.Library, "canGoBack"u8));
@@ -499,21 +499,21 @@ public static unsafe partial class WebKit
         private static class Cache_SetObscuredContentInsets { internal static nint Value; }
         public void SetObscuredContentInsets(Foundation.NSEdgeInsets obscuredContentInsets) =>
             PommeFrameworksDispatch.msg_nint_nint_Foundation_NSEdgeInsets_void(Handle, ObjCRuntime.Selector(ref Cache_SetObscuredContentInsets.Value, Native.Library, "setObscuredContentInsets:"u8), obscuredContentInsets);
-        private static class Cache_InstanceGoBack { internal static nint Value; }
-        public void InstanceGoBack(ObjCRuntime.ObjCObject sender) =>
-            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceGoBack.Value, Native.Library, "goBack:"u8), sender.Handle);
-        private static class Cache_InstanceGoForward { internal static nint Value; }
-        public void InstanceGoForward(ObjCRuntime.ObjCObject sender) =>
-            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceGoForward.Value, Native.Library, "goForward:"u8), sender.Handle);
-        private static class Cache_InstanceReload { internal static nint Value; }
-        public void InstanceReload(ObjCRuntime.ObjCObject sender) =>
-            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceReload.Value, Native.Library, "reload:"u8), sender.Handle);
-        private static class Cache_InstanceReloadFromOrigin { internal static nint Value; }
-        public void InstanceReloadFromOrigin(ObjCRuntime.ObjCObject sender) =>
-            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceReloadFromOrigin.Value, Native.Library, "reloadFromOrigin:"u8), sender.Handle);
-        private static class Cache_InstanceStopLoading { internal static nint Value; }
-        public void InstanceStopLoading(ObjCRuntime.ObjCObject sender) =>
-            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceStopLoading.Value, Native.Library, "stopLoading:"u8), sender.Handle);
+        private static class Cache_GoBack__2 { internal static nint Value; }
+        public void GoBack(ObjCRuntime.ObjCObject sender) =>
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GoBack__2.Value, Native.Library, "goBack:"u8), sender.Handle);
+        private static class Cache_GoForward__2 { internal static nint Value; }
+        public void GoForward(ObjCRuntime.ObjCObject sender) =>
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GoForward__2.Value, Native.Library, "goForward:"u8), sender.Handle);
+        private static class Cache_Reload__2 { internal static nint Value; }
+        public void Reload(ObjCRuntime.ObjCObject sender) =>
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Reload__2.Value, Native.Library, "reload:"u8), sender.Handle);
+        private static class Cache_ReloadFromOrigin__2 { internal static nint Value; }
+        public void ReloadFromOrigin(ObjCRuntime.ObjCObject sender) =>
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReloadFromOrigin__2.Value, Native.Library, "reloadFromOrigin:"u8), sender.Handle);
+        private static class Cache_StopLoading__2 { internal static nint Value; }
+        public void StopLoading(ObjCRuntime.ObjCObject sender) =>
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopLoading__2.Value, Native.Library, "stopLoading:"u8), sender.Handle);
         private static class Cache_CertificateChain { internal static nint Value; }
         public Foundation.NSArray CertificateChain() =>
             new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CertificateChain.Value, Native.Library, "certificateChain"u8)));
@@ -10167,12 +10167,12 @@ public static unsafe partial class WebKit
         private static class Cache_ReloadFromOrigin { internal static nint Value; }
         public void ReloadFromOrigin(ObjCRuntime.ObjCObject sender) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ReloadFromOrigin.Value, Native.Library, "reloadFromOrigin:"u8), sender.Handle);
-        private static class Cache_InstanceGoBack { internal static nint Value; }
-        public void InstanceGoBack(ObjCRuntime.ObjCObject sender) =>
-            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceGoBack.Value, Native.Library, "goBack:"u8), sender.Handle);
-        private static class Cache_InstanceGoForward { internal static nint Value; }
-        public void InstanceGoForward(ObjCRuntime.ObjCObject sender) =>
-            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceGoForward.Value, Native.Library, "goForward:"u8), sender.Handle);
+        private static class Cache_GoBack__2 { internal static nint Value; }
+        public void GoBack(ObjCRuntime.ObjCObject sender) =>
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GoBack__2.Value, Native.Library, "goBack:"u8), sender.Handle);
+        private static class Cache_GoForward__2 { internal static nint Value; }
+        public void GoForward(ObjCRuntime.ObjCObject sender) =>
+            PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_GoForward__2.Value, Native.Library, "goForward:"u8), sender.Handle);
         private static class Cache_MakeTextLarger { internal static nint Value; }
         public void MakeTextLarger(ObjCRuntime.ObjCObject sender) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_MakeTextLarger.Value, Native.Library, "makeTextLarger:"u8), sender.Handle);

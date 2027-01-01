@@ -4,6 +4,7 @@
     <Description>Objective-C runtime and Foundation bindings for .NET on macOS.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="Pomme.CoreServices" />
     <InternalsVisibleTo Include="Pomme.Metal" />
     <InternalsVisibleTo Include="Pomme.QuartzCore" />
     <InternalsVisibleTo Include="Pomme.AppKit" />

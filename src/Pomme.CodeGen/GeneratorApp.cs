@@ -30,6 +30,7 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
         var declarations = _sdk.Classes.Cast<CppElement>().Concat(_sdk.Enums).Concat(_sdk.Functions).Concat(_sdk.Fields)
             .Concat(_sdk.Typedefs.Where(IsOpaqueReference))
             .Where(d => Framework(d) != null).ToArray();
+        var publicNames = PublicNames();
         foreach (var declaration in declarations)
         {
             var name = declaration switch
@@ -37,12 +38,8 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
                 CppTypedef reference => reference.Name,
                 CppClass { ClassKind: CppClassKind.ObjCProtocol } p => p.Name + "Protocol",
                 CppClass { ClassKind: CppClassKind.ObjCInterface } c when c.Name != "Protocol" => c.Name,
-                CppClass { ClassKind: CppClassKind.Struct } s when SupportedStruct(s) => s.Name switch
-                {
-                    "_NSRange" or "_MTLPackedFloat3" or "_MTLPackedFloat4x3" or "_MTLAxisAlignedBoundingBox" => s.Name[1..],
-                    _ => s.Name
-                },
-                CppEnum { IsAnonymous: false, Items.Count: > 0 } e when Integer(e.IntegerType) != null => e.Name,
+                CppClass { ClassKind: CppClassKind.Struct } s when SupportedStruct(s) => publicNames.GetValueOrDefault(s, s.Name),
+                CppEnum { IsAnonymous: false, Items.Count: > 0 } e when Integer(e.IntegerType) != null => publicNames.GetValueOrDefault(e, e.Name),
                 _ => null
             };
             if (name != null && Identifier(name))
@@ -54,6 +51,7 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
             }
         }
 
+        CheckPublicNames();
         IndexReferences(declarations);
         ReadExports(declarations);
         foreach (var (type, name) in _types) _declarations.Add(name, type);
@@ -136,17 +134,27 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
                     _writer.WriteLine($"public const {type} {CSharpHelper.EscapeName(item.Name)} = unchecked(({type}){item.Value});");
                 }
             }
+            // C keeps records and enums apart from functions and variables. C# does not.
+            var claimed = names.ToHashSet();
+            void RequireFreeName(string symbol)
+            {
+                if (PublicSymbol(symbol) && claimed.Contains(symbol))
+                    throw new InvalidOperationException($"{framework}.{symbol} names a type or a constant, and also a function or a variable.");
+            }
             foreach (var function in group.OfType<CppFunction>())
             {
+                RequireFreeName(function.Name);
                 if (framework == "Metal" && MetalHelpers.Contains(function.Name))
                     Record(function, $"Metal.{function.Name}");
                 else if (function.LinkageKind != CppLinkageKind.External || function.Flags.HasFlag(CppFunctionFlags.Inline))
                     Skip(function, function.Name, "no external entry point");
-                else if (PublicSymbol(function.Name) && names.Add(function.Name))
-                    WriteCall(function, null, function.Name, function.Name);
+                else if (PublicSymbol(function.Name) && names.Add(function.Name) &&
+                         ResolveSignature(function, null, function.Name) is { } signature)
+                    WriteCall(function, null, function.Name, function.Name, function.Name, signature);
             }
             foreach (var field in group.OfType<CppField>())
             {
+                RequireFreeName(field.Name);
                 if (framework == "Metal" && field.Name is "MTLAttributeStrideStatic" or "MTLBufferLayoutStrideDynamic")
                 {
                     Record(field, $"Metal.{field.Name}");
@@ -201,20 +209,31 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
     // Metal devices and AppKit headers depend on several media frameworks.
     private static string Partition(string framework) => framework switch
     {
-        "ObjCRuntime" or "Foundation" or "CoreFoundation" or "CoreServices" or "Security" => "Pomme",
+        "ObjCRuntime" or "Foundation" or "CoreFoundation" => "Pomme",
+        "CoreServices" or "Security" => "Pomme.CoreServices",
         "Metal" or "CoreGraphics" => "Pomme.Metal",
         "QuartzCore" or "CoreVideo" or "IOSurface" => "Pomme.QuartzCore",
         "AppKit" or "AVFAudio" or "AVFoundation" or "AddressBook" or "AudioToolbox" or "CloudKit" or
         "Contacts" or "CoreAudio" or "CoreAudioTypes" or "CoreData" or "CoreImage" or "CoreLocation" or
         "CoreMIDI" or "CoreMedia" or "CoreSpotlight" or "CoreText" or "EventKit" or
         "ImageIO" or "Intents" or "MapKit" or "Symbols" or
-        "UniformTypeIdentifiers" or "UserNotifications" or "_LocationEssentials" => "Pomme.AppKit",
+        "UniformTypeIdentifiers" or "UserNotifications" => "Pomme.AppKit",
         "Matter" => "Pomme.Matter",
         _ => "Pomme.Frameworks"
     };
 
+    // A framework is one static class, so it cannot span two assemblies. These few types
+    // belong to a higher-level package but occur in signatures of the base package. The
+    // framework that needs a type defines it. Keep this list explicit: a type never moves.
+    private static readonly Dictionary<string, string> TypeHomes = new(StringComparer.Ordinal)
+    {
+        ["AEDesc"] = "Foundation", ["SSLProtocol"] = "Foundation", ["tls_protocol_version_t"] = "Foundation",
+        ["SecIdentityRef"] = "Foundation", ["SecTrustRef"] = "Foundation", ["FSRef"] = "CoreFoundation"
+    };
+
     private static string? Framework(CppElement item)
     {
+        if (item is CppType and ICppMember { Name: var name } && TypeHomes.TryGetValue(name, out var home)) return home;
         var path = item.SourceFile;
         if (string.IsNullOrEmpty(path)) return null;
         if (path.Contains("/usr/include/objc/")) return "ObjCRuntime";
@@ -223,7 +242,9 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
         if (start < 0) return null;
         start += prefix.Length;
         var end = path.IndexOf(".framework/", start, StringComparison.Ordinal);
-        return end < 0 ? null : path[start..end];
+        if (end < 0) return null;
+        // An internal split of the SDK. CoreLocation re-exports it and documents its types.
+        return path[start..end] is "_LocationEssentials" ? "CoreLocation" : path[start..end];
     }
 
     private void WriteObject(CppClass c, string name, CppClass[] sources, bool category)
@@ -267,19 +288,34 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
         }
 
         var seen = new HashSet<(string, bool)>();
+        var overloads = new Dictionary<string, HashSet<int>>();
         foreach (var method in sources.SelectMany(s => s.Functions))
         {
             var isClass = method.Flags.HasFlag(CppFunctionFlags.ClassMethod);
             if (!seen.Add((method.Name, isClass))) continue;
             var parts = method.Name.Split(':', StringSplitOptions.RemoveEmptyEntries);
             var stem = string.Concat(parts.Select(p => char.ToUpperInvariant(p[0]) + p[1..]));
+            var receiver = category ? _types[c] : name;
+            if (ResolveSignature(method, c, receiver) is not { } signature) continue;
+            // Selectors that differ only in their colons become overloads when the number of
+            // parameters differs: then no literal, default or null makes a call ambiguous. CanInvoke_
+            // has no parameters to tell them apart, so an optional method needs a name of its own.
             var managed = stem;
-            if (!names.Add(managed))
+            var cache = stem;
+            var count = signature.Parameters.Length + (isClass && c.ClassKind == CppClassKind.ObjCProtocol ? 1 : 0);
+            if (names.Add(managed))
+            {
+                if (!Optional(method)) overloads.Add(managed, [count]);
+            }
+            else if (!Optional(method) && overloads.TryGetValue(managed, out var existing) && existing.Add(count))
+                cache = $"{managed}__{existing.Count}";
+            else
             {
                 managed = (isClass ? "Class" : "Instance") + stem;
                 for (int i = 2; !names.Add(managed); i++) managed = stem + i;
+                cache = managed;
             }
-            WriteCall(method, c, category ? _types[c] : name, managed);
+            WriteCall(method, c, receiver, managed, cache, signature);
         }
         foreach (var property in sources.SelectMany(s => s.Properties))
         {
@@ -342,43 +378,58 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
         }
     }
 
-    private void WriteCall(CppFunction f, CppClass? owner, string name, string managed)
+    // The managed result and parameter types, or null after recording why a call is skipped.
+    private (string Result, string[] Parameters)? ResolveSignature(CppFunction f, CppClass? owner, string name)
     {
         var symbol = owner == null ? f.Name : $"{name}.{f.Name}";
         if (Unavailable(f))
         {
             Skip(f, symbol, "unavailable on target");
-            return;
+            return null;
         }
-        if (f.Flags.HasFlag(CppFunctionFlags.Variadic) || !Identifier(managed))
+        if (f.Flags.HasFlag(CppFunctionFlags.Variadic) || !f.Name.All(c => c == ':' || char.IsAsciiLetterOrDigit(c) || c == '_'))
         {
             Skip(f, symbol, "variadic or unsupported name");
-            return;
+            return null;
         }
-        // Keep the pointer ABI for forward references that would otherwise pull
-        // AppKit or the umbrella package into a lower-level assembly.
-        string? MapArgument(CppType type) => Map(type) switch
-        {
-            "AppKit.NSImage" when owner?.Name == "NSUserNotification" => "ObjCRuntime.ObjCObject",
-            "DiskArbitration.DADiskRef" when Framework(f) == "CoreServices" => "void*",
-            "DiskArbitration.DADiskRef*" when Framework(f) == "CoreServices" => "void**",
-            "ColorSync.ColorSyncProfileRef" when Framework(f) == "CoreGraphics" => "void*",
-            var mapped => mapped
-        };
-        var instanceResult = f.ReturnType is CppTypedef { Name: "instancetype" } && owner != null;
-        var result = instanceResult ? name : MapArgument(f.ReturnType);
-        var types = f.Parameters.Select(p => MapArgument(p.Type)).ToArray();
+        var result = f.ReturnType is CppTypedef { Name: "instancetype" } && owner != null ? name : MapArgument(f, owner, f.ReturnType);
+        var types = f.Parameters.Select(p => MapArgument(f, owner, p.Type)).ToArray();
         if (result == null || types.Any(t => t is null or "void"))
         {
             Skip(f, symbol, "unsupported signature");
-            return;
+            return null;
         }
+        return (result, types.OfType<string>().ToArray());
+    }
 
+    // Keep the pointer ABI for forward references that would otherwise pull
+    // AppKit or the umbrella package into a lower-level assembly.
+    private string? MapArgument(CppFunction f, CppClass? owner, CppType type)
+    {
+        var framework = Framework(f)!;
+        var mapped = Map(type) switch
+        {
+            "AppKit.NSImage" when owner?.Name == "NSUserNotification" => "ObjCRuntime.ObjCObject",
+            "DiskArbitration.DADiskRef" when framework == "CoreServices" => "void*",
+            "DiskArbitration.DADiskRef*" when framework == "CoreServices" => "void**",
+            "ColorSync.ColorSyncProfileRef" when framework == "CoreGraphics" => "void*",
+            var other => other
+        };
+        if (mapped != null && Partition(framework) == "Pomme" && _declarations.ContainsKey(mapped.TrimEnd('*')) &&
+            Partition(mapped.Split('.')[0]) != "Pomme")
+            throw new InvalidOperationException($"{f.Name} needs {mapped}. Add the type to TypeHomes to keep it in the base package.");
+        return mapped;
+    }
+
+    private void WriteCall(CppFunction f, CppClass? owner, string name, string managed, string cache, (string Result, string[] Parameters) call)
+    {
+        var (result, types) = call;
+        var instanceResult = f.ReturnType is CppTypedef { Name: "instancetype" } && owner != null;
         var isClass = f.Flags.HasFlag(CppFunctionFlags.ClassMethod);
         var args = new List<string>();
         var signature = new List<string>();
         var parameters = new List<string>();
-        var field = $"Cache_{managed}.Value";
+        var field = $"Cache_{cache}.Value";
         string? target = null;
         if (owner != null)
         {
@@ -416,7 +467,7 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
             for (int suffix = 2; !parameterNames.Add(argument); suffix++) argument = candidate + suffix;
             argument = CSharpHelper.EscapeName(argument);
             parameters.Add($"{types[i]} {argument}");
-            signature.Add(types[i]!);
+            signature.Add(types[i]);
             args.Add(argument);
         }
         signature.Add(result);
@@ -424,7 +475,7 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
         var container = owner == null ? "" : ((CppClass)f.Parent).ClassKind == CppClassKind.ObjCInterfaceCategory &&
             Framework(owner) != Framework(f) ? owner.Name + "Category." : _types[owner].Split('.')[1] + ".";
         Record(f, $"{Framework(f)}.{container}{managed}");
-        WriteCache(managed);
+        WriteCache(cache);
         if (owner != null && Optional(f))
         {
             var receiverParameter = isClass ? "ObjCRuntime.ObjCClass receiver" : "";
@@ -432,7 +483,7 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
             _writer.WriteLine($"    new ObjCRuntime.NSObjectProtocol({args[0]}).RespondsToSelector(new({args[1]}));");
         }
         _writer.WriteLine($"public {modifier}{result} {CSharpHelper.EscapeName(managed)}({string.Join(", ", parameters)}) =>");
-        var call = Dispatch(Partition(Framework(f)!), f.Name, target, signature, args, instanceResult);
-        _writer.WriteLine($"    {call};");
+        var dispatch = Dispatch(Partition(Framework(f)!), f.Name, target, signature, args, instanceResult);
+        _writer.WriteLine($"    {dispatch};");
     }
 }

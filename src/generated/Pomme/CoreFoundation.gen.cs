@@ -168,6 +168,13 @@ public static unsafe partial class CoreFoundation
         [FieldOffset(24)] public double rotation;
         [FieldOffset(32)] public CoreFoundation.CGVector translation;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 80, Pack = 1)]
+    public partial struct FSRef
+    {
+        [System.Runtime.CompilerServices.InlineArray(80)]
+        public struct Array_hidden { private byte _element0; }
+        [FieldOffset(0)] public Array_hidden hidden;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 80, Pack = 8)]
     public partial struct CFRunLoopSourceContext
     {
@@ -2645,10 +2652,10 @@ public static unsafe partial class CoreFoundation
     public static CoreFoundation.CFURLRef CFURLCreateFilePathURL(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFURLRef url, CoreFoundation.CFErrorRef* error) =>
         (CoreFoundation.CFURLRef)PommeDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateFilePathURL.Value, Native.Library, "CFURLCreateFilePathURL"), allocator, url, error, "CFURLCreateFilePathURL");
     private static class Cache_CFURLCreateFromFSRef { internal static nint Value; }
-    public static CoreFoundation.CFURLRef CFURLCreateFromFSRef(CoreFoundation.CFAllocatorRef allocator, CoreServices.FSRef* fsRef) =>
+    public static CoreFoundation.CFURLRef CFURLCreateFromFSRef(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.FSRef* fsRef) =>
         (CoreFoundation.CFURLRef)PommeDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFURLCreateFromFSRef.Value, Native.Library, "CFURLCreateFromFSRef"), allocator, fsRef, "CFURLCreateFromFSRef");
     private static class Cache_CFURLGetFSRef { internal static nint Value; }
-    public static byte CFURLGetFSRef(CoreFoundation.CFURLRef url, CoreServices.FSRef* fsRef) =>
+    public static byte CFURLGetFSRef(CoreFoundation.CFURLRef url, CoreFoundation.FSRef* fsRef) =>
         PommeDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CFURLGetFSRef.Value, Native.Library, "CFURLGetFSRef"), url, fsRef, "CFURLGetFSRef");
     private static class Cache_CFURLCopyResourcePropertyForKey { internal static nint Value; }
     public static byte CFURLCopyResourcePropertyForKey(CoreFoundation.CFURLRef url, CoreFoundation.CFStringRef key, void* propertyValueTypeRefPtr, CoreFoundation.CFErrorRef* error) =>

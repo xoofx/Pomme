@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Library.props" />
+  <PropertyGroup>
+    <Description>Core Services and Security bindings for .NET on macOS.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Pomme/Pomme.csproj" />
+  </ItemGroup>
+</Project>

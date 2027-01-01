@@ -858,8 +858,8 @@ public static unsafe partial class PhotosUI
         public MapKit.MKMapType MapType() =>
             (MapKit.MKMapType)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_MapType.Value, Native.Library, "mapType"u8));
         private static class Cache_CenterCoordinate { internal static nint Value; }
-        public _LocationEssentials.CLLocationCoordinate2D CenterCoordinate() =>
-            PommeFrameworksDispatch.msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_CenterCoordinate.Value, Native.Library, "centerCoordinate"u8));
+        public CoreLocation.CLLocationCoordinate2D CenterCoordinate() =>
+            PommeFrameworksDispatch.msg_nint_nint_CoreLocation_CLLocationCoordinate2D(Handle, ObjCRuntime.Selector(ref Cache_CenterCoordinate.Value, Native.Library, "centerCoordinate"u8));
         private static class Cache_Heading { internal static nint Value; }
         public double Heading() =>
             PommeFrameworksDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Heading.Value, Native.Library, "heading"u8));

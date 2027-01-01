@@ -126,19 +126,19 @@ public static unsafe partial class ICADevices
     {
         [FieldOffset(0)] public ICADevices.ICAHeader header;
         [FieldOffset(10)] public uint @object;
-        [FieldOffset(14)] public CoreServices.FSRef* dirFSRef;
+        [FieldOffset(14)] public CoreFoundation.FSRef* dirFSRef;
         [FieldOffset(22)] public uint flags;
         [FieldOffset(26)] public uint fileType;
         [FieldOffset(30)] public uint fileCreator;
         [FieldOffset(34)] public int rotationAngle;
-        [FieldOffset(38)] public CoreServices.FSRef* fileFSRef;
+        [FieldOffset(38)] public CoreFoundation.FSRef* fileFSRef;
     }
     [StructLayout(LayoutKind.Explicit, Size = 26, Pack = 2)]
     public partial struct ICAUploadFilePB
     {
         [FieldOffset(0)] public ICADevices.ICAHeader header;
         [FieldOffset(10)] public uint parentObject;
-        [FieldOffset(14)] public CoreServices.FSRef* fileFSRef;
+        [FieldOffset(14)] public CoreFoundation.FSRef* fileFSRef;
         [FieldOffset(22)] public uint flags;
     }
     [StructLayout(LayoutKind.Explicit, Size = 18, Pack = 2)]

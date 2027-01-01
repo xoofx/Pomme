@@ -8338,10 +8338,10 @@ public static unsafe partial class Intents
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_Location { internal static nint Value; }
-        public _LocationEssentials.CLLocation Location() =>
-            new _LocationEssentials.CLLocation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
+        public CoreLocation.CLLocation Location() =>
+            new CoreLocation.CLLocation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
         private static class Cache_SetLocation { internal static nint Value; }
-        public void SetLocation(_LocationEssentials.CLLocation location) =>
+        public void SetLocation(CoreLocation.CLLocation location) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocation.Value, Native.Library, "setLocation:"u8), location.Handle);
         private static class Cache_RegistrationPlate { internal static nint Value; }
         public Foundation.NSString RegistrationPlate() =>
@@ -10254,13 +10254,13 @@ public static unsafe partial class Intents
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_InitWithLocationNameVendorIdentifierRestaurantIdentifier { internal static nint Value; }
-        public INRestaurant InitWithLocationNameVendorIdentifierRestaurantIdentifier(_LocationEssentials.CLLocation location, Foundation.NSString name, Foundation.NSString vendorIdentifier, Foundation.NSString restaurantIdentifier) =>
+        public INRestaurant InitWithLocationNameVendorIdentifierRestaurantIdentifier(CoreLocation.CLLocation location, Foundation.NSString name, Foundation.NSString vendorIdentifier, Foundation.NSString restaurantIdentifier) =>
             new INRestaurant(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocationNameVendorIdentifierRestaurantIdentifier.Value, Native.Library, "initWithLocation:name:vendorIdentifier:restaurantIdentifier:"u8), location.Handle, name.Handle, vendorIdentifier.Handle, restaurantIdentifier.Handle));
         private static class Cache_Location { internal static nint Value; }
-        public _LocationEssentials.CLLocation Location() =>
-            new _LocationEssentials.CLLocation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
+        public CoreLocation.CLLocation Location() =>
+            new CoreLocation.CLLocation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8)));
         private static class Cache_SetLocation { internal static nint Value; }
-        public void SetLocation(_LocationEssentials.CLLocation location) =>
+        public void SetLocation(CoreLocation.CLLocation location) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetLocation.Value, Native.Library, "setLocation:"u8), location.Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
@@ -13586,7 +13586,7 @@ public static unsafe partial class Intents
         public static ObjCRuntime.ObjCClass ClassStatic => CoreLocation.CLPlacemark.ClassStatic;
         public CoreLocation.CLPlacemark Receiver => new(Handle);
         private static class Cache_PlacemarkWithLocationNamePostalAddress { internal static nint Value; }
-        public static CoreLocation.CLPlacemark PlacemarkWithLocationNamePostalAddress(_LocationEssentials.CLLocation location, Foundation.NSString name, Contacts.CNPostalAddress postalAddress) =>
+        public static CoreLocation.CLPlacemark PlacemarkWithLocationNamePostalAddress(CoreLocation.CLLocation location, Foundation.NSString name, Contacts.CNPostalAddress postalAddress) =>
             new CoreLocation.CLPlacemark(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PlacemarkWithLocationNamePostalAddress.Value, Native.Library, "placemarkWithLocation:name:postalAddress:"u8), location.Handle, name.Handle, postalAddress.Handle));
     }
     public static NSExtensionContextCategory AsIntents(this Foundation.NSExtensionContext value) => new(value.Handle);

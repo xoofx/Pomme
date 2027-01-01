@@ -979,9 +979,9 @@ public static unsafe partial class IOBluetooth
         private static class Cache_OpenConnection { internal static nint Value; }
         public int OpenConnection() =>
             PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_OpenConnection.Value, Native.Library, "openConnection"u8));
-        private static class Cache_InstanceOpenConnection { internal static nint Value; }
-        public int InstanceOpenConnection(ObjCRuntime.ObjCObject target) =>
-            PommeFrameworksDispatch.msg_nint_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_InstanceOpenConnection.Value, Native.Library, "openConnection:"u8), target.Handle);
+        private static class Cache_OpenConnection__2 { internal static nint Value; }
+        public int OpenConnection(ObjCRuntime.ObjCObject target) =>
+            PommeFrameworksDispatch.msg_nint_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_OpenConnection__2.Value, Native.Library, "openConnection:"u8), target.Handle);
         private static class Cache_OpenConnectionWithPageTimeoutAuthenticationRequired { internal static nint Value; }
         public int OpenConnectionWithPageTimeoutAuthenticationRequired(ObjCRuntime.ObjCObject target, ushort pageTimeoutValue, bool authenticationRequired) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ushort_bool_int(Handle, ObjCRuntime.Selector(ref Cache_OpenConnectionWithPageTimeoutAuthenticationRequired.Value, Native.Library, "openConnection:withPageTimeout:authenticationRequired:"u8), target.Handle, pageTimeoutValue, authenticationRequired);

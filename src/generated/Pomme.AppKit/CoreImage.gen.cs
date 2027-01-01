@@ -223,9 +223,9 @@ public static unsafe partial class CoreImage
         private static class Cache_ImageByInsertingIntermediate { internal static nint Value; }
         public CoreImage.CIImage ImageByInsertingIntermediate() =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageByInsertingIntermediate.Value, Native.Library, "imageByInsertingIntermediate"u8)));
-        private static class Cache_InstanceImageByInsertingIntermediate { internal static nint Value; }
-        public CoreImage.CIImage InstanceImageByInsertingIntermediate(bool cache) =>
-            new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceImageByInsertingIntermediate.Value, Native.Library, "imageByInsertingIntermediate:"u8), cache));
+        private static class Cache_ImageByInsertingIntermediate__2 { internal static nint Value; }
+        public CoreImage.CIImage ImageByInsertingIntermediate(bool cache) =>
+            new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageByInsertingIntermediate__2.Value, Native.Library, "imageByInsertingIntermediate:"u8), cache));
         private static class Cache_ImageByInsertingTiledIntermediate { internal static nint Value; }
         public CoreImage.CIImage ImageByInsertingTiledIntermediate() =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageByInsertingTiledIntermediate.Value, Native.Library, "imageByInsertingTiledIntermediate"u8)));

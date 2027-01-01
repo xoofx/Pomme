@@ -1342,14 +1342,14 @@ public static unsafe partial class CloudKit
         public Foundation.NSSortDescriptor AsNSSortDescriptor => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithKeyRelativeLocation { internal static nint Value; }
-        public CKLocationSortDescriptor InitWithKeyRelativeLocation(Foundation.NSString key, _LocationEssentials.CLLocation relativeLocation) =>
+        public CKLocationSortDescriptor InitWithKeyRelativeLocation(Foundation.NSString key, CoreLocation.CLLocation relativeLocation) =>
             new CKLocationSortDescriptor(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithKeyRelativeLocation.Value, Native.Library, "initWithKey:relativeLocation:"u8), key.Handle, relativeLocation.Handle));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public CKLocationSortDescriptor InitWithCoder(Foundation.NSCoder aDecoder) =>
             new CKLocationSortDescriptor(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), aDecoder.Handle));
         private static class Cache_RelativeLocation { internal static nint Value; }
-        public _LocationEssentials.CLLocation RelativeLocation() =>
-            new _LocationEssentials.CLLocation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RelativeLocation.Value, Native.Library, "relativeLocation"u8)));
+        public CoreLocation.CLLocation RelativeLocation() =>
+            new CoreLocation.CLLocation(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RelativeLocation.Value, Native.Library, "relativeLocation"u8)));
     }
     public readonly partial struct CKNotificationID(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CKNotificationID>
     {
@@ -4056,7 +4056,7 @@ public static unsafe partial class CloudKit
         public Foundation.NSData Receiver => new(Handle);
         public CloudKit.CKRecordValueProtocol AsCKRecordValueProtocol => new(Handle);
     }
-    public static CLLocationCategory AsCloudKit(this _LocationEssentials.CLLocation value) => new(value.Handle);
+    public static CLLocationCategory AsCloudKit(this CoreLocation.CLLocation value) => new(value.Handle);
     public readonly partial struct CLLocationCategory(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CLLocationCategory>
     {
         public nint Handle { get; } = handle;
@@ -4068,8 +4068,8 @@ public static unsafe partial class CloudKit
         public static bool operator ==(CLLocationCategory left, CLLocationCategory right) => left.Equals(right);
         public static bool operator !=(CLLocationCategory left, CLLocationCategory right) => !left.Equals(right);
         public static implicit operator ObjCRuntime.ObjCObject(CLLocationCategory value) => new(value.Handle);
-        public static ObjCRuntime.ObjCClass ClassStatic => _LocationEssentials.CLLocation.ClassStatic;
-        public _LocationEssentials.CLLocation Receiver => new(Handle);
+        public static ObjCRuntime.ObjCClass ClassStatic => CoreLocation.CLLocation.ClassStatic;
+        public CoreLocation.CLLocation Receiver => new(Handle);
         public CloudKit.CKRecordValueProtocol AsCKRecordValueProtocol => new(Handle);
     }
     public static NSItemProviderCategory AsCloudKit(this Foundation.NSItemProvider value) => new(value.Handle);

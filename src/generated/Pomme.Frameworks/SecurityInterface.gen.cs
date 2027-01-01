@@ -172,13 +172,13 @@ public static unsafe partial class SecurityInterface
         public static SecurityInterface.SFCertificatePanel SharedCertificatePanel() =>
             new SecurityInterface.SFCertificatePanel(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedCertificatePanel.Value, Native.Library, "sharedCertificatePanel"u8)));
         private static class Cache_RunModalForTrustShowGroup { internal static nint Value; }
-        public nint RunModalForTrustShowGroup(Security.SecTrustRef trust, bool showGroup) =>
+        public nint RunModalForTrustShowGroup(Foundation.SecTrustRef trust, bool showGroup) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_RunModalForTrustShowGroup.Value, Native.Library, "runModalForTrust:showGroup:"u8), trust, showGroup);
         private static class Cache_RunModalForCertificatesShowGroup { internal static nint Value; }
         public nint RunModalForCertificatesShowGroup(Foundation.NSArray certificates, bool showGroup) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_RunModalForCertificatesShowGroup.Value, Native.Library, "runModalForCertificates:showGroup:"u8), certificates.Handle, showGroup);
         private static class Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoTrustShowGroup { internal static nint Value; }
-        public void BeginSheetForWindowModalDelegateDidEndSelectorContextInfoTrustShowGroup(AppKit.NSWindow docWindow, ObjCRuntime.ObjCObject @delegate, ObjCRuntime.ObjCSelector didEndSelector, void* contextInfo, Security.SecTrustRef trust, bool showGroup) =>
+        public void BeginSheetForWindowModalDelegateDidEndSelectorContextInfoTrustShowGroup(AppKit.NSWindow docWindow, ObjCRuntime.ObjCObject @delegate, ObjCRuntime.ObjCSelector didEndSelector, void* contextInfo, Foundation.SecTrustRef trust, bool showGroup) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_ptr_bool_void(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoTrustShowGroup.Value, Native.Library, "beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:trust:showGroup:"u8), docWindow.Handle, @delegate.Handle, didEndSelector.Handle, contextInfo, trust, showGroup);
         private static class Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoCertificatesShowGroup { internal static nint Value; }
         public void BeginSheetForWindowModalDelegateDidEndSelectorContextInfoCertificatesShowGroup(AppKit.NSWindow docWindow, ObjCRuntime.ObjCObject @delegate, ObjCRuntime.ObjCSelector didEndSelector, void* contextInfo, Foundation.NSArray certificates, bool showGroup) =>
@@ -305,10 +305,10 @@ public static unsafe partial class SecurityInterface
         public static SecurityInterface.SFCertificateTrustPanel SharedCertificateTrustPanel() =>
             new SecurityInterface.SFCertificateTrustPanel(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedCertificateTrustPanel.Value, Native.Library, "sharedCertificateTrustPanel"u8)));
         private static class Cache_RunModalForTrustMessage { internal static nint Value; }
-        public nint RunModalForTrustMessage(Security.SecTrustRef trust, Foundation.NSString message) =>
+        public nint RunModalForTrustMessage(Foundation.SecTrustRef trust, Foundation.NSString message) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RunModalForTrustMessage.Value, Native.Library, "runModalForTrust:message:"u8), trust, message.Handle);
         private static class Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoTrustMessage { internal static nint Value; }
-        public void BeginSheetForWindowModalDelegateDidEndSelectorContextInfoTrustMessage(AppKit.NSWindow docWindow, ObjCRuntime.ObjCObject @delegate, ObjCRuntime.ObjCSelector didEndSelector, void* contextInfo, Security.SecTrustRef trust, Foundation.NSString message) =>
+        public void BeginSheetForWindowModalDelegateDidEndSelectorContextInfoTrustMessage(AppKit.NSWindow docWindow, ObjCRuntime.ObjCObject @delegate, ObjCRuntime.ObjCSelector didEndSelector, void* contextInfo, Foundation.SecTrustRef trust, Foundation.NSString message) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_ptr_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoTrustMessage.Value, Native.Library, "beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:trust:message:"u8), docWindow.Handle, @delegate.Handle, didEndSelector.Handle, contextInfo, trust, message.Handle);
         private static class Cache_SetInformativeText { internal static nint Value; }
         public void SetInformativeText(Foundation.NSString informativeText) =>
@@ -349,8 +349,8 @@ public static unsafe partial class SecurityInterface
         public void BeginSheetForWindowModalDelegateDidEndSelectorContextInfoIdentitiesMessage(AppKit.NSWindow docWindow, ObjCRuntime.ObjCObject @delegate, ObjCRuntime.ObjCSelector didEndSelector, void* contextInfo, Foundation.NSArray identities, Foundation.NSString message) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BeginSheetForWindowModalDelegateDidEndSelectorContextInfoIdentitiesMessage.Value, Native.Library, "beginSheetForWindow:modalDelegate:didEndSelector:contextInfo:identities:message:"u8), docWindow.Handle, @delegate.Handle, didEndSelector.Handle, contextInfo, identities.Handle, message.Handle);
         private static class Cache_Identity { internal static nint Value; }
-        public Security.SecIdentityRef Identity() =>
-            (Security.SecIdentityRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Identity.Value, Native.Library, "identity"u8));
+        public Foundation.SecIdentityRef Identity() =>
+            (Foundation.SecIdentityRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Identity.Value, Native.Library, "identity"u8));
         private static class Cache_SetPolicies { internal static nint Value; }
         public void SetPolicies(ObjCRuntime.ObjCObject policies) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetPolicies.Value, Native.Library, "setPolicies:"u8), policies.Handle);

@@ -11,10 +11,14 @@ python3 - "$work/feed" "$version" <<'PY'
 import pathlib, re, sys, zipfile
 import xml.etree.ElementTree as xml
 feed, version = pathlib.Path(sys.argv[1]), sys.argv[2]
-dependencies = {"Pomme": None, "Pomme.Metal": "Pomme", "Pomme.QuartzCore": "Pomme.Metal",
-                "Pomme.AppKit": "Pomme.QuartzCore",
-                "Pomme.Frameworks": "Pomme.AppKit", "Pomme.Matter": "Pomme"}
-for name, dependency in dependencies.items():
+dependencies = {"Pomme": [], "Pomme.CoreServices": ["Pomme"], "Pomme.Metal": ["Pomme"],
+                "Pomme.QuartzCore": ["Pomme.Metal"],
+                "Pomme.AppKit": ["Pomme.CoreServices", "Pomme.QuartzCore"],
+                "Pomme.Frameworks": ["Pomme.AppKit"], "Pomme.Matter": ["Pomme.CoreServices"]}
+assert {path.name.removesuffix(f".{version}.nupkg") for path in feed.glob("*.nupkg")} == set(dependencies)
+for name, required in dependencies.items():
+    with zipfile.ZipFile(feed / f"{name}.{version}.snupkg") as symbols:
+        assert symbols.getinfo(f"lib/net11.0/{name}.pdb").file_size > 0, name
     with zipfile.ZipFile(feed / f"{name}.{version}.nupkg") as package:
         if name == "Pomme":
             for asset in ("buildTransitive/Pomme.targets", "buildTransitive/osx-arm64/libPommeNative.a",
@@ -28,7 +32,9 @@ for name, dependency in dependencies.items():
                        for node in docs.iter("member")), f"Missing {member} lifetime documentation"
         spec = xml.fromstring(package.read(f"{name}.nuspec"))
         refs = {item.get("id"): item.get("version") for item in spec.findall(".//{*}dependency")}
-        expected = {dependency: f"[{version}]"} if dependency else {}
+        expected = {dependency: f"[{version}]" for dependency in required}
+        assert package.getinfo("Pomme.png").file_size > 0, name
+        assert spec.findtext(".//{*}license") == "BSD-2-Clause", name
         assert refs == expected, (name, refs, expected)
         readme = package.read("readme.md").decode()
         assert "https://www.nuget.org/packages/Pomme/" in readme
@@ -38,6 +44,7 @@ PY
 # Two independent top-level packages must not silently resolve to a mixed runtime.
 other="$version.2"
 (cd src && dotnet pack Pomme -c Release --no-build -p:MinVerVersionOverride="$other" -p:PackageOutputPath="$work/feed" &&
+    dotnet pack Pomme.CoreServices -c Release --no-build -p:MinVerVersionOverride="$other" -p:PackageOutputPath="$work/feed" &&
     dotnet pack Pomme.Matter -c Release --no-build -p:MinVerVersionOverride="$other" -p:PackageOutputPath="$work/feed")
 # Compile the same source with the standalone presentation package and with the
 # last AppKit package that defined these types. Run the old binary unmodified

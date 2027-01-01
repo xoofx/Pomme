@@ -1417,8 +1417,8 @@ public static unsafe partial class AuthenticationServices
         public Security.SecKeyRef CopyKeyForKeyType(AuthenticationServices.ASAuthorizationProviderExtensionKeyType keyType) =>
             (Security.SecKeyRef)PommeFrameworksDispatch.msg_nint_nint_long_ptr(Handle, ObjCRuntime.Selector(ref Cache_CopyKeyForKeyType.Value, Native.Library, "copyKeyForKeyType:"u8), (long)keyType);
         private static class Cache_CopyIdentityForKeyType { internal static nint Value; }
-        public Security.SecIdentityRef CopyIdentityForKeyType(AuthenticationServices.ASAuthorizationProviderExtensionKeyType keyType) =>
-            (Security.SecIdentityRef)PommeFrameworksDispatch.msg_nint_nint_long_ptr(Handle, ObjCRuntime.Selector(ref Cache_CopyIdentityForKeyType.Value, Native.Library, "copyIdentityForKeyType:"u8), (long)keyType);
+        public Foundation.SecIdentityRef CopyIdentityForKeyType(AuthenticationServices.ASAuthorizationProviderExtensionKeyType keyType) =>
+            (Foundation.SecIdentityRef)PommeFrameworksDispatch.msg_nint_nint_long_ptr(Handle, ObjCRuntime.Selector(ref Cache_CopyIdentityForKeyType.Value, Native.Library, "copyIdentityForKeyType:"u8), (long)keyType);
         private static class Cache_BeginKeyRotationForKeyType { internal static nint Value; }
         public Security.SecKeyRef BeginKeyRotationForKeyType(AuthenticationServices.ASAuthorizationProviderExtensionKeyType keyType) =>
             (Security.SecKeyRef)PommeFrameworksDispatch.msg_nint_nint_long_ptr(Handle, ObjCRuntime.Selector(ref Cache_BeginKeyRotationForKeyType.Value, Native.Library, "beginKeyRotationForKeyType:"u8), (long)keyType);

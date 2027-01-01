@@ -26,7 +26,7 @@ public static unsafe partial class SecurityUI
         /// <summary>Allocate an uninitialized instance. Call a designated initializer immediately; own only its result.</summary>
         public static SFCertificatePresentation Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         private static class Cache_InitWithTrust { internal static nint Value; }
-        public SFCertificatePresentation InitWithTrust(Security.SecTrustRef trust) =>
+        public SFCertificatePresentation InitWithTrust(Foundation.SecTrustRef trust) =>
             new SFCertificatePresentation(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTrust.Value, Native.Library, "initWithTrust:"u8), trust));
         private static class Cache_PresentSheetInWindowDismissHandler { internal static nint Value; }
         public void PresentSheetInWindowDismissHandler(AppKit.NSWindow window, nint dismissHandler) =>
@@ -35,8 +35,8 @@ public static unsafe partial class SecurityUI
         public void DismissSheet() =>
             PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DismissSheet.Value, Native.Library, "dismissSheet"u8));
         private static class Cache_Trust { internal static nint Value; }
-        public Security.SecTrustRef Trust() =>
-            (Security.SecTrustRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Trust.Value, Native.Library, "trust"u8));
+        public Foundation.SecTrustRef Trust() =>
+            (Foundation.SecTrustRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Trust.Value, Native.Library, "trust"u8));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));

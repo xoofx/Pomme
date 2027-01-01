@@ -43,6 +43,8 @@ public static unsafe partial class Metal
         /// Returns an owned library and any diagnostics supplied by Metal.
         /// </summary>
         /// <exception cref="InvalidOperationException">Compilation failed; the message contains compiler diagnostics.</exception>
+        /// <exception cref="ArgumentException">The source is not valid UTF-8.</exception>
+        /// <exception cref="ObjectDisposedException">This owner has been disposed.</exception>
         public MTLLibrary CreateLibrary(ReadOnlySpan<byte> source, out string? diagnostics)
         {
             _ownership.RequireLive();
@@ -66,6 +68,8 @@ public static unsafe partial class Metal
         }
 
         /// <summary>Creates an owned compute pipeline, reporting native pipeline errors in the exception message.</summary>
+        /// <exception cref="InvalidOperationException">The function is null, or Metal could not create the pipeline.</exception>
+        /// <exception cref="ObjectDisposedException">This owner has been disposed.</exception>
         public MTLComputePipelineState CreateComputePipelineState(MTLFunction function)
         {
             _ownership.RequireLive();
@@ -79,6 +83,9 @@ public static unsafe partial class Metal
         }
 
         /// <summary>Allocates an owned CPU/GPU shared buffer of the given byte length.</summary>
+        /// <exception cref="ArgumentOutOfRangeException">The length is zero.</exception>
+        /// <exception cref="InvalidOperationException">Metal could not create the buffer.</exception>
+        /// <exception cref="ObjectDisposedException">This owner has been disposed.</exception>
         public MTLBuffer CreateSharedBuffer(nuint length)
         {
             _ownership.RequireLive();
@@ -90,6 +97,8 @@ public static unsafe partial class Metal
         }
 
         /// <summary>Creates an owned command queue.</summary>
+        /// <exception cref="InvalidOperationException">Metal could not create the queue.</exception>
+        /// <exception cref="ObjectDisposedException">This owner has been disposed.</exception>
         public MTLCommandQueue CreateCommandQueue()
         {
             _ownership.RequireLive();
@@ -117,6 +126,9 @@ public static unsafe partial class Metal
         public bool IsNull => Handle == 0;
 
         /// <summary>Returns an owned function with the given UTF-8 name; throws if it is absent.</summary>
+        /// <exception cref="ArgumentException">The name is not valid UTF-8.</exception>
+        /// <exception cref="InvalidOperationException">The library has no function with this name.</exception>
+        /// <exception cref="ObjectDisposedException">This owner has been disposed.</exception>
         public MTLFunction CreateFunction(ReadOnlySpan<byte> name)
         {
             _ownership.RequireLive();
@@ -220,6 +232,10 @@ public static unsafe partial class Metal
         /// The view is invalid after buffer disposal. Finish CPU writes before committing GPU work;
         /// wait for successful GPU completion before reading or writing this view again.
         /// </remarks>
+        /// <exception cref="ArgumentException">The byte length is not a multiple of the size of T.</exception>
+        /// <exception cref="InvalidOperationException">The CPU cannot access the buffer.</exception>
+        /// <exception cref="OverflowException">The number of elements does not fit in a managed span.</exception>
+        /// <exception cref="ObjectDisposedException">This owner has been disposed.</exception>
         public Span<T> AsSpan<T>() where T : unmanaged
         {
             var length = Length;
@@ -253,6 +269,8 @@ public static unsafe partial class Metal
         public bool IsNull => Handle == 0;
 
         /// <summary>Creates an owned command buffer, retaining the native autoreleased result.</summary>
+        /// <exception cref="InvalidOperationException">Metal could not create the command buffer.</exception>
+        /// <exception cref="ObjectDisposedException">This owner has been disposed.</exception>
         public MTLCommandBuffer CreateCommandBuffer()
         {
             _ownership.RequireLive();
@@ -364,6 +382,8 @@ public static unsafe partial class Metal
         }
 
         /// <summary>Creates an owned encoder, retaining the native autoreleased result.</summary>
+        /// <exception cref="InvalidOperationException">The command buffer has been committed, or Metal could not create the encoder.</exception>
+        /// <exception cref="ObjectDisposedException">This owner has been disposed.</exception>
         public MTLComputeCommandEncoder CreateComputeCommandEncoder()
         {
             RequireUncommitted();
@@ -393,6 +413,8 @@ public static unsafe partial class Metal
         }
 
         /// <summary>Submit this buffer for execution once all encoders have ended.</summary>
+        /// <exception cref="InvalidOperationException">The command buffer has already been committed.</exception>
+        /// <exception cref="ObjectDisposedException">This owner has been disposed.</exception>
         public void Commit()
         {
             RequireUncommitted();
@@ -400,6 +422,8 @@ public static unsafe partial class Metal
         }
 
         /// <summary>Blocks until previously committed work finishes; throws on GPU execution failure.</summary>
+        /// <exception cref="InvalidOperationException">The buffer has not been committed, or its execution failed.</exception>
+        /// <exception cref="ObjectDisposedException">This owner has been disposed.</exception>
         public void WaitUntilCompleted()
         {
             if (Status < MTLCommandBufferStatus.MTLCommandBufferStatusCommitted)
@@ -432,6 +456,8 @@ public static unsafe partial class Metal
         public bool IsNull => Handle == 0;
 
         /// <summary>Select the pipeline for subsequent dispatches. Use a pipeline from the same device.</summary>
+        /// <exception cref="InvalidOperationException">The pipeline is null.</exception>
+        /// <exception cref="ObjectDisposedException">This owner has been disposed.</exception>
         public void SetComputePipelineState(MTLComputePipelineState pipeline)
         {
             _ownership.RequireLive();
@@ -440,6 +466,9 @@ public static unsafe partial class Metal
         }
 
         /// <summary>Binds a buffer at an argument index. Offset is in bytes and must meet the shader's alignment requirements.</summary>
+        /// <exception cref="ArgumentOutOfRangeException">The offset is not inside the buffer.</exception>
+        /// <exception cref="InvalidOperationException">The buffer is null.</exception>
+        /// <exception cref="ObjectDisposedException">This encoder has ended, or the buffer has been disposed.</exception>
         public void SetBuffer(MTLBuffer buffer, nuint offset, nuint index)
         {
             _ownership.RequireLive();
@@ -453,6 +482,8 @@ public static unsafe partial class Metal
         /// Bind a pipeline first. Threadgroup dimensions must satisfy both device limits and
         /// the pipeline's MaxTotalThreadsPerThreadgroup; argument layouts must match the shader.
         /// </remarks>
+        /// <exception cref="ArgumentOutOfRangeException">A dimension is zero.</exception>
+        /// <exception cref="ObjectDisposedException">This encoder has ended.</exception>
         public void DispatchThreadgroups(MTLSize threadgroupsPerGrid, MTLSize threadsPerThreadgroup)
         {
             _ownership.RequireLive();

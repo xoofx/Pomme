@@ -116,7 +116,7 @@ public static unsafe partial class CoreGraphics
         [FieldOffset(4)] public int dY;
     }
     [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 8)]
-    public partial struct __CGEventTapInformation
+    public partial struct CGEventTapInformation
     {
         [FieldOffset(0)] public uint eventTapID;
         [FieldOffset(4)] public CoreGraphics.CGEventTapLocation tapPoint;
@@ -3020,7 +3020,7 @@ public static unsafe partial class CoreGraphics
     public static void CGEventPostToPid(int pid, CoreGraphics.CGEventRef @event) =>
         PommeMetalDispatch.call_int_ptr_void(ObjCRuntime.Export(ref Cache_CGEventPostToPid.Value, Native.Library, "CGEventPostToPid"), pid, @event, "CGEventPostToPid");
     private static class Cache_CGGetEventTapList { internal static nint Value; }
-    public static CoreGraphics.CGError CGGetEventTapList(uint maxNumberOfTaps, CoreGraphics.__CGEventTapInformation* tapList, uint* eventTapCount) =>
+    public static CoreGraphics.CGError CGGetEventTapList(uint maxNumberOfTaps, CoreGraphics.CGEventTapInformation* tapList, uint* eventTapCount) =>
         (CoreGraphics.CGError)PommeMetalDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CGGetEventTapList.Value, Native.Library, "CGGetEventTapList"), maxNumberOfTaps, tapList, eventTapCount, "CGGetEventTapList");
     private static class Cache_CGPreflightListenEventAccess { internal static nint Value; }
     public static bool CGPreflightListenEventAccess() =>

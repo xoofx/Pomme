@@ -123,6 +123,33 @@ internal static unsafe class PommeAppKitDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_call_CoreLocation_CLLocationCoordinate2D_MapKit_MKMapPoint(nint target, CoreLocation.CLLocationCoordinate2D a0, MapKit.MKMapPoint* result);
+    internal static MapKit.MKMapPoint call_CoreLocation_CLLocationCoordinate2D_MapKit_MKMapPoint(nint target, CoreLocation.CLLocationCoordinate2D a0, string operation)
+    {
+        MapKit.MKMapPoint result;
+        var error = pomme_v1_call_CoreLocation_CLLocationCoordinate2D_MapKit_MKMapPoint(target, a0, &result);
+        if (error != 0) ObjCException.Throw(error, operation);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_call_CoreLocation_CLLocationCoordinate2D_bool(nint target, CoreLocation.CLLocationCoordinate2D a0, bool* result);
+    internal static bool call_CoreLocation_CLLocationCoordinate2D_bool(nint target, CoreLocation.CLLocationCoordinate2D a0, string operation)
+    {
+        bool result;
+        var error = pomme_v1_call_CoreLocation_CLLocationCoordinate2D_bool(target, a0, &result);
+        if (error != 0) ObjCException.Throw(error, operation);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_call_CoreLocation_CLLocationCoordinate2D_double_double_MapKit_MKCoordinateRegion(nint target, CoreLocation.CLLocationCoordinate2D a0, double a1, double a2, MapKit.MKCoordinateRegion* result);
+    internal static MapKit.MKCoordinateRegion call_CoreLocation_CLLocationCoordinate2D_double_double_MapKit_MKCoordinateRegion(nint target, CoreLocation.CLLocationCoordinate2D a0, double a1, double a2, string operation)
+    {
+        MapKit.MKCoordinateRegion result;
+        var error = pomme_v1_call_CoreLocation_CLLocationCoordinate2D_double_double_MapKit_MKCoordinateRegion(target, a0, a1, a2, &result);
+        if (error != 0) ObjCException.Throw(error, operation);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_CoreMedia_CMTag_CoreMedia_CMTag_byte(nint target, CoreMedia.CMTag a0, CoreMedia.CMTag a1, byte* result);
     internal static byte call_CoreMedia_CMTag_CoreMedia_CMTag_byte(nint target, CoreMedia.CMTag a0, CoreMedia.CMTag a1, string operation)
     {
@@ -414,20 +441,20 @@ internal static unsafe class PommeAppKitDispatch
         if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_call_MapKit_MKMapPoint_CoreLocation_CLLocationCoordinate2D(nint target, MapKit.MKMapPoint a0, CoreLocation.CLLocationCoordinate2D* result);
+    internal static CoreLocation.CLLocationCoordinate2D call_MapKit_MKMapPoint_CoreLocation_CLLocationCoordinate2D(nint target, MapKit.MKMapPoint a0, string operation)
+    {
+        CoreLocation.CLLocationCoordinate2D result;
+        var error = pomme_v1_call_MapKit_MKMapPoint_CoreLocation_CLLocationCoordinate2D(target, a0, &result);
+        if (error != 0) ObjCException.Throw(error, operation);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_MapKit_MKMapPoint_MapKit_MKMapPoint_double(nint target, MapKit.MKMapPoint a0, MapKit.MKMapPoint a1, double* result);
     internal static double call_MapKit_MKMapPoint_MapKit_MKMapPoint_double(nint target, MapKit.MKMapPoint a0, MapKit.MKMapPoint a1, string operation)
     {
         double result;
         var error = pomme_v1_call_MapKit_MKMapPoint_MapKit_MKMapPoint_double(target, a0, a1, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_MapKit_MKMapPoint__LocationEssentials_CLLocationCoordinate2D(nint target, MapKit.MKMapPoint a0, _LocationEssentials.CLLocationCoordinate2D* result);
-    internal static _LocationEssentials.CLLocationCoordinate2D call_MapKit_MKMapPoint__LocationEssentials_CLLocationCoordinate2D(nint target, MapKit.MKMapPoint a0, string operation)
-    {
-        _LocationEssentials.CLLocationCoordinate2D result;
-        var error = pomme_v1_call_MapKit_MKMapPoint__LocationEssentials_CLLocationCoordinate2D(target, a0, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -502,33 +529,6 @@ internal static unsafe class PommeAppKitDispatch
         if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call__LocationEssentials_CLLocationCoordinate2D_MapKit_MKMapPoint(nint target, _LocationEssentials.CLLocationCoordinate2D a0, MapKit.MKMapPoint* result);
-    internal static MapKit.MKMapPoint call__LocationEssentials_CLLocationCoordinate2D_MapKit_MKMapPoint(nint target, _LocationEssentials.CLLocationCoordinate2D a0, string operation)
-    {
-        MapKit.MKMapPoint result;
-        var error = pomme_v1_call__LocationEssentials_CLLocationCoordinate2D_MapKit_MKMapPoint(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call__LocationEssentials_CLLocationCoordinate2D_bool(nint target, _LocationEssentials.CLLocationCoordinate2D a0, bool* result);
-    internal static bool call__LocationEssentials_CLLocationCoordinate2D_bool(nint target, _LocationEssentials.CLLocationCoordinate2D a0, string operation)
-    {
-        bool result;
-        var error = pomme_v1_call__LocationEssentials_CLLocationCoordinate2D_bool(target, a0, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call__LocationEssentials_CLLocationCoordinate2D_double_double_MapKit_MKCoordinateRegion(nint target, _LocationEssentials.CLLocationCoordinate2D a0, double a1, double a2, MapKit.MKCoordinateRegion* result);
-    internal static MapKit.MKCoordinateRegion call__LocationEssentials_CLLocationCoordinate2D_double_double_MapKit_MKCoordinateRegion(nint target, _LocationEssentials.CLLocationCoordinate2D a0, double a1, double a2, string operation)
-    {
-        MapKit.MKCoordinateRegion result;
-        var error = pomme_v1_call__LocationEssentials_CLLocationCoordinate2D_double_double_MapKit_MKCoordinateRegion(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_bool(nint target, bool* result);
     internal static bool call_bool(nint target, string operation)
     {
@@ -592,11 +592,11 @@ internal static unsafe class PommeAppKitDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_double_double__LocationEssentials_CLLocationCoordinate2D(nint target, double a0, double a1, _LocationEssentials.CLLocationCoordinate2D* result);
-    internal static _LocationEssentials.CLLocationCoordinate2D call_double_double__LocationEssentials_CLLocationCoordinate2D(nint target, double a0, double a1, string operation)
+    private static extern nint pomme_v1_call_double_double_CoreLocation_CLLocationCoordinate2D(nint target, double a0, double a1, CoreLocation.CLLocationCoordinate2D* result);
+    internal static CoreLocation.CLLocationCoordinate2D call_double_double_CoreLocation_CLLocationCoordinate2D(nint target, double a0, double a1, string operation)
     {
-        _LocationEssentials.CLLocationCoordinate2D result;
-        var error = pomme_v1_call_double_double__LocationEssentials_CLLocationCoordinate2D(target, a0, a1, &result);
+        CoreLocation.CLLocationCoordinate2D result;
+        var error = pomme_v1_call_double_double_CoreLocation_CLLocationCoordinate2D(target, a0, a1, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
@@ -3692,40 +3692,40 @@ internal static unsafe class PommeAppKitDispatch
         if (error != 0) ObjCException.ThrowMessage(error, a1);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint_AVFAudio__AVBeatRange(nint a0, nint a1, AVFAudio._AVBeatRange* result);
-    internal static AVFAudio._AVBeatRange msg_nint_nint_AVFAudio__AVBeatRange(nint a0, nint a1)
+    private static extern nint pomme_v1_msg_nint_nint_AVFAudio_AVBeatRange(nint a0, nint a1, AVFAudio.AVBeatRange* result);
+    internal static AVFAudio.AVBeatRange msg_nint_nint_AVFAudio_AVBeatRange(nint a0, nint a1)
     {
-        AVFAudio._AVBeatRange result;
-        var error = pomme_v1_msg_nint_nint_AVFAudio__AVBeatRange(a0, a1, &result);
+        AVFAudio.AVBeatRange result;
+        var error = pomme_v1_msg_nint_nint_AVFAudio_AVBeatRange(a0, a1, &result);
         if (error != 0) ObjCException.ThrowMessage(error, a1);
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint_AVFAudio__AVBeatRange_double_void(nint a0, nint a1, AVFAudio._AVBeatRange a2, double a3);
-    internal static void msg_nint_nint_AVFAudio__AVBeatRange_double_void(nint a0, nint a1, AVFAudio._AVBeatRange a2, double a3)
+    private static extern nint pomme_v1_msg_nint_nint_AVFAudio_AVBeatRange_double_void(nint a0, nint a1, AVFAudio.AVBeatRange a2, double a3);
+    internal static void msg_nint_nint_AVFAudio_AVBeatRange_double_void(nint a0, nint a1, AVFAudio.AVBeatRange a2, double a3)
     {
-        var error = pomme_v1_msg_nint_nint_AVFAudio__AVBeatRange_double_void(a0, a1, a2, a3);
+        var error = pomme_v1_msg_nint_nint_AVFAudio_AVBeatRange_double_void(a0, a1, a2, a3);
         if (error != 0) ObjCException.ThrowMessage(error, a1);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint_AVFAudio__AVBeatRange_nint_double_void(nint a0, nint a1, AVFAudio._AVBeatRange a2, nint a3, double a4);
-    internal static void msg_nint_nint_AVFAudio__AVBeatRange_nint_double_void(nint a0, nint a1, AVFAudio._AVBeatRange a2, nint a3, double a4)
+    private static extern nint pomme_v1_msg_nint_nint_AVFAudio_AVBeatRange_nint_double_void(nint a0, nint a1, AVFAudio.AVBeatRange a2, nint a3, double a4);
+    internal static void msg_nint_nint_AVFAudio_AVBeatRange_nint_double_void(nint a0, nint a1, AVFAudio.AVBeatRange a2, nint a3, double a4)
     {
-        var error = pomme_v1_msg_nint_nint_AVFAudio__AVBeatRange_nint_double_void(a0, a1, a2, a3, a4);
+        var error = pomme_v1_msg_nint_nint_AVFAudio_AVBeatRange_nint_double_void(a0, a1, a2, a3, a4);
         if (error != 0) ObjCException.ThrowMessage(error, a1);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint_AVFAudio__AVBeatRange_nint_void(nint a0, nint a1, AVFAudio._AVBeatRange a2, nint a3);
-    internal static void msg_nint_nint_AVFAudio__AVBeatRange_nint_void(nint a0, nint a1, AVFAudio._AVBeatRange a2, nint a3)
+    private static extern nint pomme_v1_msg_nint_nint_AVFAudio_AVBeatRange_nint_void(nint a0, nint a1, AVFAudio.AVBeatRange a2, nint a3);
+    internal static void msg_nint_nint_AVFAudio_AVBeatRange_nint_void(nint a0, nint a1, AVFAudio.AVBeatRange a2, nint a3)
     {
-        var error = pomme_v1_msg_nint_nint_AVFAudio__AVBeatRange_nint_void(a0, a1, a2, a3);
+        var error = pomme_v1_msg_nint_nint_AVFAudio_AVBeatRange_nint_void(a0, a1, a2, a3);
         if (error != 0) ObjCException.ThrowMessage(error, a1);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint_AVFAudio__AVBeatRange_void(nint a0, nint a1, AVFAudio._AVBeatRange a2);
-    internal static void msg_nint_nint_AVFAudio__AVBeatRange_void(nint a0, nint a1, AVFAudio._AVBeatRange a2)
+    private static extern nint pomme_v1_msg_nint_nint_AVFAudio_AVBeatRange_void(nint a0, nint a1, AVFAudio.AVBeatRange a2);
+    internal static void msg_nint_nint_AVFAudio_AVBeatRange_void(nint a0, nint a1, AVFAudio.AVBeatRange a2)
     {
-        var error = pomme_v1_msg_nint_nint_AVFAudio__AVBeatRange_void(a0, a1, a2);
+        var error = pomme_v1_msg_nint_nint_AVFAudio_AVBeatRange_void(a0, a1, a2);
         if (error != 0) ObjCException.ThrowMessage(error, a1);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
@@ -4182,11 +4182,11 @@ internal static unsafe class PommeAppKitDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint_CoreFoundation_CGPoint_nint__LocationEssentials_CLLocationCoordinate2D(nint a0, nint a1, CoreFoundation.CGPoint a2, nint a3, _LocationEssentials.CLLocationCoordinate2D* result);
-    internal static _LocationEssentials.CLLocationCoordinate2D msg_nint_nint_CoreFoundation_CGPoint_nint__LocationEssentials_CLLocationCoordinate2D(nint a0, nint a1, CoreFoundation.CGPoint a2, nint a3)
+    private static extern nint pomme_v1_msg_nint_nint_CoreFoundation_CGPoint_nint_CoreLocation_CLLocationCoordinate2D(nint a0, nint a1, CoreFoundation.CGPoint a2, nint a3, CoreLocation.CLLocationCoordinate2D* result);
+    internal static CoreLocation.CLLocationCoordinate2D msg_nint_nint_CoreFoundation_CGPoint_nint_CoreLocation_CLLocationCoordinate2D(nint a0, nint a1, CoreFoundation.CGPoint a2, nint a3)
     {
-        _LocationEssentials.CLLocationCoordinate2D result;
-        var error = pomme_v1_msg_nint_nint_CoreFoundation_CGPoint_nint__LocationEssentials_CLLocationCoordinate2D(a0, a1, a2, a3, &result);
+        CoreLocation.CLLocationCoordinate2D result;
+        var error = pomme_v1_msg_nint_nint_CoreFoundation_CGPoint_nint_CoreLocation_CLLocationCoordinate2D(a0, a1, a2, a3, &result);
         if (error != 0) ObjCException.ThrowMessage(error, a1);
         return result;
     }
@@ -4965,6 +4965,155 @@ internal static unsafe class PommeAppKitDispatch
         if (error != 0) ObjCException.ThrowMessage(error, a1);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D* result);
+    internal static CoreLocation.CLLocationCoordinate2D msg_nint_nint_CoreLocation_CLLocationCoordinate2D(nint a0, nint a1)
+    {
+        CoreLocation.CLLocationCoordinate2D result;
+        var error = pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D(a0, a1, &result);
+        if (error != 0) ObjCException.ThrowMessage(error, a1);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_CoreFoundation_CGPoint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, CoreFoundation.CGPoint* result);
+    internal static CoreFoundation.CGPoint msg_nint_nint_CoreLocation_CLLocationCoordinate2D_CoreFoundation_CGPoint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2)
+    {
+        CoreFoundation.CGPoint result;
+        var error = pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_CoreFoundation_CGPoint(a0, a1, a2, &result);
+        if (error != 0) ObjCException.ThrowMessage(error, a1);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_CoreLocation_CLLocationCoordinate2D_double_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, CoreLocation.CLLocationCoordinate2D a3, double a4, nint* result);
+    internal static nint msg_nint_nint_CoreLocation_CLLocationCoordinate2D_CoreLocation_CLLocationCoordinate2D_double_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, CoreLocation.CLLocationCoordinate2D a3, double a4)
+    {
+        nint result;
+        var error = pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_CoreLocation_CLLocationCoordinate2D_double_nint(a0, a1, a2, a3, a4, &result);
+        if (error != 0) ObjCException.ThrowMessage(error, a1);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_bool(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, bool* result);
+    internal static bool msg_nint_nint_CoreLocation_CLLocationCoordinate2D_bool(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2)
+    {
+        bool result;
+        var error = pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_bool(a0, a1, a2, &result);
+        if (error != 0) ObjCException.ThrowMessage(error, a1);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_bool_void(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, bool a3);
+    internal static void msg_nint_nint_CoreLocation_CLLocationCoordinate2D_bool_void(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, bool a3)
+    {
+        var error = pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_bool_void(a0, a1, a2, a3);
+        if (error != 0) ObjCException.ThrowMessage(error, a1);
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_double_double_double_double_nint_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, double a3, double a4, double a5, double a6, double a7, double a8, double a9, nint a10, nint* result);
+    internal static nint msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_double_double_double_double_nint_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, double a3, double a4, double a5, double a6, double a7, double a8, double a9, nint a10)
+    {
+        nint result;
+        var error = pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_double_double_double_double_nint_nint(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, &result);
+        if (error != 0) ObjCException.ThrowMessage(error, a1);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_double_double_double_double_nint_nint_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, double a3, double a4, double a5, double a6, double a7, double a8, double a9, nint a10, nint a11, nint* result);
+    internal static nint msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_double_double_double_double_nint_nint_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, double a3, double a4, double a5, double a6, double a7, double a8, double a9, nint a10, nint a11)
+    {
+        nint result;
+        var error = pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_double_double_double_double_nint_nint_nint(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, &result);
+        if (error != 0) ObjCException.ThrowMessage(error, a1);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_double_double_nint_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, double a3, double a4, double a5, double a6, double a7, nint a8, nint* result);
+    internal static nint msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_double_double_nint_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, double a3, double a4, double a5, double a6, double a7, nint a8)
+    {
+        nint result;
+        var error = pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_double_double_nint_nint(a0, a1, a2, a3, a4, a5, a6, a7, a8, &result);
+        if (error != 0) ObjCException.ThrowMessage(error, a1);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, double a3, double a4, double a5, nint* result);
+    internal static nint msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, double a3, double a4, double a5)
+    {
+        nint result;
+        var error = pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_nint(a0, a1, a2, a3, a4, a5, &result);
+        if (error != 0) ObjCException.ThrowMessage(error, a1);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_nint_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, double a3, double a4, double a5, nint a6, nint* result);
+    internal static nint msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_nint_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, double a3, double a4, double a5, nint a6)
+    {
+        nint result;
+        var error = pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_double_double_nint_nint(a0, a1, a2, a3, a4, a5, a6, &result);
+        if (error != 0) ObjCException.ThrowMessage(error, a1);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, double a3, nint* result);
+    internal static nint msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, double a3)
+    {
+        nint result;
+        var error = pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_nint(a0, a1, a2, a3, &result);
+        if (error != 0) ObjCException.ThrowMessage(error, a1);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_nint_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, double a3, nint a4, nint* result);
+    internal static nint msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_nint_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, double a3, nint a4)
+    {
+        nint result;
+        var error = pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_double_nint_nint(a0, a1, a2, a3, a4, &result);
+        if (error != 0) ObjCException.ThrowMessage(error, a1);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, nint* result);
+    internal static nint msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2)
+    {
+        nint result;
+        var error = pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint(a0, a1, a2, &result);
+        if (error != 0) ObjCException.ThrowMessage(error, a1);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint_CoreFoundation_CGPoint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, nint a3, CoreFoundation.CGPoint* result);
+    internal static CoreFoundation.CGPoint msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint_CoreFoundation_CGPoint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, nint a3)
+    {
+        CoreFoundation.CGPoint result;
+        var error = pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint_CoreFoundation_CGPoint(a0, a1, a2, a3, &result);
+        if (error != 0) ObjCException.ThrowMessage(error, a1);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, nint a3, nint* result);
+    internal static nint msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, nint a3)
+    {
+        nint result;
+        var error = pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint_nint(a0, a1, a2, a3, &result);
+        if (error != 0) ObjCException.ThrowMessage(error, a1);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint_nint_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, nint a3, nint a4, nint* result);
+    internal static nint msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint_nint_nint(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2, nint a3, nint a4)
+    {
+        nint result;
+        var error = pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_nint_nint_nint(a0, a1, a2, a3, a4, &result);
+        if (error != 0) ObjCException.ThrowMessage(error, a1);
+        return result;
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
+    private static extern nint pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_void(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2);
+    internal static void msg_nint_nint_CoreLocation_CLLocationCoordinate2D_void(nint a0, nint a1, CoreLocation.CLLocationCoordinate2D a2)
+    {
+        var error = pomme_v1_msg_nint_nint_CoreLocation_CLLocationCoordinate2D_void(a0, a1, a2);
+        if (error != 0) ObjCException.ThrowMessage(error, a1);
+    }
+    [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_msg_nint_nint_CoreMIDI_MIDI2DeviceManufacturer(nint a0, nint a1, CoreMIDI.MIDI2DeviceManufacturer* result);
     internal static CoreMIDI.MIDI2DeviceManufacturer msg_nint_nint_CoreMIDI_MIDI2DeviceManufacturer(nint a0, nint a1)
     {
@@ -5740,155 +5889,6 @@ internal static unsafe class PommeAppKitDispatch
     internal static void msg_nint_nint_MapKit_MKTileOverlayPath_nint_void(nint a0, nint a1, MapKit.MKTileOverlayPath a2, nint a3)
     {
         var error = pomme_v1_msg_nint_nint_MapKit_MKTileOverlayPath_nint_void(a0, a1, a2, a3);
-        if (error != 0) ObjCException.ThrowMessage(error, a1);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D* result);
-    internal static _LocationEssentials.CLLocationCoordinate2D msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(nint a0, nint a1)
-    {
-        _LocationEssentials.CLLocationCoordinate2D result;
-        var error = pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D(a0, a1, &result);
-        if (error != 0) ObjCException.ThrowMessage(error, a1);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_CoreFoundation_CGPoint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, CoreFoundation.CGPoint* result);
-    internal static CoreFoundation.CGPoint msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_CoreFoundation_CGPoint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2)
-    {
-        CoreFoundation.CGPoint result;
-        var error = pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_CoreFoundation_CGPoint(a0, a1, a2, &result);
-        if (error != 0) ObjCException.ThrowMessage(error, a1);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D__LocationEssentials_CLLocationCoordinate2D_double_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, _LocationEssentials.CLLocationCoordinate2D a3, double a4, nint* result);
-    internal static nint msg_nint_nint__LocationEssentials_CLLocationCoordinate2D__LocationEssentials_CLLocationCoordinate2D_double_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, _LocationEssentials.CLLocationCoordinate2D a3, double a4)
-    {
-        nint result;
-        var error = pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D__LocationEssentials_CLLocationCoordinate2D_double_nint(a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.ThrowMessage(error, a1);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_bool(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, bool* result);
-    internal static bool msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_bool(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2)
-    {
-        bool result;
-        var error = pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_bool(a0, a1, a2, &result);
-        if (error != 0) ObjCException.ThrowMessage(error, a1);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_bool_void(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, bool a3);
-    internal static void msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_bool_void(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, bool a3)
-    {
-        var error = pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_bool_void(a0, a1, a2, a3);
-        if (error != 0) ObjCException.ThrowMessage(error, a1);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_double_double_double_double_nint_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, double a3, double a4, double a5, double a6, double a7, double a8, double a9, nint a10, nint* result);
-    internal static nint msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_double_double_double_double_nint_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, double a3, double a4, double a5, double a6, double a7, double a8, double a9, nint a10)
-    {
-        nint result;
-        var error = pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_double_double_double_double_nint_nint(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, &result);
-        if (error != 0) ObjCException.ThrowMessage(error, a1);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_double_double_double_double_nint_nint_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, double a3, double a4, double a5, double a6, double a7, double a8, double a9, nint a10, nint a11, nint* result);
-    internal static nint msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_double_double_double_double_nint_nint_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, double a3, double a4, double a5, double a6, double a7, double a8, double a9, nint a10, nint a11)
-    {
-        nint result;
-        var error = pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_double_double_double_double_nint_nint_nint(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, &result);
-        if (error != 0) ObjCException.ThrowMessage(error, a1);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_double_double_nint_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, double a3, double a4, double a5, double a6, double a7, nint a8, nint* result);
-    internal static nint msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_double_double_nint_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, double a3, double a4, double a5, double a6, double a7, nint a8)
-    {
-        nint result;
-        var error = pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_double_double_nint_nint(a0, a1, a2, a3, a4, a5, a6, a7, a8, &result);
-        if (error != 0) ObjCException.ThrowMessage(error, a1);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, double a3, double a4, double a5, nint* result);
-    internal static nint msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, double a3, double a4, double a5)
-    {
-        nint result;
-        var error = pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_nint(a0, a1, a2, a3, a4, a5, &result);
-        if (error != 0) ObjCException.ThrowMessage(error, a1);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_nint_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, double a3, double a4, double a5, nint a6, nint* result);
-    internal static nint msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_nint_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, double a3, double a4, double a5, nint a6)
-    {
-        nint result;
-        var error = pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_double_double_nint_nint(a0, a1, a2, a3, a4, a5, a6, &result);
-        if (error != 0) ObjCException.ThrowMessage(error, a1);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, double a3, nint* result);
-    internal static nint msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, double a3)
-    {
-        nint result;
-        var error = pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_nint(a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.ThrowMessage(error, a1);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_nint_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, double a3, nint a4, nint* result);
-    internal static nint msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_nint_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, double a3, nint a4)
-    {
-        nint result;
-        var error = pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_double_nint_nint(a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.ThrowMessage(error, a1);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, nint* result);
-    internal static nint msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2)
-    {
-        nint result;
-        var error = pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint(a0, a1, a2, &result);
-        if (error != 0) ObjCException.ThrowMessage(error, a1);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint_CoreFoundation_CGPoint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, nint a3, CoreFoundation.CGPoint* result);
-    internal static CoreFoundation.CGPoint msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint_CoreFoundation_CGPoint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, nint a3)
-    {
-        CoreFoundation.CGPoint result;
-        var error = pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint_CoreFoundation_CGPoint(a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.ThrowMessage(error, a1);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, nint a3, nint* result);
-    internal static nint msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, nint a3)
-    {
-        nint result;
-        var error = pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint_nint(a0, a1, a2, a3, &result);
-        if (error != 0) ObjCException.ThrowMessage(error, a1);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint_nint_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, nint a3, nint a4, nint* result);
-    internal static nint msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint_nint_nint(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2, nint a3, nint a4)
-    {
-        nint result;
-        var error = pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_nint_nint_nint(a0, a1, a2, a3, a4, &result);
-        if (error != 0) ObjCException.ThrowMessage(error, a1);
-        return result;
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_void(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2);
-    internal static void msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_void(nint a0, nint a1, _LocationEssentials.CLLocationCoordinate2D a2)
-    {
-        var error = pomme_v1_msg_nint_nint__LocationEssentials_CLLocationCoordinate2D_void(a0, a1, a2);
         if (error != 0) ObjCException.ThrowMessage(error, a1);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]

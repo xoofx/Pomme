@@ -33,9 +33,9 @@ public static unsafe partial class MetricKit
         private static class Cache_JSONRepresentation { internal static nint Value; }
         public Foundation.NSData JSONRepresentation() =>
             new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8)));
-        private static class Cache_InstanceDictionaryRepresentation { internal static nint Value; }
-        public Foundation.NSDictionary InstanceDictionaryRepresentation() =>
-            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceDictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8)));
+        private static class Cache_DictionaryRepresentation { internal static nint Value; }
+        public Foundation.NSDictionary DictionaryRepresentation() =>
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8)));
     }
     public readonly partial struct MXCPUMetric(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MXCPUMetric>
     {
@@ -248,9 +248,9 @@ public static unsafe partial class MetricKit
         private static class Cache_JSONRepresentation { internal static nint Value; }
         public Foundation.NSData JSONRepresentation() =>
             new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8)));
-        private static class Cache_InstanceDictionaryRepresentation { internal static nint Value; }
-        public Foundation.NSDictionary InstanceDictionaryRepresentation() =>
-            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceDictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8)));
+        private static class Cache_DictionaryRepresentation { internal static nint Value; }
+        public Foundation.NSDictionary DictionaryRepresentation() =>
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8)));
         private static class Cache_RegionFormat { internal static nint Value; }
         public Foundation.NSString RegionFormat() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_RegionFormat.Value, Native.Library, "regionFormat"u8)));
@@ -861,9 +861,9 @@ public static unsafe partial class MetricKit
         private static class Cache_JSONRepresentation { internal static nint Value; }
         public Foundation.NSData JSONRepresentation() =>
             new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8)));
-        private static class Cache_InstanceDictionaryRepresentation { internal static nint Value; }
-        public Foundation.NSDictionary InstanceDictionaryRepresentation() =>
-            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceDictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8)));
+        private static class Cache_DictionaryRepresentation { internal static nint Value; }
+        public Foundation.NSDictionary DictionaryRepresentation() =>
+            new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8)));
         private static class Cache_LatestApplicationVersion { internal static nint Value; }
         public Foundation.NSString LatestApplicationVersion() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LatestApplicationVersion.Value, Native.Library, "latestApplicationVersion"u8)));

@@ -15634,9 +15634,9 @@ public static unsafe partial class AppKit
         private static class Cache_CheckForRemovableMedia { internal static nint Value; }
         public void CheckForRemovableMedia() =>
             PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CheckForRemovableMedia.Value, Native.Library, "checkForRemovableMedia"u8));
-        private static class Cache_InstanceNoteFileSystemChanged { internal static nint Value; }
-        public void InstanceNoteFileSystemChanged() =>
-            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceNoteFileSystemChanged.Value, Native.Library, "noteFileSystemChanged"u8));
+        private static class Cache_NoteFileSystemChanged__2 { internal static nint Value; }
+        public void NoteFileSystemChanged() =>
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_NoteFileSystemChanged__2.Value, Native.Library, "noteFileSystemChanged"u8));
         private static class Cache_FileSystemChanged { internal static nint Value; }
         public bool FileSystemChanged() =>
             PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_FileSystemChanged.Value, Native.Library, "fileSystemChanged"u8));
@@ -24164,9 +24164,9 @@ public static unsafe partial class AppKit
         private static class Cache_TitleWidth { internal static nint Value; }
         public double TitleWidth(CoreFoundation.CGSize size) =>
             PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGSize_double(Handle, ObjCRuntime.Selector(ref Cache_TitleWidth.Value, Native.Library, "titleWidth:"u8), size);
-        private static class Cache_InstanceTitleWidth { internal static nint Value; }
-        public double InstanceTitleWidth() =>
-            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_InstanceTitleWidth.Value, Native.Library, "titleWidth"u8));
+        private static class Cache_TitleWidth__2 { internal static nint Value; }
+        public double TitleWidth() =>
+            PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_TitleWidth__2.Value, Native.Library, "titleWidth"u8));
         private static class Cache_SetTitleWidth { internal static nint Value; }
         public void SetTitleWidth(double titleWidth) =>
             PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetTitleWidth.Value, Native.Library, "setTitleWidth:"u8), titleWidth);
@@ -29496,9 +29496,9 @@ public static unsafe partial class AppKit
         private static class Cache_DrawKnob { internal static nint Value; }
         public void DrawKnob(CoreFoundation.CGRect knobRect) =>
             PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_DrawKnob.Value, Native.Library, "drawKnob:"u8), knobRect);
-        private static class Cache_InstanceDrawKnob { internal static nint Value; }
-        public void InstanceDrawKnob() =>
-            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceDrawKnob.Value, Native.Library, "drawKnob"u8));
+        private static class Cache_DrawKnob__2 { internal static nint Value; }
+        public void DrawKnob() =>
+            PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DrawKnob__2.Value, Native.Library, "drawKnob"u8));
         private static class Cache_DrawBarInsideFlipped { internal static nint Value; }
         public void DrawBarInsideFlipped(CoreFoundation.CGRect rect, bool flipped) =>
             PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_bool_void(Handle, ObjCRuntime.Selector(ref Cache_DrawBarInsideFlipped.Value, Native.Library, "drawBarInside:flipped:"u8), rect, flipped);
@@ -34456,12 +34456,12 @@ public static unsafe partial class AppKit
         private static class Cache_Close { internal static nint Value; }
         public void Close() =>
             PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Close.Value, Native.Library, "close"u8));
-        private static class Cache_InstanceOpen { internal static nint Value; }
-        public void InstanceOpen(ObjCRuntime.ObjCObject sender) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceOpen.Value, Native.Library, "open:"u8), sender.Handle);
-        private static class Cache_InstanceClose { internal static nint Value; }
-        public void InstanceClose(ObjCRuntime.ObjCObject sender) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InstanceClose.Value, Native.Library, "close:"u8), sender.Handle);
+        private static class Cache_Open__2 { internal static nint Value; }
+        public void Open(ObjCRuntime.ObjCObject sender) =>
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Open__2.Value, Native.Library, "open:"u8), sender.Handle);
+        private static class Cache_Close__2 { internal static nint Value; }
+        public void Close(ObjCRuntime.ObjCObject sender) =>
+            PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Close__2.Value, Native.Library, "close:"u8), sender.Handle);
         private static class Cache_Toggle { internal static nint Value; }
         public void Toggle(ObjCRuntime.ObjCObject sender) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Toggle.Value, Native.Library, "toggle:"u8), sender.Handle);

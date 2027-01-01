@@ -148,7 +148,7 @@ public static unsafe partial class GLKit
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8)));
     }
     [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 4)]
-    public partial struct _GLKVertexAttributeParameters
+    public partial struct GLKVertexAttributeParameters
     {
         [FieldOffset(0)] public uint type;
         [FieldOffset(4)] public int size;
@@ -785,8 +785,8 @@ public static unsafe partial class GLKit
         public static explicit operator GLKMatrixStackRef(void* pointer) => new((nint)pointer);
     }
     private static class Cache_GLKVertexAttributeParametersFromModelIO { internal static nint Value; }
-    public static GLKit._GLKVertexAttributeParameters GLKVertexAttributeParametersFromModelIO(ModelIO.MDLVertexFormat vertexFormat) =>
-        PommeFrameworksDispatch.call_ulong_GLKit__GLKVertexAttributeParameters(ObjCRuntime.Export(ref Cache_GLKVertexAttributeParametersFromModelIO.Value, Native.Library, "GLKVertexAttributeParametersFromModelIO"), (ulong)vertexFormat, "GLKVertexAttributeParametersFromModelIO");
+    public static GLKit.GLKVertexAttributeParameters GLKVertexAttributeParametersFromModelIO(ModelIO.MDLVertexFormat vertexFormat) =>
+        PommeFrameworksDispatch.call_ulong_GLKit_GLKVertexAttributeParameters(ObjCRuntime.Export(ref Cache_GLKVertexAttributeParametersFromModelIO.Value, Native.Library, "GLKVertexAttributeParametersFromModelIO"), (ulong)vertexFormat, "GLKVertexAttributeParametersFromModelIO");
     private static class Cache_GLKMatrixStackCreate { internal static nint Value; }
     public static GLKit.GLKMatrixStackRef GLKMatrixStackCreate(CoreFoundation.CFAllocatorRef alloc) =>
         (GLKit.GLKMatrixStackRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_GLKMatrixStackCreate.Value, Native.Library, "GLKMatrixStackCreate"), alloc, "GLKMatrixStackCreate");

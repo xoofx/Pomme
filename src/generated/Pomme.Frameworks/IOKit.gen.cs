@@ -455,7 +455,7 @@ public static unsafe partial class IOKit
         [FieldOffset(44)] public Array_scaleFactors scaleFactors;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
-    public partial struct __IOFixedPoint32
+    public partial struct IOFixedPoint32
     {
         [FieldOffset(0)] public int x;
         [FieldOffset(4)] public int y;
@@ -476,19 +476,19 @@ public static unsafe partial class IOKit
         [FieldOffset(0)] public Array_dev dev;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
-    public partial struct _NXPoint
+    public partial struct NXPoint
     {
         [FieldOffset(0)] public float x;
         [FieldOffset(4)] public float y;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
-    public partial struct _NXSize
+    public partial struct NXSize
     {
         [FieldOffset(0)] public float width;
         [FieldOffset(4)] public float height;
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 4)]
-    public partial struct _NXTabletProximityData
+    public partial struct NXTabletProximityData
     {
         [FieldOffset(0)] public ushort vendorID;
         [FieldOffset(2)] public ushort tabletID;
@@ -511,7 +511,7 @@ public static unsafe partial class IOKit
         [FieldOffset(16)] public void* parameter;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
-    public partial struct _IODataQueueEntry
+    public partial struct IODataQueueEntry
     {
         [FieldOffset(0)] public uint size;
         [System.Runtime.CompilerServices.InlineArray(4)]
@@ -519,13 +519,13 @@ public static unsafe partial class IOKit
         [FieldOffset(4)] public Array_data data;
     }
     [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 4)]
-    public partial struct _IODataQueueMemory
+    public partial struct IODataQueueMemory
     {
         [FieldOffset(0)] public uint queueSize;
         [FieldOffset(4)] public uint head;
         [FieldOffset(8)] public uint tail;
         [System.Runtime.CompilerServices.InlineArray(1)]
-        public struct Array_queue { private IOKit._IODataQueueEntry _element0; }
+        public struct Array_queue { private IOKit.IODataQueueEntry _element0; }
         [FieldOffset(12)] public Array_queue queue;
     }
     [StructLayout(LayoutKind.Explicit, Size = 2, Pack = 1)]

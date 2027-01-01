@@ -13487,22 +13487,22 @@ public static unsafe partial class Foundation
         public bool HasPassword() =>
             PommeDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasPassword.Value, Native.Library, "hasPassword"u8));
         private static class Cache_InitWithIdentityCertificatesPersistence { internal static nint Value; }
-        public NSURLCredential InitWithIdentityCertificatesPersistence(Security.SecIdentityRef identity, Foundation.NSArray certArray, Foundation.NSURLCredentialPersistence persistence) =>
+        public NSURLCredential InitWithIdentityCertificatesPersistence(Foundation.SecIdentityRef identity, Foundation.NSArray certArray, Foundation.NSURLCredentialPersistence persistence) =>
             new NSURLCredential(PommeDispatch.msg_nint_nint_ptr_nint_ulong_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentityCertificatesPersistence.Value, Native.Library, "initWithIdentity:certificates:persistence:"u8), identity, certArray.Handle, (ulong)persistence));
         private static class Cache_CredentialWithIdentityCertificatesPersistence { internal static nint Value; }
-        public static Foundation.NSURLCredential CredentialWithIdentityCertificatesPersistence(Security.SecIdentityRef identity, Foundation.NSArray certArray, Foundation.NSURLCredentialPersistence persistence) =>
+        public static Foundation.NSURLCredential CredentialWithIdentityCertificatesPersistence(Foundation.SecIdentityRef identity, Foundation.NSArray certArray, Foundation.NSURLCredentialPersistence persistence) =>
             new Foundation.NSURLCredential(PommeDispatch.msg_nint_nint_ptr_nint_ulong_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CredentialWithIdentityCertificatesPersistence.Value, Native.Library, "credentialWithIdentity:certificates:persistence:"u8), identity, certArray.Handle, (ulong)persistence));
         private static class Cache_Identity { internal static nint Value; }
-        public Security.SecIdentityRef Identity() =>
-            (Security.SecIdentityRef)PommeDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Identity.Value, Native.Library, "identity"u8));
+        public Foundation.SecIdentityRef Identity() =>
+            (Foundation.SecIdentityRef)PommeDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Identity.Value, Native.Library, "identity"u8));
         private static class Cache_Certificates { internal static nint Value; }
         public Foundation.NSArray Certificates() =>
             new Foundation.NSArray(PommeDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Certificates.Value, Native.Library, "certificates"u8)));
         private static class Cache_InitWithTrust { internal static nint Value; }
-        public NSURLCredential InitWithTrust(Security.SecTrustRef trust) =>
+        public NSURLCredential InitWithTrust(Foundation.SecTrustRef trust) =>
             new NSURLCredential(PommeDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTrust.Value, Native.Library, "initWithTrust:"u8), trust));
         private static class Cache_CredentialForTrust { internal static nint Value; }
-        public static Foundation.NSURLCredential CredentialForTrust(Security.SecTrustRef trust) =>
+        public static Foundation.NSURLCredential CredentialForTrust(Foundation.SecTrustRef trust) =>
             new Foundation.NSURLCredential(PommeDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CredentialForTrust.Value, Native.Library, "credentialForTrust:"u8), trust));
     }
     public readonly partial struct NSURLAuthenticationChallenge(nint handle) : ObjCRuntime.IObjCObject, IEquatable<NSURLAuthenticationChallenge>
@@ -13609,8 +13609,8 @@ public static unsafe partial class Foundation
         public Foundation.NSArray DistinguishedNames() =>
             new Foundation.NSArray(PommeDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DistinguishedNames.Value, Native.Library, "distinguishedNames"u8)));
         private static class Cache_ServerTrust { internal static nint Value; }
-        public Security.SecTrustRef ServerTrust() =>
-            (Security.SecTrustRef)PommeDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ServerTrust.Value, Native.Library, "serverTrust"u8));
+        public Foundation.SecTrustRef ServerTrust() =>
+            (Foundation.SecTrustRef)PommeDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ServerTrust.Value, Native.Library, "serverTrust"u8));
     }
     public readonly partial struct NSCachedURLResponse(nint handle) : ObjCRuntime.IObjCObject, IEquatable<NSCachedURLResponse>
     {
@@ -13999,6 +13999,12 @@ public static unsafe partial class Foundation
         private static class Cache_SetDefaultCredentialForProtectionSpaceTask { internal static nint Value; }
         public void SetDefaultCredentialForProtectionSpaceTask(Foundation.NSURLCredential credential, Foundation.NSURLProtectionSpace protectionSpace, Foundation.NSURLSessionTask task) =>
             PommeDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetDefaultCredentialForProtectionSpaceTask.Value, Native.Library, "setDefaultCredential:forProtectionSpace:task:"u8), credential.Handle, protectionSpace.Handle, task.Handle);
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct AEDesc
+    {
+        [FieldOffset(0)] public uint descriptorType;
+        [FieldOffset(4)] public void** dataHandle;
     }
     public readonly partial struct NSURLProtocolClientProtocol(nint handle) : ObjCRuntime.IObjCObject, IEquatable<NSURLProtocolClientProtocol>
     {
@@ -16951,28 +16957,28 @@ public static unsafe partial class Foundation
         public void SetConnectionProxyDictionary(Foundation.NSDictionary connectionProxyDictionary) =>
             PommeDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetConnectionProxyDictionary.Value, Native.Library, "setConnectionProxyDictionary:"u8), connectionProxyDictionary.Handle);
         private static class Cache_TLSMinimumSupportedProtocol { internal static nint Value; }
-        public Security.SSLProtocol TLSMinimumSupportedProtocol() =>
-            (Security.SSLProtocol)PommeDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_TLSMinimumSupportedProtocol.Value, Native.Library, "TLSMinimumSupportedProtocol"u8));
+        public Foundation.SSLProtocol TLSMinimumSupportedProtocol() =>
+            (Foundation.SSLProtocol)PommeDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_TLSMinimumSupportedProtocol.Value, Native.Library, "TLSMinimumSupportedProtocol"u8));
         private static class Cache_SetTLSMinimumSupportedProtocol { internal static nint Value; }
-        public void SetTLSMinimumSupportedProtocol(Security.SSLProtocol TLSMinimumSupportedProtocol) =>
+        public void SetTLSMinimumSupportedProtocol(Foundation.SSLProtocol TLSMinimumSupportedProtocol) =>
             PommeDispatch.msg_nint_nint_int_void(Handle, ObjCRuntime.Selector(ref Cache_SetTLSMinimumSupportedProtocol.Value, Native.Library, "setTLSMinimumSupportedProtocol:"u8), (int)TLSMinimumSupportedProtocol);
         private static class Cache_TLSMaximumSupportedProtocol { internal static nint Value; }
-        public Security.SSLProtocol TLSMaximumSupportedProtocol() =>
-            (Security.SSLProtocol)PommeDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_TLSMaximumSupportedProtocol.Value, Native.Library, "TLSMaximumSupportedProtocol"u8));
+        public Foundation.SSLProtocol TLSMaximumSupportedProtocol() =>
+            (Foundation.SSLProtocol)PommeDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_TLSMaximumSupportedProtocol.Value, Native.Library, "TLSMaximumSupportedProtocol"u8));
         private static class Cache_SetTLSMaximumSupportedProtocol { internal static nint Value; }
-        public void SetTLSMaximumSupportedProtocol(Security.SSLProtocol TLSMaximumSupportedProtocol) =>
+        public void SetTLSMaximumSupportedProtocol(Foundation.SSLProtocol TLSMaximumSupportedProtocol) =>
             PommeDispatch.msg_nint_nint_int_void(Handle, ObjCRuntime.Selector(ref Cache_SetTLSMaximumSupportedProtocol.Value, Native.Library, "setTLSMaximumSupportedProtocol:"u8), (int)TLSMaximumSupportedProtocol);
         private static class Cache_TLSMinimumSupportedProtocolVersion { internal static nint Value; }
-        public Security.tls_protocol_version_t TLSMinimumSupportedProtocolVersion() =>
-            (Security.tls_protocol_version_t)PommeDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_TLSMinimumSupportedProtocolVersion.Value, Native.Library, "TLSMinimumSupportedProtocolVersion"u8));
+        public Foundation.tls_protocol_version_t TLSMinimumSupportedProtocolVersion() =>
+            (Foundation.tls_protocol_version_t)PommeDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_TLSMinimumSupportedProtocolVersion.Value, Native.Library, "TLSMinimumSupportedProtocolVersion"u8));
         private static class Cache_SetTLSMinimumSupportedProtocolVersion { internal static nint Value; }
-        public void SetTLSMinimumSupportedProtocolVersion(Security.tls_protocol_version_t TLSMinimumSupportedProtocolVersion) =>
+        public void SetTLSMinimumSupportedProtocolVersion(Foundation.tls_protocol_version_t TLSMinimumSupportedProtocolVersion) =>
             PommeDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetTLSMinimumSupportedProtocolVersion.Value, Native.Library, "setTLSMinimumSupportedProtocolVersion:"u8), (ushort)TLSMinimumSupportedProtocolVersion);
         private static class Cache_TLSMaximumSupportedProtocolVersion { internal static nint Value; }
-        public Security.tls_protocol_version_t TLSMaximumSupportedProtocolVersion() =>
-            (Security.tls_protocol_version_t)PommeDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_TLSMaximumSupportedProtocolVersion.Value, Native.Library, "TLSMaximumSupportedProtocolVersion"u8));
+        public Foundation.tls_protocol_version_t TLSMaximumSupportedProtocolVersion() =>
+            (Foundation.tls_protocol_version_t)PommeDispatch.msg_nint_nint_ushort(Handle, ObjCRuntime.Selector(ref Cache_TLSMaximumSupportedProtocolVersion.Value, Native.Library, "TLSMaximumSupportedProtocolVersion"u8));
         private static class Cache_SetTLSMaximumSupportedProtocolVersion { internal static nint Value; }
-        public void SetTLSMaximumSupportedProtocolVersion(Security.tls_protocol_version_t TLSMaximumSupportedProtocolVersion) =>
+        public void SetTLSMaximumSupportedProtocolVersion(Foundation.tls_protocol_version_t TLSMaximumSupportedProtocolVersion) =>
             PommeDispatch.msg_nint_nint_ushort_void(Handle, ObjCRuntime.Selector(ref Cache_SetTLSMaximumSupportedProtocolVersion.Value, Native.Library, "setTLSMaximumSupportedProtocolVersion:"u8), (ushort)TLSMaximumSupportedProtocolVersion);
         private static class Cache_HTTPShouldUsePipelining { internal static nint Value; }
         public bool HTTPShouldUsePipelining() =>
@@ -17957,7 +17963,7 @@ public static unsafe partial class Foundation
         public static Foundation.NSAppleEventDescriptor DescriptorWithApplicationURL(Foundation.NSURL applicationURL) =>
             new Foundation.NSAppleEventDescriptor(PommeDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DescriptorWithApplicationURL.Value, Native.Library, "descriptorWithApplicationURL:"u8), applicationURL.Handle));
         private static class Cache_InitWithAEDescNoCopy { internal static nint Value; }
-        public NSAppleEventDescriptor InitWithAEDescNoCopy(CoreServices.AEDesc* aeDesc) =>
+        public NSAppleEventDescriptor InitWithAEDescNoCopy(Foundation.AEDesc* aeDesc) =>
             new NSAppleEventDescriptor(PommeDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithAEDescNoCopy.Value, Native.Library, "initWithAEDescNoCopy:"u8), aeDesc));
         private static class Cache_InitWithDescriptorTypeBytesLength { internal static nint Value; }
         public NSAppleEventDescriptor InitWithDescriptorTypeBytesLength(uint descriptorType, void* bytes, nuint byteCount) =>
@@ -18017,8 +18023,8 @@ public static unsafe partial class Foundation
         public Foundation.NSAppleEventDescriptor CoerceToDescriptorType(uint descriptorType) =>
             new Foundation.NSAppleEventDescriptor(PommeDispatch.msg_nint_nint_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_CoerceToDescriptorType.Value, Native.Library, "coerceToDescriptorType:"u8), descriptorType));
         private static class Cache_AeDesc { internal static nint Value; }
-        public CoreServices.AEDesc* AeDesc() =>
-            (CoreServices.AEDesc*)PommeDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_AeDesc.Value, Native.Library, "aeDesc"u8));
+        public Foundation.AEDesc* AeDesc() =>
+            (Foundation.AEDesc*)PommeDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_AeDesc.Value, Native.Library, "aeDesc"u8));
         private static class Cache_DescriptorType { internal static nint Value; }
         public uint DescriptorType() =>
             PommeDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_DescriptorType.Value, Native.Library, "descriptorType"u8));
@@ -19461,7 +19467,7 @@ public static unsafe partial class Foundation
         public void RemoveEventHandlerForEventClassAndEventID(uint eventClass, uint eventID) =>
             PommeDispatch.msg_nint_nint_uint_uint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveEventHandlerForEventClassAndEventID.Value, Native.Library, "removeEventHandlerForEventClass:andEventID:"u8), eventClass, eventID);
         private static class Cache_DispatchRawAppleEventWithRawReplyHandlerRefCon { internal static nint Value; }
-        public short DispatchRawAppleEventWithRawReplyHandlerRefCon(CoreServices.AEDesc* theAppleEvent, CoreServices.AEDesc* theReply, void* handlerRefCon) =>
+        public short DispatchRawAppleEventWithRawReplyHandlerRefCon(Foundation.AEDesc* theAppleEvent, Foundation.AEDesc* theReply, void* handlerRefCon) =>
             PommeDispatch.msg_nint_nint_ptr_ptr_ptr_short(Handle, ObjCRuntime.Selector(ref Cache_DispatchRawAppleEventWithRawReplyHandlerRefCon.Value, Native.Library, "dispatchRawAppleEvent:withRawReply:handlerRefCon:"u8), theAppleEvent, theReply, handlerRefCon);
         private static class Cache_SuspendCurrentAppleEvent { internal static nint Value; }
         public void* SuspendCurrentAppleEvent() =>
@@ -22175,6 +22181,31 @@ public static unsafe partial class Foundation
         NSURLCacheStorageAllowedInMemoryOnly = unchecked((ulong)1),
         NSURLCacheStorageNotAllowed = unchecked((ulong)2),
     }
+    public enum tls_protocol_version_t : ushort
+    {
+        tls_protocol_version_TLSv10 = unchecked((ushort)769),
+        tls_protocol_version_TLSv11 = unchecked((ushort)770),
+        tls_protocol_version_TLSv12 = unchecked((ushort)771),
+        tls_protocol_version_TLSv13 = unchecked((ushort)772),
+        tls_protocol_version_DTLSv10 = unchecked((ushort)-257),
+        tls_protocol_version_DTLSv12 = unchecked((ushort)-259),
+    }
+    public enum SSLProtocol : int
+    {
+        kSSLProtocolUnknown = unchecked((int)0),
+        kTLSProtocol1 = unchecked((int)4),
+        kTLSProtocol11 = unchecked((int)7),
+        kTLSProtocol12 = unchecked((int)8),
+        kDTLSProtocol1 = unchecked((int)9),
+        kTLSProtocol13 = unchecked((int)10),
+        kDTLSProtocol12 = unchecked((int)11),
+        kTLSProtocolMaxSupported = unchecked((int)999),
+        kSSLProtocol2 = unchecked((int)1),
+        kSSLProtocol3 = unchecked((int)2),
+        kSSLProtocol3Only = unchecked((int)3),
+        kTLSProtocol1Only = unchecked((int)5),
+        kSSLProtocolAll = unchecked((int)6),
+    }
     public enum NSURLErrorNetworkUnavailableReason : long
     {
         NSURLErrorNetworkUnavailableReasonCellular = unchecked((long)0),
@@ -22654,6 +22685,20 @@ public static unsafe partial class Foundation
         NSUserNotificationActivationTypeActionButtonClicked = unchecked((long)2),
         NSUserNotificationActivationTypeReplied = unchecked((long)3),
         NSUserNotificationActivationTypeAdditionalActionClicked = unchecked((long)4),
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct SecIdentityRef(nint Handle) : CoreFoundation.ICFTypeRef
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(SecIdentityRef value) => (void*)value.Handle;
+        public static explicit operator SecIdentityRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct SecTrustRef(nint Handle) : CoreFoundation.ICFTypeRef
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(SecTrustRef value) => (void*)value.Handle;
+        public static explicit operator SecTrustRef(void* pointer) => new((nint)pointer);
     }
     public static NSObjectCategory AsFoundation(this ObjCRuntime.NSObject value) => new(value.Handle);
     public readonly partial struct NSObjectCategory(nint handle) : ObjCRuntime.IObjCObject, IEquatable<NSObjectCategory>

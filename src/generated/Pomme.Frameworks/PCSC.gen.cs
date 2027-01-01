@@ -21,7 +21,7 @@ public static unsafe partial class PCSC
         [FieldOffset(28)] public Array_rgbAtr rgbAtr;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 1)]
-    public partial struct _SCARD_IO_REQUEST
+    public partial struct SCARD_IO_REQUEST
     {
         [FieldOffset(0)] public uint dwProtocol;
         [FieldOffset(4)] public uint cbPciLength;
@@ -93,7 +93,7 @@ public static unsafe partial class PCSC
     {
         [FieldOffset(0)] public int hContext;
         [FieldOffset(4)] public int hCard;
-        [FieldOffset(8)] public PCSC._SCARD_IO_REQUEST* ioType;
+        [FieldOffset(8)] public PCSC.SCARD_IO_REQUEST* ioType;
         [System.Runtime.CompilerServices.InlineArray(128)]
         public struct Array_pMac { private byte _element0; }
         [FieldOffset(16)] public Array_pMac pMac;
@@ -254,7 +254,7 @@ public static unsafe partial class PCSC
     public static int SCardControl132(int hCard, uint dwControlCode, void* pbSendBuffer, uint cbSendLength, void* pbRecvBuffer, uint cbRecvLength, uint* lpBytesReturned) =>
         PommeFrameworksDispatch.call_int_uint_ptr_uint_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SCardControl132.Value, Native.Library, "SCardControl132"), hCard, dwControlCode, pbSendBuffer, cbSendLength, pbRecvBuffer, cbRecvLength, lpBytesReturned, "SCardControl132");
     private static class Cache_SCardTransmit { internal static nint Value; }
-    public static int SCardTransmit(int hCard, PCSC._SCARD_IO_REQUEST* pioSendPci, byte* pbSendBuffer, uint cbSendLength, PCSC._SCARD_IO_REQUEST* pioRecvPci, byte* pbRecvBuffer, uint* pcbRecvLength) =>
+    public static int SCardTransmit(int hCard, PCSC.SCARD_IO_REQUEST* pioSendPci, byte* pbSendBuffer, uint cbSendLength, PCSC.SCARD_IO_REQUEST* pioRecvPci, byte* pbRecvBuffer, uint* pcbRecvLength) =>
         PommeFrameworksDispatch.call_int_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SCardTransmit.Value, Native.Library, "SCardTransmit"), hCard, pioSendPci, pbSendBuffer, cbSendLength, pioRecvPci, pbRecvBuffer, pcbRecvLength, "SCardTransmit");
     private static class Cache_SCardListReaderGroups { internal static nint Value; }
     public static int SCardListReaderGroups(int hContext, sbyte* mszGroups, uint* pcchGroups) =>
@@ -389,9 +389,9 @@ public static unsafe partial class PCSC
     public static byte MSCIsTokenKnown(PCSC.MSCTokenConnection* pConnection) =>
         PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_MSCIsTokenKnown.Value, Native.Library, "MSCIsTokenKnown"), pConnection, "MSCIsTokenKnown");
     private static class Cache_g_rgSCardT0Pci { internal static nint Value; }
-    public static PCSC._SCARD_IO_REQUEST g_rgSCardT0Pci => *(PCSC._SCARD_IO_REQUEST*)ObjCRuntime.Export(ref Cache_g_rgSCardT0Pci.Value, Native.Library, "g_rgSCardT0Pci");
+    public static PCSC.SCARD_IO_REQUEST g_rgSCardT0Pci => *(PCSC.SCARD_IO_REQUEST*)ObjCRuntime.Export(ref Cache_g_rgSCardT0Pci.Value, Native.Library, "g_rgSCardT0Pci");
     private static class Cache_g_rgSCardT1Pci { internal static nint Value; }
-    public static PCSC._SCARD_IO_REQUEST g_rgSCardT1Pci => *(PCSC._SCARD_IO_REQUEST*)ObjCRuntime.Export(ref Cache_g_rgSCardT1Pci.Value, Native.Library, "g_rgSCardT1Pci");
+    public static PCSC.SCARD_IO_REQUEST g_rgSCardT1Pci => *(PCSC.SCARD_IO_REQUEST*)ObjCRuntime.Export(ref Cache_g_rgSCardT1Pci.Value, Native.Library, "g_rgSCardT1Pci");
     private static class Cache_g_rgSCardRawPci { internal static nint Value; }
-    public static PCSC._SCARD_IO_REQUEST g_rgSCardRawPci => *(PCSC._SCARD_IO_REQUEST*)ObjCRuntime.Export(ref Cache_g_rgSCardRawPci.Value, Native.Library, "g_rgSCardRawPci");
+    public static PCSC.SCARD_IO_REQUEST g_rgSCardRawPci => *(PCSC.SCARD_IO_REQUEST*)ObjCRuntime.Export(ref Cache_g_rgSCardRawPci.Value, Native.Library, "g_rgSCardRawPci");
 }

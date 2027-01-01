@@ -491,9 +491,9 @@ public static unsafe partial class Matter
         private static class Cache_SetupPayloadWithOnboardingPayloadError { internal static nint Value; }
         public static Matter.MTRSetupPayload SetupPayloadWithOnboardingPayloadError(Foundation.NSString onboardingPayload, Foundation.NSError* error) =>
             new Matter.MTRSetupPayload(PommeMatterDispatch.msg_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetupPayloadWithOnboardingPayloadError.Value, Native.Library, "setupPayloadWithOnboardingPayload:error:"u8), onboardingPayload.Handle, error));
-        private static class Cache_InstanceQrCodeString { internal static nint Value; }
-        public Foundation.NSString InstanceQrCodeString(Foundation.NSError* error) =>
-            new Foundation.NSString(PommeMatterDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceQrCodeString.Value, Native.Library, "qrCodeString:"u8), error));
+        private static class Cache_QrCodeString__2 { internal static nint Value; }
+        public Foundation.NSString QrCodeString(Foundation.NSError* error) =>
+            new Foundation.NSString(PommeMatterDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_QrCodeString__2.Value, Native.Library, "qrCodeString:"u8), error));
         private static class Cache_GetAllOptionalVendorData { internal static nint Value; }
         public Foundation.NSArray GetAllOptionalVendorData(Foundation.NSError* error) =>
             new Foundation.NSArray(PommeMatterDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_GetAllOptionalVendorData.Value, Native.Library, "getAllOptionalVendorData:"u8), error));

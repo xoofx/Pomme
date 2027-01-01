@@ -502,9 +502,9 @@ public static unsafe partial class AudioVideoBridging
         private static class Cache_ErrorForStatusCode { internal static nint Value; }
         public static Foundation.NSError ErrorForStatusCode(AudioVideoBridging.AVB17221AECPStatusCode statusCode) =>
             new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_byte_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ErrorForStatusCode.Value, Native.Library, "errorForStatusCode:"u8), (byte)statusCode));
-        private static class Cache_InstanceErrorForStatusCode { internal static nint Value; }
-        public Foundation.NSError InstanceErrorForStatusCode() =>
-            new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceErrorForStatusCode.Value, Native.Library, "errorForStatusCode"u8)));
+        private static class Cache_ErrorForStatusCode__2 { internal static nint Value; }
+        public Foundation.NSError ErrorForStatusCode() =>
+            new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ErrorForStatusCode__2.Value, Native.Library, "errorForStatusCode"u8)));
         private static class Cache_MessageType { internal static nint Value; }
         public AudioVideoBridging.AVB17221AECPMessageType MessageType() =>
             (AudioVideoBridging.AVB17221AECPMessageType)PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_MessageType.Value, Native.Library, "messageType"u8));
@@ -662,9 +662,9 @@ public static unsafe partial class AudioVideoBridging
         private static class Cache_ErrorForStatusCode { internal static nint Value; }
         public static Foundation.NSError ErrorForStatusCode(AudioVideoBridging.AVB17221ACMPStatusCode statusCode) =>
             new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_byte_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ErrorForStatusCode.Value, Native.Library, "errorForStatusCode:"u8), (byte)statusCode));
-        private static class Cache_InstanceErrorForStatusCode { internal static nint Value; }
-        public Foundation.NSError InstanceErrorForStatusCode() =>
-            new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InstanceErrorForStatusCode.Value, Native.Library, "errorForStatusCode"u8)));
+        private static class Cache_ErrorForStatusCode__2 { internal static nint Value; }
+        public Foundation.NSError ErrorForStatusCode() =>
+            new Foundation.NSError(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ErrorForStatusCode__2.Value, Native.Library, "errorForStatusCode"u8)));
         private static class Cache_MessageType { internal static nint Value; }
         public AudioVideoBridging.AVB17221ACMPMessageType MessageType() =>
             (AudioVideoBridging.AVB17221ACMPMessageType)PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_MessageType.Value, Native.Library, "messageType"u8));

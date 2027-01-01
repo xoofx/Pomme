@@ -1175,7 +1175,7 @@ public static unsafe partial class DiscRecording
     public static byte DRFSObjectIsVirtual(void* @object) =>
         PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_DRFSObjectIsVirtual.Value, Native.Library, "DRFSObjectIsVirtual"), @object, "DRFSObjectIsVirtual");
     private static class Cache_DRFSObjectGetRealFSRef { internal static nint Value; }
-    public static void DRFSObjectGetRealFSRef(void* @object, CoreServices.FSRef* fsRef) =>
+    public static void DRFSObjectGetRealFSRef(void* @object, CoreFoundation.FSRef* fsRef) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRFSObjectGetRealFSRef.Value, Native.Library, "DRFSObjectGetRealFSRef"), @object, fsRef, "DRFSObjectGetRealFSRef");
     private static class Cache_DRFSObjectCopyRealURL { internal static nint Value; }
     public static CoreFoundation.CFURLRef DRFSObjectCopyRealURL(void* @object) =>
@@ -1229,7 +1229,7 @@ public static unsafe partial class DiscRecording
     public static ulong DRFolderGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DRFolderGetTypeID.Value, Native.Library, "DRFolderGetTypeID"), "DRFolderGetTypeID");
     private static class Cache_DRFolderCreateReal { internal static nint Value; }
-    public static DiscRecording.DRFolderRef DRFolderCreateReal(CoreServices.FSRef* fsRef) =>
+    public static DiscRecording.DRFolderRef DRFolderCreateReal(CoreFoundation.FSRef* fsRef) =>
         (DiscRecording.DRFolderRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFolderCreateReal.Value, Native.Library, "DRFolderCreateReal"), fsRef, "DRFolderCreateReal");
     private static class Cache_DRFolderCreateRealWithURL { internal static nint Value; }
     public static DiscRecording.DRFolderRef DRFolderCreateRealWithURL(CoreFoundation.CFURLRef urlRef) =>
@@ -1256,7 +1256,7 @@ public static unsafe partial class DiscRecording
     public static ulong DRFileGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DRFileGetTypeID.Value, Native.Library, "DRFileGetTypeID"), "DRFileGetTypeID");
     private static class Cache_DRFileCreateReal { internal static nint Value; }
-    public static DiscRecording.DRFileRef DRFileCreateReal(CoreServices.FSRef* fsRef) =>
+    public static DiscRecording.DRFileRef DRFileCreateReal(CoreFoundation.FSRef* fsRef) =>
         (DiscRecording.DRFileRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFileCreateReal.Value, Native.Library, "DRFileCreateReal"), fsRef, "DRFileCreateReal");
     private static class Cache_DRFileCreateRealWithURL { internal static nint Value; }
     public static DiscRecording.DRFileRef DRFileCreateRealWithURL(CoreFoundation.CFURLRef urlRef) =>
@@ -1277,7 +1277,7 @@ public static unsafe partial class DiscRecording
     public static ulong DRFilesystemTrackEstimateOverhead(ulong numBlocks, uint blockSize, uint fsMask) =>
         PommeFrameworksDispatch.call_ulong_uint_uint_ulong(ObjCRuntime.Export(ref Cache_DRFilesystemTrackEstimateOverhead.Value, Native.Library, "DRFilesystemTrackEstimateOverhead"), numBlocks, blockSize, fsMask, "DRFilesystemTrackEstimateOverhead");
     private static class Cache_DRAudioTrackCreate { internal static nint Value; }
-    public static DiscRecording.DRTrackRef DRAudioTrackCreate(CoreServices.FSRef* audioFile) =>
+    public static DiscRecording.DRTrackRef DRAudioTrackCreate(CoreFoundation.FSRef* audioFile) =>
         (DiscRecording.DRTrackRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRAudioTrackCreate.Value, Native.Library, "DRAudioTrackCreate"), audioFile, "DRAudioTrackCreate");
     private static class Cache_DRAudioTrackCreateWithURL { internal static nint Value; }
     public static DiscRecording.DRTrackRef DRAudioTrackCreateWithURL(CoreFoundation.CFURLRef audioFileURL) =>
