@@ -4,11 +4,11 @@ Pomme follows [semantic versioning](https://semver.org). This page says what 1.x
 
 ## What 1.x keeps
 
-- **No public type or member is removed or renamed, and no signature changes.** This holds for the written API and for the generated bindings.
+- **No public type or member is removed or renamed, and no signature changes.** This holds for the written API and for the generated bindings. The one exception is below.
 - **A name keeps its native call.** A generated method never moves to another selector or C function.
 - **The requirements stay:** `net11.0`, macOS 26 and Apple silicon.
 
-There is one exception. A generated signature that does not match the native one can corrupt memory. Such a member is corrected in a minor version, and the release notes name it.
+**The exception:** a generated signature that does not match the native one can corrupt memory. Such a member is corrected in a minor version, and the release notes name it.
 
 ## When Apple brings a new SDK
 
@@ -54,6 +54,8 @@ Rebuild everything that uses Pomme. Most programs need no change in their source
 
 - **Core Services and Security are in a new package, `Pomme.CoreServices`.** Add it if you use one of them with `Pomme`, `Pomme.Metal` or `Pomme.QuartzCore`. `Pomme.AppKit`, `Pomme.Frameworks` and `Pomme.Matter` bring it in.
 - **Six types moved to the framework class that needs them.** `SecTrustRef`, `SecIdentityRef`, `SSLProtocol`, `tls_protocol_version_t` and `AEDesc` are now in `Foundation`, and `FSRef` is in `CoreFoundation`. They stay in the package `Pomme`.
-- **About 30 methods lost the prefix `Instance`.** They are now overloads. `InstanceSetVertexBufferOffsetAtIndex(offset, index)` is `SetVertexBufferOffsetAtIndex(offset, index)`, and `WKWebView.InstanceGoBack(sender)` is `WKWebView.GoBack(sender)`.
-- **Structs and enums have their documented name, not the private tag of the header.** `_AVBeatRange` is `AVBeatRange`, and `Security.__CE_GeneralName` is `Security.CE_GeneralName`.
+- **About 30 methods lost the prefix `Instance`.** Nearly all of them are now overloads. `InstanceSetVertexBufferOffsetAtIndex(offset, index)` is `SetVertexBufferOffsetAtIndex(offset, index)`, and `WKWebView.InstanceGoBack(sender)` is `WKWebView.GoBack(sender)`.
+- **Structs and enums have the name of the typedef where the header also has a tag for them.** `_AVBeatRange` is `AVBeatRange`, `Security.__CE_GeneralName` is `Security.CE_GeneralName`, and `Security.cssm_key` is `Security.CSSM_KEY`.
+- **More pointers have a type.** Where a method took or returned `void*` for a known handle, it now has the handle. `NSColor.CGColor()` returns a `CGColorRef`, and `SecCertificateCopyKey` returns a `SecKeyRef`. Remove the cast, or replace a `void*` variable.
+- **Wrong signatures are corrected.** `NSError.UserInfoValueProviderForDomain` takes only the domain. Arrays of arrays, as in `vImageGetPerspectiveWarp`, are one pointer to contiguous elements. `ruby_posix_signal` is not bound any more.
 - **`_LocationEssentials` is part of `CoreLocation`,** for example `CoreLocation.CLLocationCoordinate2D`.

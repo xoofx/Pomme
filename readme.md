@@ -67,7 +67,7 @@ Choose one package for the frameworks you need. For example, `dotnet add package
 | `Pomme.Frameworks` | Additional frameworks including WebKit and JavaScriptCore | One sample uses JavaScriptCore, the rest has few tested calls |
 | `Pomme.Matter` | Matter without the UI and graphics dependencies. Brings in `Pomme.CoreServices` | **Not tested with a device** |
 
-All packages have the same generator, the same exception boundary and the same promise: [1.x only adds to the public API](https://github.com/xoofx/Pomme/blob/main/doc/versioning.md). They differ in how much of them has run. Most generated calls have never been executed by a test, so test the ones that you use.
+All packages have the same generator, the same exception boundary and the same [promise for 1.x](https://github.com/xoofx/Pomme/blob/main/doc/versioning.md): the public API grows and does not break. The only exception is a wrong native signature, which is corrected. They differ in how much of them has run. Most generated calls have never been executed by a test, so test the ones that you use.
 
 ## 📖 Documentation
 

@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <Import Project="../Library.props" />
   <PropertyGroup>
-    <Description>Matter bindings for .NET on macOS.</Description>
+    <Description>Matter bindings for .NET on macOS. Not tested with a device yet.</Description>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Pomme.CoreServices/Pomme.CoreServices.csproj" />

@@ -4,7 +4,7 @@ This page says what Pomme 1.0 covers, what was tested and what is missing. **A g
 
 ## What was measured
 
-The generator imported 214 framework umbrella headers and the Objective-C runtime. It emitted 69,739 message methods, 14,710 C function bindings and 13,331 data symbol accessors into seven assemblies. That is a count of **code emitted**, not methods tested. The [skip log](../src/generated/unsupported.tsv) records 8,184 target-unavailable entries and 3,222 other skips. Those include 324 export exclusions, 1,318 declarations without an external entry point, 728 record layouts, 636 signatures, 120 variadic or invalid names and 96 globals. Rows may repeat for redeclarations.
+The generator imported 214 framework umbrella headers and the Objective-C runtime. It emitted 69,739 message methods, 14,709 C function bindings and 13,331 data symbol accessors into seven assemblies. That is a count of **code emitted**, not methods tested. The [skip log](../src/generated/unsupported.tsv) records 8,184 target-unavailable entries and 3,223 other skips. Those include 324 export exclusions, 1,318 declarations without an external entry point, 728 record layouts, 637 signatures, 120 variadic or invalid names and 96 globals. Rows may repeat for redeclarations.
 
 The generator also projects 309 public `Ref` typedefs pointing at incomplete C structs as pointer-sized handles, without guessing the layout of their pointees. Some cross-package signatures still use `void*` to avoid a dependency cycle. An opaque handle is not an implementation of the underlying struct.
 
@@ -38,7 +38,7 @@ ruby eng/check-exports.rb "$SDKROOT" src/generated tmp/exports.tsv
 
 Set `SDKROOT` to the 26.5 SDK as described below. The check compares the actual linker names in generated calls with arm64 macOS text stubs, follows re-exported libraries and looks up each name in the running OS. The TSV records the original declaration, linker spelling, SDK classification, live result and provider. A lookup never invokes the symbol.
 
-On macOS 27.3 all 28,041 emitted exports resolved: 18,169 direct and 9,872 through re-exports. Of 333 previously unresolved names, 11 had explicit assembly labels and 322 were excluded. We also excluded two OpenDirectory globals that resolved locally but were absent from the SDK stubs. The skip log distinguishes missing stub exports from the ParavirtualizedGraphics version global that the SDK advertises but this host lacks.
+On macOS 27.3 all 28,040 emitted exports resolved: 18,168 direct and 9,872 through re-exports. Of 333 previously unresolved names, 11 had explicit assembly labels and 322 were excluded. We also excluded two OpenDirectory globals that resolved locally but were absent from the SDK stubs. The skip log distinguishes missing stub exports from the ParavirtualizedGraphics version global that the SDK advertises but this host lacks.
 
 A successful lookup does not prove a signature. The two macOS Security certificate functions use `$LEGACYMAC` labels; the undecorated names also exist with different prototypes. [ExportTests](../src/Pomme.Tests/ExportTests.cs) calls the labeled functions and verifies their output with an ephemeral certificate.
 
@@ -56,10 +56,10 @@ The current all-framework check exits 1 because some bundles are unmeasurable. T
 
 ## Known gaps in 1.0
 
-These gaps are part of 1.0. To close one adds to the API and breaks nothing.
+These gaps are part of 1.0. To close one adds to the API.
 
 - **Not bound:** Swift APIs, most macros, variadic calls, vectors, unions, bitfields, and the frameworks and headers whose extraction fails. The unmatched symbols above have not been sorted one by one into aliases, unavailable declarations and real gaps.
-- **Bound, but mostly not executed:** the tests and samples call a small part of the methods. The others have the layout and the signature that Clang reads from the headers. Ownership, nullability and the system version that a method needs are not checked and not marked.
+- **Bound, but mostly not executed:** the tests and samples call a small part of the methods. The importer takes their signatures from the headers, and a wrong one is possible. Shortly before 1.0, a review found two wrong parameter lists and ten wrong array types, which are corrected. Ownership, nullability and the system version that a method needs are not checked and not marked.
 - **Blocks with other signatures** than the ones in the [guide](readme.md#choosing-a-block) are raw pointers.
 - **Systems:** the tests ran on macOS 27.3 and on hosted macOS 26.7.3. Nothing ran on 26.0, the oldest version that the packages accept. Intel Macs are not supported.
 

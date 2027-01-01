@@ -34,7 +34,7 @@ Use `NSOperationQueue.New()` for an owned, default-initialized queue. For classe
 
 ### Opaque C pointers
 
-A typed C reference such as `CFDataRef` stores a pointer, not the contents of the private struct. For handles implementing `CoreFoundation.ICFTypeRef`, `CFRetain` returns the same handle type and `CFRelease` balances one owned reference. Neither needs an unsafe context. Both reject a null handle. The dedicated `CoreGraphics.CGColorSpaceRelease` overload also accepts a null color space.
+A typed C reference such as `CFDataRef` stores a pointer, not the contents of the private struct. For handles implementing `CoreFoundation.ICFTypeRef`, `CFRetain` returns the same handle type and `CFRelease` balances one owned reference. Neither needs an unsafe context. Both reject a null handle. `CoreGraphics.CGColorSpaceRelease` also accepts a null color space.
 
 ```csharp
 using static Pomme.CoreFoundation;
