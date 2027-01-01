@@ -126,19 +126,49 @@ public sealed unsafe class NamingTests
         var native = SecCertificateCreateWithData(default, data);
         var policy = SecPolicyCreateBasicX509();
         SecTrustRef trust = default;
+        SecKeyRef publicKey = default;
         try
         {
-            Assert.AreEqual(0, SecTrustCreateWithCertificates(native, policy, (void**)&trust));
+            Assert.AreEqual(0, SecTrustCreateWithCertificates(native, policy, &trust));
             Assert.AreEqual((long)1, SecTrustGetCertificateCount(trust));
             Assert.IsFalse(NSURLCredential.CredentialForTrust(trust).IsNull);
+            publicKey = SecCertificateCopyKey(native);
+            Assert.AreEqual((nuint)32, SecKeyGetBlockSize(publicKey));
         }
         finally
         {
+            if (!publicKey.IsNull) CFRelease(publicKey);
             if (!trust.IsNull) CFRelease(trust);
             if (!policy.IsNull) CFRelease(policy);
             if (!native.IsNull) CFRelease(native);
             CFRelease(data);
         }
+    }
+
+    [TestMethod]
+    public void SignaturesIgnoreTheParametersOfAReturnedBlock()
+    {
+        // The block type in the result has two parameters of its own. Sent with them, the
+        // method would take an NSError for the domain.
+        using var pool = new AutoreleasePool();
+        var domain = NSString.FromString("Pomme.Tests.Provider");
+        Assert.AreEqual((nint)0, NSError.UserInfoValueProviderForDomain(domain));
+        using var provider = new ObjCBlock(static () => { }); // Stored by Foundation, never called here.
+        provider.WithHandle(block => NSError.SetUserInfoValueProviderForDomainProvider(domain, block));
+        try { Assert.AreNotEqual((nint)0, NSError.UserInfoValueProviderForDomain(domain)); }
+        finally { NSError.SetUserInfoValueProviderForDomainProvider(domain, 0); }
+    }
+
+    [TestMethod]
+    public void ArraysOfArraysAreContiguous()
+    {
+        // const float srcPoints[4][2] is a pointer to eight floats.
+        float* source = stackalloc float[] { 0, 0, 1, 0, 1, 1, 0, 1 };
+        float* destination = stackalloc float[] { 5, 7, 6, 7, 6, 8, 5, 8 };
+        Accelerate.vImage_PerpsectiveTransform transform;
+        Assert.AreEqual(0L, Accelerate.vImageGetPerspectiveWarp(source, destination, &transform, 0));
+        Assert.AreEqual(5f, transform.tx / transform.v, 1e-4f);
+        Assert.AreEqual(7f, transform.ty / transform.v, 1e-4f);
     }
 
     [TestMethod]

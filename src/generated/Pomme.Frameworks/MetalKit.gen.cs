@@ -174,10 +174,10 @@ public static unsafe partial class MetalKit
         public void SetPaused(bool paused) =>
             PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPaused.Value, Native.Library, "setPaused:"u8), paused);
         private static class Cache_Colorspace { internal static nint Value; }
-        public void* Colorspace() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Colorspace.Value, Native.Library, "colorspace"u8));
+        public CoreGraphics.CGColorSpaceRef Colorspace() =>
+            (CoreGraphics.CGColorSpaceRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Colorspace.Value, Native.Library, "colorspace"u8));
         private static class Cache_SetColorspace { internal static nint Value; }
-        public void SetColorspace(void* colorspace) =>
+        public void SetColorspace(CoreGraphics.CGColorSpaceRef colorspace) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorspace.Value, Native.Library, "setColorspace:"u8), colorspace);
         private static class Cache_ResidencySet { internal static nint Value; }
         public Metal.MTLResidencySetProtocol ResidencySet() =>

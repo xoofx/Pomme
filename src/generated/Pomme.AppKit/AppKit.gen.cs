@@ -1030,8 +1030,8 @@ public static unsafe partial class AppKit
         public double LinearExposure() =>
             PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_LinearExposure.Value, Native.Library, "linearExposure"u8));
         private static class Cache_CGColor { internal static nint Value; }
-        public void* CGColor() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGColor.Value, Native.Library, "CGColor"u8));
+        public CoreGraphics.CGColorRef CGColor() =>
+            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGColor.Value, Native.Library, "CGColor"u8));
         private static class Cache_IgnoresAlpha { internal static nint Value; }
         public static bool IgnoresAlpha() =>
             PommeAppKitDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IgnoresAlpha.Value, Native.Library, "ignoresAlpha"u8));
@@ -1131,8 +1131,8 @@ public static unsafe partial class AppKit
         public void* ColorSyncProfile() =>
             PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ColorSyncProfile.Value, Native.Library, "colorSyncProfile"u8));
         private static class Cache_CGColorSpace { internal static nint Value; }
-        public void* CGColorSpace() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGColorSpace.Value, Native.Library, "CGColorSpace"u8));
+        public CoreGraphics.CGColorSpaceRef CGColorSpace() =>
+            (CoreGraphics.CGColorSpaceRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGColorSpace.Value, Native.Library, "CGColorSpace"u8));
         private static class Cache_NumberOfColorComponents { internal static nint Value; }
         public nint NumberOfColorComponents() =>
             PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NumberOfColorComponents.Value, Native.Library, "numberOfColorComponents"u8));
@@ -1447,8 +1447,8 @@ public static unsafe partial class AppKit
         public bool IsDrawingToScreen() =>
             PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsDrawingToScreen.Value, Native.Library, "isDrawingToScreen"u8));
         private static class Cache_CGContext { internal static nint Value; }
-        public void* CGContext() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGContext.Value, Native.Library, "CGContext"u8));
+        public CoreGraphics.CGContextRef CGContext() =>
+            (CoreGraphics.CGContextRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGContext.Value, Native.Library, "CGContext"u8));
         private static class Cache_IsFlipped { internal static nint Value; }
         public bool IsFlipped() =>
             PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsFlipped.Value, Native.Library, "isFlipped"u8));
@@ -1633,8 +1633,8 @@ public static unsafe partial class AppKit
         public Foundation.NSData TIFFRepresentation() =>
             new Foundation.NSData(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TIFFRepresentation.Value, Native.Library, "TIFFRepresentation"u8)));
         private static class Cache_CGImage { internal static nint Value; }
-        public void* CGImage() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGImage.Value, Native.Library, "CGImage"u8));
+        public CoreGraphics.CGImageRef CGImage() =>
+            (CoreGraphics.CGImageRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGImage.Value, Native.Library, "CGImage"u8));
         private static class Cache_ColorSpace { internal static nint Value; }
         public AppKit.NSColorSpace ColorSpace() =>
             new AppKit.NSColorSpace(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ColorSpace.Value, Native.Library, "colorSpace"u8)));
@@ -4230,8 +4230,8 @@ public static unsafe partial class AppKit
         public void* EventRef() =>
             PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_EventRef.Value, Native.Library, "eventRef"u8));
         private static class Cache_CGEvent { internal static nint Value; }
-        public void* CGEvent() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGEvent.Value, Native.Library, "CGEvent"u8));
+        public CoreGraphics.CGEventRef CGEvent() =>
+            (CoreGraphics.CGEventRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGEvent.Value, Native.Library, "CGEvent"u8));
         private static class Cache_IsMouseCoalescingEnabled { internal static nint Value; }
         public static bool IsMouseCoalescingEnabled() =>
             PommeAppKitDispatch.msg_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsMouseCoalescingEnabled.Value, Native.Library, "isMouseCoalescingEnabled"u8));
@@ -26113,10 +26113,10 @@ public static unsafe partial class AppKit
         public bool ContainsPoint(CoreFoundation.CGPoint point) =>
             PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint_bool(Handle, ObjCRuntime.Selector(ref Cache_ContainsPoint.Value, Native.Library, "containsPoint:"u8), point);
         private static class Cache_CGPath { internal static nint Value; }
-        public void* CGPath() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGPath.Value, Native.Library, "CGPath"u8));
+        public CoreGraphics.CGPathRef CGPath() =>
+            (CoreGraphics.CGPathRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGPath.Value, Native.Library, "CGPath"u8));
         private static class Cache_SetCGPath { internal static nint Value; }
-        public void SetCGPath(void* CGPath) =>
+        public void SetCGPath(CoreGraphics.CGPathRef CGPath) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetCGPath.Value, Native.Library, "setCGPath:"u8), CGPath);
         private static class Cache_DefaultMiterLimit { internal static nint Value; }
         public static double DefaultMiterLimit() =>

@@ -3142,7 +3142,7 @@ public static unsafe partial class ApplicationServices
     public static ulong PasteboardGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_PasteboardGetTypeID.Value, Native.Library, "PasteboardGetTypeID"), "PasteboardGetTypeID");
     private static class Cache_PasteboardCreate { internal static nint Value; }
-    public static int PasteboardCreate(CoreFoundation.CFStringRef inName, void** outPasteboard) =>
+    public static int PasteboardCreate(CoreFoundation.CFStringRef inName, ApplicationServices.PasteboardRef* outPasteboard) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_PasteboardCreate.Value, Native.Library, "PasteboardCreate"), inName, outPasteboard, "PasteboardCreate");
     private static class Cache_PasteboardSynchronize { internal static nint Value; }
     public static ApplicationServices.PasteboardSyncFlags PasteboardSynchronize(ApplicationServices.PasteboardRef inPasteboard) =>
@@ -3151,7 +3151,7 @@ public static unsafe partial class ApplicationServices
     public static int PasteboardClear(ApplicationServices.PasteboardRef inPasteboard) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_PasteboardClear.Value, Native.Library, "PasteboardClear"), inPasteboard, "PasteboardClear");
     private static class Cache_PasteboardCopyName { internal static nint Value; }
-    public static int PasteboardCopyName(ApplicationServices.PasteboardRef inPasteboard, void** outName) =>
+    public static int PasteboardCopyName(ApplicationServices.PasteboardRef inPasteboard, CoreFoundation.CFStringRef* outName) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_PasteboardCopyName.Value, Native.Library, "PasteboardCopyName"), inPasteboard, outName, "PasteboardCopyName");
     private static class Cache_PasteboardGetItemCount { internal static nint Value; }
     public static int PasteboardGetItemCount(ApplicationServices.PasteboardRef inPasteboard, ulong* outItemCount) =>
@@ -3160,19 +3160,19 @@ public static unsafe partial class ApplicationServices
     public static int PasteboardGetItemIdentifier(ApplicationServices.PasteboardRef inPasteboard, long inIndex, void** outItem) =>
         PommeFrameworksDispatch.call_ptr_long_ptr_int(ObjCRuntime.Export(ref Cache_PasteboardGetItemIdentifier.Value, Native.Library, "PasteboardGetItemIdentifier"), inPasteboard, inIndex, outItem, "PasteboardGetItemIdentifier");
     private static class Cache_PasteboardCopyItemFlavors { internal static nint Value; }
-    public static int PasteboardCopyItemFlavors(ApplicationServices.PasteboardRef inPasteboard, void* inItem, void** outFlavorTypes) =>
+    public static int PasteboardCopyItemFlavors(ApplicationServices.PasteboardRef inPasteboard, void* inItem, CoreFoundation.CFArrayRef* outFlavorTypes) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_PasteboardCopyItemFlavors.Value, Native.Library, "PasteboardCopyItemFlavors"), inPasteboard, inItem, outFlavorTypes, "PasteboardCopyItemFlavors");
     private static class Cache_PasteboardGetItemFlavorFlags { internal static nint Value; }
     public static int PasteboardGetItemFlavorFlags(ApplicationServices.PasteboardRef inPasteboard, void* inItem, CoreFoundation.CFStringRef inFlavorType, ApplicationServices.PasteboardFlavorFlags* outFlags) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_PasteboardGetItemFlavorFlags.Value, Native.Library, "PasteboardGetItemFlavorFlags"), inPasteboard, inItem, inFlavorType, outFlags, "PasteboardGetItemFlavorFlags");
     private static class Cache_PasteboardCopyItemFlavorData { internal static nint Value; }
-    public static int PasteboardCopyItemFlavorData(ApplicationServices.PasteboardRef inPasteboard, void* inItem, CoreFoundation.CFStringRef inFlavorType, void** outData) =>
+    public static int PasteboardCopyItemFlavorData(ApplicationServices.PasteboardRef inPasteboard, void* inItem, CoreFoundation.CFStringRef inFlavorType, CoreFoundation.CFDataRef* outData) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_PasteboardCopyItemFlavorData.Value, Native.Library, "PasteboardCopyItemFlavorData"), inPasteboard, inItem, inFlavorType, outData, "PasteboardCopyItemFlavorData");
     private static class Cache_PasteboardPutItemFlavor { internal static nint Value; }
     public static int PasteboardPutItemFlavor(ApplicationServices.PasteboardRef inPasteboard, void* inItem, CoreFoundation.CFStringRef inFlavorType, CoreFoundation.CFDataRef inData, ApplicationServices.PasteboardFlavorFlags inFlags) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_PasteboardPutItemFlavor.Value, Native.Library, "PasteboardPutItemFlavor"), inPasteboard, inItem, inFlavorType, inData, (uint)inFlags, "PasteboardPutItemFlavor");
     private static class Cache_PasteboardCopyPasteLocation { internal static nint Value; }
-    public static int PasteboardCopyPasteLocation(ApplicationServices.PasteboardRef inPasteboard, void** outPasteLocation) =>
+    public static int PasteboardCopyPasteLocation(ApplicationServices.PasteboardRef inPasteboard, CoreFoundation.CFURLRef* outPasteLocation) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_PasteboardCopyPasteLocation.Value, Native.Library, "PasteboardCopyPasteLocation"), inPasteboard, outPasteLocation, "PasteboardCopyPasteLocation");
     private static class Cache_PasteboardSetPasteLocation { internal static nint Value; }
     public static int PasteboardSetPasteLocation(ApplicationServices.PasteboardRef inPasteboard, CoreFoundation.CFURLRef inPasteLocation) =>
@@ -3226,7 +3226,7 @@ public static unsafe partial class ApplicationServices
     public static ulong AXUIElementGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_AXUIElementGetTypeID.Value, Native.Library, "AXUIElementGetTypeID"), "AXUIElementGetTypeID");
     private static class Cache_AXUIElementCopyAttributeNames { internal static nint Value; }
-    public static ApplicationServices.AXError AXUIElementCopyAttributeNames(ApplicationServices.AXUIElementRef element, void** names) =>
+    public static ApplicationServices.AXError AXUIElementCopyAttributeNames(ApplicationServices.AXUIElementRef element, CoreFoundation.CFArrayRef* names) =>
         (ApplicationServices.AXError)PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AXUIElementCopyAttributeNames.Value, Native.Library, "AXUIElementCopyAttributeNames"), element, names, "AXUIElementCopyAttributeNames");
     private static class Cache_AXUIElementCopyAttributeValue { internal static nint Value; }
     public static ApplicationServices.AXError AXUIElementCopyAttributeValue(ApplicationServices.AXUIElementRef element, CoreFoundation.CFStringRef attribute, void** value) =>
@@ -3235,7 +3235,7 @@ public static unsafe partial class ApplicationServices
     public static ApplicationServices.AXError AXUIElementGetAttributeValueCount(ApplicationServices.AXUIElementRef element, CoreFoundation.CFStringRef attribute, long* count) =>
         (ApplicationServices.AXError)PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AXUIElementGetAttributeValueCount.Value, Native.Library, "AXUIElementGetAttributeValueCount"), element, attribute, count, "AXUIElementGetAttributeValueCount");
     private static class Cache_AXUIElementCopyAttributeValues { internal static nint Value; }
-    public static ApplicationServices.AXError AXUIElementCopyAttributeValues(ApplicationServices.AXUIElementRef element, CoreFoundation.CFStringRef attribute, long index, long maxValues, void** values) =>
+    public static ApplicationServices.AXError AXUIElementCopyAttributeValues(ApplicationServices.AXUIElementRef element, CoreFoundation.CFStringRef attribute, long index, long maxValues, CoreFoundation.CFArrayRef* values) =>
         (ApplicationServices.AXError)PommeFrameworksDispatch.call_ptr_ptr_long_long_ptr_int(ObjCRuntime.Export(ref Cache_AXUIElementCopyAttributeValues.Value, Native.Library, "AXUIElementCopyAttributeValues"), element, attribute, index, maxValues, values, "AXUIElementCopyAttributeValues");
     private static class Cache_AXUIElementIsAttributeSettable { internal static nint Value; }
     public static ApplicationServices.AXError AXUIElementIsAttributeSettable(ApplicationServices.AXUIElementRef element, CoreFoundation.CFStringRef attribute, byte* settable) =>
@@ -3244,25 +3244,25 @@ public static unsafe partial class ApplicationServices
     public static ApplicationServices.AXError AXUIElementSetAttributeValue(ApplicationServices.AXUIElementRef element, CoreFoundation.CFStringRef attribute, void* value) =>
         (ApplicationServices.AXError)PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AXUIElementSetAttributeValue.Value, Native.Library, "AXUIElementSetAttributeValue"), element, attribute, value, "AXUIElementSetAttributeValue");
     private static class Cache_AXUIElementCopyMultipleAttributeValues { internal static nint Value; }
-    public static ApplicationServices.AXError AXUIElementCopyMultipleAttributeValues(ApplicationServices.AXUIElementRef element, CoreFoundation.CFArrayRef attributes, ApplicationServices.AXCopyMultipleAttributeOptions options, void** values) =>
+    public static ApplicationServices.AXError AXUIElementCopyMultipleAttributeValues(ApplicationServices.AXUIElementRef element, CoreFoundation.CFArrayRef attributes, ApplicationServices.AXCopyMultipleAttributeOptions options, CoreFoundation.CFArrayRef* values) =>
         (ApplicationServices.AXError)PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_AXUIElementCopyMultipleAttributeValues.Value, Native.Library, "AXUIElementCopyMultipleAttributeValues"), element, attributes, (uint)options, values, "AXUIElementCopyMultipleAttributeValues");
     private static class Cache_AXUIElementCopyParameterizedAttributeNames { internal static nint Value; }
-    public static ApplicationServices.AXError AXUIElementCopyParameterizedAttributeNames(ApplicationServices.AXUIElementRef element, void** names) =>
+    public static ApplicationServices.AXError AXUIElementCopyParameterizedAttributeNames(ApplicationServices.AXUIElementRef element, CoreFoundation.CFArrayRef* names) =>
         (ApplicationServices.AXError)PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AXUIElementCopyParameterizedAttributeNames.Value, Native.Library, "AXUIElementCopyParameterizedAttributeNames"), element, names, "AXUIElementCopyParameterizedAttributeNames");
     private static class Cache_AXUIElementCopyParameterizedAttributeValue { internal static nint Value; }
     public static ApplicationServices.AXError AXUIElementCopyParameterizedAttributeValue(ApplicationServices.AXUIElementRef element, CoreFoundation.CFStringRef parameterizedAttribute, void* parameter, void** result) =>
         (ApplicationServices.AXError)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AXUIElementCopyParameterizedAttributeValue.Value, Native.Library, "AXUIElementCopyParameterizedAttributeValue"), element, parameterizedAttribute, parameter, result, "AXUIElementCopyParameterizedAttributeValue");
     private static class Cache_AXUIElementCopyActionNames { internal static nint Value; }
-    public static ApplicationServices.AXError AXUIElementCopyActionNames(ApplicationServices.AXUIElementRef element, void** names) =>
+    public static ApplicationServices.AXError AXUIElementCopyActionNames(ApplicationServices.AXUIElementRef element, CoreFoundation.CFArrayRef* names) =>
         (ApplicationServices.AXError)PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AXUIElementCopyActionNames.Value, Native.Library, "AXUIElementCopyActionNames"), element, names, "AXUIElementCopyActionNames");
     private static class Cache_AXUIElementCopyActionDescription { internal static nint Value; }
-    public static ApplicationServices.AXError AXUIElementCopyActionDescription(ApplicationServices.AXUIElementRef element, CoreFoundation.CFStringRef action, void** description) =>
+    public static ApplicationServices.AXError AXUIElementCopyActionDescription(ApplicationServices.AXUIElementRef element, CoreFoundation.CFStringRef action, CoreFoundation.CFStringRef* description) =>
         (ApplicationServices.AXError)PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AXUIElementCopyActionDescription.Value, Native.Library, "AXUIElementCopyActionDescription"), element, action, description, "AXUIElementCopyActionDescription");
     private static class Cache_AXUIElementPerformAction { internal static nint Value; }
     public static ApplicationServices.AXError AXUIElementPerformAction(ApplicationServices.AXUIElementRef element, CoreFoundation.CFStringRef action) =>
         (ApplicationServices.AXError)PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AXUIElementPerformAction.Value, Native.Library, "AXUIElementPerformAction"), element, action, "AXUIElementPerformAction");
     private static class Cache_AXUIElementCopyElementAtPosition { internal static nint Value; }
-    public static ApplicationServices.AXError AXUIElementCopyElementAtPosition(ApplicationServices.AXUIElementRef application, float x, float y, void** element) =>
+    public static ApplicationServices.AXError AXUIElementCopyElementAtPosition(ApplicationServices.AXUIElementRef application, float x, float y, ApplicationServices.AXUIElementRef* element) =>
         (ApplicationServices.AXError)PommeFrameworksDispatch.call_ptr_float_float_ptr_int(ObjCRuntime.Export(ref Cache_AXUIElementCopyElementAtPosition.Value, Native.Library, "AXUIElementCopyElementAtPosition"), application, x, y, element, "AXUIElementCopyElementAtPosition");
     private static class Cache_AXUIElementCreateApplication { internal static nint Value; }
     public static ApplicationServices.AXUIElementRef AXUIElementCreateApplication(int pid) =>
@@ -3310,10 +3310,10 @@ public static unsafe partial class ApplicationServices
     public static ulong AXObserverGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_AXObserverGetTypeID.Value, Native.Library, "AXObserverGetTypeID"), "AXObserverGetTypeID");
     private static class Cache_AXObserverCreate { internal static nint Value; }
-    public static ApplicationServices.AXError AXObserverCreate(int application, void* callback, void** outObserver) =>
+    public static ApplicationServices.AXError AXObserverCreate(int application, void* callback, ApplicationServices.AXObserverRef* outObserver) =>
         (ApplicationServices.AXError)PommeFrameworksDispatch.call_int_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AXObserverCreate.Value, Native.Library, "AXObserverCreate"), application, callback, outObserver, "AXObserverCreate");
     private static class Cache_AXObserverCreateWithInfoCallback { internal static nint Value; }
-    public static ApplicationServices.AXError AXObserverCreateWithInfoCallback(int application, void* callback, void** outObserver) =>
+    public static ApplicationServices.AXError AXObserverCreateWithInfoCallback(int application, void* callback, ApplicationServices.AXObserverRef* outObserver) =>
         (ApplicationServices.AXError)PommeFrameworksDispatch.call_int_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AXObserverCreateWithInfoCallback.Value, Native.Library, "AXObserverCreateWithInfoCallback"), application, callback, outObserver, "AXObserverCreateWithInfoCallback");
     private static class Cache_AXObserverAddNotification { internal static nint Value; }
     public static ApplicationServices.AXError AXObserverAddNotification(ApplicationServices.AXObserverRef observer, ApplicationServices.AXUIElementRef element, CoreFoundation.CFStringRef notification, void* refcon) =>
@@ -3832,7 +3832,7 @@ public static unsafe partial class ApplicationServices
     public static short UseSpeechDictionary(ApplicationServices.SpeechChannelRecord* chan, CoreFoundation.CFDictionaryRef speechDictionary) =>
         PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_UseSpeechDictionary.Value, Native.Library, "UseSpeechDictionary"), chan, speechDictionary, "UseSpeechDictionary");
     private static class Cache_CopyPhonemesFromText { internal static nint Value; }
-    public static short CopyPhonemesFromText(ApplicationServices.SpeechChannelRecord* chan, CoreFoundation.CFStringRef text, void** phonemes) =>
+    public static short CopyPhonemesFromText(ApplicationServices.SpeechChannelRecord* chan, CoreFoundation.CFStringRef text, CoreFoundation.CFStringRef* phonemes) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_CopyPhonemesFromText.Value, Native.Library, "CopyPhonemesFromText"), chan, text, phonemes, "CopyPhonemesFromText");
     private static class Cache_CopySpeechProperty { internal static nint Value; }
     public static short CopySpeechProperty(ApplicationServices.SpeechChannelRecord* chan, CoreFoundation.CFStringRef property, void** @object) =>

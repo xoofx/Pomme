@@ -607,8 +607,8 @@ public static unsafe partial class ScreenCaptureKit
         public bool RemoveRecordingOutputError(ScreenCaptureKit.SCRecordingOutput recordingOutput, Foundation.NSError* error) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_RemoveRecordingOutputError.Value, Native.Library, "removeRecordingOutput:error:"u8), recordingOutput.Handle, error);
         private static class Cache_SynchronizationClock { internal static nint Value; }
-        public void* SynchronizationClock() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_SynchronizationClock.Value, Native.Library, "synchronizationClock"u8));
+        public CoreMedia.CMClockRef SynchronizationClock() =>
+            (CoreMedia.CMClockRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_SynchronizationClock.Value, Native.Library, "synchronizationClock"u8));
     }
     public readonly partial struct SCStreamDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject, IEquatable<SCStreamDelegateProtocol>
     {

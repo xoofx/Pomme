@@ -9,7 +9,7 @@ public static unsafe partial class CompositorServices
     internal const string CompositorServicesLibraryName = "/System/Library/Frameworks/CompositorServices.framework/CompositorServices";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(CompositorServicesLibraryName); }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 8)]
-    public partial struct cp_time
+    public partial struct cp_time_t
     {
         [FieldOffset(0)] public ulong cp_mach_abs_time;
     }
@@ -152,11 +152,11 @@ public static unsafe partial class CompositorServices
     public static void cp_release(void* obj) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_cp_release.Value, Native.Library, "cp_release"), obj, "cp_release");
     private static class Cache_cp_time_to_cf_time_interval { internal static nint Value; }
-    public static double cp_time_to_cf_time_interval(CompositorServices.cp_time time) =>
-        PommeFrameworksDispatch.call_CompositorServices_cp_time_double(ObjCRuntime.Export(ref Cache_cp_time_to_cf_time_interval.Value, Native.Library, "cp_time_to_cf_time_interval"), time, "cp_time_to_cf_time_interval");
+    public static double cp_time_to_cf_time_interval(CompositorServices.cp_time_t time) =>
+        PommeFrameworksDispatch.call_CompositorServices_cp_time_t_double(ObjCRuntime.Export(ref Cache_cp_time_to_cf_time_interval.Value, Native.Library, "cp_time_to_cf_time_interval"), time, "cp_time_to_cf_time_interval");
     private static class Cache_cp_time_wait_until { internal static nint Value; }
-    public static void cp_time_wait_until(CompositorServices.cp_time time) =>
-        PommeFrameworksDispatch.call_CompositorServices_cp_time_void(ObjCRuntime.Export(ref Cache_cp_time_wait_until.Value, Native.Library, "cp_time_wait_until"), time, "cp_time_wait_until");
+    public static void cp_time_wait_until(CompositorServices.cp_time_t time) =>
+        PommeFrameworksDispatch.call_CompositorServices_cp_time_t_void(ObjCRuntime.Export(ref Cache_cp_time_wait_until.Value, Native.Library, "cp_time_wait_until"), time, "cp_time_wait_until");
     private static class Cache_cp_tracking_area_get_render_value { internal static nint Value; }
     public static ushort cp_tracking_area_get_render_value(void* tracking_area) =>
         PommeFrameworksDispatch.call_ptr_ushort(ObjCRuntime.Export(ref Cache_cp_tracking_area_get_render_value.Value, Native.Library, "cp_tracking_area_get_render_value"), tracking_area, "cp_tracking_area_get_render_value");
@@ -167,17 +167,17 @@ public static unsafe partial class CompositorServices
     public static void* cp_tracking_area_add_automatic_hover_effect(void* tracking_area) =>
         PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_cp_tracking_area_add_automatic_hover_effect.Value, Native.Library, "cp_tracking_area_add_automatic_hover_effect"), tracking_area, "cp_tracking_area_add_automatic_hover_effect");
     private static class Cache_cp_frame_timing_get_optimal_input_time { internal static nint Value; }
-    public static CompositorServices.cp_time cp_frame_timing_get_optimal_input_time(void* frame_timing) =>
-        PommeFrameworksDispatch.call_ptr_CompositorServices_cp_time(ObjCRuntime.Export(ref Cache_cp_frame_timing_get_optimal_input_time.Value, Native.Library, "cp_frame_timing_get_optimal_input_time"), frame_timing, "cp_frame_timing_get_optimal_input_time");
+    public static CompositorServices.cp_time_t cp_frame_timing_get_optimal_input_time(void* frame_timing) =>
+        PommeFrameworksDispatch.call_ptr_CompositorServices_cp_time_t(ObjCRuntime.Export(ref Cache_cp_frame_timing_get_optimal_input_time.Value, Native.Library, "cp_frame_timing_get_optimal_input_time"), frame_timing, "cp_frame_timing_get_optimal_input_time");
     private static class Cache_cp_frame_timing_get_rendering_deadline { internal static nint Value; }
-    public static CompositorServices.cp_time cp_frame_timing_get_rendering_deadline(void* frame_timing) =>
-        PommeFrameworksDispatch.call_ptr_CompositorServices_cp_time(ObjCRuntime.Export(ref Cache_cp_frame_timing_get_rendering_deadline.Value, Native.Library, "cp_frame_timing_get_rendering_deadline"), frame_timing, "cp_frame_timing_get_rendering_deadline");
+    public static CompositorServices.cp_time_t cp_frame_timing_get_rendering_deadline(void* frame_timing) =>
+        PommeFrameworksDispatch.call_ptr_CompositorServices_cp_time_t(ObjCRuntime.Export(ref Cache_cp_frame_timing_get_rendering_deadline.Value, Native.Library, "cp_frame_timing_get_rendering_deadline"), frame_timing, "cp_frame_timing_get_rendering_deadline");
     private static class Cache_cp_frame_timing_get_presentation_time { internal static nint Value; }
-    public static CompositorServices.cp_time cp_frame_timing_get_presentation_time(void* frame_timing) =>
-        PommeFrameworksDispatch.call_ptr_CompositorServices_cp_time(ObjCRuntime.Export(ref Cache_cp_frame_timing_get_presentation_time.Value, Native.Library, "cp_frame_timing_get_presentation_time"), frame_timing, "cp_frame_timing_get_presentation_time");
+    public static CompositorServices.cp_time_t cp_frame_timing_get_presentation_time(void* frame_timing) =>
+        PommeFrameworksDispatch.call_ptr_CompositorServices_cp_time_t(ObjCRuntime.Export(ref Cache_cp_frame_timing_get_presentation_time.Value, Native.Library, "cp_frame_timing_get_presentation_time"), frame_timing, "cp_frame_timing_get_presentation_time");
     private static class Cache_cp_frame_timing_get_trackable_anchor_time { internal static nint Value; }
-    public static CompositorServices.cp_time cp_frame_timing_get_trackable_anchor_time(void* frame_timing) =>
-        PommeFrameworksDispatch.call_ptr_CompositorServices_cp_time(ObjCRuntime.Export(ref Cache_cp_frame_timing_get_trackable_anchor_time.Value, Native.Library, "cp_frame_timing_get_trackable_anchor_time"), frame_timing, "cp_frame_timing_get_trackable_anchor_time");
+    public static CompositorServices.cp_time_t cp_frame_timing_get_trackable_anchor_time(void* frame_timing) =>
+        PommeFrameworksDispatch.call_ptr_CompositorServices_cp_time_t(ObjCRuntime.Export(ref Cache_cp_frame_timing_get_trackable_anchor_time.Value, Native.Library, "cp_frame_timing_get_trackable_anchor_time"), frame_timing, "cp_frame_timing_get_trackable_anchor_time");
     private static class Cache_cp_layer_renderer_capabilities_supports_foveation { internal static nint Value; }
     public static bool cp_layer_renderer_capabilities_supports_foveation(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities layer_capabilities) =>
         PommeFrameworksDispatch.call_nint_bool(ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supports_foveation.Value, Native.Library, "cp_layer_renderer_capabilities_supports_foveation"), layer_capabilities.Handle, "cp_layer_renderer_capabilities_supports_foveation");

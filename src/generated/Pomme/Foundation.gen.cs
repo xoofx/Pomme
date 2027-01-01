@@ -2246,8 +2246,8 @@ public static unsafe partial class Foundation
         public static void SetUserInfoValueProviderForDomainProvider(Foundation.NSString errorDomain, nint provider) =>
             PommeDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetUserInfoValueProviderForDomainProvider.Value, Native.Library, "setUserInfoValueProviderForDomain:provider:"u8), errorDomain.Handle, provider);
         private static class Cache_UserInfoValueProviderForDomain { internal static nint Value; }
-        public static nint UserInfoValueProviderForDomain(Foundation.NSError err, Foundation.NSString userInfoKey, Foundation.NSString errorDomain) =>
-            PommeDispatch.msg_nint_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UserInfoValueProviderForDomain.Value, Native.Library, "userInfoValueProviderForDomain:"u8), err.Handle, userInfoKey.Handle, errorDomain.Handle);
+        public static nint UserInfoValueProviderForDomain(Foundation.NSString errorDomain) =>
+            PommeDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UserInfoValueProviderForDomain.Value, Native.Library, "userInfoValueProviderForDomain:"u8), errorDomain.Handle);
         private static class Cache_Domain { internal static nint Value; }
         public Foundation.NSString Domain() =>
             new Foundation.NSString(PommeDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Domain.Value, Native.Library, "domain"u8)));

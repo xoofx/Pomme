@@ -444,10 +444,10 @@ _Static_assert(offsetof(Pomme_ColorSync_ColorSyncMD5, f_digest) == 0, "Pomme_Col
 #pragma pack(push, 8)
 typedef struct {
     uint64_t f_cp_mach_abs_time;
-} Pomme_CompositorServices_cp_time;
+} Pomme_CompositorServices_cp_time_t;
 #pragma pack(pop)
-_Static_assert(sizeof(Pomme_CompositorServices_cp_time) == 8 && _Alignof(Pomme_CompositorServices_cp_time) == 8, "Pomme_CompositorServices_cp_time");
-_Static_assert(offsetof(Pomme_CompositorServices_cp_time, f_cp_mach_abs_time) == 0, "Pomme_CompositorServices_cp_time.cp_mach_abs_time");
+_Static_assert(sizeof(Pomme_CompositorServices_cp_time_t) == 8 && _Alignof(Pomme_CompositorServices_cp_time_t) == 8, "Pomme_CompositorServices_cp_time_t");
+_Static_assert(offsetof(Pomme_CompositorServices_cp_time_t, f_cp_mach_abs_time) == 0, "Pomme_CompositorServices_cp_time_t.cp_mach_abs_time");
 #pragma pack(push, 8)
 typedef struct {
     double f_originX;
@@ -1344,11 +1344,11 @@ _Static_assert(offsetof(Pomme_SceneKit_SCNVector4, f_w) == 24, "Pomme_SceneKit_S
 typedef struct {
     int64_t f_DLHandle;
     int64_t f_DBHandle;
-} Pomme_Security_cssm_dl_db_handle;
+} Pomme_Security_CSSM_DL_DB_HANDLE;
 #pragma pack(pop)
-_Static_assert(sizeof(Pomme_Security_cssm_dl_db_handle) == 16 && _Alignof(Pomme_Security_cssm_dl_db_handle) == 8, "Pomme_Security_cssm_dl_db_handle");
-_Static_assert(offsetof(Pomme_Security_cssm_dl_db_handle, f_DLHandle) == 0, "Pomme_Security_cssm_dl_db_handle.DLHandle");
-_Static_assert(offsetof(Pomme_Security_cssm_dl_db_handle, f_DBHandle) == 8, "Pomme_Security_cssm_dl_db_handle.DBHandle");
+_Static_assert(sizeof(Pomme_Security_CSSM_DL_DB_HANDLE) == 16 && _Alignof(Pomme_Security_CSSM_DL_DB_HANDLE) == 8, "Pomme_Security_CSSM_DL_DB_HANDLE");
+_Static_assert(offsetof(Pomme_Security_CSSM_DL_DB_HANDLE, f_DLHandle) == 0, "Pomme_Security_CSSM_DL_DB_HANDLE.DLHandle");
+_Static_assert(offsetof(Pomme_Security_CSSM_DL_DB_HANDLE, f_DBHandle) == 8, "Pomme_Security_CSSM_DL_DB_HANDLE.DBHandle");
 #pragma pack(push, 4)
 typedef struct {
     float f_x;
@@ -1434,16 +1434,16 @@ POMME_EXPORT PommeError *pomme_v1_call_AVFoundation_AVCaptureTimecode_long_AVFou
         *result = ((Pomme_AVFoundation_AVCaptureTimecode (*)(Pomme_AVFoundation_AVCaptureTimecode, int64_t))target)(a0, a1);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_CompositorServices_cp_time_double(void *target, Pomme_CompositorServices_cp_time a0, double *result)
+POMME_EXPORT PommeError *pomme_v1_call_CompositorServices_cp_time_t_double(void *target, Pomme_CompositorServices_cp_time_t a0, double *result)
 {
     POMME_PROTECT(
-        *result = ((double (*)(Pomme_CompositorServices_cp_time))target)(a0);
+        *result = ((double (*)(Pomme_CompositorServices_cp_time_t))target)(a0);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_CompositorServices_cp_time_void(void *target, Pomme_CompositorServices_cp_time a0)
+POMME_EXPORT PommeError *pomme_v1_call_CompositorServices_cp_time_t_void(void *target, Pomme_CompositorServices_cp_time_t a0)
 {
     POMME_PROTECT(
-        ((void (*)(Pomme_CompositorServices_cp_time))target)(a0);
+        ((void (*)(Pomme_CompositorServices_cp_time_t))target)(a0);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_CoreFoundation_CFGregorianDate_ptr_double(void *target, Pomme_CoreFoundation_CFGregorianDate a0, void * a1, double *result)
@@ -2154,82 +2154,82 @@ POMME_EXPORT PommeError *pomme_v1_call_SceneKit_SCNVector4_SceneKit_SCNVector4_b
         *result = ((_Bool (*)(Pomme_SceneKit_SCNVector4, Pomme_SceneKit_SCNVector4))target)(a0, a1);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_Security_cssm_dl_db_handle_int(void *target, Pomme_Security_cssm_dl_db_handle a0, int32_t *result)
+POMME_EXPORT PommeError *pomme_v1_call_Security_CSSM_DL_DB_HANDLE_int(void *target, Pomme_Security_CSSM_DL_DB_HANDLE a0, int32_t *result)
 {
     POMME_PROTECT(
-        *result = ((int32_t (*)(Pomme_Security_cssm_dl_db_handle))target)(a0);
+        *result = ((int32_t (*)(Pomme_Security_CSSM_DL_DB_HANDLE))target)(a0);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_Security_cssm_dl_db_handle_long_int(void *target, Pomme_Security_cssm_dl_db_handle a0, int64_t a1, int32_t *result)
+POMME_EXPORT PommeError *pomme_v1_call_Security_CSSM_DL_DB_HANDLE_long_int(void *target, Pomme_Security_CSSM_DL_DB_HANDLE a0, int64_t a1, int32_t *result)
 {
     POMME_PROTECT(
-        *result = ((int32_t (*)(Pomme_Security_cssm_dl_db_handle, int64_t))target)(a0, a1);
+        *result = ((int32_t (*)(Pomme_Security_CSSM_DL_DB_HANDLE, int64_t))target)(a0, a1);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_Security_cssm_dl_db_handle_long_ptr_ptr_ptr_int(void *target, Pomme_Security_cssm_dl_db_handle a0, int64_t a1, void * a2, void * a3, void * a4, int32_t *result)
+POMME_EXPORT PommeError *pomme_v1_call_Security_CSSM_DL_DB_HANDLE_long_ptr_ptr_ptr_int(void *target, Pomme_Security_CSSM_DL_DB_HANDLE a0, int64_t a1, void * a2, void * a3, void * a4, int32_t *result)
 {
     POMME_PROTECT(
-        *result = ((int32_t (*)(Pomme_Security_cssm_dl_db_handle, int64_t, void *, void *, void *))target)(a0, a1, a2, a3, a4);
+        *result = ((int32_t (*)(Pomme_Security_CSSM_DL_DB_HANDLE, int64_t, void *, void *, void *))target)(a0, a1, a2, a3, a4);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_Security_cssm_dl_db_handle_ptr_int(void *target, Pomme_Security_cssm_dl_db_handle a0, void * a1, int32_t *result)
+POMME_EXPORT PommeError *pomme_v1_call_Security_CSSM_DL_DB_HANDLE_ptr_int(void *target, Pomme_Security_CSSM_DL_DB_HANDLE a0, void * a1, int32_t *result)
 {
     POMME_PROTECT(
-        *result = ((int32_t (*)(Pomme_Security_cssm_dl_db_handle, void *))target)(a0, a1);
+        *result = ((int32_t (*)(Pomme_Security_CSSM_DL_DB_HANDLE, void *))target)(a0, a1);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_Security_cssm_dl_db_handle_ptr_ptr_int(void *target, Pomme_Security_cssm_dl_db_handle a0, void * a1, void * a2, int32_t *result)
+POMME_EXPORT PommeError *pomme_v1_call_Security_CSSM_DL_DB_HANDLE_ptr_ptr_int(void *target, Pomme_Security_CSSM_DL_DB_HANDLE a0, void * a1, void * a2, int32_t *result)
 {
     POMME_PROTECT(
-        *result = ((int32_t (*)(Pomme_Security_cssm_dl_db_handle, void *, void *))target)(a0, a1, a2);
+        *result = ((int32_t (*)(Pomme_Security_CSSM_DL_DB_HANDLE, void *, void *))target)(a0, a1, a2);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_Security_cssm_dl_db_handle_ptr_ptr_ptr_int(void *target, Pomme_Security_cssm_dl_db_handle a0, void * a1, void * a2, void * a3, int32_t *result)
+POMME_EXPORT PommeError *pomme_v1_call_Security_CSSM_DL_DB_HANDLE_ptr_ptr_ptr_int(void *target, Pomme_Security_CSSM_DL_DB_HANDLE a0, void * a1, void * a2, void * a3, int32_t *result)
 {
     POMME_PROTECT(
-        *result = ((int32_t (*)(Pomme_Security_cssm_dl_db_handle, void *, void *, void *))target)(a0, a1, a2, a3);
+        *result = ((int32_t (*)(Pomme_Security_CSSM_DL_DB_HANDLE, void *, void *, void *))target)(a0, a1, a2, a3);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_Security_cssm_dl_db_handle_ptr_ptr_ptr_ptr_ptr_int(void *target, Pomme_Security_cssm_dl_db_handle a0, void * a1, void * a2, void * a3, void * a4, void * a5, int32_t *result)
+POMME_EXPORT PommeError *pomme_v1_call_Security_CSSM_DL_DB_HANDLE_ptr_ptr_ptr_ptr_ptr_int(void *target, Pomme_Security_CSSM_DL_DB_HANDLE a0, void * a1, void * a2, void * a3, void * a4, void * a5, int32_t *result)
 {
     POMME_PROTECT(
-        *result = ((int32_t (*)(Pomme_Security_cssm_dl_db_handle, void *, void *, void *, void *, void *))target)(a0, a1, a2, a3, a4, a5);
+        *result = ((int32_t (*)(Pomme_Security_CSSM_DL_DB_HANDLE, void *, void *, void *, void *, void *))target)(a0, a1, a2, a3, a4, a5);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_Security_cssm_dl_db_handle_uint_int(void *target, Pomme_Security_cssm_dl_db_handle a0, uint32_t a1, int32_t *result)
+POMME_EXPORT PommeError *pomme_v1_call_Security_CSSM_DL_DB_HANDLE_uint_int(void *target, Pomme_Security_CSSM_DL_DB_HANDLE a0, uint32_t a1, int32_t *result)
 {
     POMME_PROTECT(
-        *result = ((int32_t (*)(Pomme_Security_cssm_dl_db_handle, uint32_t))target)(a0, a1);
+        *result = ((int32_t (*)(Pomme_Security_CSSM_DL_DB_HANDLE, uint32_t))target)(a0, a1);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_int(void *target, Pomme_Security_cssm_dl_db_handle a0, uint32_t a1, void * a2, int32_t *result)
+POMME_EXPORT PommeError *pomme_v1_call_Security_CSSM_DL_DB_HANDLE_uint_ptr_int(void *target, Pomme_Security_CSSM_DL_DB_HANDLE a0, uint32_t a1, void * a2, int32_t *result)
 {
     POMME_PROTECT(
-        *result = ((int32_t (*)(Pomme_Security_cssm_dl_db_handle, uint32_t, void *))target)(a0, a1, a2);
+        *result = ((int32_t (*)(Pomme_Security_CSSM_DL_DB_HANDLE, uint32_t, void *))target)(a0, a1, a2);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_ptr_int(void *target, Pomme_Security_cssm_dl_db_handle a0, uint32_t a1, void * a2, void * a3, int32_t *result)
+POMME_EXPORT PommeError *pomme_v1_call_Security_CSSM_DL_DB_HANDLE_uint_ptr_ptr_int(void *target, Pomme_Security_CSSM_DL_DB_HANDLE a0, uint32_t a1, void * a2, void * a3, int32_t *result)
 {
     POMME_PROTECT(
-        *result = ((int32_t (*)(Pomme_Security_cssm_dl_db_handle, uint32_t, void *, void *))target)(a0, a1, a2, a3);
+        *result = ((int32_t (*)(Pomme_Security_CSSM_DL_DB_HANDLE, uint32_t, void *, void *))target)(a0, a1, a2, a3);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_ptr_ptr_int(void *target, Pomme_Security_cssm_dl_db_handle a0, uint32_t a1, void * a2, void * a3, void * a4, int32_t *result)
+POMME_EXPORT PommeError *pomme_v1_call_Security_CSSM_DL_DB_HANDLE_uint_ptr_ptr_ptr_int(void *target, Pomme_Security_CSSM_DL_DB_HANDLE a0, uint32_t a1, void * a2, void * a3, void * a4, int32_t *result)
 {
     POMME_PROTECT(
-        *result = ((int32_t (*)(Pomme_Security_cssm_dl_db_handle, uint32_t, void *, void *, void *))target)(a0, a1, a2, a3, a4);
+        *result = ((int32_t (*)(Pomme_Security_CSSM_DL_DB_HANDLE, uint32_t, void *, void *, void *))target)(a0, a1, a2, a3, a4);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_ptr_ptr_uint_int(void *target, Pomme_Security_cssm_dl_db_handle a0, uint32_t a1, void * a2, void * a3, void * a4, uint32_t a5, int32_t *result)
+POMME_EXPORT PommeError *pomme_v1_call_Security_CSSM_DL_DB_HANDLE_uint_ptr_ptr_ptr_uint_int(void *target, Pomme_Security_CSSM_DL_DB_HANDLE a0, uint32_t a1, void * a2, void * a3, void * a4, uint32_t a5, int32_t *result)
 {
     POMME_PROTECT(
-        *result = ((int32_t (*)(Pomme_Security_cssm_dl_db_handle, uint32_t, void *, void *, void *, uint32_t))target)(a0, a1, a2, a3, a4, a5);
+        *result = ((int32_t (*)(Pomme_Security_CSSM_DL_DB_HANDLE, uint32_t, void *, void *, void *, uint32_t))target)(a0, a1, a2, a3, a4, a5);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_uint_ptr_uint_ptr_int(void *target, Pomme_Security_cssm_dl_db_handle a0, uint32_t a1, void * a2, uint32_t a3, void * a4, uint32_t a5, void * a6, int32_t *result)
+POMME_EXPORT PommeError *pomme_v1_call_Security_CSSM_DL_DB_HANDLE_uint_ptr_uint_ptr_uint_ptr_int(void *target, Pomme_Security_CSSM_DL_DB_HANDLE a0, uint32_t a1, void * a2, uint32_t a3, void * a4, uint32_t a5, void * a6, int32_t *result)
 {
     POMME_PROTECT(
-        *result = ((int32_t (*)(Pomme_Security_cssm_dl_db_handle, uint32_t, void *, uint32_t, void *, uint32_t, void *))target)(a0, a1, a2, a3, a4, a5, a6);
+        *result = ((int32_t (*)(Pomme_Security_CSSM_DL_DB_HANDLE, uint32_t, void *, uint32_t, void *, uint32_t, void *))target)(a0, a1, a2, a3, a4, a5, a6);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_bool(void *target, _Bool *result)
@@ -4830,10 +4830,10 @@ POMME_EXPORT PommeError *pomme_v1_call_ptr_ColorSync_ColorSyncMD5(void *target, 
         *result = ((Pomme_ColorSync_ColorSyncMD5 (*)(void *))target)(a0);
     );
 }
-POMME_EXPORT PommeError *pomme_v1_call_ptr_CompositorServices_cp_time(void *target, void * a0, Pomme_CompositorServices_cp_time *result)
+POMME_EXPORT PommeError *pomme_v1_call_ptr_CompositorServices_cp_time_t(void *target, void * a0, Pomme_CompositorServices_cp_time_t *result)
 {
     POMME_PROTECT(
-        *result = ((Pomme_CompositorServices_cp_time (*)(void *))target)(a0);
+        *result = ((Pomme_CompositorServices_cp_time_t (*)(void *))target)(a0);
     );
 }
 POMME_EXPORT PommeError *pomme_v1_call_ptr_CoreFoundation_CFRange(void *target, void * a0, Pomme_CoreFoundation_CFRange *result)

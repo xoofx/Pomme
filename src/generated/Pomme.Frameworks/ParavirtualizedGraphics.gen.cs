@@ -9,7 +9,7 @@ public static unsafe partial class ParavirtualizedGraphics
     internal const string ParavirtualizedGraphicsLibraryName = "/System/Library/Frameworks/ParavirtualizedGraphics.framework/ParavirtualizedGraphics";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(ParavirtualizedGraphicsLibraryName); }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct PGPhysicalMemoryRange_s
+    public partial struct PGPhysicalMemoryRange_t
     {
         [FieldOffset(0)] public ulong physicalAddress;
         [FieldOffset(8)] public ulong physicalLength;

@@ -4064,8 +4064,8 @@ public static unsafe partial class AVFoundation
         public Foundation.NSDictionary OutputSettings() =>
             new Foundation.NSDictionary(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_OutputSettings.Value, Native.Library, "outputSettings"u8)));
         private static class Cache_SourceFormatHint { internal static nint Value; }
-        public void* SourceFormatHint() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_SourceFormatHint.Value, Native.Library, "sourceFormatHint"u8));
+        public CoreMedia.CMFormatDescriptionRef SourceFormatHint() =>
+            (CoreMedia.CMFormatDescriptionRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_SourceFormatHint.Value, Native.Library, "sourceFormatHint"u8));
         private static class Cache_Metadata { internal static nint Value; }
         public Foundation.NSArray Metadata() =>
             new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8)));
@@ -5965,8 +5965,8 @@ public static unsafe partial class AVFoundation
         public uint DepthDataType() =>
             PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_DepthDataType.Value, Native.Library, "depthDataType"u8));
         private static class Cache_DepthDataMap { internal static nint Value; }
-        public void* DepthDataMap() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_DepthDataMap.Value, Native.Library, "depthDataMap"u8));
+        public CoreVideo.CVBufferRef DepthDataMap() =>
+            (CoreVideo.CVBufferRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_DepthDataMap.Value, Native.Library, "depthDataMap"u8));
         private static class Cache_DepthDataQuality { internal static nint Value; }
         public AVFoundation.AVDepthDataQuality DepthDataQuality() =>
             (AVFoundation.AVDepthDataQuality)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_DepthDataQuality.Value, Native.Library, "depthDataQuality"u8));
@@ -6046,8 +6046,8 @@ public static unsafe partial class AVFoundation
         public uint PixelFormatType() =>
             PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_PixelFormatType.Value, Native.Library, "pixelFormatType"u8));
         private static class Cache_MattingImage { internal static nint Value; }
-        public void* MattingImage() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_MattingImage.Value, Native.Library, "mattingImage"u8));
+        public CoreVideo.CVBufferRef MattingImage() =>
+            (CoreVideo.CVBufferRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_MattingImage.Value, Native.Library, "mattingImage"u8));
     }
     public readonly partial struct AVSemanticSegmentationMatte(nint handle) : ObjCRuntime.IObjCObject, IEquatable<AVSemanticSegmentationMatte>
     {
@@ -6085,8 +6085,8 @@ public static unsafe partial class AVFoundation
         public uint PixelFormatType() =>
             PommeAppKitDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_PixelFormatType.Value, Native.Library, "pixelFormatType"u8));
         private static class Cache_MattingImage { internal static nint Value; }
-        public void* MattingImage() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_MattingImage.Value, Native.Library, "mattingImage"u8));
+        public CoreVideo.CVBufferRef MattingImage() =>
+            (CoreVideo.CVBufferRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_MattingImage.Value, Native.Library, "mattingImage"u8));
     }
     public readonly partial struct AVTextStyleRule(nint handle) : ObjCRuntime.IObjCObject, IEquatable<AVTextStyleRule>
     {
@@ -7425,10 +7425,10 @@ public static unsafe partial class AVFoundation
         public void SetClosedCaptionDisplayEnabled(bool closedCaptionDisplayEnabled) =>
             PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetClosedCaptionDisplayEnabled.Value, Native.Library, "setClosedCaptionDisplayEnabled:"u8), closedCaptionDisplayEnabled);
         private static class Cache_MasterClock { internal static nint Value; }
-        public void* MasterClock() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_MasterClock.Value, Native.Library, "masterClock"u8));
+        public CoreMedia.CMClockRef MasterClock() =>
+            (CoreMedia.CMClockRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_MasterClock.Value, Native.Library, "masterClock"u8));
         private static class Cache_SetMasterClock { internal static nint Value; }
-        public void SetMasterClock(void* masterClock) =>
+        public void SetMasterClock(CoreMedia.CMClockRef masterClock) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetMasterClock.Value, Native.Library, "setMasterClock:"u8), masterClock);
     }
     public readonly partial struct AVPlayerItem(nint handle) : ObjCRuntime.IObjCObject, IEquatable<AVPlayerItem>
@@ -9649,8 +9649,8 @@ public static unsafe partial class AVFoundation
         public void StopRequestingMediaData() =>
             PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_StopRequestingMediaData.Value, Native.Library, "stopRequestingMediaData"u8));
         private static class Cache_Timebase { internal static nint Value; }
-        public void* Timebase() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Timebase.Value, Native.Library, "timebase"u8));
+        public CoreMedia.CMTimebaseRef Timebase() =>
+            (CoreMedia.CMTimebaseRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Timebase.Value, Native.Library, "timebase"u8));
         private static class Cache_Status { internal static nint Value; }
         public AVFoundation.AVQueuedSampleBufferRenderingStatus Status() =>
             (AVFoundation.AVQueuedSampleBufferRenderingStatus)PommeAppKitDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
@@ -11083,8 +11083,8 @@ public static unsafe partial class AVFoundation
         public void SetEnabled(bool enabled) =>
             PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), enabled);
         private static class Cache_Clock { internal static nint Value; }
-        public void* Clock() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Clock.Value, Native.Library, "clock"u8));
+        public CoreMedia.CMClockRef Clock() =>
+            (CoreMedia.CMClockRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Clock.Value, Native.Library, "clock"u8));
     }
     public readonly partial struct AVCaptureOutput(nint handle) : ObjCRuntime.IObjCObject, IEquatable<AVCaptureOutput>
     {
@@ -12555,8 +12555,8 @@ public static unsafe partial class AVFoundation
         public CoreMedia.CMTime Timestamp() =>
             PommeAppKitDispatch.msg_nint_nint_CoreMedia_CMTime(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8));
         private static class Cache_PixelBuffer { internal static nint Value; }
-        public void* PixelBuffer() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PixelBuffer.Value, Native.Library, "pixelBuffer"u8));
+        public CoreVideo.CVBufferRef PixelBuffer() =>
+            (CoreVideo.CVBufferRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PixelBuffer.Value, Native.Library, "pixelBuffer"u8));
         private static class Cache_ResolvedSettings { internal static nint Value; }
         public AVFoundation.AVCaptureResolvedPhotoSettings ResolvedSettings() =>
             new AVFoundation.AVCaptureResolvedPhotoSettings(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ResolvedSettings.Value, Native.Library, "resolvedSettings"u8)));
@@ -12564,8 +12564,8 @@ public static unsafe partial class AVFoundation
         public nint PhotoCount() =>
             PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PhotoCount.Value, Native.Library, "photoCount"u8));
         private static class Cache_ConstantColorConfidenceMap { internal static nint Value; }
-        public void* ConstantColorConfidenceMap() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ConstantColorConfidenceMap.Value, Native.Library, "constantColorConfidenceMap"u8));
+        public CoreVideo.CVBufferRef ConstantColorConfidenceMap() =>
+            (CoreVideo.CVBufferRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ConstantColorConfidenceMap.Value, Native.Library, "constantColorConfidenceMap"u8));
         private static class Cache_ConstantColorCenterWeightedMeanConfidenceLevel { internal static nint Value; }
         public float ConstantColorCenterWeightedMeanConfidenceLevel() =>
             PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_ConstantColorCenterWeightedMeanConfidenceLevel.Value, Native.Library, "constantColorCenterWeightedMeanConfidenceLevel"u8));

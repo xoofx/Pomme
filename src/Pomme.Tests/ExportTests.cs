@@ -66,7 +66,7 @@ public sealed unsafe class ExportTests
         var data = CFDataRef.Create(der);
         Assert.IsFalse(data.IsNull);
         SecCertificateRef native = default;
-        void* publicKey = null;
+        SecKeyRef publicKey = default;
         CFDataRef serial = default;
         CFErrorRef error = default;
         try
@@ -74,8 +74,8 @@ public sealed unsafe class ExportTests
             native = SecCertificateCreateWithData(default, data);
             Assert.IsFalse(native.IsNull);
             Assert.AreEqual(0, SecCertificateCopyPublicKey(native, &publicKey));
-            Assert.IsTrue(publicKey != null);
-            Assert.IsGreaterThan((nuint)0, SecKeyGetBlockSize((SecKeyRef)publicKey));
+            Assert.IsFalse(publicKey.IsNull);
+            Assert.IsGreaterThan((nuint)0, SecKeyGetBlockSize(publicKey));
             serial = SecCertificateCopySerialNumber(native, &error);
             Assert.IsTrue(!serial.IsNull && error.IsNull);
             var actual = serial.AsSpan();
@@ -85,7 +85,7 @@ public sealed unsafe class ExportTests
         {
             if (!error.IsNull) CFRelease(error);
             if (!serial.IsNull) CFRelease(serial);
-            if (publicKey != null) CFRelease(publicKey);
+            if (!publicKey.IsNull) CFRelease(publicKey);
             if (!native.IsNull) CFRelease(native);
             CFRelease(data);
         }

@@ -4,19 +4,19 @@ namespace Pomme;
 internal static unsafe class PommeFrameworksDispatch
 {
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_CompositorServices_cp_time_double(nint target, CompositorServices.cp_time a0, double* result);
-    internal static double call_CompositorServices_cp_time_double(nint target, CompositorServices.cp_time a0, string operation)
+    private static extern nint pomme_v1_call_CompositorServices_cp_time_t_double(nint target, CompositorServices.cp_time_t a0, double* result);
+    internal static double call_CompositorServices_cp_time_t_double(nint target, CompositorServices.cp_time_t a0, string operation)
     {
         double result;
-        var error = pomme_v1_call_CompositorServices_cp_time_double(target, a0, &result);
+        var error = pomme_v1_call_CompositorServices_cp_time_t_double(target, a0, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_CompositorServices_cp_time_void(nint target, CompositorServices.cp_time a0);
-    internal static void call_CompositorServices_cp_time_void(nint target, CompositorServices.cp_time a0, string operation)
+    private static extern nint pomme_v1_call_CompositorServices_cp_time_t_void(nint target, CompositorServices.cp_time_t a0);
+    internal static void call_CompositorServices_cp_time_t_void(nint target, CompositorServices.cp_time_t a0, string operation)
     {
-        var error = pomme_v1_call_CompositorServices_cp_time_void(target, a0);
+        var error = pomme_v1_call_CompositorServices_cp_time_t_void(target, a0);
         if (error != 0) ObjCException.Throw(error, operation);
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
@@ -856,15 +856,6 @@ internal static unsafe class PommeFrameworksDispatch
     {
         var error = pomme_v1_call_int_int_ptr_int_ptr_ptr_void(target, a0, a1, a2, a3, a4, a5);
         if (error != 0) ObjCException.Throw(error, operation);
-    }
-    [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_int_int_ptr_ptr(nint target, int a0, int a1, void* a2, void** result);
-    internal static void* call_int_int_ptr_ptr(nint target, int a0, int a1, void* a2, string operation)
-    {
-        void* result;
-        var error = pomme_v1_call_int_int_ptr_ptr(target, a0, a1, a2, &result);
-        if (error != 0) ObjCException.Throw(error, operation);
-        return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
     private static extern nint pomme_v1_call_int_int_ptr_ptr_ptr_int(nint target, int a0, int a1, void* a2, void* a3, void* a4, int* result);
@@ -2480,11 +2471,11 @@ internal static unsafe class PommeFrameworksDispatch
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_ptr_CompositorServices_cp_time(nint target, void* a0, CompositorServices.cp_time* result);
-    internal static CompositorServices.cp_time call_ptr_CompositorServices_cp_time(nint target, void* a0, string operation)
+    private static extern nint pomme_v1_call_ptr_CompositorServices_cp_time_t(nint target, void* a0, CompositorServices.cp_time_t* result);
+    internal static CompositorServices.cp_time_t call_ptr_CompositorServices_cp_time_t(nint target, void* a0, string operation)
     {
-        CompositorServices.cp_time result;
-        var error = pomme_v1_call_ptr_CompositorServices_cp_time(target, a0, &result);
+        CompositorServices.cp_time_t result;
+        var error = pomme_v1_call_ptr_CompositorServices_cp_time_t(target, a0, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }

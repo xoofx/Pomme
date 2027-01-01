@@ -4,119 +4,119 @@ namespace Pomme;
 internal static unsafe class PommeCoreServicesDispatch
 {
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_int(nint target, Security.cssm_dl_db_handle a0, int* result);
-    internal static int call_Security_cssm_dl_db_handle_int(nint target, Security.cssm_dl_db_handle a0, string operation)
+    private static extern nint pomme_v1_call_Security_CSSM_DL_DB_HANDLE_int(nint target, Security.CSSM_DL_DB_HANDLE a0, int* result);
+    internal static int call_Security_CSSM_DL_DB_HANDLE_int(nint target, Security.CSSM_DL_DB_HANDLE a0, string operation)
     {
         int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_int(target, a0, &result);
+        var error = pomme_v1_call_Security_CSSM_DL_DB_HANDLE_int(target, a0, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_long_int(nint target, Security.cssm_dl_db_handle a0, long a1, int* result);
-    internal static int call_Security_cssm_dl_db_handle_long_int(nint target, Security.cssm_dl_db_handle a0, long a1, string operation)
+    private static extern nint pomme_v1_call_Security_CSSM_DL_DB_HANDLE_long_int(nint target, Security.CSSM_DL_DB_HANDLE a0, long a1, int* result);
+    internal static int call_Security_CSSM_DL_DB_HANDLE_long_int(nint target, Security.CSSM_DL_DB_HANDLE a0, long a1, string operation)
     {
         int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_long_int(target, a0, a1, &result);
+        var error = pomme_v1_call_Security_CSSM_DL_DB_HANDLE_long_int(target, a0, a1, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_long_ptr_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, long a1, void* a2, void* a3, void* a4, int* result);
-    internal static int call_Security_cssm_dl_db_handle_long_ptr_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, long a1, void* a2, void* a3, void* a4, string operation)
+    private static extern nint pomme_v1_call_Security_CSSM_DL_DB_HANDLE_long_ptr_ptr_ptr_int(nint target, Security.CSSM_DL_DB_HANDLE a0, long a1, void* a2, void* a3, void* a4, int* result);
+    internal static int call_Security_CSSM_DL_DB_HANDLE_long_ptr_ptr_ptr_int(nint target, Security.CSSM_DL_DB_HANDLE a0, long a1, void* a2, void* a3, void* a4, string operation)
     {
         int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_long_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
+        var error = pomme_v1_call_Security_CSSM_DL_DB_HANDLE_long_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_ptr_int(nint target, Security.cssm_dl_db_handle a0, void* a1, int* result);
-    internal static int call_Security_cssm_dl_db_handle_ptr_int(nint target, Security.cssm_dl_db_handle a0, void* a1, string operation)
+    private static extern nint pomme_v1_call_Security_CSSM_DL_DB_HANDLE_ptr_int(nint target, Security.CSSM_DL_DB_HANDLE a0, void* a1, int* result);
+    internal static int call_Security_CSSM_DL_DB_HANDLE_ptr_int(nint target, Security.CSSM_DL_DB_HANDLE a0, void* a1, string operation)
     {
         int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_ptr_int(target, a0, a1, &result);
+        var error = pomme_v1_call_Security_CSSM_DL_DB_HANDLE_ptr_int(target, a0, a1, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, void* a1, void* a2, int* result);
-    internal static int call_Security_cssm_dl_db_handle_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, void* a1, void* a2, string operation)
+    private static extern nint pomme_v1_call_Security_CSSM_DL_DB_HANDLE_ptr_ptr_int(nint target, Security.CSSM_DL_DB_HANDLE a0, void* a1, void* a2, int* result);
+    internal static int call_Security_CSSM_DL_DB_HANDLE_ptr_ptr_int(nint target, Security.CSSM_DL_DB_HANDLE a0, void* a1, void* a2, string operation)
     {
         int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_ptr_ptr_int(target, a0, a1, a2, &result);
+        var error = pomme_v1_call_Security_CSSM_DL_DB_HANDLE_ptr_ptr_int(target, a0, a1, a2, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_ptr_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, void* a1, void* a2, void* a3, int* result);
-    internal static int call_Security_cssm_dl_db_handle_ptr_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, void* a1, void* a2, void* a3, string operation)
+    private static extern nint pomme_v1_call_Security_CSSM_DL_DB_HANDLE_ptr_ptr_ptr_int(nint target, Security.CSSM_DL_DB_HANDLE a0, void* a1, void* a2, void* a3, int* result);
+    internal static int call_Security_CSSM_DL_DB_HANDLE_ptr_ptr_ptr_int(nint target, Security.CSSM_DL_DB_HANDLE a0, void* a1, void* a2, void* a3, string operation)
     {
         int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_ptr_ptr_ptr_int(target, a0, a1, a2, a3, &result);
+        var error = pomme_v1_call_Security_CSSM_DL_DB_HANDLE_ptr_ptr_ptr_int(target, a0, a1, a2, a3, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_ptr_ptr_ptr_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, void* a1, void* a2, void* a3, void* a4, void* a5, int* result);
-    internal static int call_Security_cssm_dl_db_handle_ptr_ptr_ptr_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, void* a1, void* a2, void* a3, void* a4, void* a5, string operation)
+    private static extern nint pomme_v1_call_Security_CSSM_DL_DB_HANDLE_ptr_ptr_ptr_ptr_ptr_int(nint target, Security.CSSM_DL_DB_HANDLE a0, void* a1, void* a2, void* a3, void* a4, void* a5, int* result);
+    internal static int call_Security_CSSM_DL_DB_HANDLE_ptr_ptr_ptr_ptr_ptr_int(nint target, Security.CSSM_DL_DB_HANDLE a0, void* a1, void* a2, void* a3, void* a4, void* a5, string operation)
     {
         int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_ptr_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
+        var error = pomme_v1_call_Security_CSSM_DL_DB_HANDLE_ptr_ptr_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, a5, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_uint_int(nint target, Security.cssm_dl_db_handle a0, uint a1, int* result);
-    internal static int call_Security_cssm_dl_db_handle_uint_int(nint target, Security.cssm_dl_db_handle a0, uint a1, string operation)
+    private static extern nint pomme_v1_call_Security_CSSM_DL_DB_HANDLE_uint_int(nint target, Security.CSSM_DL_DB_HANDLE a0, uint a1, int* result);
+    internal static int call_Security_CSSM_DL_DB_HANDLE_uint_int(nint target, Security.CSSM_DL_DB_HANDLE a0, uint a1, string operation)
     {
         int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_uint_int(target, a0, a1, &result);
+        var error = pomme_v1_call_Security_CSSM_DL_DB_HANDLE_uint_int(target, a0, a1, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, int* result);
-    internal static int call_Security_cssm_dl_db_handle_uint_ptr_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, string operation)
+    private static extern nint pomme_v1_call_Security_CSSM_DL_DB_HANDLE_uint_ptr_int(nint target, Security.CSSM_DL_DB_HANDLE a0, uint a1, void* a2, int* result);
+    internal static int call_Security_CSSM_DL_DB_HANDLE_uint_ptr_int(nint target, Security.CSSM_DL_DB_HANDLE a0, uint a1, void* a2, string operation)
     {
         int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_int(target, a0, a1, a2, &result);
+        var error = pomme_v1_call_Security_CSSM_DL_DB_HANDLE_uint_ptr_int(target, a0, a1, a2, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, void* a3, int* result);
-    internal static int call_Security_cssm_dl_db_handle_uint_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, void* a3, string operation)
+    private static extern nint pomme_v1_call_Security_CSSM_DL_DB_HANDLE_uint_ptr_ptr_int(nint target, Security.CSSM_DL_DB_HANDLE a0, uint a1, void* a2, void* a3, int* result);
+    internal static int call_Security_CSSM_DL_DB_HANDLE_uint_ptr_ptr_int(nint target, Security.CSSM_DL_DB_HANDLE a0, uint a1, void* a2, void* a3, string operation)
     {
         int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_ptr_int(target, a0, a1, a2, a3, &result);
+        var error = pomme_v1_call_Security_CSSM_DL_DB_HANDLE_uint_ptr_ptr_int(target, a0, a1, a2, a3, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, void* a3, void* a4, int* result);
-    internal static int call_Security_cssm_dl_db_handle_uint_ptr_ptr_ptr_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, void* a3, void* a4, string operation)
+    private static extern nint pomme_v1_call_Security_CSSM_DL_DB_HANDLE_uint_ptr_ptr_ptr_int(nint target, Security.CSSM_DL_DB_HANDLE a0, uint a1, void* a2, void* a3, void* a4, int* result);
+    internal static int call_Security_CSSM_DL_DB_HANDLE_uint_ptr_ptr_ptr_int(nint target, Security.CSSM_DL_DB_HANDLE a0, uint a1, void* a2, void* a3, void* a4, string operation)
     {
         int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
+        var error = pomme_v1_call_Security_CSSM_DL_DB_HANDLE_uint_ptr_ptr_ptr_int(target, a0, a1, a2, a3, a4, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_ptr_ptr_uint_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, void* a3, void* a4, uint a5, int* result);
-    internal static int call_Security_cssm_dl_db_handle_uint_ptr_ptr_ptr_uint_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, void* a3, void* a4, uint a5, string operation)
+    private static extern nint pomme_v1_call_Security_CSSM_DL_DB_HANDLE_uint_ptr_ptr_ptr_uint_int(nint target, Security.CSSM_DL_DB_HANDLE a0, uint a1, void* a2, void* a3, void* a4, uint a5, int* result);
+    internal static int call_Security_CSSM_DL_DB_HANDLE_uint_ptr_ptr_ptr_uint_int(nint target, Security.CSSM_DL_DB_HANDLE a0, uint a1, void* a2, void* a3, void* a4, uint a5, string operation)
     {
         int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_ptr_ptr_uint_int(target, a0, a1, a2, a3, a4, a5, &result);
+        var error = pomme_v1_call_Security_CSSM_DL_DB_HANDLE_uint_ptr_ptr_ptr_uint_int(target, a0, a1, a2, a3, a4, a5, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }
     [DllImport(ObjCException.Library, ExactSpelling = true)]
-    private static extern nint pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_uint_ptr_uint_ptr_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, uint a3, void* a4, uint a5, void* a6, int* result);
-    internal static int call_Security_cssm_dl_db_handle_uint_ptr_uint_ptr_uint_ptr_int(nint target, Security.cssm_dl_db_handle a0, uint a1, void* a2, uint a3, void* a4, uint a5, void* a6, string operation)
+    private static extern nint pomme_v1_call_Security_CSSM_DL_DB_HANDLE_uint_ptr_uint_ptr_uint_ptr_int(nint target, Security.CSSM_DL_DB_HANDLE a0, uint a1, void* a2, uint a3, void* a4, uint a5, void* a6, int* result);
+    internal static int call_Security_CSSM_DL_DB_HANDLE_uint_ptr_uint_ptr_uint_ptr_int(nint target, Security.CSSM_DL_DB_HANDLE a0, uint a1, void* a2, uint a3, void* a4, uint a5, void* a6, string operation)
     {
         int result;
-        var error = pomme_v1_call_Security_cssm_dl_db_handle_uint_ptr_uint_ptr_uint_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
+        var error = pomme_v1_call_Security_CSSM_DL_DB_HANDLE_uint_ptr_uint_ptr_uint_ptr_int(target, a0, a1, a2, a3, a4, a5, a6, &result);
         if (error != 0) ObjCException.Throw(error, operation);
         return result;
     }

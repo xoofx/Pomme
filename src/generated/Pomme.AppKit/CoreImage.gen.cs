@@ -290,8 +290,8 @@ public static unsafe partial class CoreImage
         public Foundation.NSURL Url() =>
             new Foundation.NSURL(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8)));
         private static class Cache_ColorSpace { internal static nint Value; }
-        public void* ColorSpace() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ColorSpace.Value, Native.Library, "colorSpace"u8));
+        public CoreGraphics.CGColorSpaceRef ColorSpace() =>
+            (CoreGraphics.CGColorSpaceRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ColorSpace.Value, Native.Library, "colorSpace"u8));
         private static class Cache_ContentHeadroom { internal static nint Value; }
         public float ContentHeadroom() =>
             PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_ContentHeadroom.Value, Native.Library, "contentHeadroom"u8));
@@ -299,11 +299,11 @@ public static unsafe partial class CoreImage
         public float ContentAverageLightLevel() =>
             PommeAppKitDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_ContentAverageLightLevel.Value, Native.Library, "contentAverageLightLevel"u8));
         private static class Cache_PixelBuffer { internal static nint Value; }
-        public void* PixelBuffer() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PixelBuffer.Value, Native.Library, "pixelBuffer"u8));
+        public CoreVideo.CVBufferRef PixelBuffer() =>
+            (CoreVideo.CVBufferRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PixelBuffer.Value, Native.Library, "pixelBuffer"u8));
         private static class Cache_CGImage { internal static nint Value; }
-        public void* CGImage() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGImage.Value, Native.Library, "CGImage"u8));
+        public CoreGraphics.CGImageRef CGImage() =>
+            (CoreGraphics.CGImageRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGImage.Value, Native.Library, "CGImage"u8));
         private static class Cache_MetalTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol MetalTexture() =>
             new Metal.MTLTextureProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MetalTexture.Value, Native.Library, "metalTexture"u8)));
@@ -437,8 +437,8 @@ public static unsafe partial class CoreImage
         public double Alpha() =>
             PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Alpha.Value, Native.Library, "alpha"u8));
         private static class Cache_ColorSpace { internal static nint Value; }
-        public void* ColorSpace() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ColorSpace.Value, Native.Library, "colorSpace"u8));
+        public CoreGraphics.CGColorSpaceRef ColorSpace() =>
+            (CoreGraphics.CGColorSpaceRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ColorSpace.Value, Native.Library, "colorSpace"u8));
         private static class Cache_Red { internal static nint Value; }
         public double Red() =>
             PommeAppKitDispatch.msg_nint_nint_double(Handle, ObjCRuntime.Selector(ref Cache_Red.Value, Native.Library, "red"u8));
@@ -763,8 +763,8 @@ public static unsafe partial class CoreImage
         public void ClearCaches() =>
             PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ClearCaches.Value, Native.Library, "clearCaches"u8));
         private static class Cache_WorkingColorSpace { internal static nint Value; }
-        public void* WorkingColorSpace() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_WorkingColorSpace.Value, Native.Library, "workingColorSpace"u8));
+        public CoreGraphics.CGColorSpaceRef WorkingColorSpace() =>
+            (CoreGraphics.CGColorSpaceRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_WorkingColorSpace.Value, Native.Library, "workingColorSpace"u8));
         private static class Cache_WorkingFormat { internal static nint Value; }
         public int WorkingFormat() =>
             PommeAppKitDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_WorkingFormat.Value, Native.Library, "workingFormat"u8));

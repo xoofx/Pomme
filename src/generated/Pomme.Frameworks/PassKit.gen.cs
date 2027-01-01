@@ -2473,8 +2473,8 @@ public static unsafe partial class PassKit
         public static PKAddPassMetadataPreview PreviewWithPassThumbnailLocalizedDescription(CoreGraphics.CGImageRef passThumbnail, Foundation.NSString description) =>
             new PKAddPassMetadataPreview(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PreviewWithPassThumbnailLocalizedDescription.Value, Native.Library, "previewWithPassThumbnail:localizedDescription:"u8), passThumbnail, description.Handle));
         private static class Cache_PassThumbnailImage { internal static nint Value; }
-        public void* PassThumbnailImage() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PassThumbnailImage.Value, Native.Library, "passThumbnailImage"u8));
+        public CoreGraphics.CGImageRef PassThumbnailImage() =>
+            (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PassThumbnailImage.Value, Native.Library, "passThumbnailImage"u8));
         private static class Cache_LocalizedDescription { internal static nint Value; }
         public Foundation.NSString LocalizedDescription() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDescription.Value, Native.Library, "localizedDescription"u8)));
@@ -2659,8 +2659,8 @@ public static unsafe partial class PassKit
         public PassKit.PKShareablePassMetadataPreview Preview() =>
             new PassKit.PKShareablePassMetadataPreview(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Preview.Value, Native.Library, "preview"u8)));
         private static class Cache_PassThumbnailImage { internal static nint Value; }
-        public void* PassThumbnailImage() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PassThumbnailImage.Value, Native.Library, "passThumbnailImage"u8));
+        public CoreGraphics.CGImageRef PassThumbnailImage() =>
+            (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PassThumbnailImage.Value, Native.Library, "passThumbnailImage"u8));
         private static class Cache_LocalizedDescription { internal static nint Value; }
         public Foundation.NSString LocalizedDescription() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDescription.Value, Native.Library, "localizedDescription"u8)));
@@ -2962,8 +2962,8 @@ public static unsafe partial class PassKit
         public Foundation.NSString Title() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         private static class Cache_Art { internal static nint Value; }
-        public void* Art() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Art.Value, Native.Library, "art"u8));
+        public CoreGraphics.CGImageRef Art() =>
+            (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Art.Value, Native.Library, "art"u8));
     }
     public readonly partial struct PKIssuerProvisioningExtensionPaymentPassEntry(nint handle) : ObjCRuntime.IObjCObject, IEquatable<PKIssuerProvisioningExtensionPaymentPassEntry>
     {

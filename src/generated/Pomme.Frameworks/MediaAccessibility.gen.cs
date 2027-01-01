@@ -206,10 +206,10 @@ public static unsafe partial class MediaAccessibility
     public static CoreFoundation.CFArrayRef MAAudibleMediaCopyPreferredCharacteristics() =>
         (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_MAAudibleMediaCopyPreferredCharacteristics.Value, Native.Library, "MAAudibleMediaCopyPreferredCharacteristics"), "MAAudibleMediaCopyPreferredCharacteristics");
     private static class Cache_MAImageCaptioningCopyCaption { internal static nint Value; }
-    public static CoreFoundation.CFStringRef MAImageCaptioningCopyCaption(CoreFoundation.CFURLRef url, void** error) =>
+    public static CoreFoundation.CFStringRef MAImageCaptioningCopyCaption(CoreFoundation.CFURLRef url, CoreFoundation.CFErrorRef* error) =>
         (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MAImageCaptioningCopyCaption.Value, Native.Library, "MAImageCaptioningCopyCaption"), url, error, "MAImageCaptioningCopyCaption");
     private static class Cache_MAImageCaptioningSetCaption { internal static nint Value; }
-    public static bool MAImageCaptioningSetCaption(CoreFoundation.CFURLRef url, CoreFoundation.CFStringRef @string, void** error) =>
+    public static bool MAImageCaptioningSetCaption(CoreFoundation.CFURLRef url, CoreFoundation.CFStringRef @string, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_MAImageCaptioningSetCaption.Value, Native.Library, "MAImageCaptioningSetCaption"), url, @string, error, "MAImageCaptioningSetCaption");
     private static class Cache_MAImageCaptioningCopyMetadataTagPath { internal static nint Value; }
     public static CoreFoundation.CFStringRef MAImageCaptioningCopyMetadataTagPath() =>

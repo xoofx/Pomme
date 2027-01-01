@@ -47,7 +47,7 @@ public static unsafe partial class Security
         [FieldOffset(32)] public Security.cssm_data subjectPublicKey;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct SecAsn1Template_struct
+    public partial struct SecAsn1Template
     {
         [FieldOffset(0)] public uint kind;
         [FieldOffset(4)] public uint offset;
@@ -55,7 +55,7 @@ public static unsafe partial class Security
         [FieldOffset(16)] public uint size;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 4)]
-    public partial struct cssm_guid
+    public partial struct CSSM_GUID
     {
         [FieldOffset(0)] public uint Data1;
         [FieldOffset(4)] public ushort Data2;
@@ -65,34 +65,34 @@ public static unsafe partial class Security
         [FieldOffset(8)] public Array_Data4 Data4;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
-    public partial struct cssm_version
+    public partial struct CSSM_VERSION
     {
         [FieldOffset(0)] public uint Major;
         [FieldOffset(4)] public uint Minor;
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 4)]
-    public partial struct cssm_subservice_uid
+    public partial struct CSSM_SUBSERVICE_UID
     {
-        [FieldOffset(0)] public Security.cssm_guid Guid;
-        [FieldOffset(16)] public Security.cssm_version Version;
+        [FieldOffset(0)] public Security.CSSM_GUID Guid;
+        [FieldOffset(16)] public Security.CSSM_VERSION Version;
         [FieldOffset(24)] public uint SubserviceId;
         [FieldOffset(28)] public uint SubserviceType;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct cssm_net_address
+    public partial struct CSSM_NET_ADDRESS
     {
         [FieldOffset(0)] public uint AddressType;
         [FieldOffset(8)] public Security.cssm_data Address;
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
-    public partial struct cssm_crypto_data
+    public partial struct CSSM_CRYPTO_DATA
     {
         [FieldOffset(0)] public Security.cssm_data Param;
         [FieldOffset(16)] public void* Callback;
         [FieldOffset(24)] public void* CallerCtx;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct cssm_list
+    public partial struct CSSM_LIST
     {
         [FieldOffset(0)] public uint ListType;
         [FieldOffset(8)] public void* Head;
@@ -101,32 +101,32 @@ public static unsafe partial class Security
     [StructLayout(LayoutKind.Explicit, Size = 104, Pack = 8)]
     public partial struct CSSM_TUPLE
     {
-        [FieldOffset(0)] public Security.cssm_list Issuer;
-        [FieldOffset(24)] public Security.cssm_list Subject;
+        [FieldOffset(0)] public Security.CSSM_LIST Issuer;
+        [FieldOffset(24)] public Security.CSSM_LIST Subject;
         [FieldOffset(48)] public int Delegate;
-        [FieldOffset(56)] public Security.cssm_list AuthorizationTag;
-        [FieldOffset(80)] public Security.cssm_list ValidityPeriod;
+        [FieldOffset(56)] public Security.CSSM_LIST AuthorizationTag;
+        [FieldOffset(80)] public Security.CSSM_LIST ValidityPeriod;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_tuplegroup
+    public partial struct CSSM_TUPLEGROUP
     {
         [FieldOffset(0)] public uint NumberOfTuples;
         [FieldOffset(8)] public Security.CSSM_TUPLE* Tuples;
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
-    public partial struct cssm_sample
+    public partial struct CSSM_SAMPLE
     {
-        [FieldOffset(0)] public Security.cssm_list TypedSample;
-        [FieldOffset(24)] public Security.cssm_subservice_uid* Verifier;
+        [FieldOffset(0)] public Security.CSSM_LIST TypedSample;
+        [FieldOffset(24)] public Security.CSSM_SUBSERVICE_UID* Verifier;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_samplegroup
+    public partial struct CSSM_SAMPLEGROUP
     {
         [FieldOffset(0)] public uint NumberOfSamples;
-        [FieldOffset(8)] public Security.cssm_sample* Samples;
+        [FieldOffset(8)] public Security.CSSM_SAMPLE* Samples;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 8)]
-    public partial struct cssm_memory_funcs
+    public partial struct CSSM_MEMORY_FUNCS
     {
         [FieldOffset(0)] public void* malloc_func;
         [FieldOffset(8)] public void* free_func;
@@ -135,82 +135,82 @@ public static unsafe partial class Security
         [FieldOffset(32)] public void* AllocRef;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct cssm_encoded_cert
+    public partial struct CSSM_ENCODED_CERT
     {
         [FieldOffset(0)] public uint CertType;
         [FieldOffset(4)] public uint CertEncoding;
         [FieldOffset(8)] public Security.cssm_data CertBlob;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_parsed_cert
+    public partial struct CSSM_PARSED_CERT
     {
         [FieldOffset(0)] public uint CertType;
         [FieldOffset(4)] public uint ParsedCertFormat;
         [FieldOffset(8)] public void* ParsedCert;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 8)]
-    public partial struct cssm_cert_pair
+    public partial struct CSSM_CERT_PAIR
     {
-        [FieldOffset(0)] public Security.cssm_encoded_cert EncodedCert;
-        [FieldOffset(24)] public Security.cssm_parsed_cert ParsedCert;
+        [FieldOffset(0)] public Security.CSSM_ENCODED_CERT EncodedCert;
+        [FieldOffset(24)] public Security.CSSM_PARSED_CERT ParsedCert;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_authorizationgroup
+    public partial struct CSSM_AUTHORIZATIONGROUP
     {
         [FieldOffset(0)] public uint NumberOfAuthTags;
         [FieldOffset(8)] public int* AuthTags;
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
-    public partial struct cssm_acl_validity_period
+    public partial struct CSSM_ACL_VALIDITY_PERIOD
     {
         [FieldOffset(0)] public Security.cssm_data StartDate;
         [FieldOffset(16)] public Security.cssm_data EndDate;
     }
     [StructLayout(LayoutKind.Explicit, Size = 152, Pack = 8)]
-    public partial struct cssm_acl_entry_prototype
+    public partial struct CSSM_ACL_ENTRY_PROTOTYPE
     {
-        [FieldOffset(0)] public Security.cssm_list TypedSubject;
+        [FieldOffset(0)] public Security.CSSM_LIST TypedSubject;
         [FieldOffset(24)] public int Delegate;
-        [FieldOffset(32)] public Security.cssm_authorizationgroup Authorization;
-        [FieldOffset(48)] public Security.cssm_acl_validity_period TimeRange;
+        [FieldOffset(32)] public Security.CSSM_AUTHORIZATIONGROUP Authorization;
+        [FieldOffset(48)] public Security.CSSM_ACL_VALIDITY_PERIOD TimeRange;
         [System.Runtime.CompilerServices.InlineArray(68)]
         public struct Array_EntryTag { private sbyte _element0; }
         [FieldOffset(80)] public Array_EntryTag EntryTag;
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
-    public partial struct cssm_acl_owner_prototype
+    public partial struct CSSM_ACL_OWNER_PROTOTYPE
     {
-        [FieldOffset(0)] public Security.cssm_list TypedSubject;
+        [FieldOffset(0)] public Security.CSSM_LIST TypedSubject;
         [FieldOffset(24)] public int Delegate;
     }
     [StructLayout(LayoutKind.Explicit, Size = 168, Pack = 8)]
-    public partial struct cssm_acl_entry_input
+    public partial struct CSSM_ACL_ENTRY_INPUT
     {
-        [FieldOffset(0)] public Security.cssm_acl_entry_prototype Prototype;
+        [FieldOffset(0)] public Security.CSSM_ACL_ENTRY_PROTOTYPE Prototype;
         [FieldOffset(152)] public void* Callback;
         [FieldOffset(160)] public void* CallerContext;
     }
     [StructLayout(LayoutKind.Explicit, Size = 176, Pack = 8)]
-    public partial struct cssm_resource_control_context
+    public partial struct CSSM_RESOURCE_CONTROL_CONTEXT
     {
         [FieldOffset(0)] public void* AccessCred;
-        [FieldOffset(8)] public Security.cssm_acl_entry_input InitialAclEntry;
+        [FieldOffset(8)] public Security.CSSM_ACL_ENTRY_INPUT InitialAclEntry;
     }
     [StructLayout(LayoutKind.Explicit, Size = 160, Pack = 8)]
-    public partial struct cssm_acl_entry_info
+    public partial struct CSSM_ACL_ENTRY_INFO
     {
-        [FieldOffset(0)] public Security.cssm_acl_entry_prototype EntryPublicInfo;
+        [FieldOffset(0)] public Security.CSSM_ACL_ENTRY_PROTOTYPE EntryPublicInfo;
         [FieldOffset(152)] public long EntryHandle;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct cssm_acl_edit
+    public partial struct CSSM_ACL_EDIT
     {
         [FieldOffset(0)] public uint EditMode;
         [FieldOffset(8)] public long OldEntryHandle;
-        [FieldOffset(16)] public Security.cssm_acl_entry_input* NewEntry;
+        [FieldOffset(16)] public Security.CSSM_ACL_ENTRY_INPUT* NewEntry;
     }
     [StructLayout(LayoutKind.Explicit, Size = 80, Pack = 8)]
-    public partial struct cssm_func_name_addr
+    public partial struct CSSM_FUNC_NAME_ADDR
     {
         [System.Runtime.CompilerServices.InlineArray(68)]
         public struct Array_Name { private sbyte _element0; }
@@ -218,7 +218,7 @@ public static unsafe partial class Security
         [FieldOffset(72)] public void* Address;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 1)]
-    public partial struct cssm_date
+    public partial struct CSSM_DATE
     {
         [System.Runtime.CompilerServices.InlineArray(4)]
         public struct Array_Year { private byte _element0; }
@@ -231,28 +231,28 @@ public static unsafe partial class Security
         [FieldOffset(6)] public Array_Day Day;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
-    public partial struct cssm_range
+    public partial struct CSSM_RANGE
     {
         [FieldOffset(0)] public uint Min;
         [FieldOffset(4)] public uint Max;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
-    public partial struct cssm_query_size_data
+    public partial struct CSSM_QUERY_SIZE_DATA
     {
         [FieldOffset(0)] public uint SizeInputBlock;
         [FieldOffset(4)] public uint SizeOutputBlock;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
-    public partial struct cssm_key_size
+    public partial struct CSSM_KEY_SIZE
     {
         [FieldOffset(0)] public uint LogicalKeySizeInBits;
         [FieldOffset(4)] public uint EffectiveKeySizeInBits;
     }
     [StructLayout(LayoutKind.Explicit, Size = 76, Pack = 4)]
-    public partial struct cssm_keyheader
+    public partial struct CSSM_KEYHEADER
     {
         [FieldOffset(0)] public uint HeaderVersion;
-        [FieldOffset(4)] public Security.cssm_guid CspId;
+        [FieldOffset(4)] public Security.CSSM_GUID CspId;
         [FieldOffset(20)] public uint BlobType;
         [FieldOffset(24)] public uint Format;
         [FieldOffset(28)] public uint AlgorithmId;
@@ -260,28 +260,28 @@ public static unsafe partial class Security
         [FieldOffset(36)] public uint LogicalKeySizeInBits;
         [FieldOffset(40)] public uint KeyAttr;
         [FieldOffset(44)] public uint KeyUsage;
-        [FieldOffset(48)] public Security.cssm_date StartDate;
-        [FieldOffset(56)] public Security.cssm_date EndDate;
+        [FieldOffset(48)] public Security.CSSM_DATE StartDate;
+        [FieldOffset(56)] public Security.CSSM_DATE EndDate;
         [FieldOffset(64)] public uint WrapAlgorithmId;
         [FieldOffset(68)] public uint WrapMode;
         [FieldOffset(72)] public uint Reserved;
     }
     [StructLayout(LayoutKind.Explicit, Size = 96, Pack = 8)]
-    public partial struct cssm_key
+    public partial struct CSSM_KEY
     {
-        [FieldOffset(0)] public Security.cssm_keyheader KeyHeader;
+        [FieldOffset(0)] public Security.CSSM_KEYHEADER KeyHeader;
         [FieldOffset(80)] public Security.cssm_data KeyData;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_dl_db_handle
+    public partial struct CSSM_DL_DB_HANDLE
     {
         [FieldOffset(0)] public long DLHandle;
         [FieldOffset(8)] public long DBHandle;
     }
     [StructLayout(LayoutKind.Explicit, Size = 104, Pack = 8)]
-    public partial struct cssm_kr_profile
+    public partial struct CSSM_KR_PROFILE
     {
-        [FieldOffset(0)] public Security.cssm_kr_name UserName;
+        [FieldOffset(0)] public Security.CSSM_KR_NAME UserName;
         [FieldOffset(16)] public void* UserCertificate;
         [FieldOffset(24)] public void* KRSCertChain;
         [FieldOffset(32)] public byte LE_KRANum;
@@ -295,7 +295,7 @@ public static unsafe partial class Security
         [FieldOffset(96)] public Security.cssm_data* KRSPExtensions;
     }
     [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 8)]
-    public partial struct cssm_context
+    public partial struct CSSM_CONTEXT
     {
         [FieldOffset(0)] public uint ContextType;
         [FieldOffset(4)] public uint AlgorithmType;
@@ -308,7 +308,7 @@ public static unsafe partial class Security
         [FieldOffset(44)] public uint Reserved;
     }
     [StructLayout(LayoutKind.Explicit, Size = 72, Pack = 8)]
-    public partial struct cssm_pkcs1_oaep_params
+    public partial struct CSSM_PKCS1_OAEP_PARAMS
     {
         [FieldOffset(0)] public uint HashAlgorithm;
         [FieldOffset(8)] public Security.cssm_data HashParams;
@@ -318,7 +318,7 @@ public static unsafe partial class Security
         [FieldOffset(56)] public Security.cssm_data PSourceParams;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 4)]
-    public partial struct cssm_csp_operational_statistics
+    public partial struct CSSM_CSP_OPERATIONAL_STATISTICS
     {
         [FieldOffset(0)] public int UserAuthenticated;
         [FieldOffset(4)] public uint DeviceFlags;
@@ -332,238 +332,238 @@ public static unsafe partial class Security
         [FieldOffset(36)] public uint TokenFreePrivateMem;
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
-    public partial struct cssm_pkcs5_pbkdf1_params
+    public partial struct CSSM_PKCS5_PBKDF1_PARAMS
     {
         [FieldOffset(0)] public Security.cssm_data Passphrase;
         [FieldOffset(16)] public Security.cssm_data InitVector;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct cssm_pkcs5_pbkdf2_params
+    public partial struct CSSM_PKCS5_PBKDF2_PARAMS
     {
         [FieldOffset(0)] public Security.cssm_data Passphrase;
         [FieldOffset(16)] public uint PseudoRandomFunction;
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
-    public partial struct cssm_kea_derive_params
+    public partial struct CSSM_KEA_DERIVE_PARAMS
     {
         [FieldOffset(0)] public Security.cssm_data Rb;
         [FieldOffset(16)] public Security.cssm_data Yb;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_tp_authority_id
+    public partial struct CSSM_TP_AUTHORITY_ID
     {
         [FieldOffset(0)] public Security.cssm_data* AuthorityCert;
-        [FieldOffset(8)] public Security.cssm_net_address* AuthorityLocation;
+        [FieldOffset(8)] public Security.CSSM_NET_ADDRESS* AuthorityLocation;
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
-    public partial struct cssm_field
+    public partial struct CSSM_FIELD
     {
         [FieldOffset(0)] public Security.cssm_data FieldOid;
         [FieldOffset(16)] public Security.cssm_data FieldValue;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct cssm_tp_policyinfo
+    public partial struct CSSM_TP_POLICYINFO
     {
         [FieldOffset(0)] public uint NumberOfPolicyIds;
-        [FieldOffset(8)] public Security.cssm_field* PolicyIds;
+        [FieldOffset(8)] public Security.CSSM_FIELD* PolicyIds;
         [FieldOffset(16)] public void* PolicyControl;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_dl_db_list
+    public partial struct CSSM_DL_DB_LIST
     {
         [FieldOffset(0)] public uint NumHandles;
-        [FieldOffset(8)] public Security.cssm_dl_db_handle* DLDBHandle;
+        [FieldOffset(8)] public Security.CSSM_DL_DB_HANDLE* DLDBHandle;
     }
     [StructLayout(LayoutKind.Explicit, Size = 80, Pack = 8)]
-    public partial struct cssm_tp_callerauth_context
+    public partial struct CSSM_TP_CALLERAUTH_CONTEXT
     {
-        [FieldOffset(0)] public Security.cssm_tp_policyinfo Policy;
+        [FieldOffset(0)] public Security.CSSM_TP_POLICYINFO Policy;
         [FieldOffset(24)] public sbyte* VerifyTime;
         [FieldOffset(32)] public uint VerificationAbortOn;
         [FieldOffset(40)] public void* CallbackWithVerifiedCert;
         [FieldOffset(48)] public uint NumberOfAnchorCerts;
         [FieldOffset(56)] public Security.cssm_data* AnchorCerts;
-        [FieldOffset(64)] public Security.cssm_dl_db_list* DBList;
+        [FieldOffset(64)] public Security.CSSM_DL_DB_LIST* DBList;
         [FieldOffset(72)] public void* CallerCredentials;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct cssm_encoded_crl
+    public partial struct CSSM_ENCODED_CRL
     {
         [FieldOffset(0)] public uint CrlType;
         [FieldOffset(4)] public uint CrlEncoding;
         [FieldOffset(8)] public Security.cssm_data CrlBlob;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_parsed_crl
+    public partial struct CSSM_PARSED_CRL
     {
         [FieldOffset(0)] public uint CrlType;
         [FieldOffset(4)] public uint ParsedCrlFormat;
         [FieldOffset(8)] public void* ParsedCrl;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 8)]
-    public partial struct cssm_crl_pair
+    public partial struct CSSM_CRL_PAIR
     {
-        [FieldOffset(0)] public Security.cssm_encoded_crl EncodedCrl;
-        [FieldOffset(24)] public Security.cssm_parsed_crl ParsedCrl;
+        [FieldOffset(0)] public Security.CSSM_ENCODED_CRL EncodedCrl;
+        [FieldOffset(24)] public Security.CSSM_PARSED_CRL ParsedCrl;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_fieldgroup
+    public partial struct CSSM_FIELDGROUP
     {
         [FieldOffset(0)] public int NumberOfFields;
-        [FieldOffset(8)] public Security.cssm_field* Fields;
+        [FieldOffset(8)] public Security.CSSM_FIELD* Fields;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_evidence
+    public partial struct CSSM_EVIDENCE
     {
         [FieldOffset(0)] public uint EvidenceForm;
         [FieldOffset(8)] public void* Evidence;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_tp_verify_context_result
+    public partial struct CSSM_TP_VERIFY_CONTEXT_RESULT
     {
         [FieldOffset(0)] public uint NumberOfEvidences;
-        [FieldOffset(8)] public Security.cssm_evidence* Evidence;
+        [FieldOffset(8)] public Security.CSSM_EVIDENCE* Evidence;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_tp_request_set
+    public partial struct CSSM_TP_REQUEST_SET
     {
         [FieldOffset(0)] public uint NumberOfRequests;
         [FieldOffset(8)] public void* Requests;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_tp_result_set
+    public partial struct CSSM_TP_RESULT_SET
     {
         [FieldOffset(0)] public uint NumberOfResults;
         [FieldOffset(8)] public void* Results;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_tp_confirm_response
+    public partial struct CSSM_TP_CONFIRM_RESPONSE
     {
         [FieldOffset(0)] public uint NumberOfResponses;
         [FieldOffset(8)] public uint* Responses;
     }
     [StructLayout(LayoutKind.Explicit, Size = 80, Pack = 8)]
-    public partial struct cssm_tp_certissue_input
+    public partial struct CSSM_TP_CERTISSUE_INPUT
     {
-        [FieldOffset(0)] public Security.cssm_subservice_uid CSPSubserviceUid;
+        [FieldOffset(0)] public Security.CSSM_SUBSERVICE_UID CSPSubserviceUid;
         [FieldOffset(32)] public long CLHandle;
         [FieldOffset(40)] public uint NumberOfTemplateFields;
-        [FieldOffset(48)] public Security.cssm_field* SubjectCertFields;
+        [FieldOffset(48)] public Security.CSSM_FIELD* SubjectCertFields;
         [FieldOffset(56)] public uint MoreServiceRequests;
         [FieldOffset(60)] public uint NumberOfServiceControls;
-        [FieldOffset(64)] public Security.cssm_field* ServiceControls;
+        [FieldOffset(64)] public Security.CSSM_FIELD* ServiceControls;
         [FieldOffset(72)] public void* UserCredentials;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct cssm_tp_certissue_output
+    public partial struct CSSM_TP_CERTISSUE_OUTPUT
     {
         [FieldOffset(0)] public uint IssueStatus;
         [FieldOffset(8)] public void* CertGroup;
         [FieldOffset(16)] public uint PerformedServiceRequests;
     }
     [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 8)]
-    public partial struct cssm_tp_certchange_input
+    public partial struct CSSM_TP_CERTCHANGE_INPUT
     {
         [FieldOffset(0)] public uint Action;
         [FieldOffset(4)] public uint Reason;
         [FieldOffset(8)] public long CLHandle;
         [FieldOffset(16)] public Security.cssm_data* Cert;
-        [FieldOffset(24)] public Security.cssm_field* ChangeInfo;
+        [FieldOffset(24)] public Security.CSSM_FIELD* ChangeInfo;
         [FieldOffset(32)] public sbyte* StartTime;
         [FieldOffset(40)] public void* CallerCredentials;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 8)]
-    public partial struct cssm_tp_certchange_output
+    public partial struct CSSM_TP_CERTCHANGE_OUTPUT
     {
         [FieldOffset(0)] public uint ActionStatus;
-        [FieldOffset(8)] public Security.cssm_field RevokeInfo;
+        [FieldOffset(8)] public Security.CSSM_FIELD RevokeInfo;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct cssm_tp_certverify_input
+    public partial struct CSSM_TP_CERTVERIFY_INPUT
     {
         [FieldOffset(0)] public long CLHandle;
         [FieldOffset(8)] public Security.cssm_data* Cert;
         [FieldOffset(16)] public void* VerifyContext;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_tp_certverify_output
+    public partial struct CSSM_TP_CERTVERIFY_OUTPUT
     {
         [FieldOffset(0)] public uint VerifyStatus;
         [FieldOffset(4)] public uint NumberOfEvidence;
-        [FieldOffset(8)] public Security.cssm_evidence* Evidence;
+        [FieldOffset(8)] public Security.CSSM_EVIDENCE* Evidence;
     }
     [StructLayout(LayoutKind.Explicit, Size = 64, Pack = 8)]
-    public partial struct cssm_tp_certnotarize_input
+    public partial struct CSSM_TP_CERTNOTARIZE_INPUT
     {
         [FieldOffset(0)] public long CLHandle;
         [FieldOffset(8)] public uint NumberOfFields;
-        [FieldOffset(16)] public Security.cssm_field* MoreFields;
-        [FieldOffset(24)] public Security.cssm_field* SignScope;
+        [FieldOffset(16)] public Security.CSSM_FIELD* MoreFields;
+        [FieldOffset(24)] public Security.CSSM_FIELD* SignScope;
         [FieldOffset(32)] public uint ScopeSize;
         [FieldOffset(36)] public uint MoreServiceRequests;
         [FieldOffset(40)] public uint NumberOfServiceControls;
-        [FieldOffset(48)] public Security.cssm_field* ServiceControls;
+        [FieldOffset(48)] public Security.CSSM_FIELD* ServiceControls;
         [FieldOffset(56)] public void* UserCredentials;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct cssm_tp_certnotarize_output
+    public partial struct CSSM_TP_CERTNOTARIZE_OUTPUT
     {
         [FieldOffset(0)] public uint NotarizeStatus;
         [FieldOffset(8)] public void* NotarizedCertGroup;
         [FieldOffset(16)] public uint PerformedServiceRequests;
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
-    public partial struct cssm_tp_certreclaim_input
+    public partial struct CSSM_TP_CERTRECLAIM_INPUT
     {
         [FieldOffset(0)] public long CLHandle;
         [FieldOffset(8)] public uint NumberOfSelectionFields;
-        [FieldOffset(16)] public Security.cssm_field* SelectionFields;
+        [FieldOffset(16)] public Security.CSSM_FIELD* SelectionFields;
         [FieldOffset(24)] public void* UserCredentials;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct cssm_tp_certreclaim_output
+    public partial struct CSSM_TP_CERTRECLAIM_OUTPUT
     {
         [FieldOffset(0)] public uint ReclaimStatus;
         [FieldOffset(8)] public void* ReclaimedCertGroup;
         [FieldOffset(16)] public ulong KeyCacheHandle;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 8)]
-    public partial struct cssm_tp_crlissue_input
+    public partial struct CSSM_TP_CRLISSUE_INPUT
     {
         [FieldOffset(0)] public long CLHandle;
         [FieldOffset(8)] public uint CrlIdentifier;
         [FieldOffset(16)] public sbyte* CrlThisTime;
-        [FieldOffset(24)] public Security.cssm_field* PolicyIdentifier;
+        [FieldOffset(24)] public Security.CSSM_FIELD* PolicyIdentifier;
         [FieldOffset(32)] public void* CallerCredentials;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct cssm_tp_crlissue_output
+    public partial struct CSSM_TP_CRLISSUE_OUTPUT
     {
         [FieldOffset(0)] public uint IssueStatus;
-        [FieldOffset(8)] public Security.cssm_encoded_crl* Crl;
+        [FieldOffset(8)] public Security.CSSM_ENCODED_CRL* Crl;
         [FieldOffset(16)] public sbyte* CrlNextTime;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
-    public partial struct cssm_cert_bundle_header
+    public partial struct CSSM_CERT_BUNDLE_HEADER
     {
         [FieldOffset(0)] public uint BundleType;
         [FieldOffset(4)] public uint BundleEncoding;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct cssm_cert_bundle
+    public partial struct CSSM_CERT_BUNDLE
     {
-        [FieldOffset(0)] public Security.cssm_cert_bundle_header BundleHeader;
+        [FieldOffset(0)] public Security.CSSM_CERT_BUNDLE_HEADER BundleHeader;
         [FieldOffset(8)] public Security.cssm_data Bundle;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_db_record_attribute_info
+    public partial struct CSSM_DB_RECORD_ATTRIBUTE_INFO
     {
         [FieldOffset(0)] public uint DataRecordType;
         [FieldOffset(4)] public uint NumberOfAttributes;
         [FieldOffset(8)] public void* AttributeInfo;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct cssm_db_record_attribute_data
+    public partial struct CSSM_DB_RECORD_ATTRIBUTE_DATA
     {
         [FieldOffset(0)] public uint DataRecordType;
         [FieldOffset(4)] public uint SemanticInformation;
@@ -571,43 +571,43 @@ public static unsafe partial class Security
         [FieldOffset(16)] public void* AttributeData;
     }
     [StructLayout(LayoutKind.Explicit, Size = 36, Pack = 4)]
-    public partial struct cssm_db_parsing_module_info
+    public partial struct CSSM_DB_PARSING_MODULE_INFO
     {
         [FieldOffset(0)] public uint RecordType;
-        [FieldOffset(4)] public Security.cssm_subservice_uid ModuleSubserviceUid;
+        [FieldOffset(4)] public Security.CSSM_SUBSERVICE_UID ModuleSubserviceUid;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_db_record_index_info
+    public partial struct CSSM_DB_RECORD_INDEX_INFO
     {
         [FieldOffset(0)] public uint DataRecordType;
         [FieldOffset(4)] public uint NumberOfIndexes;
         [FieldOffset(8)] public void* IndexInfo;
     }
     [StructLayout(LayoutKind.Explicit, Size = 56, Pack = 8)]
-    public partial struct cssm_dbinfo
+    public partial struct CSSM_DBINFO
     {
         [FieldOffset(0)] public uint NumberOfRecordTypes;
-        [FieldOffset(8)] public Security.cssm_db_parsing_module_info* DefaultParsingModules;
-        [FieldOffset(16)] public Security.cssm_db_record_attribute_info* RecordAttributeNames;
-        [FieldOffset(24)] public Security.cssm_db_record_index_info* RecordIndexes;
+        [FieldOffset(8)] public Security.CSSM_DB_PARSING_MODULE_INFO* DefaultParsingModules;
+        [FieldOffset(16)] public Security.CSSM_DB_RECORD_ATTRIBUTE_INFO* RecordAttributeNames;
+        [FieldOffset(24)] public Security.CSSM_DB_RECORD_INDEX_INFO* RecordIndexes;
         [FieldOffset(32)] public int IsLocal;
         [FieldOffset(40)] public sbyte* AccessPath;
         [FieldOffset(48)] public void* Reserved;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
-    public partial struct cssm_query_limits
+    public partial struct CSSM_QUERY_LIMITS
     {
         [FieldOffset(0)] public uint TimeLimit;
         [FieldOffset(4)] public uint SizeLimit;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 8)]
-    public partial struct cssm_query
+    public partial struct CSSM_QUERY
     {
         [FieldOffset(0)] public uint RecordType;
         [FieldOffset(4)] public uint Conjunctive;
         [FieldOffset(8)] public uint NumSelectionPredicates;
         [FieldOffset(16)] public void* SelectionPredicate;
-        [FieldOffset(24)] public Security.cssm_query_limits QueryLimits;
+        [FieldOffset(24)] public Security.CSSM_QUERY_LIMITS QueryLimits;
         [FieldOffset(32)] public uint QueryFlags;
     }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 4)]
@@ -616,13 +616,13 @@ public static unsafe partial class Security
         [FieldOffset(0)] public uint DeviceAccessFlags;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_name_list
+    public partial struct CSSM_NAME_LIST
     {
         [FieldOffset(0)] public uint NumStrings;
         [FieldOffset(8)] public sbyte** String;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 8)]
-    public partial struct cssm_db_schema_attribute_info
+    public partial struct CSSM_DB_SCHEMA_ATTRIBUTE_INFO
     {
         [FieldOffset(0)] public uint AttributeId;
         [FieldOffset(8)] public sbyte* AttributeName;
@@ -630,7 +630,7 @@ public static unsafe partial class Security
         [FieldOffset(32)] public uint DataType;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 4)]
-    public partial struct cssm_db_schema_index_info
+    public partial struct CSSM_DB_SCHEMA_INDEX_INFO
     {
         [FieldOffset(0)] public uint AttributeId;
         [FieldOffset(4)] public uint IndexId;
@@ -638,26 +638,26 @@ public static unsafe partial class Security
         [FieldOffset(12)] public uint IndexedDataLocation;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 8)]
-    public partial struct cssm_x509_type_value_pair
+    public partial struct CSSM_X509_TYPE_VALUE_PAIR
     {
         [FieldOffset(0)] public Security.cssm_data type;
         [FieldOffset(16)] public byte valueType;
         [FieldOffset(24)] public Security.cssm_data value;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_x509_rdn
+    public partial struct CSSM_X509_RDN
     {
         [FieldOffset(0)] public uint numberOfPairs;
-        [FieldOffset(8)] public Security.cssm_x509_type_value_pair* AttributeTypeAndValue;
+        [FieldOffset(8)] public Security.CSSM_X509_TYPE_VALUE_PAIR* AttributeTypeAndValue;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_x509_name
+    public partial struct CSSM_X509_NAME
     {
         [FieldOffset(0)] public uint numberOfRDNs;
-        [FieldOffset(8)] public Security.cssm_x509_rdn* RelativeDistinguishedName;
+        [FieldOffset(8)] public Security.CSSM_X509_RDN* RelativeDistinguishedName;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct cssm_x509_time
+    public partial struct CSSM_X509_TIME
     {
         [FieldOffset(0)] public byte timeType;
         [FieldOffset(8)] public Security.cssm_data time;
@@ -665,11 +665,11 @@ public static unsafe partial class Security
     [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 8)]
     public partial struct x509_validity
     {
-        [FieldOffset(0)] public Security.cssm_x509_time notBefore;
-        [FieldOffset(24)] public Security.cssm_x509_time notAfter;
+        [FieldOffset(0)] public Security.CSSM_X509_TIME notBefore;
+        [FieldOffset(24)] public Security.CSSM_X509_TIME notAfter;
     }
     [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 4)]
-    public partial struct cssm_x509ext_basicConstraints
+    public partial struct CSSM_X509EXT_BASICCONSTRAINTS
     {
         [FieldOffset(0)] public int cA;
         [FieldOffset(4)] public int pathLenConstraintPresent;
@@ -682,90 +682,90 @@ public static unsafe partial class Security
         [FieldOffset(8)] public Security.cssm_data value;
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
-    public partial struct cssm_x509ext_pair
+    public partial struct CSSM_X509EXT_PAIR
     {
         [FieldOffset(0)] public Security.cssm_x509_extensionTagAndValue tagAndValue;
         [FieldOffset(24)] public void* parsedValue;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_x509_extensions
+    public partial struct CSSM_X509_EXTENSIONS
     {
         [FieldOffset(0)] public uint numberOfExtensions;
         [FieldOffset(8)] public void* extensions;
     }
     [StructLayout(LayoutKind.Explicit, Size = 240, Pack = 8)]
-    public partial struct cssm_x509_tbs_certificate
+    public partial struct CSSM_X509_TBS_CERTIFICATE
     {
         [FieldOffset(0)] public Security.cssm_data version;
         [FieldOffset(16)] public Security.cssm_data serialNumber;
         [FieldOffset(32)] public Security.SecAsn1AlgId signature;
-        [FieldOffset(64)] public Security.cssm_x509_name issuer;
+        [FieldOffset(64)] public Security.CSSM_X509_NAME issuer;
         [FieldOffset(80)] public Security.x509_validity validity;
-        [FieldOffset(128)] public Security.cssm_x509_name subject;
+        [FieldOffset(128)] public Security.CSSM_X509_NAME subject;
         [FieldOffset(144)] public Security.SecAsn1PubKeyInfo subjectPublicKeyInfo;
         [FieldOffset(192)] public Security.cssm_data issuerUniqueIdentifier;
         [FieldOffset(208)] public Security.cssm_data subjectUniqueIdentifier;
-        [FieldOffset(224)] public Security.cssm_x509_extensions extensions;
+        [FieldOffset(224)] public Security.CSSM_X509_EXTENSIONS extensions;
     }
     [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 8)]
-    public partial struct cssm_x509_signature
+    public partial struct CSSM_X509_SIGNATURE
     {
         [FieldOffset(0)] public Security.SecAsn1AlgId algorithmIdentifier;
         [FieldOffset(32)] public Security.cssm_data encrypted;
     }
     [StructLayout(LayoutKind.Explicit, Size = 288, Pack = 8)]
-    public partial struct cssm_x509_signed_certificate
+    public partial struct CSSM_X509_SIGNED_CERTIFICATE
     {
-        [FieldOffset(0)] public Security.cssm_x509_tbs_certificate certificate;
-        [FieldOffset(240)] public Security.cssm_x509_signature signature;
+        [FieldOffset(0)] public Security.CSSM_X509_TBS_CERTIFICATE certificate;
+        [FieldOffset(240)] public Security.CSSM_X509_SIGNATURE signature;
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
-    public partial struct cssm_x509ext_policyQualifierInfo
+    public partial struct CSSM_X509EXT_POLICYQUALIFIERINFO
     {
         [FieldOffset(0)] public Security.cssm_data policyQualifierId;
         [FieldOffset(16)] public Security.cssm_data value;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_x509ext_policyQualifiers
+    public partial struct CSSM_X509EXT_POLICYQUALIFIERS
     {
         [FieldOffset(0)] public uint numberOfPolicyQualifiers;
-        [FieldOffset(8)] public Security.cssm_x509ext_policyQualifierInfo* policyQualifier;
+        [FieldOffset(8)] public Security.CSSM_X509EXT_POLICYQUALIFIERINFO* policyQualifier;
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
-    public partial struct cssm_x509ext_policyInfo
+    public partial struct CSSM_X509EXT_POLICYINFO
     {
         [FieldOffset(0)] public Security.cssm_data policyIdentifier;
-        [FieldOffset(16)] public Security.cssm_x509ext_policyQualifiers policyQualifiers;
+        [FieldOffset(16)] public Security.CSSM_X509EXT_POLICYQUALIFIERS policyQualifiers;
     }
     [StructLayout(LayoutKind.Explicit, Size = 56, Pack = 8)]
-    public partial struct cssm_x509_revoked_cert_entry
+    public partial struct CSSM_X509_REVOKED_CERT_ENTRY
     {
         [FieldOffset(0)] public Security.cssm_data certificateSerialNumber;
-        [FieldOffset(16)] public Security.cssm_x509_time revocationDate;
-        [FieldOffset(40)] public Security.cssm_x509_extensions extensions;
+        [FieldOffset(16)] public Security.CSSM_X509_TIME revocationDate;
+        [FieldOffset(40)] public Security.CSSM_X509_EXTENSIONS extensions;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_x509_revoked_cert_list
+    public partial struct CSSM_X509_REVOKED_CERT_LIST
     {
         [FieldOffset(0)] public uint numberOfRevokedCertEntries;
-        [FieldOffset(8)] public Security.cssm_x509_revoked_cert_entry* revokedCertEntry;
+        [FieldOffset(8)] public Security.CSSM_X509_REVOKED_CERT_ENTRY* revokedCertEntry;
     }
     [StructLayout(LayoutKind.Explicit, Size = 136, Pack = 8)]
-    public partial struct cssm_x509_tbs_certlist
+    public partial struct CSSM_X509_TBS_CERTLIST
     {
         [FieldOffset(0)] public Security.cssm_data version;
         [FieldOffset(16)] public Security.SecAsn1AlgId signature;
-        [FieldOffset(48)] public Security.cssm_x509_name issuer;
-        [FieldOffset(64)] public Security.cssm_x509_time thisUpdate;
-        [FieldOffset(88)] public Security.cssm_x509_time nextUpdate;
-        [FieldOffset(112)] public Security.cssm_x509_revoked_cert_list* revokedCertificates;
-        [FieldOffset(120)] public Security.cssm_x509_extensions extensions;
+        [FieldOffset(48)] public Security.CSSM_X509_NAME issuer;
+        [FieldOffset(64)] public Security.CSSM_X509_TIME thisUpdate;
+        [FieldOffset(88)] public Security.CSSM_X509_TIME nextUpdate;
+        [FieldOffset(112)] public Security.CSSM_X509_REVOKED_CERT_LIST* revokedCertificates;
+        [FieldOffset(120)] public Security.CSSM_X509_EXTENSIONS extensions;
     }
     [StructLayout(LayoutKind.Explicit, Size = 184, Pack = 8)]
-    public partial struct cssm_x509_signed_crl
+    public partial struct CSSM_X509_SIGNED_CRL
     {
-        [FieldOffset(0)] public Security.cssm_x509_tbs_certlist tbsCertList;
-        [FieldOffset(136)] public Security.cssm_x509_signature signature;
+        [FieldOffset(0)] public Security.CSSM_X509_TBS_CERTLIST tbsCertList;
+        [FieldOffset(136)] public Security.CSSM_X509_SIGNATURE signature;
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
     public partial struct CE_OtherName
@@ -927,7 +927,7 @@ public static unsafe partial class Security
         [FieldOffset(12)] public uint inhibitPolicyMapping;
     }
     [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 4)]
-    public partial struct cssm_acl_process_subject_selector
+    public partial struct CSSM_ACL_PROCESS_SUBJECT_SELECTOR
     {
         [FieldOffset(0)] public ushort version;
         [FieldOffset(2)] public ushort mask;
@@ -935,13 +935,13 @@ public static unsafe partial class Security
         [FieldOffset(8)] public uint gid;
     }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
-    public partial struct cssm_acl_keychain_prompt_selector
+    public partial struct CSSM_ACL_KEYCHAIN_PROMPT_SELECTOR
     {
         [FieldOffset(0)] public ushort version;
         [FieldOffset(2)] public ushort flags;
     }
     [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 4)]
-    public partial struct cssm_appledl_open_parameters
+    public partial struct CSSM_APPLEDL_OPEN_PARAMETERS
     {
         [FieldOffset(0)] public uint length;
         [FieldOffset(4)] public uint version;
@@ -950,18 +950,18 @@ public static unsafe partial class Security
         [FieldOffset(16)] public ushort mode;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
-    public partial struct cssm_applecspdl_db_settings_parameters
+    public partial struct CSSM_APPLECSPDL_DB_SETTINGS_PARAMETERS
     {
         [FieldOffset(0)] public uint idleTimeout;
         [FieldOffset(4)] public byte lockOnSleep;
     }
     [StructLayout(LayoutKind.Explicit, Size = 1, Pack = 1)]
-    public partial struct cssm_applecspdl_db_is_locked_parameters
+    public partial struct CSSM_APPLECSPDL_DB_IS_LOCKED_PARAMETERS
     {
         [FieldOffset(0)] public byte isLocked;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 8)]
-    public partial struct cssm_applecspdl_db_change_password_parameters
+    public partial struct CSSM_APPLECSPDL_DB_CHANGE_PASSWORD_PARAMETERS
     {
         [FieldOffset(0)] public void* accessCredentials;
     }
@@ -981,9 +981,9 @@ public static unsafe partial class Security
         [FieldOffset(24)] public Security.CSSM_APPLE_TP_NAME_OID* subjectNames;
         [FieldOffset(32)] public uint numIssuerNames;
         [FieldOffset(40)] public Security.CSSM_APPLE_TP_NAME_OID* issuerNames;
-        [FieldOffset(48)] public Security.cssm_x509_name* issuerNameX509;
-        [FieldOffset(56)] public Security.cssm_key* certPublicKey;
-        [FieldOffset(64)] public Security.cssm_key* issuerPrivateKey;
+        [FieldOffset(48)] public Security.CSSM_X509_NAME* issuerNameX509;
+        [FieldOffset(56)] public Security.CSSM_KEY* certPublicKey;
+        [FieldOffset(64)] public Security.CSSM_KEY* issuerPrivateKey;
         [FieldOffset(72)] public uint signatureAlg;
         [FieldOffset(80)] public Security.cssm_data signatureOid;
         [FieldOffset(96)] public uint notBefore;
@@ -1005,7 +1005,7 @@ public static unsafe partial class Security
     {
         [FieldOffset(0)] public uint Version;
         [FieldOffset(4)] public uint CrlFlags;
-        [FieldOffset(8)] public Security.cssm_dl_db_handle* crlStore;
+        [FieldOffset(8)] public Security.CSSM_DL_DB_HANDLE* crlStore;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
     public partial struct CSSM_APPLE_TP_SMIME_OPTIONS
@@ -1028,7 +1028,7 @@ public static unsafe partial class Security
         [FieldOffset(4)] public uint NumStatusCodes;
         [FieldOffset(8)] public int* StatusCodes;
         [FieldOffset(16)] public uint Index;
-        [FieldOffset(24)] public Security.cssm_dl_db_handle DlDbHandle;
+        [FieldOffset(24)] public Security.CSSM_DL_DB_HANDLE DlDbHandle;
         [FieldOffset(40)] public void* UniqueRecord;
     }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 4)]
@@ -1039,12 +1039,12 @@ public static unsafe partial class Security
     [StructLayout(LayoutKind.Explicit, Size = 64, Pack = 8)]
     public partial struct CSSM_APPLE_CL_CSR_REQUEST
     {
-        [FieldOffset(0)] public Security.cssm_x509_name* subjectNameX509;
+        [FieldOffset(0)] public Security.CSSM_X509_NAME* subjectNameX509;
         [FieldOffset(8)] public uint signatureAlg;
         [FieldOffset(16)] public Security.cssm_data signatureOid;
         [FieldOffset(32)] public long cspHand;
-        [FieldOffset(40)] public Security.cssm_key* subjectPublicKey;
-        [FieldOffset(48)] public Security.cssm_key* subjectPrivateKey;
+        [FieldOffset(40)] public Security.CSSM_KEY* subjectPublicKey;
+        [FieldOffset(48)] public Security.CSSM_KEY* subjectPrivateKey;
         [FieldOffset(56)] public sbyte* challengeString;
     }
     [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 4)]
@@ -1199,7 +1199,7 @@ public static unsafe partial class Security
         [FieldOffset(0)] public Array_bytes bytes;
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
-    public partial struct cssm_manager_event_notification
+    public partial struct CSSM_MANAGER_EVENT_NOTIFICATION
     {
         [FieldOffset(0)] public uint DestinationModuleManagerType;
         [FieldOffset(4)] public uint SourceModuleManagerType;
@@ -1208,13 +1208,13 @@ public static unsafe partial class Security
         [FieldOffset(16)] public Security.cssm_data EventData;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_spi_ac_funcs
+    public partial struct CSSM_SPI_AC_FUNCS
     {
         [FieldOffset(0)] public void* AuthCompute;
         [FieldOffset(8)] public void* PassThrough;
     }
     [StructLayout(LayoutKind.Explicit, Size = 312, Pack = 8)]
-    public partial struct cssm_spi_cl_funcs
+    public partial struct CSSM_SPI_CL_FUNCS
     {
         [FieldOffset(0)] public void* CertCreateTemplate;
         [FieldOffset(8)] public void* CertGetAllTemplateFields;
@@ -1257,14 +1257,14 @@ public static unsafe partial class Security
         [FieldOffset(304)] public void* PassThrough;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_module_funcs
+    public partial struct CSSM_MODULE_FUNCS
     {
         [FieldOffset(0)] public uint ServiceType;
         [FieldOffset(4)] public uint NumberOfServiceFuncs;
         [FieldOffset(8)] public void** ServiceFuncs;
     }
     [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 8)]
-    public partial struct cssm_upcalls
+    public partial struct CSSM_UPCALLS
     {
         [FieldOffset(0)] public void* malloc_func;
         [FieldOffset(8)] public void* free_func;
@@ -1274,7 +1274,7 @@ public static unsafe partial class Security
         [FieldOffset(40)] public void* GetModuleInfo_func;
     }
     [StructLayout(LayoutKind.Explicit, Size = 456, Pack = 8)]
-    public partial struct cssm_spi_csp_funcs
+    public partial struct CSSM_SPI_CSP_FUNCS
     {
         [FieldOffset(0)] public void* EventNotify;
         [FieldOffset(8)] public void* QuerySize;
@@ -1335,7 +1335,7 @@ public static unsafe partial class Security
         [FieldOffset(448)] public void* ChangeLoginOwner;
     }
     [StructLayout(LayoutKind.Explicit, Size = 184, Pack = 8)]
-    public partial struct cssm_spi_dl_funcs
+    public partial struct CSSM_SPI_DL_FUNCS
     {
         [FieldOffset(0)] public void* DbOpen;
         [FieldOffset(8)] public void* DbClose;
@@ -1362,7 +1362,7 @@ public static unsafe partial class Security
         [FieldOffset(176)] public void* PassThrough;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_kr_name
+    public partial struct CSSM_KR_NAME
     {
         [FieldOffset(0)] public byte Type;
         [FieldOffset(1)] public byte Length;
@@ -1371,11 +1371,11 @@ public static unsafe partial class Security
     [StructLayout(LayoutKind.Explicit, Size = 224, Pack = 4)]
     public partial struct cssm_kr_wrappedproductinfo
     {
-        [FieldOffset(0)] public Security.cssm_version StandardVersion;
+        [FieldOffset(0)] public Security.CSSM_VERSION StandardVersion;
         [System.Runtime.CompilerServices.InlineArray(68)]
         public struct Array_StandardDescription { private sbyte _element0; }
         [FieldOffset(8)] public Array_StandardDescription StandardDescription;
-        [FieldOffset(76)] public Security.cssm_version ProductVersion;
+        [FieldOffset(76)] public Security.CSSM_VERSION ProductVersion;
         [System.Runtime.CompilerServices.InlineArray(68)]
         public struct Array_ProductDescription { private sbyte _element0; }
         [FieldOffset(84)] public Array_ProductDescription ProductDescription;
@@ -1385,14 +1385,14 @@ public static unsafe partial class Security
         [FieldOffset(220)] public uint ProductFlags;
     }
     [StructLayout(LayoutKind.Explicit, Size = 240, Pack = 8)]
-    public partial struct cssm_krsubservice
+    public partial struct CSSM_KRSUBSERVICE
     {
         [FieldOffset(0)] public uint SubServiceId;
         [FieldOffset(8)] public sbyte* Description;
         [FieldOffset(16)] public Security.cssm_kr_wrappedproductinfo WrappedProduct;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 8)]
-    public partial struct cssm_kr_policy_list_item
+    public partial struct CSSM_KR_POLICY_LIST_ITEM
     {
         [FieldOffset(0)] public void* next;
         [FieldOffset(8)] public uint AlgorithmId;
@@ -1404,14 +1404,14 @@ public static unsafe partial class Security
         [FieldOffset(32)] public uint AlgClass;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct cssm_kr_policy_info
+    public partial struct CSSM_KR_POLICY_INFO
     {
         [FieldOffset(0)] public int krbNotAllowed;
         [FieldOffset(4)] public uint numberOfEntries;
-        [FieldOffset(8)] public Security.cssm_kr_policy_list_item* policyEntry;
+        [FieldOffset(8)] public Security.CSSM_KR_POLICY_LIST_ITEM* policyEntry;
     }
     [StructLayout(LayoutKind.Explicit, Size = 72, Pack = 8)]
-    public partial struct cssm_spi_kr_funcs
+    public partial struct CSSM_SPI_KR_FUNCS
     {
         [FieldOffset(0)] public void* RegistrationRequest;
         [FieldOffset(8)] public void* RegistrationRetrieve;
@@ -1424,7 +1424,7 @@ public static unsafe partial class Security
         [FieldOffset(64)] public void* PassThrough;
     }
     [StructLayout(LayoutKind.Explicit, Size = 184, Pack = 8)]
-    public partial struct cssm_spi_tp_funcs
+    public partial struct CSSM_SPI_TP_FUNCS
     {
         [FieldOffset(0)] public void* SubmitCredRequest;
         [FieldOffset(8)] public void* RetrieveCredResult;
@@ -1451,7 +1451,7 @@ public static unsafe partial class Security
         [FieldOffset(176)] public void* PassThrough;
     }
     [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 8)]
-    public partial struct cssm_state_funcs
+    public partial struct CSSM_STATE_FUNCS
     {
         [FieldOffset(0)] public void* cssm_GetAttachFunctions;
         [FieldOffset(8)] public void* cssm_ReleaseAttachFunctions;
@@ -1461,7 +1461,7 @@ public static unsafe partial class Security
         [FieldOffset(40)] public void* cssm_DeliverModuleManagerEvent;
     }
     [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 8)]
-    public partial struct cssm_manager_registration_info
+    public partial struct CSSM_MANAGER_REGISTRATION_INFO
     {
         [FieldOffset(0)] public void* Initialize;
         [FieldOffset(8)] public void* Terminate;
@@ -1471,7 +1471,7 @@ public static unsafe partial class Security
         [FieldOffset(40)] public void* RefreshFunctionTable;
     }
     [StructLayout(LayoutKind.Explicit, Size = 120, Pack = 8)]
-    public partial struct mds_funcs
+    public partial struct MDS_FUNCS
     {
         [FieldOffset(0)] public void* DbOpen;
         [FieldOffset(8)] public void* DbClose;
@@ -4743,10 +4743,10 @@ public static unsafe partial class Security
     public static CoreFoundation.CFStringRef SecCertificateCopySubjectSummary(Security.SecCertificateRef certificate) =>
         (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SecCertificateCopySubjectSummary.Value, Native.Library, "SecCertificateCopySubjectSummary"), certificate, "SecCertificateCopySubjectSummary");
     private static class Cache_SecCertificateCopyCommonName { internal static nint Value; }
-    public static int SecCertificateCopyCommonName(Security.SecCertificateRef certificate, void** commonName) =>
+    public static int SecCertificateCopyCommonName(Security.SecCertificateRef certificate, CoreFoundation.CFStringRef* commonName) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecCertificateCopyCommonName.Value, Native.Library, "SecCertificateCopyCommonName"), certificate, commonName, "SecCertificateCopyCommonName");
     private static class Cache_SecCertificateCopyEmailAddresses { internal static nint Value; }
-    public static int SecCertificateCopyEmailAddresses(Security.SecCertificateRef certificate, void** emailAddresses) =>
+    public static int SecCertificateCopyEmailAddresses(Security.SecCertificateRef certificate, CoreFoundation.CFArrayRef* emailAddresses) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecCertificateCopyEmailAddresses.Value, Native.Library, "SecCertificateCopyEmailAddresses"), certificate, emailAddresses, "SecCertificateCopyEmailAddresses");
     private static class Cache_SecCertificateCopyNormalizedIssuerSequence { internal static nint Value; }
     public static CoreFoundation.CFDataRef SecCertificateCopyNormalizedIssuerSequence(Security.SecCertificateRef certificate) =>
@@ -4755,10 +4755,10 @@ public static unsafe partial class Security
     public static CoreFoundation.CFDataRef SecCertificateCopyNormalizedSubjectSequence(Security.SecCertificateRef certificate) =>
         (CoreFoundation.CFDataRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SecCertificateCopyNormalizedSubjectSequence.Value, Native.Library, "SecCertificateCopyNormalizedSubjectSequence"), certificate, "SecCertificateCopyNormalizedSubjectSequence");
     private static class Cache_SecCertificateCopyKey { internal static nint Value; }
-    public static void* SecCertificateCopyKey(Security.SecCertificateRef certificate) =>
-        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SecCertificateCopyKey.Value, Native.Library, "SecCertificateCopyKey"), certificate, "SecCertificateCopyKey");
+    public static Security.SecKeyRef SecCertificateCopyKey(Security.SecCertificateRef certificate) =>
+        (Security.SecKeyRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SecCertificateCopyKey.Value, Native.Library, "SecCertificateCopyKey"), certificate, "SecCertificateCopyKey");
     private static class Cache_SecCertificateCopyPublicKey { internal static nint Value; }
-    public static int SecCertificateCopyPublicKey(Security.SecCertificateRef certificate, void** key) =>
+    public static int SecCertificateCopyPublicKey(Security.SecCertificateRef certificate, Security.SecKeyRef* key) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecCertificateCopyPublicKey.Value, Native.Library, "SecCertificateCopyPublicKey$LEGACYMAC"), certificate, key, "SecCertificateCopyPublicKey");
     private static class Cache_SecCertificateCopySerialNumberData { internal static nint Value; }
     public static CoreFoundation.CFDataRef SecCertificateCopySerialNumberData(Security.SecCertificateRef certificate, CoreFoundation.CFErrorRef* error) =>
@@ -4773,7 +4773,7 @@ public static unsafe partial class Security
     public static CoreFoundation.CFDataRef SecCertificateCopySerialNumber(Security.SecCertificateRef certificate, CoreFoundation.CFErrorRef* error) =>
         (CoreFoundation.CFDataRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SecCertificateCopySerialNumber.Value, Native.Library, "SecCertificateCopySerialNumber$LEGACYMAC"), certificate, error, "SecCertificateCopySerialNumber");
     private static class Cache_SecCertificateCreateFromData { internal static nint Value; }
-    public static int SecCertificateCreateFromData(Security.cssm_data* data, uint type, uint encoding, void** certificate) =>
+    public static int SecCertificateCreateFromData(Security.cssm_data* data, uint type, uint encoding, Security.SecCertificateRef* certificate) =>
         PommeCoreServicesDispatch.call_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecCertificateCreateFromData.Value, Native.Library, "SecCertificateCreateFromData"), data, type, encoding, certificate, "SecCertificateCreateFromData");
     private static class Cache_SecCertificateAddToKeychain { internal static nint Value; }
     public static int SecCertificateAddToKeychain(Security.SecCertificateRef certificate, Security.SecKeychainRef keychain) =>
@@ -4785,10 +4785,10 @@ public static unsafe partial class Security
     public static int SecCertificateGetType(Security.SecCertificateRef certificate, uint* certificateType) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecCertificateGetType.Value, Native.Library, "SecCertificateGetType"), certificate, certificateType, "SecCertificateGetType");
     private static class Cache_SecCertificateGetSubject { internal static nint Value; }
-    public static int SecCertificateGetSubject(Security.SecCertificateRef certificate, Security.cssm_x509_name** subject) =>
+    public static int SecCertificateGetSubject(Security.SecCertificateRef certificate, Security.CSSM_X509_NAME** subject) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecCertificateGetSubject.Value, Native.Library, "SecCertificateGetSubject"), certificate, subject, "SecCertificateGetSubject");
     private static class Cache_SecCertificateGetIssuer { internal static nint Value; }
-    public static int SecCertificateGetIssuer(Security.SecCertificateRef certificate, Security.cssm_x509_name** issuer) =>
+    public static int SecCertificateGetIssuer(Security.SecCertificateRef certificate, Security.CSSM_X509_NAME** issuer) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecCertificateGetIssuer.Value, Native.Library, "SecCertificateGetIssuer"), certificate, issuer, "SecCertificateGetIssuer");
     private static class Cache_SecCertificateGetCLHandle { internal static nint Value; }
     public static int SecCertificateGetCLHandle(Security.SecCertificateRef certificate, long* clHandle) =>
@@ -4797,7 +4797,7 @@ public static unsafe partial class Security
     public static int SecCertificateGetAlgorithmID(Security.SecCertificateRef certificate, Security.SecAsn1AlgId** algid) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecCertificateGetAlgorithmID.Value, Native.Library, "SecCertificateGetAlgorithmID"), certificate, algid, "SecCertificateGetAlgorithmID");
     private static class Cache_SecCertificateCopyPreference { internal static nint Value; }
-    public static int SecCertificateCopyPreference(CoreFoundation.CFStringRef name, uint keyUsage, void** certificate) =>
+    public static int SecCertificateCopyPreference(CoreFoundation.CFStringRef name, uint keyUsage, Security.SecCertificateRef* certificate) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecCertificateCopyPreference.Value, Native.Library, "SecCertificateCopyPreference"), name, keyUsage, certificate, "SecCertificateCopyPreference");
     private static class Cache_SecCertificateCopyPreferred { internal static nint Value; }
     public static Security.SecCertificateRef SecCertificateCopyPreferred(CoreFoundation.CFStringRef name, CoreFoundation.CFArrayRef keyUsage) =>
@@ -4827,19 +4827,19 @@ public static unsafe partial class Security
     public static ulong SecIdentityGetTypeID() =>
         PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SecIdentityGetTypeID.Value, Native.Library, "SecIdentityGetTypeID"), "SecIdentityGetTypeID");
     private static class Cache_SecIdentityCreate { internal static nint Value; }
-    public static void* SecIdentityCreate(CoreFoundation.CFAllocatorRef allocator, Security.SecCertificateRef certificate, Security.SecKeyRef privateKey) =>
-        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SecIdentityCreate.Value, Native.Library, "SecIdentityCreate"), allocator, certificate, privateKey, "SecIdentityCreate");
+    public static Foundation.SecIdentityRef SecIdentityCreate(CoreFoundation.CFAllocatorRef allocator, Security.SecCertificateRef certificate, Security.SecKeyRef privateKey) =>
+        (Foundation.SecIdentityRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SecIdentityCreate.Value, Native.Library, "SecIdentityCreate"), allocator, certificate, privateKey, "SecIdentityCreate");
     private static class Cache_SecIdentityCreateWithCertificate { internal static nint Value; }
-    public static int SecIdentityCreateWithCertificate(void* keychainOrArray, Security.SecCertificateRef certificateRef, void** identityRef) =>
+    public static int SecIdentityCreateWithCertificate(void* keychainOrArray, Security.SecCertificateRef certificateRef, Foundation.SecIdentityRef* identityRef) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecIdentityCreateWithCertificate.Value, Native.Library, "SecIdentityCreateWithCertificate"), keychainOrArray, certificateRef, identityRef, "SecIdentityCreateWithCertificate");
     private static class Cache_SecIdentityCopyCertificate { internal static nint Value; }
-    public static int SecIdentityCopyCertificate(Foundation.SecIdentityRef identityRef, void** certificateRef) =>
+    public static int SecIdentityCopyCertificate(Foundation.SecIdentityRef identityRef, Security.SecCertificateRef* certificateRef) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecIdentityCopyCertificate.Value, Native.Library, "SecIdentityCopyCertificate"), identityRef, certificateRef, "SecIdentityCopyCertificate");
     private static class Cache_SecIdentityCopyPrivateKey { internal static nint Value; }
-    public static int SecIdentityCopyPrivateKey(Foundation.SecIdentityRef identityRef, void** privateKeyRef) =>
+    public static int SecIdentityCopyPrivateKey(Foundation.SecIdentityRef identityRef, Security.SecKeyRef* privateKeyRef) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecIdentityCopyPrivateKey.Value, Native.Library, "SecIdentityCopyPrivateKey"), identityRef, privateKeyRef, "SecIdentityCopyPrivateKey");
     private static class Cache_SecIdentityCopyPreference { internal static nint Value; }
-    public static int SecIdentityCopyPreference(CoreFoundation.CFStringRef name, uint keyUsage, CoreFoundation.CFArrayRef validIssuers, void** identity) =>
+    public static int SecIdentityCopyPreference(CoreFoundation.CFStringRef name, uint keyUsage, CoreFoundation.CFArrayRef validIssuers, Foundation.SecIdentityRef* identity) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecIdentityCopyPreference.Value, Native.Library, "SecIdentityCopyPreference"), name, keyUsage, validIssuers, identity, "SecIdentityCopyPreference");
     private static class Cache_SecIdentityCopyPreferred { internal static nint Value; }
     public static Foundation.SecIdentityRef SecIdentityCopyPreferred(CoreFoundation.CFStringRef name, CoreFoundation.CFArrayRef keyUsage, CoreFoundation.CFArrayRef validIssuers) =>
@@ -4851,7 +4851,7 @@ public static unsafe partial class Security
     public static int SecIdentitySetPreferred(Foundation.SecIdentityRef identity, CoreFoundation.CFStringRef name, CoreFoundation.CFArrayRef keyUsage) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecIdentitySetPreferred.Value, Native.Library, "SecIdentitySetPreferred"), identity, name, keyUsage, "SecIdentitySetPreferred");
     private static class Cache_SecIdentityCopySystemIdentity { internal static nint Value; }
-    public static int SecIdentityCopySystemIdentity(CoreFoundation.CFStringRef domain, void** idRef, void** actualDomain) =>
+    public static int SecIdentityCopySystemIdentity(CoreFoundation.CFStringRef domain, Foundation.SecIdentityRef* idRef, CoreFoundation.CFStringRef* actualDomain) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecIdentityCopySystemIdentity.Value, Native.Library, "SecIdentityCopySystemIdentity"), domain, idRef, actualDomain, "SecIdentityCopySystemIdentity");
     private static class Cache_SecIdentitySetSystemIdentity { internal static nint Value; }
     public static int SecIdentitySetSystemIdentity(CoreFoundation.CFStringRef domain, Foundation.SecIdentityRef idRef) =>
@@ -4878,25 +4878,25 @@ public static unsafe partial class Security
     public static ulong SecAccessGetTypeID() =>
         PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SecAccessGetTypeID.Value, Native.Library, "SecAccessGetTypeID"), "SecAccessGetTypeID");
     private static class Cache_SecAccessCreate { internal static nint Value; }
-    public static int SecAccessCreate(CoreFoundation.CFStringRef descriptor, CoreFoundation.CFArrayRef trustedlist, void** accessRef) =>
+    public static int SecAccessCreate(CoreFoundation.CFStringRef descriptor, CoreFoundation.CFArrayRef trustedlist, Security.SecAccessRef* accessRef) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecAccessCreate.Value, Native.Library, "SecAccessCreate"), descriptor, trustedlist, accessRef, "SecAccessCreate");
     private static class Cache_SecAccessCreateFromOwnerAndACL { internal static nint Value; }
-    public static int SecAccessCreateFromOwnerAndACL(Security.cssm_acl_owner_prototype* owner, uint aclCount, Security.cssm_acl_entry_info* acls, void** accessRef) =>
+    public static int SecAccessCreateFromOwnerAndACL(Security.CSSM_ACL_OWNER_PROTOTYPE* owner, uint aclCount, Security.CSSM_ACL_ENTRY_INFO* acls, Security.SecAccessRef* accessRef) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecAccessCreateFromOwnerAndACL.Value, Native.Library, "SecAccessCreateFromOwnerAndACL"), owner, aclCount, acls, accessRef, "SecAccessCreateFromOwnerAndACL");
     private static class Cache_SecAccessCreateWithOwnerAndACL { internal static nint Value; }
     public static Security.SecAccessRef SecAccessCreateWithOwnerAndACL(uint userId, uint groupId, uint ownerType, CoreFoundation.CFArrayRef acls, CoreFoundation.CFErrorRef* error) =>
         (Security.SecAccessRef)PommeCoreServicesDispatch.call_uint_uint_uint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SecAccessCreateWithOwnerAndACL.Value, Native.Library, "SecAccessCreateWithOwnerAndACL"), userId, groupId, ownerType, acls, error, "SecAccessCreateWithOwnerAndACL");
     private static class Cache_SecAccessGetOwnerAndACL { internal static nint Value; }
-    public static int SecAccessGetOwnerAndACL(Security.SecAccessRef accessRef, Security.cssm_acl_owner_prototype** owner, uint* aclCount, Security.cssm_acl_entry_info** acls) =>
+    public static int SecAccessGetOwnerAndACL(Security.SecAccessRef accessRef, Security.CSSM_ACL_OWNER_PROTOTYPE** owner, uint* aclCount, Security.CSSM_ACL_ENTRY_INFO** acls) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecAccessGetOwnerAndACL.Value, Native.Library, "SecAccessGetOwnerAndACL"), accessRef, owner, aclCount, acls, "SecAccessGetOwnerAndACL");
     private static class Cache_SecAccessCopyOwnerAndACL { internal static nint Value; }
-    public static int SecAccessCopyOwnerAndACL(Security.SecAccessRef accessRef, uint* userId, uint* groupId, uint* ownerType, void** aclList) =>
+    public static int SecAccessCopyOwnerAndACL(Security.SecAccessRef accessRef, uint* userId, uint* groupId, uint* ownerType, CoreFoundation.CFArrayRef* aclList) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecAccessCopyOwnerAndACL.Value, Native.Library, "SecAccessCopyOwnerAndACL"), accessRef, userId, groupId, ownerType, aclList, "SecAccessCopyOwnerAndACL");
     private static class Cache_SecAccessCopyACLList { internal static nint Value; }
-    public static int SecAccessCopyACLList(Security.SecAccessRef accessRef, void** aclList) =>
+    public static int SecAccessCopyACLList(Security.SecAccessRef accessRef, CoreFoundation.CFArrayRef* aclList) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecAccessCopyACLList.Value, Native.Library, "SecAccessCopyACLList"), accessRef, aclList, "SecAccessCopyACLList");
     private static class Cache_SecAccessCopySelectedACLList { internal static nint Value; }
-    public static int SecAccessCopySelectedACLList(Security.SecAccessRef accessRef, int action, void** aclList) =>
+    public static int SecAccessCopySelectedACLList(Security.SecAccessRef accessRef, int action, CoreFoundation.CFArrayRef* aclList) =>
         PommeCoreServicesDispatch.call_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_SecAccessCopySelectedACLList.Value, Native.Library, "SecAccessCopySelectedACLList"), accessRef, action, aclList, "SecAccessCopySelectedACLList");
     private static class Cache_SecAccessCopyMatchingACLList { internal static nint Value; }
     public static CoreFoundation.CFArrayRef SecAccessCopyMatchingACLList(Security.SecAccessRef accessRef, void* authorizationTag) =>
@@ -4905,13 +4905,13 @@ public static unsafe partial class Security
     public static ulong SecKeyGetTypeID() =>
         PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SecKeyGetTypeID.Value, Native.Library, "SecKeyGetTypeID"), "SecKeyGetTypeID");
     private static class Cache_SecKeyCreatePair { internal static nint Value; }
-    public static int SecKeyCreatePair(Security.SecKeychainRef keychainRef, uint algorithm, uint keySizeInBits, ulong contextHandle, uint publicKeyUsage, uint publicKeyAttr, uint privateKeyUsage, uint privateKeyAttr, Security.SecAccessRef initialAccess, void** publicKey, void** privateKey) =>
+    public static int SecKeyCreatePair(Security.SecKeychainRef keychainRef, uint algorithm, uint keySizeInBits, ulong contextHandle, uint publicKeyUsage, uint publicKeyAttr, uint privateKeyUsage, uint privateKeyAttr, Security.SecAccessRef initialAccess, Security.SecKeyRef* publicKey, Security.SecKeyRef* privateKey) =>
         PommeCoreServicesDispatch.call_ptr_uint_uint_ulong_uint_uint_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeyCreatePair.Value, Native.Library, "SecKeyCreatePair"), keychainRef, algorithm, keySizeInBits, contextHandle, publicKeyUsage, publicKeyAttr, privateKeyUsage, privateKeyAttr, initialAccess, publicKey, privateKey, "SecKeyCreatePair");
     private static class Cache_SecKeyGenerate { internal static nint Value; }
-    public static int SecKeyGenerate(Security.SecKeychainRef keychainRef, uint algorithm, uint keySizeInBits, ulong contextHandle, uint keyUsage, uint keyAttr, Security.SecAccessRef initialAccess, void** keyRef) =>
+    public static int SecKeyGenerate(Security.SecKeychainRef keychainRef, uint algorithm, uint keySizeInBits, ulong contextHandle, uint keyUsage, uint keyAttr, Security.SecAccessRef initialAccess, Security.SecKeyRef* keyRef) =>
         PommeCoreServicesDispatch.call_ptr_uint_uint_ulong_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeyGenerate.Value, Native.Library, "SecKeyGenerate"), keychainRef, algorithm, keySizeInBits, contextHandle, keyUsage, keyAttr, initialAccess, keyRef, "SecKeyGenerate");
     private static class Cache_SecKeyGetCSSMKey { internal static nint Value; }
-    public static int SecKeyGetCSSMKey(Security.SecKeyRef key, Security.cssm_key** cssmKey) =>
+    public static int SecKeyGetCSSMKey(Security.SecKeyRef key, Security.CSSM_KEY** cssmKey) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeyGetCSSMKey.Value, Native.Library, "SecKeyGetCSSMKey"), key, cssmKey, "SecKeyGetCSSMKey");
     private static class Cache_SecKeyGetCSPHandle { internal static nint Value; }
     public static int SecKeyGetCSPHandle(Security.SecKeyRef keyRef, long* cspHandle) =>
@@ -4920,8 +4920,8 @@ public static unsafe partial class Security
     public static int SecKeyGetCredentials(Security.SecKeyRef keyRef, int operation, Security.SecCredentialType credentialType, void** outCredentials) =>
         PommeCoreServicesDispatch.call_ptr_int_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecKeyGetCredentials.Value, Native.Library, "SecKeyGetCredentials"), keyRef, operation, (uint)credentialType, outCredentials, "SecKeyGetCredentials");
     private static class Cache_SecKeyGenerateSymmetric { internal static nint Value; }
-    public static void* SecKeyGenerateSymmetric(CoreFoundation.CFDictionaryRef parameters, CoreFoundation.CFErrorRef* error) =>
-        PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SecKeyGenerateSymmetric.Value, Native.Library, "SecKeyGenerateSymmetric"), parameters, error, "SecKeyGenerateSymmetric");
+    public static Security.SecKeyRef SecKeyGenerateSymmetric(CoreFoundation.CFDictionaryRef parameters, CoreFoundation.CFErrorRef* error) =>
+        (Security.SecKeyRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SecKeyGenerateSymmetric.Value, Native.Library, "SecKeyGenerateSymmetric"), parameters, error, "SecKeyGenerateSymmetric");
     private static class Cache_SecKeyCreateFromData { internal static nint Value; }
     public static Security.SecKeyRef SecKeyCreateFromData(CoreFoundation.CFDictionaryRef parameters, CoreFoundation.CFDataRef keyData, CoreFoundation.CFErrorRef* error) =>
         (Security.SecKeyRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SecKeyCreateFromData.Value, Native.Library, "SecKeyCreateFromData"), parameters, keyData, error, "SecKeyCreateFromData");
@@ -4929,8 +4929,8 @@ public static unsafe partial class Security
     public static void SecKeyGeneratePairAsync(CoreFoundation.CFDictionaryRef parameters, ObjCRuntime.NSObject deliveryQueue, nint result) =>
         PommeCoreServicesDispatch.call_ptr_nint_nint_void(ObjCRuntime.Export(ref Cache_SecKeyGeneratePairAsync.Value, Native.Library, "SecKeyGeneratePairAsync"), parameters, deliveryQueue.Handle, result, "SecKeyGeneratePairAsync");
     private static class Cache_SecKeyDeriveFromPassword { internal static nint Value; }
-    public static void* SecKeyDeriveFromPassword(CoreFoundation.CFStringRef password, CoreFoundation.CFDictionaryRef parameters, CoreFoundation.CFErrorRef* error) =>
-        PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SecKeyDeriveFromPassword.Value, Native.Library, "SecKeyDeriveFromPassword"), password, parameters, error, "SecKeyDeriveFromPassword");
+    public static Security.SecKeyRef SecKeyDeriveFromPassword(CoreFoundation.CFStringRef password, CoreFoundation.CFDictionaryRef parameters, CoreFoundation.CFErrorRef* error) =>
+        (Security.SecKeyRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SecKeyDeriveFromPassword.Value, Native.Library, "SecKeyDeriveFromPassword"), password, parameters, error, "SecKeyDeriveFromPassword");
     private static class Cache_SecKeyWrapSymmetric { internal static nint Value; }
     public static CoreFoundation.CFDataRef SecKeyWrapSymmetric(Security.SecKeyRef keyToWrap, Security.SecKeyRef wrappingKey, CoreFoundation.CFDictionaryRef parameters, CoreFoundation.CFErrorRef* error) =>
         (CoreFoundation.CFDataRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SecKeyWrapSymmetric.Value, Native.Library, "SecKeyWrapSymmetric"), keyToWrap, wrappingKey, parameters, error, "SecKeyWrapSymmetric");
@@ -4938,7 +4938,7 @@ public static unsafe partial class Security
     public static Security.SecKeyRef SecKeyUnwrapSymmetric(CoreFoundation.CFDataRef* keyToUnwrap, Security.SecKeyRef unwrappingKey, CoreFoundation.CFDictionaryRef parameters, CoreFoundation.CFErrorRef* error) =>
         (Security.SecKeyRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SecKeyUnwrapSymmetric.Value, Native.Library, "SecKeyUnwrapSymmetric"), keyToUnwrap, unwrappingKey, parameters, error, "SecKeyUnwrapSymmetric");
     private static class Cache_SecKeyGeneratePair { internal static nint Value; }
-    public static int SecKeyGeneratePair(CoreFoundation.CFDictionaryRef parameters, void** publicKey, void** privateKey) =>
+    public static int SecKeyGeneratePair(CoreFoundation.CFDictionaryRef parameters, Security.SecKeyRef* publicKey, Security.SecKeyRef* privateKey) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeyGeneratePair.Value, Native.Library, "SecKeyGeneratePair"), parameters, publicKey, privateKey, "SecKeyGeneratePair");
     private static class Cache_SecKeyCreateRandomKey { internal static nint Value; }
     public static Security.SecKeyRef SecKeyCreateRandomKey(CoreFoundation.CFDictionaryRef parameters, CoreFoundation.CFErrorRef* error) =>
@@ -5031,10 +5031,10 @@ public static unsafe partial class Security
     public static int SecKeychainGetVersion(uint* returnVers) =>
         PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainGetVersion.Value, Native.Library, "SecKeychainGetVersion"), returnVers, "SecKeychainGetVersion");
     private static class Cache_SecKeychainOpen { internal static nint Value; }
-    public static int SecKeychainOpen(sbyte* pathName, void** keychain) =>
+    public static int SecKeychainOpen(sbyte* pathName, Security.SecKeychainRef* keychain) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainOpen.Value, Native.Library, "SecKeychainOpen"), pathName, keychain, "SecKeychainOpen");
     private static class Cache_SecKeychainCreate { internal static nint Value; }
-    public static int SecKeychainCreate(sbyte* pathName, uint passwordLength, void* password, byte promptUser, Security.SecAccessRef initialAccess, void** keychain) =>
+    public static int SecKeychainCreate(sbyte* pathName, uint passwordLength, void* password, byte promptUser, Security.SecAccessRef initialAccess, Security.SecKeychainRef* keychain) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_byte_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainCreate.Value, Native.Library, "SecKeychainCreate"), pathName, passwordLength, password, promptUser, initialAccess, keychain, "SecKeychainCreate");
     private static class Cache_SecKeychainDelete { internal static nint Value; }
     public static int SecKeychainDelete(Security.SecKeychainRef keychainOrArray) =>
@@ -5055,25 +5055,25 @@ public static unsafe partial class Security
     public static int SecKeychainLockAll() =>
         PommeCoreServicesDispatch.call_int(ObjCRuntime.Export(ref Cache_SecKeychainLockAll.Value, Native.Library, "SecKeychainLockAll"), "SecKeychainLockAll");
     private static class Cache_SecKeychainCopyDefault { internal static nint Value; }
-    public static int SecKeychainCopyDefault(void** keychain) =>
+    public static int SecKeychainCopyDefault(Security.SecKeychainRef* keychain) =>
         PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainCopyDefault.Value, Native.Library, "SecKeychainCopyDefault"), keychain, "SecKeychainCopyDefault");
     private static class Cache_SecKeychainSetDefault { internal static nint Value; }
     public static int SecKeychainSetDefault(Security.SecKeychainRef keychain) =>
         PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainSetDefault.Value, Native.Library, "SecKeychainSetDefault"), keychain, "SecKeychainSetDefault");
     private static class Cache_SecKeychainCopySearchList { internal static nint Value; }
-    public static int SecKeychainCopySearchList(void** searchList) =>
+    public static int SecKeychainCopySearchList(CoreFoundation.CFArrayRef* searchList) =>
         PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainCopySearchList.Value, Native.Library, "SecKeychainCopySearchList"), searchList, "SecKeychainCopySearchList");
     private static class Cache_SecKeychainSetSearchList { internal static nint Value; }
     public static int SecKeychainSetSearchList(CoreFoundation.CFArrayRef searchList) =>
         PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainSetSearchList.Value, Native.Library, "SecKeychainSetSearchList"), searchList, "SecKeychainSetSearchList");
     private static class Cache_SecKeychainCopyDomainDefault { internal static nint Value; }
-    public static int SecKeychainCopyDomainDefault(Security.SecPreferencesDomain domain, void** keychain) =>
+    public static int SecKeychainCopyDomainDefault(Security.SecPreferencesDomain domain, Security.SecKeychainRef* keychain) =>
         PommeCoreServicesDispatch.call_int_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainCopyDomainDefault.Value, Native.Library, "SecKeychainCopyDomainDefault"), (int)domain, keychain, "SecKeychainCopyDomainDefault");
     private static class Cache_SecKeychainSetDomainDefault { internal static nint Value; }
     public static int SecKeychainSetDomainDefault(Security.SecPreferencesDomain domain, Security.SecKeychainRef keychain) =>
         PommeCoreServicesDispatch.call_int_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainSetDomainDefault.Value, Native.Library, "SecKeychainSetDomainDefault"), (int)domain, keychain, "SecKeychainSetDomainDefault");
     private static class Cache_SecKeychainCopyDomainSearchList { internal static nint Value; }
-    public static int SecKeychainCopyDomainSearchList(Security.SecPreferencesDomain domain, void** searchList) =>
+    public static int SecKeychainCopyDomainSearchList(Security.SecPreferencesDomain domain, CoreFoundation.CFArrayRef* searchList) =>
         PommeCoreServicesDispatch.call_int_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainCopyDomainSearchList.Value, Native.Library, "SecKeychainCopyDomainSearchList"), (int)domain, searchList, "SecKeychainCopyDomainSearchList");
     private static class Cache_SecKeychainSetDomainSearchList { internal static nint Value; }
     public static int SecKeychainSetDomainSearchList(Security.SecPreferencesDomain domain, CoreFoundation.CFArrayRef searchList) =>
@@ -5103,16 +5103,16 @@ public static unsafe partial class Security
     public static int SecKeychainRemoveCallback(void* callbackFunction) =>
         PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainRemoveCallback.Value, Native.Library, "SecKeychainRemoveCallback"), callbackFunction, "SecKeychainRemoveCallback");
     private static class Cache_SecKeychainAddInternetPassword { internal static nint Value; }
-    public static int SecKeychainAddInternetPassword(Security.SecKeychainRef keychain, uint serverNameLength, sbyte* serverName, uint securityDomainLength, sbyte* securityDomain, uint accountNameLength, sbyte* accountName, uint pathLength, sbyte* path, ushort port, Security.SecProtocolType protocol, Security.SecAuthenticationType authenticationType, uint passwordLength, void* passwordData, void** itemRef) =>
+    public static int SecKeychainAddInternetPassword(Security.SecKeychainRef keychain, uint serverNameLength, sbyte* serverName, uint securityDomainLength, sbyte* securityDomain, uint accountNameLength, sbyte* accountName, uint pathLength, sbyte* path, ushort port, Security.SecProtocolType protocol, Security.SecAuthenticationType authenticationType, uint passwordLength, void* passwordData, Security.SecKeychainItemRef* itemRef) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_ushort_uint_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainAddInternetPassword.Value, Native.Library, "SecKeychainAddInternetPassword"), keychain, serverNameLength, serverName, securityDomainLength, securityDomain, accountNameLength, accountName, pathLength, path, port, (uint)protocol, (uint)authenticationType, passwordLength, passwordData, itemRef, "SecKeychainAddInternetPassword");
     private static class Cache_SecKeychainFindInternetPassword { internal static nint Value; }
-    public static int SecKeychainFindInternetPassword(void* keychainOrArray, uint serverNameLength, sbyte* serverName, uint securityDomainLength, sbyte* securityDomain, uint accountNameLength, sbyte* accountName, uint pathLength, sbyte* path, ushort port, Security.SecProtocolType protocol, Security.SecAuthenticationType authenticationType, uint* passwordLength, void** passwordData, void** itemRef) =>
+    public static int SecKeychainFindInternetPassword(void* keychainOrArray, uint serverNameLength, sbyte* serverName, uint securityDomainLength, sbyte* securityDomain, uint accountNameLength, sbyte* accountName, uint pathLength, sbyte* path, ushort port, Security.SecProtocolType protocol, Security.SecAuthenticationType authenticationType, uint* passwordLength, void** passwordData, Security.SecKeychainItemRef* itemRef) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_ushort_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainFindInternetPassword.Value, Native.Library, "SecKeychainFindInternetPassword"), keychainOrArray, serverNameLength, serverName, securityDomainLength, securityDomain, accountNameLength, accountName, pathLength, path, port, (uint)protocol, (uint)authenticationType, passwordLength, passwordData, itemRef, "SecKeychainFindInternetPassword");
     private static class Cache_SecKeychainAddGenericPassword { internal static nint Value; }
-    public static int SecKeychainAddGenericPassword(Security.SecKeychainRef keychain, uint serviceNameLength, sbyte* serviceName, uint accountNameLength, sbyte* accountName, uint passwordLength, void* passwordData, void** itemRef) =>
+    public static int SecKeychainAddGenericPassword(Security.SecKeychainRef keychain, uint serviceNameLength, sbyte* serviceName, uint accountNameLength, sbyte* accountName, uint passwordLength, void* passwordData, Security.SecKeychainItemRef* itemRef) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_uint_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainAddGenericPassword.Value, Native.Library, "SecKeychainAddGenericPassword"), keychain, serviceNameLength, serviceName, accountNameLength, accountName, passwordLength, passwordData, itemRef, "SecKeychainAddGenericPassword");
     private static class Cache_SecKeychainFindGenericPassword { internal static nint Value; }
-    public static int SecKeychainFindGenericPassword(void* keychainOrArray, uint serviceNameLength, sbyte* serviceName, uint accountNameLength, sbyte* accountName, uint* passwordLength, void** passwordData, void** itemRef) =>
+    public static int SecKeychainFindGenericPassword(void* keychainOrArray, uint serviceNameLength, sbyte* serviceName, uint accountNameLength, sbyte* accountName, uint* passwordLength, void** passwordData, Security.SecKeychainItemRef* itemRef) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainFindGenericPassword.Value, Native.Library, "SecKeychainFindGenericPassword"), keychainOrArray, serviceNameLength, serviceName, accountNameLength, accountName, passwordLength, passwordData, itemRef, "SecKeychainFindGenericPassword");
     private static class Cache_SecKeychainSetUserInteractionAllowed { internal static nint Value; }
     public static int SecKeychainSetUserInteractionAllowed(byte state) =>
@@ -5124,40 +5124,40 @@ public static unsafe partial class Security
     public static int SecKeychainGetCSPHandle(Security.SecKeychainRef keychain, long* cspHandle) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainGetCSPHandle.Value, Native.Library, "SecKeychainGetCSPHandle"), keychain, cspHandle, "SecKeychainGetCSPHandle");
     private static class Cache_SecKeychainGetDLDBHandle { internal static nint Value; }
-    public static int SecKeychainGetDLDBHandle(Security.SecKeychainRef keychain, Security.cssm_dl_db_handle* dldbHandle) =>
+    public static int SecKeychainGetDLDBHandle(Security.SecKeychainRef keychain, Security.CSSM_DL_DB_HANDLE* dldbHandle) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainGetDLDBHandle.Value, Native.Library, "SecKeychainGetDLDBHandle"), keychain, dldbHandle, "SecKeychainGetDLDBHandle");
     private static class Cache_SecKeychainCopyAccess { internal static nint Value; }
-    public static int SecKeychainCopyAccess(Security.SecKeychainRef keychain, void** access) =>
+    public static int SecKeychainCopyAccess(Security.SecKeychainRef keychain, Security.SecAccessRef* access) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainCopyAccess.Value, Native.Library, "SecKeychainCopyAccess"), keychain, access, "SecKeychainCopyAccess");
     private static class Cache_SecKeychainSetAccess { internal static nint Value; }
     public static int SecKeychainSetAccess(Security.SecKeychainRef keychain, Security.SecAccessRef access) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainSetAccess.Value, Native.Library, "SecKeychainSetAccess"), keychain, access, "SecKeychainSetAccess");
     private static class Cache_SecKeychainItemExport { internal static nint Value; }
-    public static int SecKeychainItemExport(void* keychainItemOrArray, Security.SecExternalFormat outputFormat, Security.SecItemImportExportFlags flags, Security.SecKeyImportExportParameters* keyParams, void** exportedData) =>
+    public static int SecKeychainItemExport(void* keychainItemOrArray, Security.SecExternalFormat outputFormat, Security.SecItemImportExportFlags flags, Security.SecKeyImportExportParameters* keyParams, CoreFoundation.CFDataRef* exportedData) =>
         PommeCoreServicesDispatch.call_ptr_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainItemExport.Value, Native.Library, "SecKeychainItemExport"), keychainItemOrArray, (uint)outputFormat, (uint)flags, keyParams, exportedData, "SecKeychainItemExport");
     private static class Cache_SecItemExport { internal static nint Value; }
-    public static int SecItemExport(void* secItemOrArray, Security.SecExternalFormat outputFormat, Security.SecItemImportExportFlags flags, Security.SecItemImportExportKeyParameters* keyParams, void** exportedData) =>
+    public static int SecItemExport(void* secItemOrArray, Security.SecExternalFormat outputFormat, Security.SecItemImportExportFlags flags, Security.SecItemImportExportKeyParameters* keyParams, CoreFoundation.CFDataRef* exportedData) =>
         PommeCoreServicesDispatch.call_ptr_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecItemExport.Value, Native.Library, "SecItemExport"), secItemOrArray, (uint)outputFormat, (uint)flags, keyParams, exportedData, "SecItemExport");
     private static class Cache_SecKeychainItemImport { internal static nint Value; }
-    public static int SecKeychainItemImport(CoreFoundation.CFDataRef importedData, CoreFoundation.CFStringRef fileNameOrExtension, Security.SecExternalFormat* inputFormat, Security.SecExternalItemType* itemType, Security.SecItemImportExportFlags flags, Security.SecKeyImportExportParameters* keyParams, Security.SecKeychainRef importKeychain, void** outItems) =>
+    public static int SecKeychainItemImport(CoreFoundation.CFDataRef importedData, CoreFoundation.CFStringRef fileNameOrExtension, Security.SecExternalFormat* inputFormat, Security.SecExternalItemType* itemType, Security.SecItemImportExportFlags flags, Security.SecKeyImportExportParameters* keyParams, Security.SecKeychainRef importKeychain, CoreFoundation.CFArrayRef* outItems) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainItemImport.Value, Native.Library, "SecKeychainItemImport"), importedData, fileNameOrExtension, inputFormat, itemType, (uint)flags, keyParams, importKeychain, outItems, "SecKeychainItemImport");
     private static class Cache_SecItemImport { internal static nint Value; }
-    public static int SecItemImport(CoreFoundation.CFDataRef importedData, CoreFoundation.CFStringRef fileNameOrExtension, Security.SecExternalFormat* inputFormat, Security.SecExternalItemType* itemType, Security.SecItemImportExportFlags flags, Security.SecItemImportExportKeyParameters* keyParams, Security.SecKeychainRef importKeychain, void** outItems) =>
+    public static int SecItemImport(CoreFoundation.CFDataRef importedData, CoreFoundation.CFStringRef fileNameOrExtension, Security.SecExternalFormat* inputFormat, Security.SecExternalItemType* itemType, Security.SecItemImportExportFlags flags, Security.SecItemImportExportKeyParameters* keyParams, Security.SecKeychainRef importKeychain, CoreFoundation.CFArrayRef* outItems) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecItemImport.Value, Native.Library, "SecItemImport"), importedData, fileNameOrExtension, inputFormat, itemType, (uint)flags, keyParams, importKeychain, outItems, "SecItemImport");
     private static class Cache_SecPKCS12Import { internal static nint Value; }
-    public static int SecPKCS12Import(CoreFoundation.CFDataRef pkcs12_data, CoreFoundation.CFDictionaryRef options, void** items) =>
+    public static int SecPKCS12Import(CoreFoundation.CFDataRef pkcs12_data, CoreFoundation.CFDictionaryRef options, CoreFoundation.CFArrayRef* items) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecPKCS12Import.Value, Native.Library, "SecPKCS12Import"), pkcs12_data, options, items, "SecPKCS12Import");
     private static class Cache_SecTrustGetTypeID { internal static nint Value; }
     public static ulong SecTrustGetTypeID() =>
         PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SecTrustGetTypeID.Value, Native.Library, "SecTrustGetTypeID"), "SecTrustGetTypeID");
     private static class Cache_SecTrustCreateWithCertificates { internal static nint Value; }
-    public static int SecTrustCreateWithCertificates(void* certificates, void* policies, void** trust) =>
+    public static int SecTrustCreateWithCertificates(void* certificates, void* policies, Foundation.SecTrustRef* trust) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecTrustCreateWithCertificates.Value, Native.Library, "SecTrustCreateWithCertificates"), certificates, policies, trust, "SecTrustCreateWithCertificates");
     private static class Cache_SecTrustSetPolicies { internal static nint Value; }
     public static int SecTrustSetPolicies(Foundation.SecTrustRef trust, void* policies) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecTrustSetPolicies.Value, Native.Library, "SecTrustSetPolicies"), trust, policies, "SecTrustSetPolicies");
     private static class Cache_SecTrustCopyPolicies { internal static nint Value; }
-    public static int SecTrustCopyPolicies(Foundation.SecTrustRef trust, void** policies) =>
+    public static int SecTrustCopyPolicies(Foundation.SecTrustRef trust, CoreFoundation.CFArrayRef* policies) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecTrustCopyPolicies.Value, Native.Library, "SecTrustCopyPolicies"), trust, policies, "SecTrustCopyPolicies");
     private static class Cache_SecTrustSetNetworkFetchAllowed { internal static nint Value; }
     public static int SecTrustSetNetworkFetchAllowed(Foundation.SecTrustRef trust, byte allowFetch) =>
@@ -5172,7 +5172,7 @@ public static unsafe partial class Security
     public static int SecTrustSetAnchorCertificatesOnly(Foundation.SecTrustRef trust, byte anchorCertificatesOnly) =>
         PommeCoreServicesDispatch.call_ptr_byte_int(ObjCRuntime.Export(ref Cache_SecTrustSetAnchorCertificatesOnly.Value, Native.Library, "SecTrustSetAnchorCertificatesOnly"), trust, anchorCertificatesOnly, "SecTrustSetAnchorCertificatesOnly");
     private static class Cache_SecTrustCopyCustomAnchorCertificates { internal static nint Value; }
-    public static int SecTrustCopyCustomAnchorCertificates(Foundation.SecTrustRef trust, void** anchors) =>
+    public static int SecTrustCopyCustomAnchorCertificates(Foundation.SecTrustRef trust, CoreFoundation.CFArrayRef* anchors) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecTrustCopyCustomAnchorCertificates.Value, Native.Library, "SecTrustCopyCustomAnchorCertificates"), trust, anchors, "SecTrustCopyCustomAnchorCertificates");
     private static class Cache_SecTrustSetVerifyDate { internal static nint Value; }
     public static int SecTrustSetVerifyDate(Foundation.SecTrustRef trust, CoreFoundation.CFDateRef verifyDate) =>
@@ -5187,7 +5187,7 @@ public static unsafe partial class Security
     public static int SecTrustEvaluateAsync(Foundation.SecTrustRef trust, ObjCRuntime.NSObject queue, nint result) =>
         PommeCoreServicesDispatch.call_ptr_nint_nint_int(ObjCRuntime.Export(ref Cache_SecTrustEvaluateAsync.Value, Native.Library, "SecTrustEvaluateAsync"), trust, queue.Handle, result, "SecTrustEvaluateAsync");
     private static class Cache_SecTrustEvaluateWithError { internal static nint Value; }
-    public static bool SecTrustEvaluateWithError(Foundation.SecTrustRef trust, void** error) =>
+    public static bool SecTrustEvaluateWithError(Foundation.SecTrustRef trust, CoreFoundation.CFErrorRef* error) =>
         PommeCoreServicesDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_SecTrustEvaluateWithError.Value, Native.Library, "SecTrustEvaluateWithError"), trust, error, "SecTrustEvaluateWithError");
     private static class Cache_SecTrustEvaluateAsyncWithError { internal static nint Value; }
     public static int SecTrustEvaluateAsyncWithError(Foundation.SecTrustRef trust, ObjCRuntime.NSObject queue, nint result) =>
@@ -5226,8 +5226,8 @@ public static unsafe partial class Security
     public static int SecTrustSetSignedCertificateTimestamps(Foundation.SecTrustRef trust, CoreFoundation.CFArrayRef sctArray) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecTrustSetSignedCertificateTimestamps.Value, Native.Library, "SecTrustSetSignedCertificateTimestamps"), trust, sctArray, "SecTrustSetSignedCertificateTimestamps");
     private static class Cache_SecTrustCopyCertificateChain { internal static nint Value; }
-    public static void* SecTrustCopyCertificateChain(Foundation.SecTrustRef trust) =>
-        PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SecTrustCopyCertificateChain.Value, Native.Library, "SecTrustCopyCertificateChain"), trust, "SecTrustCopyCertificateChain");
+    public static CoreFoundation.CFArrayRef SecTrustCopyCertificateChain(Foundation.SecTrustRef trust) =>
+        (CoreFoundation.CFArrayRef)PommeCoreServicesDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SecTrustCopyCertificateChain.Value, Native.Library, "SecTrustCopyCertificateChain"), trust, "SecTrustCopyCertificateChain");
     private static class Cache_SecTrustSetOptions { internal static nint Value; }
     public static int SecTrustSetOptions(Foundation.SecTrustRef trustRef, Security.SecTrustOptionFlags options) =>
         PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_SecTrustSetOptions.Value, Native.Library, "SecTrustSetOptions"), trustRef, (uint)options, "SecTrustSetOptions");
@@ -5238,10 +5238,10 @@ public static unsafe partial class Security
     public static int SecTrustSetKeychains(Foundation.SecTrustRef trust, void* keychainOrArray) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecTrustSetKeychains.Value, Native.Library, "SecTrustSetKeychains"), trust, keychainOrArray, "SecTrustSetKeychains");
     private static class Cache_SecTrustGetResult { internal static nint Value; }
-    public static int SecTrustGetResult(Foundation.SecTrustRef trustRef, Security.SecTrustResultType* result, void** certChain, Security.CSSM_TP_APPLE_EVIDENCE_INFO** statusChain) =>
+    public static int SecTrustGetResult(Foundation.SecTrustRef trustRef, Security.SecTrustResultType* result, CoreFoundation.CFArrayRef* certChain, Security.CSSM_TP_APPLE_EVIDENCE_INFO** statusChain) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecTrustGetResult.Value, Native.Library, "SecTrustGetResult"), trustRef, result, certChain, statusChain, "SecTrustGetResult");
     private static class Cache_SecTrustGetCssmResult { internal static nint Value; }
-    public static int SecTrustGetCssmResult(Foundation.SecTrustRef trust, Security.cssm_tp_verify_context_result** result) =>
+    public static int SecTrustGetCssmResult(Foundation.SecTrustRef trust, Security.CSSM_TP_VERIFY_CONTEXT_RESULT** result) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecTrustGetCssmResult.Value, Native.Library, "SecTrustGetCssmResult"), trust, result, "SecTrustGetCssmResult");
     private static class Cache_SecTrustGetCssmResultCode { internal static nint Value; }
     public static int SecTrustGetCssmResultCode(Foundation.SecTrustRef trust, int* resultCode) =>
@@ -5250,7 +5250,7 @@ public static unsafe partial class Security
     public static int SecTrustGetTPHandle(Foundation.SecTrustRef trust, long* handle) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecTrustGetTPHandle.Value, Native.Library, "SecTrustGetTPHandle"), trust, handle, "SecTrustGetTPHandle");
     private static class Cache_SecTrustCopyAnchorCertificates { internal static nint Value; }
-    public static int SecTrustCopyAnchorCertificates(void** anchors) =>
+    public static int SecTrustCopyAnchorCertificates(CoreFoundation.CFArrayRef* anchors) =>
         PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_SecTrustCopyAnchorCertificates.Value, Native.Library, "SecTrustCopyAnchorCertificates"), anchors, "SecTrustCopyAnchorCertificates");
     private static class Cache_SecAddSharedWebCredential { internal static nint Value; }
     public static void SecAddSharedWebCredential(CoreFoundation.CFStringRef fqdn, CoreFoundation.CFStringRef account, CoreFoundation.CFStringRef password, nint completionHandler) =>
@@ -5481,25 +5481,25 @@ public static unsafe partial class Security
     public static int SessionCreate(Security.SessionCreationFlags flags, Security.SessionAttributeBits attributes) =>
         PommeCoreServicesDispatch.call_uint_uint_int(ObjCRuntime.Export(ref Cache_SessionCreate.Value, Native.Library, "SessionCreate"), (uint)flags, (uint)attributes, "SessionCreate");
     private static class Cache_CSSM_Init { internal static nint Value; }
-    public static int CSSM_Init(Security.cssm_version* Version, uint Scope, Security.cssm_guid* CallerGuid, uint KeyHierarchy, uint* PvcPolicy, void* Reserved) =>
+    public static int CSSM_Init(Security.CSSM_VERSION* Version, uint Scope, Security.CSSM_GUID* CallerGuid, uint KeyHierarchy, uint* PvcPolicy, void* Reserved) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_Init.Value, Native.Library, "CSSM_Init"), Version, Scope, CallerGuid, KeyHierarchy, PvcPolicy, Reserved, "CSSM_Init");
     private static class Cache_CSSM_Terminate { internal static nint Value; }
     public static int CSSM_Terminate() =>
         PommeCoreServicesDispatch.call_int(ObjCRuntime.Export(ref Cache_CSSM_Terminate.Value, Native.Library, "CSSM_Terminate"), "CSSM_Terminate");
     private static class Cache_CSSM_ModuleLoad { internal static nint Value; }
-    public static int CSSM_ModuleLoad(Security.cssm_guid* ModuleGuid, uint KeyHierarchy, void* AppNotifyCallback, void* AppNotifyCallbackCtx) =>
+    public static int CSSM_ModuleLoad(Security.CSSM_GUID* ModuleGuid, uint KeyHierarchy, void* AppNotifyCallback, void* AppNotifyCallbackCtx) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_ModuleLoad.Value, Native.Library, "CSSM_ModuleLoad"), ModuleGuid, KeyHierarchy, AppNotifyCallback, AppNotifyCallbackCtx, "CSSM_ModuleLoad");
     private static class Cache_CSSM_ModuleUnload { internal static nint Value; }
-    public static int CSSM_ModuleUnload(Security.cssm_guid* ModuleGuid, void* AppNotifyCallback, void* AppNotifyCallbackCtx) =>
+    public static int CSSM_ModuleUnload(Security.CSSM_GUID* ModuleGuid, void* AppNotifyCallback, void* AppNotifyCallbackCtx) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_ModuleUnload.Value, Native.Library, "CSSM_ModuleUnload"), ModuleGuid, AppNotifyCallback, AppNotifyCallbackCtx, "CSSM_ModuleUnload");
     private static class Cache_CSSM_Introduce { internal static nint Value; }
-    public static int CSSM_Introduce(Security.cssm_guid* ModuleID, uint KeyHierarchy) =>
+    public static int CSSM_Introduce(Security.CSSM_GUID* ModuleID, uint KeyHierarchy) =>
         PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_CSSM_Introduce.Value, Native.Library, "CSSM_Introduce"), ModuleID, KeyHierarchy, "CSSM_Introduce");
     private static class Cache_CSSM_Unintroduce { internal static nint Value; }
-    public static int CSSM_Unintroduce(Security.cssm_guid* ModuleID) =>
+    public static int CSSM_Unintroduce(Security.CSSM_GUID* ModuleID) =>
         PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_Unintroduce.Value, Native.Library, "CSSM_Unintroduce"), ModuleID, "CSSM_Unintroduce");
     private static class Cache_CSSM_ModuleAttach { internal static nint Value; }
-    public static int CSSM_ModuleAttach(Security.cssm_guid* ModuleGuid, Security.cssm_version* Version, Security.cssm_memory_funcs* MemoryFuncs, uint SubserviceID, uint SubServiceType, uint AttachFlags, uint KeyHierarchy, Security.cssm_func_name_addr* FunctionTable, uint NumFunctionTable, void* Reserved, long* NewModuleHandle) =>
+    public static int CSSM_ModuleAttach(Security.CSSM_GUID* ModuleGuid, Security.CSSM_VERSION* Version, Security.CSSM_MEMORY_FUNCS* MemoryFuncs, uint SubserviceID, uint SubServiceType, uint AttachFlags, uint KeyHierarchy, Security.CSSM_FUNC_NAME_ADDR* FunctionTable, uint NumFunctionTable, void* Reserved, long* NewModuleHandle) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_uint_uint_uint_uint_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_ModuleAttach.Value, Native.Library, "CSSM_ModuleAttach"), ModuleGuid, Version, MemoryFuncs, SubserviceID, SubServiceType, AttachFlags, KeyHierarchy, FunctionTable, NumFunctionTable, Reserved, NewModuleHandle, "CSSM_ModuleAttach");
     private static class Cache_CSSM_ModuleDetach { internal static nint Value; }
     public static int CSSM_ModuleDetach(long ModuleHandle) =>
@@ -5511,58 +5511,58 @@ public static unsafe partial class Security
     public static int CSSM_GetPrivilege(ulong* Privilege) =>
         PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_GetPrivilege.Value, Native.Library, "CSSM_GetPrivilege"), Privilege, "CSSM_GetPrivilege");
     private static class Cache_CSSM_GetModuleGUIDFromHandle { internal static nint Value; }
-    public static int CSSM_GetModuleGUIDFromHandle(long ModuleHandle, Security.cssm_guid* ModuleGUID) =>
+    public static int CSSM_GetModuleGUIDFromHandle(long ModuleHandle, Security.CSSM_GUID* ModuleGUID) =>
         PommeCoreServicesDispatch.call_long_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_GetModuleGUIDFromHandle.Value, Native.Library, "CSSM_GetModuleGUIDFromHandle"), ModuleHandle, ModuleGUID, "CSSM_GetModuleGUIDFromHandle");
     private static class Cache_CSSM_GetSubserviceUIDFromHandle { internal static nint Value; }
-    public static int CSSM_GetSubserviceUIDFromHandle(long ModuleHandle, Security.cssm_subservice_uid* SubserviceUID) =>
+    public static int CSSM_GetSubserviceUIDFromHandle(long ModuleHandle, Security.CSSM_SUBSERVICE_UID* SubserviceUID) =>
         PommeCoreServicesDispatch.call_long_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_GetSubserviceUIDFromHandle.Value, Native.Library, "CSSM_GetSubserviceUIDFromHandle"), ModuleHandle, SubserviceUID, "CSSM_GetSubserviceUIDFromHandle");
     private static class Cache_CSSM_ListAttachedModuleManagers { internal static nint Value; }
-    public static int CSSM_ListAttachedModuleManagers(uint* NumberOfModuleManagers, Security.cssm_guid* ModuleManagerGuids) =>
+    public static int CSSM_ListAttachedModuleManagers(uint* NumberOfModuleManagers, Security.CSSM_GUID* ModuleManagerGuids) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_ListAttachedModuleManagers.Value, Native.Library, "CSSM_ListAttachedModuleManagers"), NumberOfModuleManagers, ModuleManagerGuids, "CSSM_ListAttachedModuleManagers");
     private static class Cache_CSSM_GetAPIMemoryFunctions { internal static nint Value; }
-    public static int CSSM_GetAPIMemoryFunctions(long AddInHandle, Security.cssm_memory_funcs* AppMemoryFuncs) =>
+    public static int CSSM_GetAPIMemoryFunctions(long AddInHandle, Security.CSSM_MEMORY_FUNCS* AppMemoryFuncs) =>
         PommeCoreServicesDispatch.call_long_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_GetAPIMemoryFunctions.Value, Native.Library, "CSSM_GetAPIMemoryFunctions"), AddInHandle, AppMemoryFuncs, "CSSM_GetAPIMemoryFunctions");
     private static class Cache_CSSM_CSP_CreateSignatureContext { internal static nint Value; }
-    public static int CSSM_CSP_CreateSignatureContext(long CSPHandle, uint AlgorithmID, void* AccessCred, Security.cssm_key* Key, ulong* NewContextHandle) =>
+    public static int CSSM_CSP_CreateSignatureContext(long CSPHandle, uint AlgorithmID, void* AccessCred, Security.CSSM_KEY* Key, ulong* NewContextHandle) =>
         PommeCoreServicesDispatch.call_long_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateSignatureContext.Value, Native.Library, "CSSM_CSP_CreateSignatureContext"), CSPHandle, AlgorithmID, AccessCred, Key, NewContextHandle, "CSSM_CSP_CreateSignatureContext");
     private static class Cache_CSSM_CSP_CreateSymmetricContext { internal static nint Value; }
-    public static int CSSM_CSP_CreateSymmetricContext(long CSPHandle, uint AlgorithmID, uint Mode, void* AccessCred, Security.cssm_key* Key, Security.cssm_data* InitVector, uint Padding, void* Reserved, ulong* NewContextHandle) =>
+    public static int CSSM_CSP_CreateSymmetricContext(long CSPHandle, uint AlgorithmID, uint Mode, void* AccessCred, Security.CSSM_KEY* Key, Security.cssm_data* InitVector, uint Padding, void* Reserved, ulong* NewContextHandle) =>
         PommeCoreServicesDispatch.call_long_uint_uint_ptr_ptr_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateSymmetricContext.Value, Native.Library, "CSSM_CSP_CreateSymmetricContext"), CSPHandle, AlgorithmID, Mode, AccessCred, Key, InitVector, Padding, Reserved, NewContextHandle, "CSSM_CSP_CreateSymmetricContext");
     private static class Cache_CSSM_CSP_CreateDigestContext { internal static nint Value; }
     public static int CSSM_CSP_CreateDigestContext(long CSPHandle, uint AlgorithmID, ulong* NewContextHandle) =>
         PommeCoreServicesDispatch.call_long_uint_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateDigestContext.Value, Native.Library, "CSSM_CSP_CreateDigestContext"), CSPHandle, AlgorithmID, NewContextHandle, "CSSM_CSP_CreateDigestContext");
     private static class Cache_CSSM_CSP_CreateMacContext { internal static nint Value; }
-    public static int CSSM_CSP_CreateMacContext(long CSPHandle, uint AlgorithmID, Security.cssm_key* Key, ulong* NewContextHandle) =>
+    public static int CSSM_CSP_CreateMacContext(long CSPHandle, uint AlgorithmID, Security.CSSM_KEY* Key, ulong* NewContextHandle) =>
         PommeCoreServicesDispatch.call_long_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateMacContext.Value, Native.Library, "CSSM_CSP_CreateMacContext"), CSPHandle, AlgorithmID, Key, NewContextHandle, "CSSM_CSP_CreateMacContext");
     private static class Cache_CSSM_CSP_CreateRandomGenContext { internal static nint Value; }
-    public static int CSSM_CSP_CreateRandomGenContext(long CSPHandle, uint AlgorithmID, Security.cssm_crypto_data* Seed, nuint Length, ulong* NewContextHandle) =>
+    public static int CSSM_CSP_CreateRandomGenContext(long CSPHandle, uint AlgorithmID, Security.CSSM_CRYPTO_DATA* Seed, nuint Length, ulong* NewContextHandle) =>
         PommeCoreServicesDispatch.call_long_uint_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateRandomGenContext.Value, Native.Library, "CSSM_CSP_CreateRandomGenContext"), CSPHandle, AlgorithmID, Seed, Length, NewContextHandle, "CSSM_CSP_CreateRandomGenContext");
     private static class Cache_CSSM_CSP_CreateAsymmetricContext { internal static nint Value; }
-    public static int CSSM_CSP_CreateAsymmetricContext(long CSPHandle, uint AlgorithmID, void* AccessCred, Security.cssm_key* Key, uint Padding, ulong* NewContextHandle) =>
+    public static int CSSM_CSP_CreateAsymmetricContext(long CSPHandle, uint AlgorithmID, void* AccessCred, Security.CSSM_KEY* Key, uint Padding, ulong* NewContextHandle) =>
         PommeCoreServicesDispatch.call_long_uint_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateAsymmetricContext.Value, Native.Library, "CSSM_CSP_CreateAsymmetricContext"), CSPHandle, AlgorithmID, AccessCred, Key, Padding, NewContextHandle, "CSSM_CSP_CreateAsymmetricContext");
     private static class Cache_CSSM_CSP_CreateDeriveKeyContext { internal static nint Value; }
-    public static int CSSM_CSP_CreateDeriveKeyContext(long CSPHandle, uint AlgorithmID, uint DeriveKeyType, uint DeriveKeyLengthInBits, void* AccessCred, Security.cssm_key* BaseKey, uint IterationCount, Security.cssm_data* Salt, Security.cssm_crypto_data* Seed, ulong* NewContextHandle) =>
+    public static int CSSM_CSP_CreateDeriveKeyContext(long CSPHandle, uint AlgorithmID, uint DeriveKeyType, uint DeriveKeyLengthInBits, void* AccessCred, Security.CSSM_KEY* BaseKey, uint IterationCount, Security.cssm_data* Salt, Security.CSSM_CRYPTO_DATA* Seed, ulong* NewContextHandle) =>
         PommeCoreServicesDispatch.call_long_uint_uint_uint_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateDeriveKeyContext.Value, Native.Library, "CSSM_CSP_CreateDeriveKeyContext"), CSPHandle, AlgorithmID, DeriveKeyType, DeriveKeyLengthInBits, AccessCred, BaseKey, IterationCount, Salt, Seed, NewContextHandle, "CSSM_CSP_CreateDeriveKeyContext");
     private static class Cache_CSSM_CSP_CreateKeyGenContext { internal static nint Value; }
-    public static int CSSM_CSP_CreateKeyGenContext(long CSPHandle, uint AlgorithmID, uint KeySizeInBits, Security.cssm_crypto_data* Seed, Security.cssm_data* Salt, Security.cssm_date* StartDate, Security.cssm_date* EndDate, Security.cssm_data* Params, ulong* NewContextHandle) =>
+    public static int CSSM_CSP_CreateKeyGenContext(long CSPHandle, uint AlgorithmID, uint KeySizeInBits, Security.CSSM_CRYPTO_DATA* Seed, Security.cssm_data* Salt, Security.CSSM_DATE* StartDate, Security.CSSM_DATE* EndDate, Security.cssm_data* Params, ulong* NewContextHandle) =>
         PommeCoreServicesDispatch.call_long_uint_uint_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateKeyGenContext.Value, Native.Library, "CSSM_CSP_CreateKeyGenContext"), CSPHandle, AlgorithmID, KeySizeInBits, Seed, Salt, StartDate, EndDate, Params, NewContextHandle, "CSSM_CSP_CreateKeyGenContext");
     private static class Cache_CSSM_CSP_CreatePassThroughContext { internal static nint Value; }
-    public static int CSSM_CSP_CreatePassThroughContext(long CSPHandle, Security.cssm_key* Key, ulong* NewContextHandle) =>
+    public static int CSSM_CSP_CreatePassThroughContext(long CSPHandle, Security.CSSM_KEY* Key, ulong* NewContextHandle) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CSP_CreatePassThroughContext.Value, Native.Library, "CSSM_CSP_CreatePassThroughContext"), CSPHandle, Key, NewContextHandle, "CSSM_CSP_CreatePassThroughContext");
     private static class Cache_CSSM_GetContext { internal static nint Value; }
-    public static int CSSM_GetContext(ulong CCHandle, Security.cssm_context** Context) =>
+    public static int CSSM_GetContext(ulong CCHandle, Security.CSSM_CONTEXT** Context) =>
         PommeCoreServicesDispatch.call_ulong_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_GetContext.Value, Native.Library, "CSSM_GetContext"), CCHandle, Context, "CSSM_GetContext");
     private static class Cache_CSSM_FreeContext { internal static nint Value; }
-    public static int CSSM_FreeContext(Security.cssm_context* Context) =>
+    public static int CSSM_FreeContext(Security.CSSM_CONTEXT* Context) =>
         PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_FreeContext.Value, Native.Library, "CSSM_FreeContext"), Context, "CSSM_FreeContext");
     private static class Cache_CSSM_SetContext { internal static nint Value; }
-    public static int CSSM_SetContext(ulong CCHandle, Security.cssm_context* Context) =>
+    public static int CSSM_SetContext(ulong CCHandle, Security.CSSM_CONTEXT* Context) =>
         PommeCoreServicesDispatch.call_ulong_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_SetContext.Value, Native.Library, "CSSM_SetContext"), CCHandle, Context, "CSSM_SetContext");
     private static class Cache_CSSM_DeleteContext { internal static nint Value; }
     public static int CSSM_DeleteContext(ulong CCHandle) =>
         PommeCoreServicesDispatch.call_ulong_int(ObjCRuntime.Export(ref Cache_CSSM_DeleteContext.Value, Native.Library, "CSSM_DeleteContext"), CCHandle, "CSSM_DeleteContext");
     private static class Cache_CSSM_GetContextAttribute { internal static nint Value; }
-    public static int CSSM_GetContextAttribute(Security.cssm_context* Context, uint AttributeType, void** ContextAttribute) =>
+    public static int CSSM_GetContextAttribute(Security.CSSM_CONTEXT* Context, uint AttributeType, void** ContextAttribute) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_GetContextAttribute.Value, Native.Library, "CSSM_GetContextAttribute"), Context, AttributeType, ContextAttribute, "CSSM_GetContextAttribute");
     private static class Cache_CSSM_UpdateContextAttributes { internal static nint Value; }
     public static int CSSM_UpdateContextAttributes(ulong CCHandle, uint NumberOfAttributes, void* ContextAttributes) =>
@@ -5577,28 +5577,28 @@ public static unsafe partial class Security
     public static int CSSM_CSP_Logout(long CSPHandle) =>
         PommeCoreServicesDispatch.call_long_int(ObjCRuntime.Export(ref Cache_CSSM_CSP_Logout.Value, Native.Library, "CSSM_CSP_Logout"), CSPHandle, "CSSM_CSP_Logout");
     private static class Cache_CSSM_CSP_GetLoginAcl { internal static nint Value; }
-    public static int CSSM_CSP_GetLoginAcl(long CSPHandle, sbyte** SelectionTag, uint* NumberOfAclInfos, Security.cssm_acl_entry_info** AclInfos) =>
+    public static int CSSM_CSP_GetLoginAcl(long CSPHandle, sbyte* SelectionTag, uint* NumberOfAclInfos, Security.CSSM_ACL_ENTRY_INFO** AclInfos) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CSP_GetLoginAcl.Value, Native.Library, "CSSM_CSP_GetLoginAcl"), CSPHandle, SelectionTag, NumberOfAclInfos, AclInfos, "CSSM_CSP_GetLoginAcl");
     private static class Cache_CSSM_CSP_ChangeLoginAcl { internal static nint Value; }
-    public static int CSSM_CSP_ChangeLoginAcl(long CSPHandle, void* AccessCred, Security.cssm_acl_edit* AclEdit) =>
+    public static int CSSM_CSP_ChangeLoginAcl(long CSPHandle, void* AccessCred, Security.CSSM_ACL_EDIT* AclEdit) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CSP_ChangeLoginAcl.Value, Native.Library, "CSSM_CSP_ChangeLoginAcl"), CSPHandle, AccessCred, AclEdit, "CSSM_CSP_ChangeLoginAcl");
     private static class Cache_CSSM_GetKeyAcl { internal static nint Value; }
-    public static int CSSM_GetKeyAcl(long CSPHandle, Security.cssm_key* Key, sbyte** SelectionTag, uint* NumberOfAclInfos, Security.cssm_acl_entry_info** AclInfos) =>
+    public static int CSSM_GetKeyAcl(long CSPHandle, Security.CSSM_KEY* Key, sbyte* SelectionTag, uint* NumberOfAclInfos, Security.CSSM_ACL_ENTRY_INFO** AclInfos) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_GetKeyAcl.Value, Native.Library, "CSSM_GetKeyAcl"), CSPHandle, Key, SelectionTag, NumberOfAclInfos, AclInfos, "CSSM_GetKeyAcl");
     private static class Cache_CSSM_ChangeKeyAcl { internal static nint Value; }
-    public static int CSSM_ChangeKeyAcl(long CSPHandle, void* AccessCred, Security.cssm_acl_edit* AclEdit, Security.cssm_key* Key) =>
+    public static int CSSM_ChangeKeyAcl(long CSPHandle, void* AccessCred, Security.CSSM_ACL_EDIT* AclEdit, Security.CSSM_KEY* Key) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_ChangeKeyAcl.Value, Native.Library, "CSSM_ChangeKeyAcl"), CSPHandle, AccessCred, AclEdit, Key, "CSSM_ChangeKeyAcl");
     private static class Cache_CSSM_GetKeyOwner { internal static nint Value; }
-    public static int CSSM_GetKeyOwner(long CSPHandle, Security.cssm_key* Key, Security.cssm_acl_owner_prototype* Owner) =>
+    public static int CSSM_GetKeyOwner(long CSPHandle, Security.CSSM_KEY* Key, Security.CSSM_ACL_OWNER_PROTOTYPE* Owner) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_GetKeyOwner.Value, Native.Library, "CSSM_GetKeyOwner"), CSPHandle, Key, Owner, "CSSM_GetKeyOwner");
     private static class Cache_CSSM_ChangeKeyOwner { internal static nint Value; }
-    public static int CSSM_ChangeKeyOwner(long CSPHandle, void* AccessCred, Security.cssm_key* Key, Security.cssm_acl_owner_prototype* NewOwner) =>
+    public static int CSSM_ChangeKeyOwner(long CSPHandle, void* AccessCred, Security.CSSM_KEY* Key, Security.CSSM_ACL_OWNER_PROTOTYPE* NewOwner) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_ChangeKeyOwner.Value, Native.Library, "CSSM_ChangeKeyOwner"), CSPHandle, AccessCred, Key, NewOwner, "CSSM_ChangeKeyOwner");
     private static class Cache_CSSM_CSP_GetLoginOwner { internal static nint Value; }
-    public static int CSSM_CSP_GetLoginOwner(long CSPHandle, Security.cssm_acl_owner_prototype* Owner) =>
+    public static int CSSM_CSP_GetLoginOwner(long CSPHandle, Security.CSSM_ACL_OWNER_PROTOTYPE* Owner) =>
         PommeCoreServicesDispatch.call_long_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CSP_GetLoginOwner.Value, Native.Library, "CSSM_CSP_GetLoginOwner"), CSPHandle, Owner, "CSSM_CSP_GetLoginOwner");
     private static class Cache_CSSM_CSP_ChangeLoginOwner { internal static nint Value; }
-    public static int CSSM_CSP_ChangeLoginOwner(long CSPHandle, void* AccessCred, Security.cssm_acl_owner_prototype* NewOwner) =>
+    public static int CSSM_CSP_ChangeLoginOwner(long CSPHandle, void* AccessCred, Security.CSSM_ACL_OWNER_PROTOTYPE* NewOwner) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CSP_ChangeLoginOwner.Value, Native.Library, "CSSM_CSP_ChangeLoginOwner"), CSPHandle, AccessCred, NewOwner, "CSSM_CSP_ChangeLoginOwner");
     private static class Cache_CSSM_SignData { internal static nint Value; }
     public static int CSSM_SignData(ulong CCHandle, Security.cssm_data* DataBufs, uint DataBufCount, uint DigestAlgorithm, Security.cssm_data* Signature) =>
@@ -5664,7 +5664,7 @@ public static unsafe partial class Security
     public static int CSSM_VerifyMacFinal(ulong CCHandle, Security.cssm_data* Mac) =>
         PommeCoreServicesDispatch.call_ulong_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_VerifyMacFinal.Value, Native.Library, "CSSM_VerifyMacFinal"), CCHandle, Mac, "CSSM_VerifyMacFinal");
     private static class Cache_CSSM_QuerySize { internal static nint Value; }
-    public static int CSSM_QuerySize(ulong CCHandle, int Encrypt, uint QuerySizeCount, Security.cssm_query_size_data* DataBlockSizes) =>
+    public static int CSSM_QuerySize(ulong CCHandle, int Encrypt, uint QuerySizeCount, Security.CSSM_QUERY_SIZE_DATA* DataBlockSizes) =>
         PommeCoreServicesDispatch.call_ulong_int_uint_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_QuerySize.Value, Native.Library, "CSSM_QuerySize"), CCHandle, Encrypt, QuerySizeCount, DataBlockSizes, "CSSM_QuerySize");
     private static class Cache_CSSM_EncryptData { internal static nint Value; }
     public static int CSSM_EncryptData(ulong CCHandle, Security.cssm_data* ClearBufs, uint ClearBufCount, Security.cssm_data* CipherBufs, uint CipherBufCount, nuint* bytesEncrypted, Security.cssm_data* RemData) =>
@@ -5703,49 +5703,49 @@ public static unsafe partial class Security
     public static int CSSM_DecryptDataFinal(ulong CCHandle, Security.cssm_data* RemData) =>
         PommeCoreServicesDispatch.call_ulong_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DecryptDataFinal.Value, Native.Library, "CSSM_DecryptDataFinal"), CCHandle, RemData, "CSSM_DecryptDataFinal");
     private static class Cache_CSSM_QueryKeySizeInBits { internal static nint Value; }
-    public static int CSSM_QueryKeySizeInBits(long CSPHandle, ulong CCHandle, Security.cssm_key* Key, Security.cssm_key_size* KeySize) =>
+    public static int CSSM_QueryKeySizeInBits(long CSPHandle, ulong CCHandle, Security.CSSM_KEY* Key, Security.CSSM_KEY_SIZE* KeySize) =>
         PommeCoreServicesDispatch.call_long_ulong_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_QueryKeySizeInBits.Value, Native.Library, "CSSM_QueryKeySizeInBits"), CSPHandle, CCHandle, Key, KeySize, "CSSM_QueryKeySizeInBits");
     private static class Cache_CSSM_GenerateKey { internal static nint Value; }
-    public static int CSSM_GenerateKey(ulong CCHandle, uint KeyUsage, uint KeyAttr, Security.cssm_data* KeyLabel, Security.cssm_resource_control_context* CredAndAclEntry, Security.cssm_key* Key) =>
+    public static int CSSM_GenerateKey(ulong CCHandle, uint KeyUsage, uint KeyAttr, Security.cssm_data* KeyLabel, Security.CSSM_RESOURCE_CONTROL_CONTEXT* CredAndAclEntry, Security.CSSM_KEY* Key) =>
         PommeCoreServicesDispatch.call_ulong_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_GenerateKey.Value, Native.Library, "CSSM_GenerateKey"), CCHandle, KeyUsage, KeyAttr, KeyLabel, CredAndAclEntry, Key, "CSSM_GenerateKey");
     private static class Cache_CSSM_GenerateKeyP { internal static nint Value; }
-    public static int CSSM_GenerateKeyP(ulong CCHandle, uint KeyUsage, uint KeyAttr, Security.cssm_data* KeyLabel, Security.cssm_resource_control_context* CredAndAclEntry, Security.cssm_key* Key, ulong Privilege) =>
+    public static int CSSM_GenerateKeyP(ulong CCHandle, uint KeyUsage, uint KeyAttr, Security.cssm_data* KeyLabel, Security.CSSM_RESOURCE_CONTROL_CONTEXT* CredAndAclEntry, Security.CSSM_KEY* Key, ulong Privilege) =>
         PommeCoreServicesDispatch.call_ulong_uint_uint_ptr_ptr_ptr_ulong_int(ObjCRuntime.Export(ref Cache_CSSM_GenerateKeyP.Value, Native.Library, "CSSM_GenerateKeyP"), CCHandle, KeyUsage, KeyAttr, KeyLabel, CredAndAclEntry, Key, Privilege, "CSSM_GenerateKeyP");
     private static class Cache_CSSM_GenerateKeyPair { internal static nint Value; }
-    public static int CSSM_GenerateKeyPair(ulong CCHandle, uint PublicKeyUsage, uint PublicKeyAttr, Security.cssm_data* PublicKeyLabel, Security.cssm_key* PublicKey, uint PrivateKeyUsage, uint PrivateKeyAttr, Security.cssm_data* PrivateKeyLabel, Security.cssm_resource_control_context* CredAndAclEntry, Security.cssm_key* PrivateKey) =>
+    public static int CSSM_GenerateKeyPair(ulong CCHandle, uint PublicKeyUsage, uint PublicKeyAttr, Security.cssm_data* PublicKeyLabel, Security.CSSM_KEY* PublicKey, uint PrivateKeyUsage, uint PrivateKeyAttr, Security.cssm_data* PrivateKeyLabel, Security.CSSM_RESOURCE_CONTROL_CONTEXT* CredAndAclEntry, Security.CSSM_KEY* PrivateKey) =>
         PommeCoreServicesDispatch.call_ulong_uint_uint_ptr_ptr_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_GenerateKeyPair.Value, Native.Library, "CSSM_GenerateKeyPair"), CCHandle, PublicKeyUsage, PublicKeyAttr, PublicKeyLabel, PublicKey, PrivateKeyUsage, PrivateKeyAttr, PrivateKeyLabel, CredAndAclEntry, PrivateKey, "CSSM_GenerateKeyPair");
     private static class Cache_CSSM_GenerateKeyPairP { internal static nint Value; }
-    public static int CSSM_GenerateKeyPairP(ulong CCHandle, uint PublicKeyUsage, uint PublicKeyAttr, Security.cssm_data* PublicKeyLabel, Security.cssm_key* PublicKey, uint PrivateKeyUsage, uint PrivateKeyAttr, Security.cssm_data* PrivateKeyLabel, Security.cssm_resource_control_context* CredAndAclEntry, Security.cssm_key* PrivateKey, ulong Privilege) =>
+    public static int CSSM_GenerateKeyPairP(ulong CCHandle, uint PublicKeyUsage, uint PublicKeyAttr, Security.cssm_data* PublicKeyLabel, Security.CSSM_KEY* PublicKey, uint PrivateKeyUsage, uint PrivateKeyAttr, Security.cssm_data* PrivateKeyLabel, Security.CSSM_RESOURCE_CONTROL_CONTEXT* CredAndAclEntry, Security.CSSM_KEY* PrivateKey, ulong Privilege) =>
         PommeCoreServicesDispatch.call_ulong_uint_uint_ptr_ptr_uint_uint_ptr_ptr_ptr_ulong_int(ObjCRuntime.Export(ref Cache_CSSM_GenerateKeyPairP.Value, Native.Library, "CSSM_GenerateKeyPairP"), CCHandle, PublicKeyUsage, PublicKeyAttr, PublicKeyLabel, PublicKey, PrivateKeyUsage, PrivateKeyAttr, PrivateKeyLabel, CredAndAclEntry, PrivateKey, Privilege, "CSSM_GenerateKeyPairP");
     private static class Cache_CSSM_GenerateRandom { internal static nint Value; }
     public static int CSSM_GenerateRandom(ulong CCHandle, Security.cssm_data* RandomNumber) =>
         PommeCoreServicesDispatch.call_ulong_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_GenerateRandom.Value, Native.Library, "CSSM_GenerateRandom"), CCHandle, RandomNumber, "CSSM_GenerateRandom");
     private static class Cache_CSSM_CSP_ObtainPrivateKeyFromPublicKey { internal static nint Value; }
-    public static int CSSM_CSP_ObtainPrivateKeyFromPublicKey(long CSPHandle, Security.cssm_key* PublicKey, Security.cssm_key* PrivateKey) =>
+    public static int CSSM_CSP_ObtainPrivateKeyFromPublicKey(long CSPHandle, Security.CSSM_KEY* PublicKey, Security.CSSM_KEY* PrivateKey) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CSP_ObtainPrivateKeyFromPublicKey.Value, Native.Library, "CSSM_CSP_ObtainPrivateKeyFromPublicKey"), CSPHandle, PublicKey, PrivateKey, "CSSM_CSP_ObtainPrivateKeyFromPublicKey");
     private static class Cache_CSSM_WrapKey { internal static nint Value; }
-    public static int CSSM_WrapKey(ulong CCHandle, void* AccessCred, Security.cssm_key* Key, Security.cssm_data* DescriptiveData, Security.cssm_key* WrappedKey) =>
+    public static int CSSM_WrapKey(ulong CCHandle, void* AccessCred, Security.CSSM_KEY* Key, Security.cssm_data* DescriptiveData, Security.CSSM_KEY* WrappedKey) =>
         PommeCoreServicesDispatch.call_ulong_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_WrapKey.Value, Native.Library, "CSSM_WrapKey"), CCHandle, AccessCred, Key, DescriptiveData, WrappedKey, "CSSM_WrapKey");
     private static class Cache_CSSM_UnwrapKey { internal static nint Value; }
-    public static int CSSM_UnwrapKey(ulong CCHandle, Security.cssm_key* PublicKey, Security.cssm_key* WrappedKey, uint KeyUsage, uint KeyAttr, Security.cssm_data* KeyLabel, Security.cssm_resource_control_context* CredAndAclEntry, Security.cssm_key* UnwrappedKey, Security.cssm_data* DescriptiveData) =>
+    public static int CSSM_UnwrapKey(ulong CCHandle, Security.CSSM_KEY* PublicKey, Security.CSSM_KEY* WrappedKey, uint KeyUsage, uint KeyAttr, Security.cssm_data* KeyLabel, Security.CSSM_RESOURCE_CONTROL_CONTEXT* CredAndAclEntry, Security.CSSM_KEY* UnwrappedKey, Security.cssm_data* DescriptiveData) =>
         PommeCoreServicesDispatch.call_ulong_ptr_ptr_uint_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_UnwrapKey.Value, Native.Library, "CSSM_UnwrapKey"), CCHandle, PublicKey, WrappedKey, KeyUsage, KeyAttr, KeyLabel, CredAndAclEntry, UnwrappedKey, DescriptiveData, "CSSM_UnwrapKey");
     private static class Cache_CSSM_WrapKeyP { internal static nint Value; }
-    public static int CSSM_WrapKeyP(ulong CCHandle, void* AccessCred, Security.cssm_key* Key, Security.cssm_data* DescriptiveData, Security.cssm_key* WrappedKey, ulong Privilege) =>
+    public static int CSSM_WrapKeyP(ulong CCHandle, void* AccessCred, Security.CSSM_KEY* Key, Security.cssm_data* DescriptiveData, Security.CSSM_KEY* WrappedKey, ulong Privilege) =>
         PommeCoreServicesDispatch.call_ulong_ptr_ptr_ptr_ptr_ulong_int(ObjCRuntime.Export(ref Cache_CSSM_WrapKeyP.Value, Native.Library, "CSSM_WrapKeyP"), CCHandle, AccessCred, Key, DescriptiveData, WrappedKey, Privilege, "CSSM_WrapKeyP");
     private static class Cache_CSSM_UnwrapKeyP { internal static nint Value; }
-    public static int CSSM_UnwrapKeyP(ulong CCHandle, Security.cssm_key* PublicKey, Security.cssm_key* WrappedKey, uint KeyUsage, uint KeyAttr, Security.cssm_data* KeyLabel, Security.cssm_resource_control_context* CredAndAclEntry, Security.cssm_key* UnwrappedKey, Security.cssm_data* DescriptiveData, ulong Privilege) =>
+    public static int CSSM_UnwrapKeyP(ulong CCHandle, Security.CSSM_KEY* PublicKey, Security.CSSM_KEY* WrappedKey, uint KeyUsage, uint KeyAttr, Security.cssm_data* KeyLabel, Security.CSSM_RESOURCE_CONTROL_CONTEXT* CredAndAclEntry, Security.CSSM_KEY* UnwrappedKey, Security.cssm_data* DescriptiveData, ulong Privilege) =>
         PommeCoreServicesDispatch.call_ulong_ptr_ptr_uint_uint_ptr_ptr_ptr_ptr_ulong_int(ObjCRuntime.Export(ref Cache_CSSM_UnwrapKeyP.Value, Native.Library, "CSSM_UnwrapKeyP"), CCHandle, PublicKey, WrappedKey, KeyUsage, KeyAttr, KeyLabel, CredAndAclEntry, UnwrappedKey, DescriptiveData, Privilege, "CSSM_UnwrapKeyP");
     private static class Cache_CSSM_DeriveKey { internal static nint Value; }
-    public static int CSSM_DeriveKey(ulong CCHandle, Security.cssm_data* Param, uint KeyUsage, uint KeyAttr, Security.cssm_data* KeyLabel, Security.cssm_resource_control_context* CredAndAclEntry, Security.cssm_key* DerivedKey) =>
+    public static int CSSM_DeriveKey(ulong CCHandle, Security.cssm_data* Param, uint KeyUsage, uint KeyAttr, Security.cssm_data* KeyLabel, Security.CSSM_RESOURCE_CONTROL_CONTEXT* CredAndAclEntry, Security.CSSM_KEY* DerivedKey) =>
         PommeCoreServicesDispatch.call_ulong_ptr_uint_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DeriveKey.Value, Native.Library, "CSSM_DeriveKey"), CCHandle, Param, KeyUsage, KeyAttr, KeyLabel, CredAndAclEntry, DerivedKey, "CSSM_DeriveKey");
     private static class Cache_CSSM_FreeKey { internal static nint Value; }
-    public static int CSSM_FreeKey(long CSPHandle, void* AccessCred, Security.cssm_key* KeyPtr, int Delete) =>
+    public static int CSSM_FreeKey(long CSPHandle, void* AccessCred, Security.CSSM_KEY* KeyPtr, int Delete) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_int_int(ObjCRuntime.Export(ref Cache_CSSM_FreeKey.Value, Native.Library, "CSSM_FreeKey"), CSPHandle, AccessCred, KeyPtr, Delete, "CSSM_FreeKey");
     private static class Cache_CSSM_GenerateAlgorithmParams { internal static nint Value; }
     public static int CSSM_GenerateAlgorithmParams(ulong CCHandle, uint ParamBits, Security.cssm_data* Param) =>
         PommeCoreServicesDispatch.call_ulong_uint_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_GenerateAlgorithmParams.Value, Native.Library, "CSSM_GenerateAlgorithmParams"), CCHandle, ParamBits, Param, "CSSM_GenerateAlgorithmParams");
     private static class Cache_CSSM_CSP_GetOperationalStatistics { internal static nint Value; }
-    public static int CSSM_CSP_GetOperationalStatistics(long CSPHandle, Security.cssm_csp_operational_statistics* Statistics) =>
+    public static int CSSM_CSP_GetOperationalStatistics(long CSPHandle, Security.CSSM_CSP_OPERATIONAL_STATISTICS* Statistics) =>
         PommeCoreServicesDispatch.call_long_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CSP_GetOperationalStatistics.Value, Native.Library, "CSSM_CSP_GetOperationalStatistics"), CSPHandle, Statistics, "CSSM_CSP_GetOperationalStatistics");
     private static class Cache_CSSM_GetTimeValue { internal static nint Value; }
     public static int CSSM_GetTimeValue(long CSPHandle, uint TimeAlgorithm, Security.cssm_data* TimeData) =>
@@ -5763,91 +5763,91 @@ public static unsafe partial class Security
     public static int CSSM_CSP_PassThrough(ulong CCHandle, uint PassThroughId, void* InData, void** OutData) =>
         PommeCoreServicesDispatch.call_ulong_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CSP_PassThrough.Value, Native.Library, "CSSM_CSP_PassThrough"), CCHandle, PassThroughId, InData, OutData, "CSSM_CSP_PassThrough");
     private static class Cache_CSSM_TP_SubmitCredRequest { internal static nint Value; }
-    public static int CSSM_TP_SubmitCredRequest(long TPHandle, Security.cssm_tp_authority_id* PreferredAuthority, uint RequestType, Security.cssm_tp_request_set* RequestInput, Security.cssm_tp_callerauth_context* CallerAuthContext, int* EstimatedTime, Security.cssm_data* ReferenceIdentifier) =>
+    public static int CSSM_TP_SubmitCredRequest(long TPHandle, Security.CSSM_TP_AUTHORITY_ID* PreferredAuthority, uint RequestType, Security.CSSM_TP_REQUEST_SET* RequestInput, Security.CSSM_TP_CALLERAUTH_CONTEXT* CallerAuthContext, int* EstimatedTime, Security.cssm_data* ReferenceIdentifier) =>
         PommeCoreServicesDispatch.call_long_ptr_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_SubmitCredRequest.Value, Native.Library, "CSSM_TP_SubmitCredRequest"), TPHandle, PreferredAuthority, RequestType, RequestInput, CallerAuthContext, EstimatedTime, ReferenceIdentifier, "CSSM_TP_SubmitCredRequest");
     private static class Cache_CSSM_TP_RetrieveCredResult { internal static nint Value; }
-    public static int CSSM_TP_RetrieveCredResult(long TPHandle, Security.cssm_data* ReferenceIdentifier, Security.cssm_tp_callerauth_context* CallerAuthCredentials, int* EstimatedTime, int* ConfirmationRequired, Security.cssm_tp_result_set** RetrieveOutput) =>
+    public static int CSSM_TP_RetrieveCredResult(long TPHandle, Security.cssm_data* ReferenceIdentifier, Security.CSSM_TP_CALLERAUTH_CONTEXT* CallerAuthCredentials, int* EstimatedTime, int* ConfirmationRequired, Security.CSSM_TP_RESULT_SET** RetrieveOutput) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_RetrieveCredResult.Value, Native.Library, "CSSM_TP_RetrieveCredResult"), TPHandle, ReferenceIdentifier, CallerAuthCredentials, EstimatedTime, ConfirmationRequired, RetrieveOutput, "CSSM_TP_RetrieveCredResult");
     private static class Cache_CSSM_TP_ConfirmCredResult { internal static nint Value; }
-    public static int CSSM_TP_ConfirmCredResult(long TPHandle, Security.cssm_data* ReferenceIdentifier, Security.cssm_tp_callerauth_context* CallerAuthCredentials, Security.cssm_tp_confirm_response* Responses, Security.cssm_tp_authority_id* PreferredAuthority) =>
+    public static int CSSM_TP_ConfirmCredResult(long TPHandle, Security.cssm_data* ReferenceIdentifier, Security.CSSM_TP_CALLERAUTH_CONTEXT* CallerAuthCredentials, Security.CSSM_TP_CONFIRM_RESPONSE* Responses, Security.CSSM_TP_AUTHORITY_ID* PreferredAuthority) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_ConfirmCredResult.Value, Native.Library, "CSSM_TP_ConfirmCredResult"), TPHandle, ReferenceIdentifier, CallerAuthCredentials, Responses, PreferredAuthority, "CSSM_TP_ConfirmCredResult");
     private static class Cache_CSSM_TP_ReceiveConfirmation { internal static nint Value; }
-    public static int CSSM_TP_ReceiveConfirmation(long TPHandle, Security.cssm_data* ReferenceIdentifier, Security.cssm_tp_confirm_response** Responses, int* ElapsedTime) =>
+    public static int CSSM_TP_ReceiveConfirmation(long TPHandle, Security.cssm_data* ReferenceIdentifier, Security.CSSM_TP_CONFIRM_RESPONSE** Responses, int* ElapsedTime) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_ReceiveConfirmation.Value, Native.Library, "CSSM_TP_ReceiveConfirmation"), TPHandle, ReferenceIdentifier, Responses, ElapsedTime, "CSSM_TP_ReceiveConfirmation");
     private static class Cache_CSSM_TP_CertReclaimKey { internal static nint Value; }
-    public static int CSSM_TP_CertReclaimKey(long TPHandle, void* CertGroup, uint CertIndex, ulong KeyCacheHandle, long CSPHandle, Security.cssm_resource_control_context* CredAndAclEntry) =>
+    public static int CSSM_TP_CertReclaimKey(long TPHandle, void* CertGroup, uint CertIndex, ulong KeyCacheHandle, long CSPHandle, Security.CSSM_RESOURCE_CONTROL_CONTEXT* CredAndAclEntry) =>
         PommeCoreServicesDispatch.call_long_ptr_uint_ulong_long_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_CertReclaimKey.Value, Native.Library, "CSSM_TP_CertReclaimKey"), TPHandle, CertGroup, CertIndex, KeyCacheHandle, CSPHandle, CredAndAclEntry, "CSSM_TP_CertReclaimKey");
     private static class Cache_CSSM_TP_CertReclaimAbort { internal static nint Value; }
     public static int CSSM_TP_CertReclaimAbort(long TPHandle, ulong KeyCacheHandle) =>
         PommeCoreServicesDispatch.call_long_ulong_int(ObjCRuntime.Export(ref Cache_CSSM_TP_CertReclaimAbort.Value, Native.Library, "CSSM_TP_CertReclaimAbort"), TPHandle, KeyCacheHandle, "CSSM_TP_CertReclaimAbort");
     private static class Cache_CSSM_TP_FormRequest { internal static nint Value; }
-    public static int CSSM_TP_FormRequest(long TPHandle, Security.cssm_tp_authority_id* PreferredAuthority, uint FormType, Security.cssm_data* BlankForm) =>
+    public static int CSSM_TP_FormRequest(long TPHandle, Security.CSSM_TP_AUTHORITY_ID* PreferredAuthority, uint FormType, Security.cssm_data* BlankForm) =>
         PommeCoreServicesDispatch.call_long_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_FormRequest.Value, Native.Library, "CSSM_TP_FormRequest"), TPHandle, PreferredAuthority, FormType, BlankForm, "CSSM_TP_FormRequest");
     private static class Cache_CSSM_TP_FormSubmit { internal static nint Value; }
-    public static int CSSM_TP_FormSubmit(long TPHandle, uint FormType, Security.cssm_data* Form, Security.cssm_tp_authority_id* ClearanceAuthority, Security.cssm_tp_authority_id* RepresentedAuthority, void* Credentials) =>
+    public static int CSSM_TP_FormSubmit(long TPHandle, uint FormType, Security.cssm_data* Form, Security.CSSM_TP_AUTHORITY_ID* ClearanceAuthority, Security.CSSM_TP_AUTHORITY_ID* RepresentedAuthority, void* Credentials) =>
         PommeCoreServicesDispatch.call_long_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_FormSubmit.Value, Native.Library, "CSSM_TP_FormSubmit"), TPHandle, FormType, Form, ClearanceAuthority, RepresentedAuthority, Credentials, "CSSM_TP_FormSubmit");
     private static class Cache_CSSM_TP_CertGroupVerify { internal static nint Value; }
-    public static int CSSM_TP_CertGroupVerify(long TPHandle, long CLHandle, long CSPHandle, void* CertGroupToBeVerified, void* VerifyContext, Security.cssm_tp_verify_context_result* VerifyContextResult) =>
+    public static int CSSM_TP_CertGroupVerify(long TPHandle, long CLHandle, long CSPHandle, void* CertGroupToBeVerified, void* VerifyContext, Security.CSSM_TP_VERIFY_CONTEXT_RESULT* VerifyContextResult) =>
         PommeCoreServicesDispatch.call_long_long_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_CertGroupVerify.Value, Native.Library, "CSSM_TP_CertGroupVerify"), TPHandle, CLHandle, CSPHandle, CertGroupToBeVerified, VerifyContext, VerifyContextResult, "CSSM_TP_CertGroupVerify");
     private static class Cache_CSSM_TP_CertCreateTemplate { internal static nint Value; }
-    public static int CSSM_TP_CertCreateTemplate(long TPHandle, long CLHandle, uint NumberOfFields, Security.cssm_field* CertFields, Security.cssm_data* CertTemplate) =>
+    public static int CSSM_TP_CertCreateTemplate(long TPHandle, long CLHandle, uint NumberOfFields, Security.CSSM_FIELD* CertFields, Security.cssm_data* CertTemplate) =>
         PommeCoreServicesDispatch.call_long_long_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_CertCreateTemplate.Value, Native.Library, "CSSM_TP_CertCreateTemplate"), TPHandle, CLHandle, NumberOfFields, CertFields, CertTemplate, "CSSM_TP_CertCreateTemplate");
     private static class Cache_CSSM_TP_CertGetAllTemplateFields { internal static nint Value; }
-    public static int CSSM_TP_CertGetAllTemplateFields(long TPHandle, long CLHandle, Security.cssm_data* CertTemplate, uint* NumberOfFields, Security.cssm_field** CertFields) =>
+    public static int CSSM_TP_CertGetAllTemplateFields(long TPHandle, long CLHandle, Security.cssm_data* CertTemplate, uint* NumberOfFields, Security.CSSM_FIELD** CertFields) =>
         PommeCoreServicesDispatch.call_long_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_CertGetAllTemplateFields.Value, Native.Library, "CSSM_TP_CertGetAllTemplateFields"), TPHandle, CLHandle, CertTemplate, NumberOfFields, CertFields, "CSSM_TP_CertGetAllTemplateFields");
     private static class Cache_CSSM_TP_CertSign { internal static nint Value; }
-    public static int CSSM_TP_CertSign(long TPHandle, long CLHandle, ulong CCHandle, Security.cssm_data* CertTemplateToBeSigned, void* SignerCertGroup, void* SignerVerifyContext, Security.cssm_tp_verify_context_result* SignerVerifyResult, Security.cssm_data* SignedCert) =>
+    public static int CSSM_TP_CertSign(long TPHandle, long CLHandle, ulong CCHandle, Security.cssm_data* CertTemplateToBeSigned, void* SignerCertGroup, void* SignerVerifyContext, Security.CSSM_TP_VERIFY_CONTEXT_RESULT* SignerVerifyResult, Security.cssm_data* SignedCert) =>
         PommeCoreServicesDispatch.call_long_long_ulong_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_CertSign.Value, Native.Library, "CSSM_TP_CertSign"), TPHandle, CLHandle, CCHandle, CertTemplateToBeSigned, SignerCertGroup, SignerVerifyContext, SignerVerifyResult, SignedCert, "CSSM_TP_CertSign");
     private static class Cache_CSSM_TP_CrlVerify { internal static nint Value; }
-    public static int CSSM_TP_CrlVerify(long TPHandle, long CLHandle, long CSPHandle, Security.cssm_encoded_crl* CrlToBeVerified, void* SignerCertGroup, void* VerifyContext, Security.cssm_tp_verify_context_result* RevokerVerifyResult) =>
+    public static int CSSM_TP_CrlVerify(long TPHandle, long CLHandle, long CSPHandle, Security.CSSM_ENCODED_CRL* CrlToBeVerified, void* SignerCertGroup, void* VerifyContext, Security.CSSM_TP_VERIFY_CONTEXT_RESULT* RevokerVerifyResult) =>
         PommeCoreServicesDispatch.call_long_long_long_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_CrlVerify.Value, Native.Library, "CSSM_TP_CrlVerify"), TPHandle, CLHandle, CSPHandle, CrlToBeVerified, SignerCertGroup, VerifyContext, RevokerVerifyResult, "CSSM_TP_CrlVerify");
     private static class Cache_CSSM_TP_CrlCreateTemplate { internal static nint Value; }
-    public static int CSSM_TP_CrlCreateTemplate(long TPHandle, long CLHandle, uint NumberOfFields, Security.cssm_field* CrlFields, Security.cssm_data* NewCrlTemplate) =>
+    public static int CSSM_TP_CrlCreateTemplate(long TPHandle, long CLHandle, uint NumberOfFields, Security.CSSM_FIELD* CrlFields, Security.cssm_data* NewCrlTemplate) =>
         PommeCoreServicesDispatch.call_long_long_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_CrlCreateTemplate.Value, Native.Library, "CSSM_TP_CrlCreateTemplate"), TPHandle, CLHandle, NumberOfFields, CrlFields, NewCrlTemplate, "CSSM_TP_CrlCreateTemplate");
     private static class Cache_CSSM_TP_CertRevoke { internal static nint Value; }
-    public static int CSSM_TP_CertRevoke(long TPHandle, long CLHandle, long CSPHandle, Security.cssm_data* OldCrlTemplate, void* CertGroupToBeRevoked, void* RevokerCertGroup, void* RevokerVerifyContext, Security.cssm_tp_verify_context_result* RevokerVerifyResult, uint Reason, Security.cssm_data* NewCrlTemplate) =>
+    public static int CSSM_TP_CertRevoke(long TPHandle, long CLHandle, long CSPHandle, Security.cssm_data* OldCrlTemplate, void* CertGroupToBeRevoked, void* RevokerCertGroup, void* RevokerVerifyContext, Security.CSSM_TP_VERIFY_CONTEXT_RESULT* RevokerVerifyResult, uint Reason, Security.cssm_data* NewCrlTemplate) =>
         PommeCoreServicesDispatch.call_long_long_long_ptr_ptr_ptr_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_CertRevoke.Value, Native.Library, "CSSM_TP_CertRevoke"), TPHandle, CLHandle, CSPHandle, OldCrlTemplate, CertGroupToBeRevoked, RevokerCertGroup, RevokerVerifyContext, RevokerVerifyResult, Reason, NewCrlTemplate, "CSSM_TP_CertRevoke");
     private static class Cache_CSSM_TP_CertRemoveFromCrlTemplate { internal static nint Value; }
-    public static int CSSM_TP_CertRemoveFromCrlTemplate(long TPHandle, long CLHandle, long CSPHandle, Security.cssm_data* OldCrlTemplate, void* CertGroupToBeRemoved, void* RevokerCertGroup, void* RevokerVerifyContext, Security.cssm_tp_verify_context_result* RevokerVerifyResult, Security.cssm_data* NewCrlTemplate) =>
+    public static int CSSM_TP_CertRemoveFromCrlTemplate(long TPHandle, long CLHandle, long CSPHandle, Security.cssm_data* OldCrlTemplate, void* CertGroupToBeRemoved, void* RevokerCertGroup, void* RevokerVerifyContext, Security.CSSM_TP_VERIFY_CONTEXT_RESULT* RevokerVerifyResult, Security.cssm_data* NewCrlTemplate) =>
         PommeCoreServicesDispatch.call_long_long_long_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_CertRemoveFromCrlTemplate.Value, Native.Library, "CSSM_TP_CertRemoveFromCrlTemplate"), TPHandle, CLHandle, CSPHandle, OldCrlTemplate, CertGroupToBeRemoved, RevokerCertGroup, RevokerVerifyContext, RevokerVerifyResult, NewCrlTemplate, "CSSM_TP_CertRemoveFromCrlTemplate");
     private static class Cache_CSSM_TP_CrlSign { internal static nint Value; }
-    public static int CSSM_TP_CrlSign(long TPHandle, long CLHandle, ulong CCHandle, Security.cssm_encoded_crl* CrlToBeSigned, void* SignerCertGroup, void* SignerVerifyContext, Security.cssm_tp_verify_context_result* SignerVerifyResult, Security.cssm_data* SignedCrl) =>
+    public static int CSSM_TP_CrlSign(long TPHandle, long CLHandle, ulong CCHandle, Security.CSSM_ENCODED_CRL* CrlToBeSigned, void* SignerCertGroup, void* SignerVerifyContext, Security.CSSM_TP_VERIFY_CONTEXT_RESULT* SignerVerifyResult, Security.cssm_data* SignedCrl) =>
         PommeCoreServicesDispatch.call_long_long_ulong_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_CrlSign.Value, Native.Library, "CSSM_TP_CrlSign"), TPHandle, CLHandle, CCHandle, CrlToBeSigned, SignerCertGroup, SignerVerifyContext, SignerVerifyResult, SignedCrl, "CSSM_TP_CrlSign");
     private static class Cache_CSSM_TP_ApplyCrlToDb { internal static nint Value; }
-    public static int CSSM_TP_ApplyCrlToDb(long TPHandle, long CLHandle, long CSPHandle, Security.cssm_encoded_crl* CrlToBeApplied, void* SignerCertGroup, void* ApplyCrlVerifyContext, Security.cssm_tp_verify_context_result* ApplyCrlVerifyResult) =>
+    public static int CSSM_TP_ApplyCrlToDb(long TPHandle, long CLHandle, long CSPHandle, Security.CSSM_ENCODED_CRL* CrlToBeApplied, void* SignerCertGroup, void* ApplyCrlVerifyContext, Security.CSSM_TP_VERIFY_CONTEXT_RESULT* ApplyCrlVerifyResult) =>
         PommeCoreServicesDispatch.call_long_long_long_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_ApplyCrlToDb.Value, Native.Library, "CSSM_TP_ApplyCrlToDb"), TPHandle, CLHandle, CSPHandle, CrlToBeApplied, SignerCertGroup, ApplyCrlVerifyContext, ApplyCrlVerifyResult, "CSSM_TP_ApplyCrlToDb");
     private static class Cache_CSSM_TP_CertGroupConstruct { internal static nint Value; }
-    public static int CSSM_TP_CertGroupConstruct(long TPHandle, long CLHandle, long CSPHandle, Security.cssm_dl_db_list* DBList, void* ConstructParams, void* CertGroupFrag, void** CertGroup) =>
+    public static int CSSM_TP_CertGroupConstruct(long TPHandle, long CLHandle, long CSPHandle, Security.CSSM_DL_DB_LIST* DBList, void* ConstructParams, void* CertGroupFrag, void** CertGroup) =>
         PommeCoreServicesDispatch.call_long_long_long_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_CertGroupConstruct.Value, Native.Library, "CSSM_TP_CertGroupConstruct"), TPHandle, CLHandle, CSPHandle, DBList, ConstructParams, CertGroupFrag, CertGroup, "CSSM_TP_CertGroupConstruct");
     private static class Cache_CSSM_TP_CertGroupPrune { internal static nint Value; }
-    public static int CSSM_TP_CertGroupPrune(long TPHandle, long CLHandle, Security.cssm_dl_db_list* DBList, void* OrderedCertGroup, void** PrunedCertGroup) =>
+    public static int CSSM_TP_CertGroupPrune(long TPHandle, long CLHandle, Security.CSSM_DL_DB_LIST* DBList, void* OrderedCertGroup, void** PrunedCertGroup) =>
         PommeCoreServicesDispatch.call_long_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_CertGroupPrune.Value, Native.Library, "CSSM_TP_CertGroupPrune"), TPHandle, CLHandle, DBList, OrderedCertGroup, PrunedCertGroup, "CSSM_TP_CertGroupPrune");
     private static class Cache_CSSM_TP_CertGroupToTupleGroup { internal static nint Value; }
-    public static int CSSM_TP_CertGroupToTupleGroup(long TPHandle, long CLHandle, void* CertGroup, Security.cssm_tuplegroup** TupleGroup) =>
+    public static int CSSM_TP_CertGroupToTupleGroup(long TPHandle, long CLHandle, void* CertGroup, Security.CSSM_TUPLEGROUP** TupleGroup) =>
         PommeCoreServicesDispatch.call_long_long_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_CertGroupToTupleGroup.Value, Native.Library, "CSSM_TP_CertGroupToTupleGroup"), TPHandle, CLHandle, CertGroup, TupleGroup, "CSSM_TP_CertGroupToTupleGroup");
     private static class Cache_CSSM_TP_TupleGroupToCertGroup { internal static nint Value; }
-    public static int CSSM_TP_TupleGroupToCertGroup(long TPHandle, long CLHandle, Security.cssm_tuplegroup* TupleGroup, void** CertTemplates) =>
+    public static int CSSM_TP_TupleGroupToCertGroup(long TPHandle, long CLHandle, Security.CSSM_TUPLEGROUP* TupleGroup, void** CertTemplates) =>
         PommeCoreServicesDispatch.call_long_long_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_TupleGroupToCertGroup.Value, Native.Library, "CSSM_TP_TupleGroupToCertGroup"), TPHandle, CLHandle, TupleGroup, CertTemplates, "CSSM_TP_TupleGroupToCertGroup");
     private static class Cache_CSSM_TP_PassThrough { internal static nint Value; }
-    public static int CSSM_TP_PassThrough(long TPHandle, long CLHandle, ulong CCHandle, Security.cssm_dl_db_list* DBList, uint PassThroughId, void* InputParams, void** OutputParams) =>
+    public static int CSSM_TP_PassThrough(long TPHandle, long CLHandle, ulong CCHandle, Security.CSSM_DL_DB_LIST* DBList, uint PassThroughId, void* InputParams, void** OutputParams) =>
         PommeCoreServicesDispatch.call_long_long_ulong_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_TP_PassThrough.Value, Native.Library, "CSSM_TP_PassThrough"), TPHandle, CLHandle, CCHandle, DBList, PassThroughId, InputParams, OutputParams, "CSSM_TP_PassThrough");
     private static class Cache_CSSM_AC_AuthCompute { internal static nint Value; }
-    public static int CSSM_AC_AuthCompute(long ACHandle, Security.cssm_tuplegroup* BaseAuthorizations, Security.cssm_tuplegroup* Credentials, uint NumberOfRequestors, Security.cssm_list* Requestors, Security.cssm_list* RequestedAuthorizationPeriod, Security.cssm_list* RequestedAuthorization, Security.cssm_tuplegroup* AuthorizationResult) =>
+    public static int CSSM_AC_AuthCompute(long ACHandle, Security.CSSM_TUPLEGROUP* BaseAuthorizations, Security.CSSM_TUPLEGROUP* Credentials, uint NumberOfRequestors, Security.CSSM_LIST* Requestors, Security.CSSM_LIST* RequestedAuthorizationPeriod, Security.CSSM_LIST* RequestedAuthorization, Security.CSSM_TUPLEGROUP* AuthorizationResult) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_AC_AuthCompute.Value, Native.Library, "CSSM_AC_AuthCompute"), ACHandle, BaseAuthorizations, Credentials, NumberOfRequestors, Requestors, RequestedAuthorizationPeriod, RequestedAuthorization, AuthorizationResult, "CSSM_AC_AuthCompute");
     private static class Cache_CSSM_AC_PassThrough { internal static nint Value; }
-    public static int CSSM_AC_PassThrough(long ACHandle, long TPHandle, long CLHandle, ulong CCHandle, Security.cssm_dl_db_list* DBList, uint PassThroughId, void* InputParams, void** OutputParams) =>
+    public static int CSSM_AC_PassThrough(long ACHandle, long TPHandle, long CLHandle, ulong CCHandle, Security.CSSM_DL_DB_LIST* DBList, uint PassThroughId, void* InputParams, void** OutputParams) =>
         PommeCoreServicesDispatch.call_long_long_long_ulong_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_AC_PassThrough.Value, Native.Library, "CSSM_AC_PassThrough"), ACHandle, TPHandle, CLHandle, CCHandle, DBList, PassThroughId, InputParams, OutputParams, "CSSM_AC_PassThrough");
     private static class Cache_CSSM_CL_CertCreateTemplate { internal static nint Value; }
-    public static int CSSM_CL_CertCreateTemplate(long CLHandle, uint NumberOfFields, Security.cssm_field* CertFields, Security.cssm_data* CertTemplate) =>
+    public static int CSSM_CL_CertCreateTemplate(long CLHandle, uint NumberOfFields, Security.CSSM_FIELD* CertFields, Security.cssm_data* CertTemplate) =>
         PommeCoreServicesDispatch.call_long_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CertCreateTemplate.Value, Native.Library, "CSSM_CL_CertCreateTemplate"), CLHandle, NumberOfFields, CertFields, CertTemplate, "CSSM_CL_CertCreateTemplate");
     private static class Cache_CSSM_CL_CertGetAllTemplateFields { internal static nint Value; }
-    public static int CSSM_CL_CertGetAllTemplateFields(long CLHandle, Security.cssm_data* CertTemplate, uint* NumberOfFields, Security.cssm_field** CertFields) =>
+    public static int CSSM_CL_CertGetAllTemplateFields(long CLHandle, Security.cssm_data* CertTemplate, uint* NumberOfFields, Security.CSSM_FIELD** CertFields) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CertGetAllTemplateFields.Value, Native.Library, "CSSM_CL_CertGetAllTemplateFields"), CLHandle, CertTemplate, NumberOfFields, CertFields, "CSSM_CL_CertGetAllTemplateFields");
     private static class Cache_CSSM_CL_CertSign { internal static nint Value; }
-    public static int CSSM_CL_CertSign(long CLHandle, ulong CCHandle, Security.cssm_data* CertTemplate, Security.cssm_field* SignScope, uint ScopeSize, Security.cssm_data* SignedCert) =>
+    public static int CSSM_CL_CertSign(long CLHandle, ulong CCHandle, Security.cssm_data* CertTemplate, Security.CSSM_FIELD* SignScope, uint ScopeSize, Security.cssm_data* SignedCert) =>
         PommeCoreServicesDispatch.call_long_ulong_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CertSign.Value, Native.Library, "CSSM_CL_CertSign"), CLHandle, CCHandle, CertTemplate, SignScope, ScopeSize, SignedCert, "CSSM_CL_CertSign");
     private static class Cache_CSSM_CL_CertVerify { internal static nint Value; }
-    public static int CSSM_CL_CertVerify(long CLHandle, ulong CCHandle, Security.cssm_data* CertToBeVerified, Security.cssm_data* SignerCert, Security.cssm_field* VerifyScope, uint ScopeSize) =>
+    public static int CSSM_CL_CertVerify(long CLHandle, ulong CCHandle, Security.cssm_data* CertToBeVerified, Security.cssm_data* SignerCert, Security.CSSM_FIELD* VerifyScope, uint ScopeSize) =>
         PommeCoreServicesDispatch.call_long_ulong_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CertVerify.Value, Native.Library, "CSSM_CL_CertVerify"), CLHandle, CCHandle, CertToBeVerified, SignerCert, VerifyScope, ScopeSize, "CSSM_CL_CertVerify");
     private static class Cache_CSSM_CL_CertVerifyWithKey { internal static nint Value; }
     public static int CSSM_CL_CertVerifyWithKey(long CLHandle, ulong CCHandle, Security.cssm_data* CertToBeVerified) =>
@@ -5862,13 +5862,13 @@ public static unsafe partial class Security
     public static int CSSM_CL_CertAbortQuery(long CLHandle, long ResultsHandle) =>
         PommeCoreServicesDispatch.call_long_long_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CertAbortQuery.Value, Native.Library, "CSSM_CL_CertAbortQuery"), CLHandle, ResultsHandle, "CSSM_CL_CertAbortQuery");
     private static class Cache_CSSM_CL_CertGetKeyInfo { internal static nint Value; }
-    public static int CSSM_CL_CertGetKeyInfo(long CLHandle, Security.cssm_data* Cert, Security.cssm_key** Key) =>
+    public static int CSSM_CL_CertGetKeyInfo(long CLHandle, Security.cssm_data* Cert, Security.CSSM_KEY** Key) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CertGetKeyInfo.Value, Native.Library, "CSSM_CL_CertGetKeyInfo"), CLHandle, Cert, Key, "CSSM_CL_CertGetKeyInfo");
     private static class Cache_CSSM_CL_CertGetAllFields { internal static nint Value; }
-    public static int CSSM_CL_CertGetAllFields(long CLHandle, Security.cssm_data* Cert, uint* NumberOfFields, Security.cssm_field** CertFields) =>
+    public static int CSSM_CL_CertGetAllFields(long CLHandle, Security.cssm_data* Cert, uint* NumberOfFields, Security.CSSM_FIELD** CertFields) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CertGetAllFields.Value, Native.Library, "CSSM_CL_CertGetAllFields"), CLHandle, Cert, NumberOfFields, CertFields, "CSSM_CL_CertGetAllFields");
     private static class Cache_CSSM_CL_FreeFields { internal static nint Value; }
-    public static int CSSM_CL_FreeFields(long CLHandle, uint NumberOfFields, Security.cssm_field** Fields) =>
+    public static int CSSM_CL_FreeFields(long CLHandle, uint NumberOfFields, Security.CSSM_FIELD** Fields) =>
         PommeCoreServicesDispatch.call_long_uint_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CL_FreeFields.Value, Native.Library, "CSSM_CL_FreeFields"), CLHandle, NumberOfFields, Fields, "CSSM_CL_FreeFields");
     private static class Cache_CSSM_CL_FreeFieldValue { internal static nint Value; }
     public static int CSSM_CL_FreeFieldValue(long CLHandle, Security.cssm_data* CertOrCrlOid, Security.cssm_data* Value) =>
@@ -5886,31 +5886,31 @@ public static unsafe partial class Security
     public static int CSSM_CL_CertAbortCache(long CLHandle, long CertHandle) =>
         PommeCoreServicesDispatch.call_long_long_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CertAbortCache.Value, Native.Library, "CSSM_CL_CertAbortCache"), CLHandle, CertHandle, "CSSM_CL_CertAbortCache");
     private static class Cache_CSSM_CL_CertGroupToSignedBundle { internal static nint Value; }
-    public static int CSSM_CL_CertGroupToSignedBundle(long CLHandle, ulong CCHandle, void* CertGroupToBundle, Security.cssm_cert_bundle_header* BundleInfo, Security.cssm_data* SignedBundle) =>
+    public static int CSSM_CL_CertGroupToSignedBundle(long CLHandle, ulong CCHandle, void* CertGroupToBundle, Security.CSSM_CERT_BUNDLE_HEADER* BundleInfo, Security.cssm_data* SignedBundle) =>
         PommeCoreServicesDispatch.call_long_ulong_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CertGroupToSignedBundle.Value, Native.Library, "CSSM_CL_CertGroupToSignedBundle"), CLHandle, CCHandle, CertGroupToBundle, BundleInfo, SignedBundle, "CSSM_CL_CertGroupToSignedBundle");
     private static class Cache_CSSM_CL_CertGroupFromVerifiedBundle { internal static nint Value; }
-    public static int CSSM_CL_CertGroupFromVerifiedBundle(long CLHandle, ulong CCHandle, Security.cssm_cert_bundle* CertBundle, Security.cssm_data* SignerCert, void** CertGroup) =>
+    public static int CSSM_CL_CertGroupFromVerifiedBundle(long CLHandle, ulong CCHandle, Security.CSSM_CERT_BUNDLE* CertBundle, Security.cssm_data* SignerCert, void** CertGroup) =>
         PommeCoreServicesDispatch.call_long_ulong_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CertGroupFromVerifiedBundle.Value, Native.Library, "CSSM_CL_CertGroupFromVerifiedBundle"), CLHandle, CCHandle, CertBundle, SignerCert, CertGroup, "CSSM_CL_CertGroupFromVerifiedBundle");
     private static class Cache_CSSM_CL_CertDescribeFormat { internal static nint Value; }
     public static int CSSM_CL_CertDescribeFormat(long CLHandle, uint* NumberOfFields, Security.cssm_data** OidList) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CertDescribeFormat.Value, Native.Library, "CSSM_CL_CertDescribeFormat"), CLHandle, NumberOfFields, OidList, "CSSM_CL_CertDescribeFormat");
     private static class Cache_CSSM_CL_CrlCreateTemplate { internal static nint Value; }
-    public static int CSSM_CL_CrlCreateTemplate(long CLHandle, uint NumberOfFields, Security.cssm_field* CrlTemplate, Security.cssm_data* NewCrl) =>
+    public static int CSSM_CL_CrlCreateTemplate(long CLHandle, uint NumberOfFields, Security.CSSM_FIELD* CrlTemplate, Security.cssm_data* NewCrl) =>
         PommeCoreServicesDispatch.call_long_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CrlCreateTemplate.Value, Native.Library, "CSSM_CL_CrlCreateTemplate"), CLHandle, NumberOfFields, CrlTemplate, NewCrl, "CSSM_CL_CrlCreateTemplate");
     private static class Cache_CSSM_CL_CrlSetFields { internal static nint Value; }
-    public static int CSSM_CL_CrlSetFields(long CLHandle, uint NumberOfFields, Security.cssm_field* CrlTemplate, Security.cssm_data* OldCrl, Security.cssm_data* ModifiedCrl) =>
+    public static int CSSM_CL_CrlSetFields(long CLHandle, uint NumberOfFields, Security.CSSM_FIELD* CrlTemplate, Security.cssm_data* OldCrl, Security.cssm_data* ModifiedCrl) =>
         PommeCoreServicesDispatch.call_long_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CrlSetFields.Value, Native.Library, "CSSM_CL_CrlSetFields"), CLHandle, NumberOfFields, CrlTemplate, OldCrl, ModifiedCrl, "CSSM_CL_CrlSetFields");
     private static class Cache_CSSM_CL_CrlAddCert { internal static nint Value; }
-    public static int CSSM_CL_CrlAddCert(long CLHandle, ulong CCHandle, Security.cssm_data* Cert, uint NumberOfFields, Security.cssm_field* CrlEntryFields, Security.cssm_data* OldCrl, Security.cssm_data* NewCrl) =>
+    public static int CSSM_CL_CrlAddCert(long CLHandle, ulong CCHandle, Security.cssm_data* Cert, uint NumberOfFields, Security.CSSM_FIELD* CrlEntryFields, Security.cssm_data* OldCrl, Security.cssm_data* NewCrl) =>
         PommeCoreServicesDispatch.call_long_ulong_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CrlAddCert.Value, Native.Library, "CSSM_CL_CrlAddCert"), CLHandle, CCHandle, Cert, NumberOfFields, CrlEntryFields, OldCrl, NewCrl, "CSSM_CL_CrlAddCert");
     private static class Cache_CSSM_CL_CrlRemoveCert { internal static nint Value; }
     public static int CSSM_CL_CrlRemoveCert(long CLHandle, Security.cssm_data* Cert, Security.cssm_data* OldCrl, Security.cssm_data* NewCrl) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CrlRemoveCert.Value, Native.Library, "CSSM_CL_CrlRemoveCert"), CLHandle, Cert, OldCrl, NewCrl, "CSSM_CL_CrlRemoveCert");
     private static class Cache_CSSM_CL_CrlSign { internal static nint Value; }
-    public static int CSSM_CL_CrlSign(long CLHandle, ulong CCHandle, Security.cssm_data* UnsignedCrl, Security.cssm_field* SignScope, uint ScopeSize, Security.cssm_data* SignedCrl) =>
+    public static int CSSM_CL_CrlSign(long CLHandle, ulong CCHandle, Security.cssm_data* UnsignedCrl, Security.CSSM_FIELD* SignScope, uint ScopeSize, Security.cssm_data* SignedCrl) =>
         PommeCoreServicesDispatch.call_long_ulong_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CrlSign.Value, Native.Library, "CSSM_CL_CrlSign"), CLHandle, CCHandle, UnsignedCrl, SignScope, ScopeSize, SignedCrl, "CSSM_CL_CrlSign");
     private static class Cache_CSSM_CL_CrlVerify { internal static nint Value; }
-    public static int CSSM_CL_CrlVerify(long CLHandle, ulong CCHandle, Security.cssm_data* CrlToBeVerified, Security.cssm_data* SignerCert, Security.cssm_field* VerifyScope, uint ScopeSize) =>
+    public static int CSSM_CL_CrlVerify(long CLHandle, ulong CCHandle, Security.cssm_data* CrlToBeVerified, Security.cssm_data* SignerCert, Security.CSSM_FIELD* VerifyScope, uint ScopeSize) =>
         PommeCoreServicesDispatch.call_long_ulong_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CrlVerify.Value, Native.Library, "CSSM_CL_CrlVerify"), CLHandle, CCHandle, CrlToBeVerified, SignerCert, VerifyScope, ScopeSize, "CSSM_CL_CrlVerify");
     private static class Cache_CSSM_CL_CrlVerifyWithKey { internal static nint Value; }
     public static int CSSM_CL_CrlVerifyWithKey(long CLHandle, ulong CCHandle, Security.cssm_data* CrlToBeVerified) =>
@@ -5928,7 +5928,7 @@ public static unsafe partial class Security
     public static int CSSM_CL_CrlAbortQuery(long CLHandle, long ResultsHandle) =>
         PommeCoreServicesDispatch.call_long_long_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CrlAbortQuery.Value, Native.Library, "CSSM_CL_CrlAbortQuery"), CLHandle, ResultsHandle, "CSSM_CL_CrlAbortQuery");
     private static class Cache_CSSM_CL_CrlGetAllFields { internal static nint Value; }
-    public static int CSSM_CL_CrlGetAllFields(long CLHandle, Security.cssm_data* Crl, uint* NumberOfCrlFields, Security.cssm_field** CrlFields) =>
+    public static int CSSM_CL_CrlGetAllFields(long CLHandle, Security.cssm_data* Crl, uint* NumberOfCrlFields, Security.CSSM_FIELD** CrlFields) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CrlGetAllFields.Value, Native.Library, "CSSM_CL_CrlGetAllFields"), CLHandle, Crl, NumberOfCrlFields, CrlFields, "CSSM_CL_CrlGetAllFields");
     private static class Cache_CSSM_CL_CrlCache { internal static nint Value; }
     public static int CSSM_CL_CrlCache(long CLHandle, Security.cssm_data* Crl, long* CrlHandle) =>
@@ -5943,7 +5943,7 @@ public static unsafe partial class Security
     public static int CSSM_CL_CrlGetNextCachedFieldValue(long CLHandle, long ResultsHandle, Security.cssm_data** Value) =>
         PommeCoreServicesDispatch.call_long_long_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CrlGetNextCachedFieldValue.Value, Native.Library, "CSSM_CL_CrlGetNextCachedFieldValue"), CLHandle, ResultsHandle, Value, "CSSM_CL_CrlGetNextCachedFieldValue");
     private static class Cache_CSSM_CL_CrlGetAllCachedRecordFields { internal static nint Value; }
-    public static int CSSM_CL_CrlGetAllCachedRecordFields(long CLHandle, long CrlHandle, Security.cssm_data* CrlRecordIndex, uint* NumberOfFields, Security.cssm_field** CrlFields) =>
+    public static int CSSM_CL_CrlGetAllCachedRecordFields(long CLHandle, long CrlHandle, Security.cssm_data* CrlRecordIndex, uint* NumberOfFields, Security.CSSM_FIELD** CrlFields) =>
         PommeCoreServicesDispatch.call_long_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CL_CrlGetAllCachedRecordFields.Value, Native.Library, "CSSM_CL_CrlGetAllCachedRecordFields"), CLHandle, CrlHandle, CrlRecordIndex, NumberOfFields, CrlFields, "CSSM_CL_CrlGetAllCachedRecordFields");
     private static class Cache_CSSM_CL_CrlAbortCache { internal static nint Value; }
     public static int CSSM_CL_CrlAbortCache(long CLHandle, long CrlHandle) =>
@@ -5955,76 +5955,76 @@ public static unsafe partial class Security
     public static int CSSM_CL_PassThrough(long CLHandle, ulong CCHandle, uint PassThroughId, void* InputParams, void** OutputParams) =>
         PommeCoreServicesDispatch.call_long_ulong_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_CL_PassThrough.Value, Native.Library, "CSSM_CL_PassThrough"), CLHandle, CCHandle, PassThroughId, InputParams, OutputParams, "CSSM_CL_PassThrough");
     private static class Cache_CSSM_DL_DbOpen { internal static nint Value; }
-    public static int CSSM_DL_DbOpen(long DLHandle, sbyte* DbName, Security.cssm_net_address* DbLocation, uint AccessRequest, void* AccessCred, void* OpenParameters, long* DbHandle) =>
+    public static int CSSM_DL_DbOpen(long DLHandle, sbyte* DbName, Security.CSSM_NET_ADDRESS* DbLocation, uint AccessRequest, void* AccessCred, void* OpenParameters, long* DbHandle) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DbOpen.Value, Native.Library, "CSSM_DL_DbOpen"), DLHandle, DbName, DbLocation, AccessRequest, AccessCred, OpenParameters, DbHandle, "CSSM_DL_DbOpen");
     private static class Cache_CSSM_DL_DbClose { internal static nint Value; }
-    public static int CSSM_DL_DbClose(Security.cssm_dl_db_handle DLDBHandle) =>
-        PommeCoreServicesDispatch.call_Security_cssm_dl_db_handle_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DbClose.Value, Native.Library, "CSSM_DL_DbClose"), DLDBHandle, "CSSM_DL_DbClose");
+    public static int CSSM_DL_DbClose(Security.CSSM_DL_DB_HANDLE DLDBHandle) =>
+        PommeCoreServicesDispatch.call_Security_CSSM_DL_DB_HANDLE_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DbClose.Value, Native.Library, "CSSM_DL_DbClose"), DLDBHandle, "CSSM_DL_DbClose");
     private static class Cache_CSSM_DL_DbCreate { internal static nint Value; }
-    public static int CSSM_DL_DbCreate(long DLHandle, sbyte* DbName, Security.cssm_net_address* DbLocation, Security.cssm_dbinfo* DBInfo, uint AccessRequest, Security.cssm_resource_control_context* CredAndAclEntry, void* OpenParameters, long* DbHandle) =>
+    public static int CSSM_DL_DbCreate(long DLHandle, sbyte* DbName, Security.CSSM_NET_ADDRESS* DbLocation, Security.CSSM_DBINFO* DBInfo, uint AccessRequest, Security.CSSM_RESOURCE_CONTROL_CONTEXT* CredAndAclEntry, void* OpenParameters, long* DbHandle) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DbCreate.Value, Native.Library, "CSSM_DL_DbCreate"), DLHandle, DbName, DbLocation, DBInfo, AccessRequest, CredAndAclEntry, OpenParameters, DbHandle, "CSSM_DL_DbCreate");
     private static class Cache_CSSM_DL_DbDelete { internal static nint Value; }
-    public static int CSSM_DL_DbDelete(long DLHandle, sbyte* DbName, Security.cssm_net_address* DbLocation, void* AccessCred) =>
+    public static int CSSM_DL_DbDelete(long DLHandle, sbyte* DbName, Security.CSSM_NET_ADDRESS* DbLocation, void* AccessCred) =>
         PommeCoreServicesDispatch.call_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DbDelete.Value, Native.Library, "CSSM_DL_DbDelete"), DLHandle, DbName, DbLocation, AccessCred, "CSSM_DL_DbDelete");
     private static class Cache_CSSM_DL_CreateRelation { internal static nint Value; }
-    public static int CSSM_DL_CreateRelation(Security.cssm_dl_db_handle DLDBHandle, uint RelationID, sbyte* RelationName, uint NumberOfAttributes, Security.cssm_db_schema_attribute_info* pAttributeInfo, uint NumberOfIndexes, Security.cssm_db_schema_index_info* pIndexInfo) =>
-        PommeCoreServicesDispatch.call_Security_cssm_dl_db_handle_uint_ptr_uint_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_CreateRelation.Value, Native.Library, "CSSM_DL_CreateRelation"), DLDBHandle, RelationID, RelationName, NumberOfAttributes, pAttributeInfo, NumberOfIndexes, pIndexInfo, "CSSM_DL_CreateRelation");
+    public static int CSSM_DL_CreateRelation(Security.CSSM_DL_DB_HANDLE DLDBHandle, uint RelationID, sbyte* RelationName, uint NumberOfAttributes, Security.CSSM_DB_SCHEMA_ATTRIBUTE_INFO* pAttributeInfo, uint NumberOfIndexes, Security.CSSM_DB_SCHEMA_INDEX_INFO* pIndexInfo) =>
+        PommeCoreServicesDispatch.call_Security_CSSM_DL_DB_HANDLE_uint_ptr_uint_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_CreateRelation.Value, Native.Library, "CSSM_DL_CreateRelation"), DLDBHandle, RelationID, RelationName, NumberOfAttributes, pAttributeInfo, NumberOfIndexes, pIndexInfo, "CSSM_DL_CreateRelation");
     private static class Cache_CSSM_DL_DestroyRelation { internal static nint Value; }
-    public static int CSSM_DL_DestroyRelation(Security.cssm_dl_db_handle DLDBHandle, uint RelationID) =>
-        PommeCoreServicesDispatch.call_Security_cssm_dl_db_handle_uint_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DestroyRelation.Value, Native.Library, "CSSM_DL_DestroyRelation"), DLDBHandle, RelationID, "CSSM_DL_DestroyRelation");
+    public static int CSSM_DL_DestroyRelation(Security.CSSM_DL_DB_HANDLE DLDBHandle, uint RelationID) =>
+        PommeCoreServicesDispatch.call_Security_CSSM_DL_DB_HANDLE_uint_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DestroyRelation.Value, Native.Library, "CSSM_DL_DestroyRelation"), DLDBHandle, RelationID, "CSSM_DL_DestroyRelation");
     private static class Cache_CSSM_DL_Authenticate { internal static nint Value; }
-    public static int CSSM_DL_Authenticate(Security.cssm_dl_db_handle DLDBHandle, uint AccessRequest, void* AccessCred) =>
-        PommeCoreServicesDispatch.call_Security_cssm_dl_db_handle_uint_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_Authenticate.Value, Native.Library, "CSSM_DL_Authenticate"), DLDBHandle, AccessRequest, AccessCred, "CSSM_DL_Authenticate");
+    public static int CSSM_DL_Authenticate(Security.CSSM_DL_DB_HANDLE DLDBHandle, uint AccessRequest, void* AccessCred) =>
+        PommeCoreServicesDispatch.call_Security_CSSM_DL_DB_HANDLE_uint_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_Authenticate.Value, Native.Library, "CSSM_DL_Authenticate"), DLDBHandle, AccessRequest, AccessCred, "CSSM_DL_Authenticate");
     private static class Cache_CSSM_DL_GetDbAcl { internal static nint Value; }
-    public static int CSSM_DL_GetDbAcl(Security.cssm_dl_db_handle DLDBHandle, sbyte** SelectionTag, uint* NumberOfAclInfos, Security.cssm_acl_entry_info** AclInfos) =>
-        PommeCoreServicesDispatch.call_Security_cssm_dl_db_handle_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_GetDbAcl.Value, Native.Library, "CSSM_DL_GetDbAcl"), DLDBHandle, SelectionTag, NumberOfAclInfos, AclInfos, "CSSM_DL_GetDbAcl");
+    public static int CSSM_DL_GetDbAcl(Security.CSSM_DL_DB_HANDLE DLDBHandle, sbyte* SelectionTag, uint* NumberOfAclInfos, Security.CSSM_ACL_ENTRY_INFO** AclInfos) =>
+        PommeCoreServicesDispatch.call_Security_CSSM_DL_DB_HANDLE_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_GetDbAcl.Value, Native.Library, "CSSM_DL_GetDbAcl"), DLDBHandle, SelectionTag, NumberOfAclInfos, AclInfos, "CSSM_DL_GetDbAcl");
     private static class Cache_CSSM_DL_ChangeDbAcl { internal static nint Value; }
-    public static int CSSM_DL_ChangeDbAcl(Security.cssm_dl_db_handle DLDBHandle, void* AccessCred, Security.cssm_acl_edit* AclEdit) =>
-        PommeCoreServicesDispatch.call_Security_cssm_dl_db_handle_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_ChangeDbAcl.Value, Native.Library, "CSSM_DL_ChangeDbAcl"), DLDBHandle, AccessCred, AclEdit, "CSSM_DL_ChangeDbAcl");
+    public static int CSSM_DL_ChangeDbAcl(Security.CSSM_DL_DB_HANDLE DLDBHandle, void* AccessCred, Security.CSSM_ACL_EDIT* AclEdit) =>
+        PommeCoreServicesDispatch.call_Security_CSSM_DL_DB_HANDLE_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_ChangeDbAcl.Value, Native.Library, "CSSM_DL_ChangeDbAcl"), DLDBHandle, AccessCred, AclEdit, "CSSM_DL_ChangeDbAcl");
     private static class Cache_CSSM_DL_GetDbOwner { internal static nint Value; }
-    public static int CSSM_DL_GetDbOwner(Security.cssm_dl_db_handle DLDBHandle, Security.cssm_acl_owner_prototype* Owner) =>
-        PommeCoreServicesDispatch.call_Security_cssm_dl_db_handle_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_GetDbOwner.Value, Native.Library, "CSSM_DL_GetDbOwner"), DLDBHandle, Owner, "CSSM_DL_GetDbOwner");
+    public static int CSSM_DL_GetDbOwner(Security.CSSM_DL_DB_HANDLE DLDBHandle, Security.CSSM_ACL_OWNER_PROTOTYPE* Owner) =>
+        PommeCoreServicesDispatch.call_Security_CSSM_DL_DB_HANDLE_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_GetDbOwner.Value, Native.Library, "CSSM_DL_GetDbOwner"), DLDBHandle, Owner, "CSSM_DL_GetDbOwner");
     private static class Cache_CSSM_DL_ChangeDbOwner { internal static nint Value; }
-    public static int CSSM_DL_ChangeDbOwner(Security.cssm_dl_db_handle DLDBHandle, void* AccessCred, Security.cssm_acl_owner_prototype* NewOwner) =>
-        PommeCoreServicesDispatch.call_Security_cssm_dl_db_handle_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_ChangeDbOwner.Value, Native.Library, "CSSM_DL_ChangeDbOwner"), DLDBHandle, AccessCred, NewOwner, "CSSM_DL_ChangeDbOwner");
+    public static int CSSM_DL_ChangeDbOwner(Security.CSSM_DL_DB_HANDLE DLDBHandle, void* AccessCred, Security.CSSM_ACL_OWNER_PROTOTYPE* NewOwner) =>
+        PommeCoreServicesDispatch.call_Security_CSSM_DL_DB_HANDLE_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_ChangeDbOwner.Value, Native.Library, "CSSM_DL_ChangeDbOwner"), DLDBHandle, AccessCred, NewOwner, "CSSM_DL_ChangeDbOwner");
     private static class Cache_CSSM_DL_GetDbNames { internal static nint Value; }
-    public static int CSSM_DL_GetDbNames(long DLHandle, Security.cssm_name_list** NameList) =>
+    public static int CSSM_DL_GetDbNames(long DLHandle, Security.CSSM_NAME_LIST** NameList) =>
         PommeCoreServicesDispatch.call_long_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_GetDbNames.Value, Native.Library, "CSSM_DL_GetDbNames"), DLHandle, NameList, "CSSM_DL_GetDbNames");
     private static class Cache_CSSM_DL_GetDbNameFromHandle { internal static nint Value; }
-    public static int CSSM_DL_GetDbNameFromHandle(Security.cssm_dl_db_handle DLDBHandle, sbyte** DbName) =>
-        PommeCoreServicesDispatch.call_Security_cssm_dl_db_handle_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_GetDbNameFromHandle.Value, Native.Library, "CSSM_DL_GetDbNameFromHandle"), DLDBHandle, DbName, "CSSM_DL_GetDbNameFromHandle");
+    public static int CSSM_DL_GetDbNameFromHandle(Security.CSSM_DL_DB_HANDLE DLDBHandle, sbyte** DbName) =>
+        PommeCoreServicesDispatch.call_Security_CSSM_DL_DB_HANDLE_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_GetDbNameFromHandle.Value, Native.Library, "CSSM_DL_GetDbNameFromHandle"), DLDBHandle, DbName, "CSSM_DL_GetDbNameFromHandle");
     private static class Cache_CSSM_DL_FreeNameList { internal static nint Value; }
-    public static int CSSM_DL_FreeNameList(long DLHandle, Security.cssm_name_list* NameList) =>
+    public static int CSSM_DL_FreeNameList(long DLHandle, Security.CSSM_NAME_LIST* NameList) =>
         PommeCoreServicesDispatch.call_long_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_FreeNameList.Value, Native.Library, "CSSM_DL_FreeNameList"), DLHandle, NameList, "CSSM_DL_FreeNameList");
     private static class Cache_CSSM_DL_DataInsert { internal static nint Value; }
-    public static int CSSM_DL_DataInsert(Security.cssm_dl_db_handle DLDBHandle, uint RecordType, Security.cssm_db_record_attribute_data* Attributes, Security.cssm_data* Data, void** UniqueId) =>
-        PommeCoreServicesDispatch.call_Security_cssm_dl_db_handle_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DataInsert.Value, Native.Library, "CSSM_DL_DataInsert"), DLDBHandle, RecordType, Attributes, Data, UniqueId, "CSSM_DL_DataInsert");
+    public static int CSSM_DL_DataInsert(Security.CSSM_DL_DB_HANDLE DLDBHandle, uint RecordType, Security.CSSM_DB_RECORD_ATTRIBUTE_DATA* Attributes, Security.cssm_data* Data, void** UniqueId) =>
+        PommeCoreServicesDispatch.call_Security_CSSM_DL_DB_HANDLE_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DataInsert.Value, Native.Library, "CSSM_DL_DataInsert"), DLDBHandle, RecordType, Attributes, Data, UniqueId, "CSSM_DL_DataInsert");
     private static class Cache_CSSM_DL_DataDelete { internal static nint Value; }
-    public static int CSSM_DL_DataDelete(Security.cssm_dl_db_handle DLDBHandle, void* UniqueRecordIdentifier) =>
-        PommeCoreServicesDispatch.call_Security_cssm_dl_db_handle_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DataDelete.Value, Native.Library, "CSSM_DL_DataDelete"), DLDBHandle, UniqueRecordIdentifier, "CSSM_DL_DataDelete");
+    public static int CSSM_DL_DataDelete(Security.CSSM_DL_DB_HANDLE DLDBHandle, void* UniqueRecordIdentifier) =>
+        PommeCoreServicesDispatch.call_Security_CSSM_DL_DB_HANDLE_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DataDelete.Value, Native.Library, "CSSM_DL_DataDelete"), DLDBHandle, UniqueRecordIdentifier, "CSSM_DL_DataDelete");
     private static class Cache_CSSM_DL_DataModify { internal static nint Value; }
-    public static int CSSM_DL_DataModify(Security.cssm_dl_db_handle DLDBHandle, uint RecordType, void* UniqueRecordIdentifier, Security.cssm_db_record_attribute_data* AttributesToBeModified, Security.cssm_data* DataToBeModified, uint ModifyMode) =>
-        PommeCoreServicesDispatch.call_Security_cssm_dl_db_handle_uint_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DataModify.Value, Native.Library, "CSSM_DL_DataModify"), DLDBHandle, RecordType, UniqueRecordIdentifier, AttributesToBeModified, DataToBeModified, ModifyMode, "CSSM_DL_DataModify");
+    public static int CSSM_DL_DataModify(Security.CSSM_DL_DB_HANDLE DLDBHandle, uint RecordType, void* UniqueRecordIdentifier, Security.CSSM_DB_RECORD_ATTRIBUTE_DATA* AttributesToBeModified, Security.cssm_data* DataToBeModified, uint ModifyMode) =>
+        PommeCoreServicesDispatch.call_Security_CSSM_DL_DB_HANDLE_uint_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DataModify.Value, Native.Library, "CSSM_DL_DataModify"), DLDBHandle, RecordType, UniqueRecordIdentifier, AttributesToBeModified, DataToBeModified, ModifyMode, "CSSM_DL_DataModify");
     private static class Cache_CSSM_DL_DataGetFirst { internal static nint Value; }
-    public static int CSSM_DL_DataGetFirst(Security.cssm_dl_db_handle DLDBHandle, Security.cssm_query* Query, long* ResultsHandle, Security.cssm_db_record_attribute_data* Attributes, Security.cssm_data* Data, void** UniqueId) =>
-        PommeCoreServicesDispatch.call_Security_cssm_dl_db_handle_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DataGetFirst.Value, Native.Library, "CSSM_DL_DataGetFirst"), DLDBHandle, Query, ResultsHandle, Attributes, Data, UniqueId, "CSSM_DL_DataGetFirst");
+    public static int CSSM_DL_DataGetFirst(Security.CSSM_DL_DB_HANDLE DLDBHandle, Security.CSSM_QUERY* Query, long* ResultsHandle, Security.CSSM_DB_RECORD_ATTRIBUTE_DATA* Attributes, Security.cssm_data* Data, void** UniqueId) =>
+        PommeCoreServicesDispatch.call_Security_CSSM_DL_DB_HANDLE_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DataGetFirst.Value, Native.Library, "CSSM_DL_DataGetFirst"), DLDBHandle, Query, ResultsHandle, Attributes, Data, UniqueId, "CSSM_DL_DataGetFirst");
     private static class Cache_CSSM_DL_DataGetNext { internal static nint Value; }
-    public static int CSSM_DL_DataGetNext(Security.cssm_dl_db_handle DLDBHandle, long ResultsHandle, Security.cssm_db_record_attribute_data* Attributes, Security.cssm_data* Data, void** UniqueId) =>
-        PommeCoreServicesDispatch.call_Security_cssm_dl_db_handle_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DataGetNext.Value, Native.Library, "CSSM_DL_DataGetNext"), DLDBHandle, ResultsHandle, Attributes, Data, UniqueId, "CSSM_DL_DataGetNext");
+    public static int CSSM_DL_DataGetNext(Security.CSSM_DL_DB_HANDLE DLDBHandle, long ResultsHandle, Security.CSSM_DB_RECORD_ATTRIBUTE_DATA* Attributes, Security.cssm_data* Data, void** UniqueId) =>
+        PommeCoreServicesDispatch.call_Security_CSSM_DL_DB_HANDLE_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DataGetNext.Value, Native.Library, "CSSM_DL_DataGetNext"), DLDBHandle, ResultsHandle, Attributes, Data, UniqueId, "CSSM_DL_DataGetNext");
     private static class Cache_CSSM_DL_DataAbortQuery { internal static nint Value; }
-    public static int CSSM_DL_DataAbortQuery(Security.cssm_dl_db_handle DLDBHandle, long ResultsHandle) =>
-        PommeCoreServicesDispatch.call_Security_cssm_dl_db_handle_long_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DataAbortQuery.Value, Native.Library, "CSSM_DL_DataAbortQuery"), DLDBHandle, ResultsHandle, "CSSM_DL_DataAbortQuery");
+    public static int CSSM_DL_DataAbortQuery(Security.CSSM_DL_DB_HANDLE DLDBHandle, long ResultsHandle) =>
+        PommeCoreServicesDispatch.call_Security_CSSM_DL_DB_HANDLE_long_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DataAbortQuery.Value, Native.Library, "CSSM_DL_DataAbortQuery"), DLDBHandle, ResultsHandle, "CSSM_DL_DataAbortQuery");
     private static class Cache_CSSM_DL_DataGetFromUniqueRecordId { internal static nint Value; }
-    public static int CSSM_DL_DataGetFromUniqueRecordId(Security.cssm_dl_db_handle DLDBHandle, void* UniqueRecord, Security.cssm_db_record_attribute_data* Attributes, Security.cssm_data* Data) =>
-        PommeCoreServicesDispatch.call_Security_cssm_dl_db_handle_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DataGetFromUniqueRecordId.Value, Native.Library, "CSSM_DL_DataGetFromUniqueRecordId"), DLDBHandle, UniqueRecord, Attributes, Data, "CSSM_DL_DataGetFromUniqueRecordId");
+    public static int CSSM_DL_DataGetFromUniqueRecordId(Security.CSSM_DL_DB_HANDLE DLDBHandle, void* UniqueRecord, Security.CSSM_DB_RECORD_ATTRIBUTE_DATA* Attributes, Security.cssm_data* Data) =>
+        PommeCoreServicesDispatch.call_Security_CSSM_DL_DB_HANDLE_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_DataGetFromUniqueRecordId.Value, Native.Library, "CSSM_DL_DataGetFromUniqueRecordId"), DLDBHandle, UniqueRecord, Attributes, Data, "CSSM_DL_DataGetFromUniqueRecordId");
     private static class Cache_CSSM_DL_FreeUniqueRecord { internal static nint Value; }
-    public static int CSSM_DL_FreeUniqueRecord(Security.cssm_dl_db_handle DLDBHandle, void* UniqueRecord) =>
-        PommeCoreServicesDispatch.call_Security_cssm_dl_db_handle_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_FreeUniqueRecord.Value, Native.Library, "CSSM_DL_FreeUniqueRecord"), DLDBHandle, UniqueRecord, "CSSM_DL_FreeUniqueRecord");
+    public static int CSSM_DL_FreeUniqueRecord(Security.CSSM_DL_DB_HANDLE DLDBHandle, void* UniqueRecord) =>
+        PommeCoreServicesDispatch.call_Security_CSSM_DL_DB_HANDLE_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_FreeUniqueRecord.Value, Native.Library, "CSSM_DL_FreeUniqueRecord"), DLDBHandle, UniqueRecord, "CSSM_DL_FreeUniqueRecord");
     private static class Cache_CSSM_DL_PassThrough { internal static nint Value; }
-    public static int CSSM_DL_PassThrough(Security.cssm_dl_db_handle DLDBHandle, uint PassThroughId, void* InputParams, void** OutputParams) =>
-        PommeCoreServicesDispatch.call_Security_cssm_dl_db_handle_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_PassThrough.Value, Native.Library, "CSSM_DL_PassThrough"), DLDBHandle, PassThroughId, InputParams, OutputParams, "CSSM_DL_PassThrough");
+    public static int CSSM_DL_PassThrough(Security.CSSM_DL_DB_HANDLE DLDBHandle, uint PassThroughId, void* InputParams, void** OutputParams) =>
+        PommeCoreServicesDispatch.call_Security_CSSM_DL_DB_HANDLE_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CSSM_DL_PassThrough.Value, Native.Library, "CSSM_DL_PassThrough"), DLDBHandle, PassThroughId, InputParams, OutputParams, "CSSM_DL_PassThrough");
     private static class Cache_MDS_Initialize { internal static nint Value; }
-    public static int MDS_Initialize(Security.cssm_guid* pCallerGuid, Security.cssm_memory_funcs* pMemoryFunctions, Security.mds_funcs* pDlFunctions, long* hMds) =>
+    public static int MDS_Initialize(Security.CSSM_GUID* pCallerGuid, Security.CSSM_MEMORY_FUNCS* pMemoryFunctions, Security.MDS_FUNCS* pDlFunctions, long* hMds) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MDS_Initialize.Value, Native.Library, "MDS_Initialize"), pCallerGuid, pMemoryFunctions, pDlFunctions, hMds, "MDS_Initialize");
     private static class Cache_MDS_Terminate { internal static nint Value; }
     public static int MDS_Terminate(long MdsHandle) =>
@@ -6039,22 +6039,22 @@ public static unsafe partial class Security
     public static ulong SecACLGetTypeID() =>
         PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SecACLGetTypeID.Value, Native.Library, "SecACLGetTypeID"), "SecACLGetTypeID");
     private static class Cache_SecACLCreateFromSimpleContents { internal static nint Value; }
-    public static int SecACLCreateFromSimpleContents(Security.SecAccessRef access, CoreFoundation.CFArrayRef applicationList, CoreFoundation.CFStringRef description, Security.cssm_acl_keychain_prompt_selector* promptSelector, void** newAcl) =>
+    public static int SecACLCreateFromSimpleContents(Security.SecAccessRef access, CoreFoundation.CFArrayRef applicationList, CoreFoundation.CFStringRef description, Security.CSSM_ACL_KEYCHAIN_PROMPT_SELECTOR* promptSelector, Security.SecACLRef* newAcl) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecACLCreateFromSimpleContents.Value, Native.Library, "SecACLCreateFromSimpleContents"), access, applicationList, description, promptSelector, newAcl, "SecACLCreateFromSimpleContents");
     private static class Cache_SecACLCreateWithSimpleContents { internal static nint Value; }
-    public static int SecACLCreateWithSimpleContents(Security.SecAccessRef access, CoreFoundation.CFArrayRef applicationList, CoreFoundation.CFStringRef description, Security.SecKeychainPromptSelector promptSelector, void** newAcl) =>
+    public static int SecACLCreateWithSimpleContents(Security.SecAccessRef access, CoreFoundation.CFArrayRef applicationList, CoreFoundation.CFStringRef description, Security.SecKeychainPromptSelector promptSelector, Security.SecACLRef* newAcl) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_ushort_ptr_int(ObjCRuntime.Export(ref Cache_SecACLCreateWithSimpleContents.Value, Native.Library, "SecACLCreateWithSimpleContents"), access, applicationList, description, (ushort)promptSelector, newAcl, "SecACLCreateWithSimpleContents");
     private static class Cache_SecACLRemove { internal static nint Value; }
     public static int SecACLRemove(Security.SecACLRef aclRef) =>
         PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_SecACLRemove.Value, Native.Library, "SecACLRemove"), aclRef, "SecACLRemove");
     private static class Cache_SecACLCopySimpleContents { internal static nint Value; }
-    public static int SecACLCopySimpleContents(Security.SecACLRef acl, void** applicationList, void** description, Security.cssm_acl_keychain_prompt_selector* promptSelector) =>
+    public static int SecACLCopySimpleContents(Security.SecACLRef acl, CoreFoundation.CFArrayRef* applicationList, CoreFoundation.CFStringRef* description, Security.CSSM_ACL_KEYCHAIN_PROMPT_SELECTOR* promptSelector) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecACLCopySimpleContents.Value, Native.Library, "SecACLCopySimpleContents"), acl, applicationList, description, promptSelector, "SecACLCopySimpleContents");
     private static class Cache_SecACLCopyContents { internal static nint Value; }
-    public static int SecACLCopyContents(Security.SecACLRef acl, void** applicationList, void** description, Security.SecKeychainPromptSelector* promptSelector) =>
+    public static int SecACLCopyContents(Security.SecACLRef acl, CoreFoundation.CFArrayRef* applicationList, CoreFoundation.CFStringRef* description, Security.SecKeychainPromptSelector* promptSelector) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecACLCopyContents.Value, Native.Library, "SecACLCopyContents"), acl, applicationList, description, promptSelector, "SecACLCopyContents");
     private static class Cache_SecACLSetSimpleContents { internal static nint Value; }
-    public static int SecACLSetSimpleContents(Security.SecACLRef acl, CoreFoundation.CFArrayRef applicationList, CoreFoundation.CFStringRef description, Security.cssm_acl_keychain_prompt_selector* promptSelector) =>
+    public static int SecACLSetSimpleContents(Security.SecACLRef acl, CoreFoundation.CFArrayRef applicationList, CoreFoundation.CFStringRef description, Security.CSSM_ACL_KEYCHAIN_PROMPT_SELECTOR* promptSelector) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecACLSetSimpleContents.Value, Native.Library, "SecACLSetSimpleContents"), acl, applicationList, description, promptSelector, "SecACLSetSimpleContents");
     private static class Cache_SecACLSetContents { internal static nint Value; }
     public static int SecACLSetContents(Security.SecACLRef acl, CoreFoundation.CFArrayRef applicationList, CoreFoundation.CFStringRef description, Security.SecKeychainPromptSelector promptSelector) =>
@@ -6075,10 +6075,10 @@ public static unsafe partial class Security
     public static ulong SecIdentitySearchGetTypeID() =>
         PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SecIdentitySearchGetTypeID.Value, Native.Library, "SecIdentitySearchGetTypeID"), "SecIdentitySearchGetTypeID");
     private static class Cache_SecIdentitySearchCreate { internal static nint Value; }
-    public static int SecIdentitySearchCreate(void* keychainOrArray, uint keyUsage, void** searchRef) =>
+    public static int SecIdentitySearchCreate(void* keychainOrArray, uint keyUsage, Security.SecIdentitySearchRef* searchRef) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecIdentitySearchCreate.Value, Native.Library, "SecIdentitySearchCreate"), keychainOrArray, keyUsage, searchRef, "SecIdentitySearchCreate");
     private static class Cache_SecIdentitySearchCopyNext { internal static nint Value; }
-    public static int SecIdentitySearchCopyNext(Security.SecIdentitySearchRef searchRef, void** identity) =>
+    public static int SecIdentitySearchCopyNext(Security.SecIdentitySearchRef searchRef, Foundation.SecIdentityRef* identity) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecIdentitySearchCopyNext.Value, Native.Library, "SecIdentitySearchCopyNext"), searchRef, identity, "SecIdentitySearchCopyNext");
     private static class Cache_SecKeychainItemGetTypeID { internal static nint Value; }
     public static ulong SecKeychainItemGetTypeID() =>
@@ -6087,7 +6087,7 @@ public static unsafe partial class Security
     public static int SecKeychainItemModifyAttributesAndData(Security.SecKeychainItemRef itemRef, Security.SecKeychainAttributeList* attrList, uint length, void* data) =>
         PommeCoreServicesDispatch.call_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainItemModifyAttributesAndData.Value, Native.Library, "SecKeychainItemModifyAttributesAndData"), itemRef, attrList, length, data, "SecKeychainItemModifyAttributesAndData");
     private static class Cache_SecKeychainItemCreateFromContent { internal static nint Value; }
-    public static int SecKeychainItemCreateFromContent(Security.SecItemClass itemClass, Security.SecKeychainAttributeList* attrList, uint length, void* data, Security.SecKeychainRef keychainRef, Security.SecAccessRef initialAccess, void** itemRef) =>
+    public static int SecKeychainItemCreateFromContent(Security.SecItemClass itemClass, Security.SecKeychainAttributeList* attrList, uint length, void* data, Security.SecKeychainRef keychainRef, Security.SecAccessRef initialAccess, Security.SecKeychainItemRef* itemRef) =>
         PommeCoreServicesDispatch.call_uint_ptr_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainItemCreateFromContent.Value, Native.Library, "SecKeychainItemCreateFromContent"), (uint)itemClass, attrList, length, data, keychainRef, initialAccess, itemRef, "SecKeychainItemCreateFromContent");
     private static class Cache_SecKeychainItemModifyContent { internal static nint Value; }
     public static int SecKeychainItemModifyContent(Security.SecKeychainItemRef itemRef, Security.SecKeychainAttributeList* attrList, uint length, void* data) =>
@@ -6108,25 +6108,25 @@ public static unsafe partial class Security
     public static int SecKeychainItemDelete(Security.SecKeychainItemRef itemRef) =>
         PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainItemDelete.Value, Native.Library, "SecKeychainItemDelete"), itemRef, "SecKeychainItemDelete");
     private static class Cache_SecKeychainItemCopyKeychain { internal static nint Value; }
-    public static int SecKeychainItemCopyKeychain(Security.SecKeychainItemRef itemRef, void** keychainRef) =>
+    public static int SecKeychainItemCopyKeychain(Security.SecKeychainItemRef itemRef, Security.SecKeychainRef* keychainRef) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainItemCopyKeychain.Value, Native.Library, "SecKeychainItemCopyKeychain"), itemRef, keychainRef, "SecKeychainItemCopyKeychain");
     private static class Cache_SecKeychainItemCreateCopy { internal static nint Value; }
-    public static int SecKeychainItemCreateCopy(Security.SecKeychainItemRef itemRef, Security.SecKeychainRef destKeychainRef, Security.SecAccessRef initialAccess, void** itemCopy) =>
+    public static int SecKeychainItemCreateCopy(Security.SecKeychainItemRef itemRef, Security.SecKeychainRef destKeychainRef, Security.SecAccessRef initialAccess, Security.SecKeychainItemRef* itemCopy) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainItemCreateCopy.Value, Native.Library, "SecKeychainItemCreateCopy"), itemRef, destKeychainRef, initialAccess, itemCopy, "SecKeychainItemCreateCopy");
     private static class Cache_SecKeychainItemCreatePersistentReference { internal static nint Value; }
-    public static int SecKeychainItemCreatePersistentReference(Security.SecKeychainItemRef itemRef, void** persistentItemRef) =>
+    public static int SecKeychainItemCreatePersistentReference(Security.SecKeychainItemRef itemRef, CoreFoundation.CFDataRef* persistentItemRef) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainItemCreatePersistentReference.Value, Native.Library, "SecKeychainItemCreatePersistentReference"), itemRef, persistentItemRef, "SecKeychainItemCreatePersistentReference");
     private static class Cache_SecKeychainItemCopyFromPersistentReference { internal static nint Value; }
-    public static int SecKeychainItemCopyFromPersistentReference(CoreFoundation.CFDataRef persistentItemRef, void** itemRef) =>
+    public static int SecKeychainItemCopyFromPersistentReference(CoreFoundation.CFDataRef persistentItemRef, Security.SecKeychainItemRef* itemRef) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainItemCopyFromPersistentReference.Value, Native.Library, "SecKeychainItemCopyFromPersistentReference"), persistentItemRef, itemRef, "SecKeychainItemCopyFromPersistentReference");
     private static class Cache_SecKeychainItemGetDLDBHandle { internal static nint Value; }
-    public static int SecKeychainItemGetDLDBHandle(Security.SecKeychainItemRef keyItemRef, Security.cssm_dl_db_handle* dldbHandle) =>
+    public static int SecKeychainItemGetDLDBHandle(Security.SecKeychainItemRef keyItemRef, Security.CSSM_DL_DB_HANDLE* dldbHandle) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainItemGetDLDBHandle.Value, Native.Library, "SecKeychainItemGetDLDBHandle"), keyItemRef, dldbHandle, "SecKeychainItemGetDLDBHandle");
     private static class Cache_SecKeychainItemGetUniqueRecordID { internal static nint Value; }
     public static int SecKeychainItemGetUniqueRecordID(Security.SecKeychainItemRef itemRef, void** uniqueRecordID) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainItemGetUniqueRecordID.Value, Native.Library, "SecKeychainItemGetUniqueRecordID"), itemRef, uniqueRecordID, "SecKeychainItemGetUniqueRecordID");
     private static class Cache_SecKeychainItemCopyAccess { internal static nint Value; }
-    public static int SecKeychainItemCopyAccess(Security.SecKeychainItemRef itemRef, void** access) =>
+    public static int SecKeychainItemCopyAccess(Security.SecKeychainItemRef itemRef, Security.SecAccessRef* access) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainItemCopyAccess.Value, Native.Library, "SecKeychainItemCopyAccess"), itemRef, access, "SecKeychainItemCopyAccess");
     private static class Cache_SecKeychainItemSetAccess { internal static nint Value; }
     public static int SecKeychainItemSetAccess(Security.SecKeychainItemRef itemRef, Security.SecAccessRef access) =>
@@ -6135,34 +6135,34 @@ public static unsafe partial class Security
     public static ulong SecKeychainSearchGetTypeID() =>
         PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SecKeychainSearchGetTypeID.Value, Native.Library, "SecKeychainSearchGetTypeID"), "SecKeychainSearchGetTypeID");
     private static class Cache_SecKeychainSearchCreateFromAttributes { internal static nint Value; }
-    public static int SecKeychainSearchCreateFromAttributes(void* keychainOrArray, Security.SecItemClass itemClass, Security.SecKeychainAttributeList* attrList, void** searchRef) =>
+    public static int SecKeychainSearchCreateFromAttributes(void* keychainOrArray, Security.SecItemClass itemClass, Security.SecKeychainAttributeList* attrList, Security.SecKeychainSearchRef* searchRef) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainSearchCreateFromAttributes.Value, Native.Library, "SecKeychainSearchCreateFromAttributes"), keychainOrArray, (uint)itemClass, attrList, searchRef, "SecKeychainSearchCreateFromAttributes");
     private static class Cache_SecKeychainSearchCopyNext { internal static nint Value; }
-    public static int SecKeychainSearchCopyNext(Security.SecKeychainSearchRef searchRef, void** itemRef) =>
+    public static int SecKeychainSearchCopyNext(Security.SecKeychainSearchRef searchRef, Security.SecKeychainItemRef* itemRef) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecKeychainSearchCopyNext.Value, Native.Library, "SecKeychainSearchCopyNext"), searchRef, itemRef, "SecKeychainSearchCopyNext");
     private static class Cache_SecPolicySearchGetTypeID { internal static nint Value; }
     public static ulong SecPolicySearchGetTypeID() =>
         PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SecPolicySearchGetTypeID.Value, Native.Library, "SecPolicySearchGetTypeID"), "SecPolicySearchGetTypeID");
     private static class Cache_SecPolicySearchCreate { internal static nint Value; }
-    public static int SecPolicySearchCreate(uint certType, Security.cssm_data* policyOID, Security.cssm_data* value, void** searchRef) =>
+    public static int SecPolicySearchCreate(uint certType, Security.cssm_data* policyOID, Security.cssm_data* value, Security.SecPolicySearchRef* searchRef) =>
         PommeCoreServicesDispatch.call_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecPolicySearchCreate.Value, Native.Library, "SecPolicySearchCreate"), certType, policyOID, value, searchRef, "SecPolicySearchCreate");
     private static class Cache_SecPolicySearchCopyNext { internal static nint Value; }
-    public static int SecPolicySearchCopyNext(Security.SecPolicySearchRef searchRef, void** policyRef) =>
+    public static int SecPolicySearchCopyNext(Security.SecPolicySearchRef searchRef, Security.SecPolicyRef* policyRef) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecPolicySearchCopyNext.Value, Native.Library, "SecPolicySearchCopyNext"), searchRef, policyRef, "SecPolicySearchCopyNext");
     private static class Cache_SecTrustedApplicationGetTypeID { internal static nint Value; }
     public static ulong SecTrustedApplicationGetTypeID() =>
         PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SecTrustedApplicationGetTypeID.Value, Native.Library, "SecTrustedApplicationGetTypeID"), "SecTrustedApplicationGetTypeID");
     private static class Cache_SecTrustedApplicationCreateFromPath { internal static nint Value; }
-    public static int SecTrustedApplicationCreateFromPath(sbyte* path, void** app) =>
+    public static int SecTrustedApplicationCreateFromPath(sbyte* path, Security.SecTrustedApplicationRef* app) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecTrustedApplicationCreateFromPath.Value, Native.Library, "SecTrustedApplicationCreateFromPath"), path, app, "SecTrustedApplicationCreateFromPath");
     private static class Cache_SecTrustedApplicationCopyData { internal static nint Value; }
-    public static int SecTrustedApplicationCopyData(Security.SecTrustedApplicationRef appRef, void** data) =>
+    public static int SecTrustedApplicationCopyData(Security.SecTrustedApplicationRef appRef, CoreFoundation.CFDataRef* data) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecTrustedApplicationCopyData.Value, Native.Library, "SecTrustedApplicationCopyData"), appRef, data, "SecTrustedApplicationCopyData");
     private static class Cache_SecTrustedApplicationSetData { internal static nint Value; }
     public static int SecTrustedApplicationSetData(Security.SecTrustedApplicationRef appRef, CoreFoundation.CFDataRef data) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecTrustedApplicationSetData.Value, Native.Library, "SecTrustedApplicationSetData"), appRef, data, "SecTrustedApplicationSetData");
     private static class Cache_SecTrustSettingsCopyTrustSettings { internal static nint Value; }
-    public static int SecTrustSettingsCopyTrustSettings(Security.SecCertificateRef certRef, Security.SecTrustSettingsDomain domain, void** trustSettings) =>
+    public static int SecTrustSettingsCopyTrustSettings(Security.SecCertificateRef certRef, Security.SecTrustSettingsDomain domain, CoreFoundation.CFArrayRef* trustSettings) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecTrustSettingsCopyTrustSettings.Value, Native.Library, "SecTrustSettingsCopyTrustSettings"), certRef, (uint)domain, trustSettings, "SecTrustSettingsCopyTrustSettings");
     private static class Cache_SecTrustSettingsSetTrustSettings { internal static nint Value; }
     public static int SecTrustSettingsSetTrustSettings(Security.SecCertificateRef certRef, Security.SecTrustSettingsDomain domain, void* trustSettingsDictOrArray) =>
@@ -6171,13 +6171,13 @@ public static unsafe partial class Security
     public static int SecTrustSettingsRemoveTrustSettings(Security.SecCertificateRef certRef, Security.SecTrustSettingsDomain domain) =>
         PommeCoreServicesDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_SecTrustSettingsRemoveTrustSettings.Value, Native.Library, "SecTrustSettingsRemoveTrustSettings"), certRef, (uint)domain, "SecTrustSettingsRemoveTrustSettings");
     private static class Cache_SecTrustSettingsCopyCertificates { internal static nint Value; }
-    public static int SecTrustSettingsCopyCertificates(Security.SecTrustSettingsDomain domain, void** certArray) =>
+    public static int SecTrustSettingsCopyCertificates(Security.SecTrustSettingsDomain domain, CoreFoundation.CFArrayRef* certArray) =>
         PommeCoreServicesDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecTrustSettingsCopyCertificates.Value, Native.Library, "SecTrustSettingsCopyCertificates"), (uint)domain, certArray, "SecTrustSettingsCopyCertificates");
     private static class Cache_SecTrustSettingsCopyModificationDate { internal static nint Value; }
-    public static int SecTrustSettingsCopyModificationDate(Security.SecCertificateRef certRef, Security.SecTrustSettingsDomain domain, void** modificationDate) =>
+    public static int SecTrustSettingsCopyModificationDate(Security.SecCertificateRef certRef, Security.SecTrustSettingsDomain domain, CoreFoundation.CFDateRef* modificationDate) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecTrustSettingsCopyModificationDate.Value, Native.Library, "SecTrustSettingsCopyModificationDate"), certRef, (uint)domain, modificationDate, "SecTrustSettingsCopyModificationDate");
     private static class Cache_SecTrustSettingsCreateExternalRepresentation { internal static nint Value; }
-    public static int SecTrustSettingsCreateExternalRepresentation(Security.SecTrustSettingsDomain domain, void** trustSettings) =>
+    public static int SecTrustSettingsCreateExternalRepresentation(Security.SecTrustSettingsDomain domain, CoreFoundation.CFDataRef* trustSettings) =>
         PommeCoreServicesDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecTrustSettingsCreateExternalRepresentation.Value, Native.Library, "SecTrustSettingsCreateExternalRepresentation"), (uint)domain, trustSettings, "SecTrustSettingsCreateExternalRepresentation");
     private static class Cache_SecTrustSettingsImportExternalRepresentation { internal static nint Value; }
     public static int SecTrustSettingsImportExternalRepresentation(Security.SecTrustSettingsDomain domain, CoreFoundation.CFDataRef trustSettings) =>
@@ -6186,10 +6186,10 @@ public static unsafe partial class Security
     public static ulong SecStaticCodeGetTypeID() =>
         PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SecStaticCodeGetTypeID.Value, Native.Library, "SecStaticCodeGetTypeID"), "SecStaticCodeGetTypeID");
     private static class Cache_SecStaticCodeCreateWithPath { internal static nint Value; }
-    public static int SecStaticCodeCreateWithPath(CoreFoundation.CFURLRef path, Security.SecCSFlags flags, void** staticCode) =>
+    public static int SecStaticCodeCreateWithPath(CoreFoundation.CFURLRef path, Security.SecCSFlags flags, Security.SecStaticCodeRef* staticCode) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecStaticCodeCreateWithPath.Value, Native.Library, "SecStaticCodeCreateWithPath"), path, (uint)flags, staticCode, "SecStaticCodeCreateWithPath");
     private static class Cache_SecStaticCodeCreateWithPathAndAttributes { internal static nint Value; }
-    public static int SecStaticCodeCreateWithPathAndAttributes(CoreFoundation.CFURLRef path, Security.SecCSFlags flags, CoreFoundation.CFDictionaryRef attributes, void** staticCode) =>
+    public static int SecStaticCodeCreateWithPathAndAttributes(CoreFoundation.CFURLRef path, Security.SecCSFlags flags, CoreFoundation.CFDictionaryRef attributes, Security.SecStaticCodeRef* staticCode) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecStaticCodeCreateWithPathAndAttributes.Value, Native.Library, "SecStaticCodeCreateWithPathAndAttributes"), path, (uint)flags, attributes, staticCode, "SecStaticCodeCreateWithPathAndAttributes");
     private static class Cache_SecStaticCodeCheckValidity { internal static nint Value; }
     public static int SecStaticCodeCheckValidity(Security.SecStaticCodeRef staticCode, Security.SecCSFlags flags, Security.SecRequirementRef requirement) =>
@@ -6201,19 +6201,19 @@ public static unsafe partial class Security
     public static ulong SecCodeGetTypeID() =>
         PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SecCodeGetTypeID.Value, Native.Library, "SecCodeGetTypeID"), "SecCodeGetTypeID");
     private static class Cache_SecCodeCopySelf { internal static nint Value; }
-    public static int SecCodeCopySelf(Security.SecCSFlags flags, void** self) =>
+    public static int SecCodeCopySelf(Security.SecCSFlags flags, Security.SecCodeRef* self) =>
         PommeCoreServicesDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecCodeCopySelf.Value, Native.Library, "SecCodeCopySelf"), (uint)flags, self, "SecCodeCopySelf");
     private static class Cache_SecCodeCopyStaticCode { internal static nint Value; }
-    public static int SecCodeCopyStaticCode(Security.SecCodeRef code, Security.SecCSFlags flags, void** staticCode) =>
+    public static int SecCodeCopyStaticCode(Security.SecCodeRef code, Security.SecCSFlags flags, Security.SecStaticCodeRef* staticCode) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecCodeCopyStaticCode.Value, Native.Library, "SecCodeCopyStaticCode"), code, (uint)flags, staticCode, "SecCodeCopyStaticCode");
     private static class Cache_SecCodeCopyHost { internal static nint Value; }
-    public static int SecCodeCopyHost(Security.SecCodeRef guest, Security.SecCSFlags flags, void** host) =>
+    public static int SecCodeCopyHost(Security.SecCodeRef guest, Security.SecCSFlags flags, Security.SecCodeRef* host) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecCodeCopyHost.Value, Native.Library, "SecCodeCopyHost"), guest, (uint)flags, host, "SecCodeCopyHost");
     private static class Cache_SecCodeCopyGuestWithAttributes { internal static nint Value; }
-    public static int SecCodeCopyGuestWithAttributes(Security.SecCodeRef host, CoreFoundation.CFDictionaryRef attributes, Security.SecCSFlags flags, void** guest) =>
+    public static int SecCodeCopyGuestWithAttributes(Security.SecCodeRef host, CoreFoundation.CFDictionaryRef attributes, Security.SecCSFlags flags, Security.SecCodeRef* guest) =>
         PommeCoreServicesDispatch.call_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecCodeCopyGuestWithAttributes.Value, Native.Library, "SecCodeCopyGuestWithAttributes"), host, attributes, (uint)flags, guest, "SecCodeCopyGuestWithAttributes");
     private static class Cache_SecCodeCreateWithXPCMessage { internal static nint Value; }
-    public static int SecCodeCreateWithXPCMessage(ObjCRuntime.NSObject message, Security.SecCSFlags flags, void** target) =>
+    public static int SecCodeCreateWithXPCMessage(ObjCRuntime.NSObject message, Security.SecCSFlags flags, Security.SecCodeRef* target) =>
         PommeCoreServicesDispatch.call_nint_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecCodeCreateWithXPCMessage.Value, Native.Library, "SecCodeCreateWithXPCMessage"), message.Handle, (uint)flags, target, "SecCodeCreateWithXPCMessage");
     private static class Cache_SecCodeCheckValidity { internal static nint Value; }
     public static int SecCodeCheckValidity(Security.SecCodeRef code, Security.SecCSFlags flags, Security.SecRequirementRef requirement) =>
@@ -6225,13 +6225,13 @@ public static unsafe partial class Security
     public static int SecCodeValidateFileResource(Security.SecStaticCodeRef code, CoreFoundation.CFStringRef relativePath, CoreFoundation.CFDataRef fileData, Security.SecCSFlags flags) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_SecCodeValidateFileResource.Value, Native.Library, "SecCodeValidateFileResource"), code, relativePath, fileData, (uint)flags, "SecCodeValidateFileResource");
     private static class Cache_SecCodeCopyPath { internal static nint Value; }
-    public static int SecCodeCopyPath(Security.SecStaticCodeRef staticCode, Security.SecCSFlags flags, void** path) =>
+    public static int SecCodeCopyPath(Security.SecStaticCodeRef staticCode, Security.SecCSFlags flags, CoreFoundation.CFURLRef* path) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecCodeCopyPath.Value, Native.Library, "SecCodeCopyPath"), staticCode, (uint)flags, path, "SecCodeCopyPath");
     private static class Cache_SecCodeCopyDesignatedRequirement { internal static nint Value; }
-    public static int SecCodeCopyDesignatedRequirement(Security.SecStaticCodeRef code, Security.SecCSFlags flags, void** requirement) =>
+    public static int SecCodeCopyDesignatedRequirement(Security.SecStaticCodeRef code, Security.SecCSFlags flags, Security.SecRequirementRef* requirement) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecCodeCopyDesignatedRequirement.Value, Native.Library, "SecCodeCopyDesignatedRequirement"), code, (uint)flags, requirement, "SecCodeCopyDesignatedRequirement");
     private static class Cache_SecCodeCopySigningInformation { internal static nint Value; }
-    public static int SecCodeCopySigningInformation(Security.SecStaticCodeRef code, Security.SecCSFlags flags, void** information) =>
+    public static int SecCodeCopySigningInformation(Security.SecStaticCodeRef code, Security.SecCSFlags flags, CoreFoundation.CFDictionaryRef* information) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecCodeCopySigningInformation.Value, Native.Library, "SecCodeCopySigningInformation"), code, (uint)flags, information, "SecCodeCopySigningInformation");
     private static class Cache_SecCodeMapMemory { internal static nint Value; }
     public static int SecCodeMapMemory(Security.SecStaticCodeRef code, Security.SecCSFlags flags) =>
@@ -6258,19 +6258,19 @@ public static unsafe partial class Security
     public static ulong SecRequirementGetTypeID() =>
         PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SecRequirementGetTypeID.Value, Native.Library, "SecRequirementGetTypeID"), "SecRequirementGetTypeID");
     private static class Cache_SecRequirementCreateWithData { internal static nint Value; }
-    public static int SecRequirementCreateWithData(CoreFoundation.CFDataRef data, Security.SecCSFlags flags, void** requirement) =>
+    public static int SecRequirementCreateWithData(CoreFoundation.CFDataRef data, Security.SecCSFlags flags, Security.SecRequirementRef* requirement) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecRequirementCreateWithData.Value, Native.Library, "SecRequirementCreateWithData"), data, (uint)flags, requirement, "SecRequirementCreateWithData");
     private static class Cache_SecRequirementCreateWithString { internal static nint Value; }
-    public static int SecRequirementCreateWithString(CoreFoundation.CFStringRef text, Security.SecCSFlags flags, void** requirement) =>
+    public static int SecRequirementCreateWithString(CoreFoundation.CFStringRef text, Security.SecCSFlags flags, Security.SecRequirementRef* requirement) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecRequirementCreateWithString.Value, Native.Library, "SecRequirementCreateWithString"), text, (uint)flags, requirement, "SecRequirementCreateWithString");
     private static class Cache_SecRequirementCreateWithStringAndErrors { internal static nint Value; }
-    public static int SecRequirementCreateWithStringAndErrors(CoreFoundation.CFStringRef text, Security.SecCSFlags flags, CoreFoundation.CFErrorRef* errors, void** requirement) =>
+    public static int SecRequirementCreateWithStringAndErrors(CoreFoundation.CFStringRef text, Security.SecCSFlags flags, CoreFoundation.CFErrorRef* errors, Security.SecRequirementRef* requirement) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SecRequirementCreateWithStringAndErrors.Value, Native.Library, "SecRequirementCreateWithStringAndErrors"), text, (uint)flags, errors, requirement, "SecRequirementCreateWithStringAndErrors");
     private static class Cache_SecRequirementCopyData { internal static nint Value; }
-    public static int SecRequirementCopyData(Security.SecRequirementRef requirement, Security.SecCSFlags flags, void** data) =>
+    public static int SecRequirementCopyData(Security.SecRequirementRef requirement, Security.SecCSFlags flags, CoreFoundation.CFDataRef* data) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecRequirementCopyData.Value, Native.Library, "SecRequirementCopyData"), requirement, (uint)flags, data, "SecRequirementCopyData");
     private static class Cache_SecRequirementCopyString { internal static nint Value; }
-    public static int SecRequirementCopyString(Security.SecRequirementRef requirement, Security.SecCSFlags flags, void** text) =>
+    public static int SecRequirementCopyString(Security.SecRequirementRef requirement, Security.SecCSFlags flags, CoreFoundation.CFStringRef* text) =>
         PommeCoreServicesDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_SecRequirementCopyString.Value, Native.Library, "SecRequirementCopyString"), requirement, (uint)flags, text, "SecRequirementCopyString");
     private static class Cache_SecTaskGetTypeID { internal static nint Value; }
     public static ulong SecTaskGetTypeID() =>
@@ -6288,7 +6288,7 @@ public static unsafe partial class Security
     public static CoreFoundation.CFStringRef SecTaskCopySigningIdentifier(Security.SecTaskRef task, CoreFoundation.CFErrorRef* error) =>
         (CoreFoundation.CFStringRef)PommeCoreServicesDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SecTaskCopySigningIdentifier.Value, Native.Library, "SecTaskCopySigningIdentifier"), task, error, "SecTaskCopySigningIdentifier");
     private static class Cache_AuthorizationRightGet { internal static nint Value; }
-    public static int AuthorizationRightGet(sbyte* rightName, void** rightDefinition) =>
+    public static int AuthorizationRightGet(sbyte* rightName, CoreFoundation.CFDictionaryRef* rightDefinition) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AuthorizationRightGet.Value, Native.Library, "AuthorizationRightGet"), rightName, rightDefinition, "AuthorizationRightGet");
     private static class Cache_AuthorizationRightSet { internal static nint Value; }
     public static int AuthorizationRightSet(Security.AuthorizationRef authRef, sbyte* rightName, void* rightDefinition, CoreFoundation.CFStringRef descriptionKey, CoreFoundation.CFBundleRef bundle, CoreFoundation.CFStringRef localeTableName) =>
@@ -6300,7 +6300,7 @@ public static unsafe partial class Security
     public static ulong CMSDecoderGetTypeID() =>
         PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CMSDecoderGetTypeID.Value, Native.Library, "CMSDecoderGetTypeID"), "CMSDecoderGetTypeID");
     private static class Cache_CMSDecoderCreate { internal static nint Value; }
-    public static int CMSDecoderCreate(void** cmsDecoderOut) =>
+    public static int CMSDecoderCreate(Security.CMSDecoderRef* cmsDecoderOut) =>
         PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CMSDecoderCreate.Value, Native.Library, "CMSDecoderCreate"), cmsDecoderOut, "CMSDecoderCreate");
     private static class Cache_CMSDecoderUpdateMessage { internal static nint Value; }
     public static int CMSDecoderUpdateMessage(Security.CMSDecoderRef cmsDecoder, void* msgBytes, nuint msgBytesLen) =>
@@ -6312,7 +6312,7 @@ public static unsafe partial class Security
     public static int CMSDecoderSetDetachedContent(Security.CMSDecoderRef cmsDecoder, CoreFoundation.CFDataRef detachedContent) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSDecoderSetDetachedContent.Value, Native.Library, "CMSDecoderSetDetachedContent"), cmsDecoder, detachedContent, "CMSDecoderSetDetachedContent");
     private static class Cache_CMSDecoderCopyDetachedContent { internal static nint Value; }
-    public static int CMSDecoderCopyDetachedContent(Security.CMSDecoderRef cmsDecoder, void** detachedContentOut) =>
+    public static int CMSDecoderCopyDetachedContent(Security.CMSDecoderRef cmsDecoder, CoreFoundation.CFDataRef* detachedContentOut) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSDecoderCopyDetachedContent.Value, Native.Library, "CMSDecoderCopyDetachedContent"), cmsDecoder, detachedContentOut, "CMSDecoderCopyDetachedContent");
     private static class Cache_CMSDecoderSetSearchKeychain { internal static nint Value; }
     public static int CMSDecoderSetSearchKeychain(Security.CMSDecoderRef cmsDecoder, void* keychainOrArray) =>
@@ -6321,25 +6321,25 @@ public static unsafe partial class Security
     public static int CMSDecoderGetNumSigners(Security.CMSDecoderRef cmsDecoder, nuint* numSignersOut) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSDecoderGetNumSigners.Value, Native.Library, "CMSDecoderGetNumSigners"), cmsDecoder, numSignersOut, "CMSDecoderGetNumSigners");
     private static class Cache_CMSDecoderCopySignerStatus { internal static nint Value; }
-    public static int CMSDecoderCopySignerStatus(Security.CMSDecoderRef cmsDecoder, nuint signerIndex, void* policyOrArray, byte evaluateSecTrust, Security.CMSSignerStatus* signerStatusOut, void** secTrustOut, int* certVerifyResultCodeOut) =>
+    public static int CMSDecoderCopySignerStatus(Security.CMSDecoderRef cmsDecoder, nuint signerIndex, void* policyOrArray, byte evaluateSecTrust, Security.CMSSignerStatus* signerStatusOut, Foundation.SecTrustRef* secTrustOut, int* certVerifyResultCodeOut) =>
         PommeCoreServicesDispatch.call_ptr_nuint_ptr_byte_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSDecoderCopySignerStatus.Value, Native.Library, "CMSDecoderCopySignerStatus"), cmsDecoder, signerIndex, policyOrArray, evaluateSecTrust, signerStatusOut, secTrustOut, certVerifyResultCodeOut, "CMSDecoderCopySignerStatus");
     private static class Cache_CMSDecoderCopySignerEmailAddress { internal static nint Value; }
-    public static int CMSDecoderCopySignerEmailAddress(Security.CMSDecoderRef cmsDecoder, nuint signerIndex, void** signerEmailAddressOut) =>
+    public static int CMSDecoderCopySignerEmailAddress(Security.CMSDecoderRef cmsDecoder, nuint signerIndex, CoreFoundation.CFStringRef* signerEmailAddressOut) =>
         PommeCoreServicesDispatch.call_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_CMSDecoderCopySignerEmailAddress.Value, Native.Library, "CMSDecoderCopySignerEmailAddress"), cmsDecoder, signerIndex, signerEmailAddressOut, "CMSDecoderCopySignerEmailAddress");
     private static class Cache_CMSDecoderCopySignerCert { internal static nint Value; }
-    public static int CMSDecoderCopySignerCert(Security.CMSDecoderRef cmsDecoder, nuint signerIndex, void** signerCertOut) =>
+    public static int CMSDecoderCopySignerCert(Security.CMSDecoderRef cmsDecoder, nuint signerIndex, Security.SecCertificateRef* signerCertOut) =>
         PommeCoreServicesDispatch.call_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_CMSDecoderCopySignerCert.Value, Native.Library, "CMSDecoderCopySignerCert"), cmsDecoder, signerIndex, signerCertOut, "CMSDecoderCopySignerCert");
     private static class Cache_CMSDecoderIsContentEncrypted { internal static nint Value; }
     public static int CMSDecoderIsContentEncrypted(Security.CMSDecoderRef cmsDecoder, byte* isEncryptedOut) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSDecoderIsContentEncrypted.Value, Native.Library, "CMSDecoderIsContentEncrypted"), cmsDecoder, isEncryptedOut, "CMSDecoderIsContentEncrypted");
     private static class Cache_CMSDecoderCopyEncapsulatedContentType { internal static nint Value; }
-    public static int CMSDecoderCopyEncapsulatedContentType(Security.CMSDecoderRef cmsDecoder, void** eContentTypeOut) =>
+    public static int CMSDecoderCopyEncapsulatedContentType(Security.CMSDecoderRef cmsDecoder, CoreFoundation.CFDataRef* eContentTypeOut) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSDecoderCopyEncapsulatedContentType.Value, Native.Library, "CMSDecoderCopyEncapsulatedContentType"), cmsDecoder, eContentTypeOut, "CMSDecoderCopyEncapsulatedContentType");
     private static class Cache_CMSDecoderCopyAllCerts { internal static nint Value; }
-    public static int CMSDecoderCopyAllCerts(Security.CMSDecoderRef cmsDecoder, void** certsOut) =>
+    public static int CMSDecoderCopyAllCerts(Security.CMSDecoderRef cmsDecoder, CoreFoundation.CFArrayRef* certsOut) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSDecoderCopyAllCerts.Value, Native.Library, "CMSDecoderCopyAllCerts"), cmsDecoder, certsOut, "CMSDecoderCopyAllCerts");
     private static class Cache_CMSDecoderCopyContent { internal static nint Value; }
-    public static int CMSDecoderCopyContent(Security.CMSDecoderRef cmsDecoder, void** contentOut) =>
+    public static int CMSDecoderCopyContent(Security.CMSDecoderRef cmsDecoder, CoreFoundation.CFDataRef* contentOut) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSDecoderCopyContent.Value, Native.Library, "CMSDecoderCopyContent"), cmsDecoder, contentOut, "CMSDecoderCopyContent");
     private static class Cache_CMSDecoderCopySignerSigningTime { internal static nint Value; }
     public static int CMSDecoderCopySignerSigningTime(Security.CMSDecoderRef cmsDecoder, nuint signerIndex, double* signingTime) =>
@@ -6351,13 +6351,13 @@ public static unsafe partial class Security
     public static int CMSDecoderCopySignerTimestampWithPolicy(Security.CMSDecoderRef cmsDecoder, void* timeStampPolicy, nuint signerIndex, double* timestamp) =>
         PommeCoreServicesDispatch.call_ptr_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_CMSDecoderCopySignerTimestampWithPolicy.Value, Native.Library, "CMSDecoderCopySignerTimestampWithPolicy"), cmsDecoder, timeStampPolicy, signerIndex, timestamp, "CMSDecoderCopySignerTimestampWithPolicy");
     private static class Cache_CMSDecoderCopySignerTimestampCertificates { internal static nint Value; }
-    public static int CMSDecoderCopySignerTimestampCertificates(Security.CMSDecoderRef cmsDecoder, nuint signerIndex, void** certificateRefs) =>
+    public static int CMSDecoderCopySignerTimestampCertificates(Security.CMSDecoderRef cmsDecoder, nuint signerIndex, CoreFoundation.CFArrayRef* certificateRefs) =>
         PommeCoreServicesDispatch.call_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_CMSDecoderCopySignerTimestampCertificates.Value, Native.Library, "CMSDecoderCopySignerTimestampCertificates"), cmsDecoder, signerIndex, certificateRefs, "CMSDecoderCopySignerTimestampCertificates");
     private static class Cache_CMSEncoderGetTypeID { internal static nint Value; }
     public static ulong CMSEncoderGetTypeID() =>
         PommeCoreServicesDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CMSEncoderGetTypeID.Value, Native.Library, "CMSEncoderGetTypeID"), "CMSEncoderGetTypeID");
     private static class Cache_CMSEncoderCreate { internal static nint Value; }
-    public static int CMSEncoderCreate(void** cmsEncoderOut) =>
+    public static int CMSEncoderCreate(Security.CMSEncoderRef* cmsEncoderOut) =>
         PommeCoreServicesDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CMSEncoderCreate.Value, Native.Library, "CMSEncoderCreate"), cmsEncoderOut, "CMSEncoderCreate");
     private static class Cache_CMSEncoderSetSignerAlgorithm { internal static nint Value; }
     public static int CMSEncoderSetSignerAlgorithm(Security.CMSEncoderRef cmsEncoder, CoreFoundation.CFStringRef digestAlgorithm) =>
@@ -6366,13 +6366,13 @@ public static unsafe partial class Security
     public static int CMSEncoderAddSigners(Security.CMSEncoderRef cmsEncoder, void* signerOrArray) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSEncoderAddSigners.Value, Native.Library, "CMSEncoderAddSigners"), cmsEncoder, signerOrArray, "CMSEncoderAddSigners");
     private static class Cache_CMSEncoderCopySigners { internal static nint Value; }
-    public static int CMSEncoderCopySigners(Security.CMSEncoderRef cmsEncoder, void** signersOut) =>
+    public static int CMSEncoderCopySigners(Security.CMSEncoderRef cmsEncoder, CoreFoundation.CFArrayRef* signersOut) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSEncoderCopySigners.Value, Native.Library, "CMSEncoderCopySigners"), cmsEncoder, signersOut, "CMSEncoderCopySigners");
     private static class Cache_CMSEncoderAddRecipients { internal static nint Value; }
     public static int CMSEncoderAddRecipients(Security.CMSEncoderRef cmsEncoder, void* recipientOrArray) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSEncoderAddRecipients.Value, Native.Library, "CMSEncoderAddRecipients"), cmsEncoder, recipientOrArray, "CMSEncoderAddRecipients");
     private static class Cache_CMSEncoderCopyRecipients { internal static nint Value; }
-    public static int CMSEncoderCopyRecipients(Security.CMSEncoderRef cmsEncoder, void** recipientsOut) =>
+    public static int CMSEncoderCopyRecipients(Security.CMSEncoderRef cmsEncoder, CoreFoundation.CFArrayRef* recipientsOut) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSEncoderCopyRecipients.Value, Native.Library, "CMSEncoderCopyRecipients"), cmsEncoder, recipientsOut, "CMSEncoderCopyRecipients");
     private static class Cache_CMSEncoderSetHasDetachedContent { internal static nint Value; }
     public static int CMSEncoderSetHasDetachedContent(Security.CMSEncoderRef cmsEncoder, byte detachedContent) =>
@@ -6387,13 +6387,13 @@ public static unsafe partial class Security
     public static int CMSEncoderSetEncapsulatedContentTypeOID(Security.CMSEncoderRef cmsEncoder, void* eContentTypeOID) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSEncoderSetEncapsulatedContentTypeOID.Value, Native.Library, "CMSEncoderSetEncapsulatedContentTypeOID"), cmsEncoder, eContentTypeOID, "CMSEncoderSetEncapsulatedContentTypeOID");
     private static class Cache_CMSEncoderCopyEncapsulatedContentType { internal static nint Value; }
-    public static int CMSEncoderCopyEncapsulatedContentType(Security.CMSEncoderRef cmsEncoder, void** eContentTypeOut) =>
+    public static int CMSEncoderCopyEncapsulatedContentType(Security.CMSEncoderRef cmsEncoder, CoreFoundation.CFDataRef* eContentTypeOut) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSEncoderCopyEncapsulatedContentType.Value, Native.Library, "CMSEncoderCopyEncapsulatedContentType"), cmsEncoder, eContentTypeOut, "CMSEncoderCopyEncapsulatedContentType");
     private static class Cache_CMSEncoderAddSupportingCerts { internal static nint Value; }
     public static int CMSEncoderAddSupportingCerts(Security.CMSEncoderRef cmsEncoder, void* certOrArray) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSEncoderAddSupportingCerts.Value, Native.Library, "CMSEncoderAddSupportingCerts"), cmsEncoder, certOrArray, "CMSEncoderAddSupportingCerts");
     private static class Cache_CMSEncoderCopySupportingCerts { internal static nint Value; }
-    public static int CMSEncoderCopySupportingCerts(Security.CMSEncoderRef cmsEncoder, void** certsOut) =>
+    public static int CMSEncoderCopySupportingCerts(Security.CMSEncoderRef cmsEncoder, CoreFoundation.CFArrayRef* certsOut) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSEncoderCopySupportingCerts.Value, Native.Library, "CMSEncoderCopySupportingCerts"), cmsEncoder, certsOut, "CMSEncoderCopySupportingCerts");
     private static class Cache_CMSEncoderAddSignedAttributes { internal static nint Value; }
     public static int CMSEncoderAddSignedAttributes(Security.CMSEncoderRef cmsEncoder, Security.CMSSignedAttributes signedAttributes) =>
@@ -6408,13 +6408,13 @@ public static unsafe partial class Security
     public static int CMSEncoderUpdateContent(Security.CMSEncoderRef cmsEncoder, void* content, nuint contentLen) =>
         PommeCoreServicesDispatch.call_ptr_ptr_nuint_int(ObjCRuntime.Export(ref Cache_CMSEncoderUpdateContent.Value, Native.Library, "CMSEncoderUpdateContent"), cmsEncoder, content, contentLen, "CMSEncoderUpdateContent");
     private static class Cache_CMSEncoderCopyEncodedContent { internal static nint Value; }
-    public static int CMSEncoderCopyEncodedContent(Security.CMSEncoderRef cmsEncoder, void** encodedContentOut) =>
+    public static int CMSEncoderCopyEncodedContent(Security.CMSEncoderRef cmsEncoder, CoreFoundation.CFDataRef* encodedContentOut) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSEncoderCopyEncodedContent.Value, Native.Library, "CMSEncoderCopyEncodedContent"), cmsEncoder, encodedContentOut, "CMSEncoderCopyEncodedContent");
     private static class Cache_CMSEncode { internal static nint Value; }
-    public static int CMSEncode(void* signers, void* recipients, Security.cssm_data* eContentType, byte detachedContent, Security.CMSSignedAttributes signedAttributes, void* content, nuint contentLen, void** encodedContentOut) =>
+    public static int CMSEncode(void* signers, void* recipients, Security.cssm_data* eContentType, byte detachedContent, Security.CMSSignedAttributes signedAttributes, void* content, nuint contentLen, CoreFoundation.CFDataRef* encodedContentOut) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_byte_uint_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_CMSEncode.Value, Native.Library, "CMSEncode"), signers, recipients, eContentType, detachedContent, (uint)signedAttributes, content, contentLen, encodedContentOut, "CMSEncode");
     private static class Cache_CMSEncodeContent { internal static nint Value; }
-    public static int CMSEncodeContent(void* signers, void* recipients, void* eContentTypeOID, byte detachedContent, Security.CMSSignedAttributes signedAttributes, void* content, nuint contentLen, void** encodedContentOut) =>
+    public static int CMSEncodeContent(void* signers, void* recipients, void* eContentTypeOID, byte detachedContent, Security.CMSSignedAttributes signedAttributes, void* content, nuint contentLen, CoreFoundation.CFDataRef* encodedContentOut) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_byte_uint_ptr_nuint_ptr_int(ObjCRuntime.Export(ref Cache_CMSEncodeContent.Value, Native.Library, "CMSEncodeContent"), signers, recipients, eContentTypeOID, detachedContent, (uint)signedAttributes, content, contentLen, encodedContentOut, "CMSEncodeContent");
     private static class Cache_CMSEncoderCopySignerTimestamp { internal static nint Value; }
     public static int CMSEncoderCopySignerTimestamp(Security.CMSEncoderRef cmsEncoder, nuint signerIndex, double* timestamp) =>
@@ -6429,7 +6429,7 @@ public static unsafe partial class Security
     public static Security.SSLContextRef SSLCreateContext(CoreFoundation.CFAllocatorRef alloc, Security.SSLProtocolSide protocolSide, Security.SSLConnectionType connectionType) =>
         (Security.SSLContextRef)PommeCoreServicesDispatch.call_ptr_int_int_ptr(ObjCRuntime.Export(ref Cache_SSLCreateContext.Value, Native.Library, "SSLCreateContext"), alloc, (int)protocolSide, (int)connectionType, "SSLCreateContext");
     private static class Cache_SSLNewContext { internal static nint Value; }
-    public static int SSLNewContext(byte isServer, void** contextPtr) =>
+    public static int SSLNewContext(byte isServer, Security.SSLContextRef* contextPtr) =>
         PommeCoreServicesDispatch.call_byte_ptr_int(ObjCRuntime.Export(ref Cache_SSLNewContext.Value, Native.Library, "SSLNewContext"), isServer, contextPtr, "SSLNewContext");
     private static class Cache_SSLDisposeContext { internal static nint Value; }
     public static int SSLDisposeContext(Security.SSLContextRef context) =>
@@ -6555,13 +6555,13 @@ public static unsafe partial class Security
     public static int SSLSetTrustedRoots(Security.SSLContextRef context, CoreFoundation.CFArrayRef trustedRoots, byte replaceExisting) =>
         PommeCoreServicesDispatch.call_ptr_ptr_byte_int(ObjCRuntime.Export(ref Cache_SSLSetTrustedRoots.Value, Native.Library, "SSLSetTrustedRoots"), context, trustedRoots, replaceExisting, "SSLSetTrustedRoots");
     private static class Cache_SSLCopyTrustedRoots { internal static nint Value; }
-    public static int SSLCopyTrustedRoots(Security.SSLContextRef context, void** trustedRoots) =>
+    public static int SSLCopyTrustedRoots(Security.SSLContextRef context, CoreFoundation.CFArrayRef* trustedRoots) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SSLCopyTrustedRoots.Value, Native.Library, "SSLCopyTrustedRoots"), context, trustedRoots, "SSLCopyTrustedRoots");
     private static class Cache_SSLCopyPeerCertificates { internal static nint Value; }
-    public static int SSLCopyPeerCertificates(Security.SSLContextRef context, void** certs) =>
+    public static int SSLCopyPeerCertificates(Security.SSLContextRef context, CoreFoundation.CFArrayRef* certs) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SSLCopyPeerCertificates.Value, Native.Library, "SSLCopyPeerCertificates"), context, certs, "SSLCopyPeerCertificates");
     private static class Cache_SSLCopyPeerTrust { internal static nint Value; }
-    public static int SSLCopyPeerTrust(Security.SSLContextRef context, void** trust) =>
+    public static int SSLCopyPeerTrust(Security.SSLContextRef context, Foundation.SecTrustRef* trust) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SSLCopyPeerTrust.Value, Native.Library, "SSLCopyPeerTrust"), context, trust, "SSLCopyPeerTrust");
     private static class Cache_SSLSetPeerID { internal static nint Value; }
     public static int SSLSetPeerID(Security.SSLContextRef context, void* peerID, nuint peerIDLen) =>
@@ -6594,10 +6594,10 @@ public static unsafe partial class Security
     public static int SSLSetCertificateAuthorities(Security.SSLContextRef context, void* certificateOrArray, byte replaceExisting) =>
         PommeCoreServicesDispatch.call_ptr_ptr_byte_int(ObjCRuntime.Export(ref Cache_SSLSetCertificateAuthorities.Value, Native.Library, "SSLSetCertificateAuthorities"), context, certificateOrArray, replaceExisting, "SSLSetCertificateAuthorities");
     private static class Cache_SSLCopyCertificateAuthorities { internal static nint Value; }
-    public static int SSLCopyCertificateAuthorities(Security.SSLContextRef context, void** certificates) =>
+    public static int SSLCopyCertificateAuthorities(Security.SSLContextRef context, CoreFoundation.CFArrayRef* certificates) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SSLCopyCertificateAuthorities.Value, Native.Library, "SSLCopyCertificateAuthorities"), context, certificates, "SSLCopyCertificateAuthorities");
     private static class Cache_SSLCopyDistinguishedNames { internal static nint Value; }
-    public static int SSLCopyDistinguishedNames(Security.SSLContextRef context, void** names) =>
+    public static int SSLCopyDistinguishedNames(Security.SSLContextRef context, CoreFoundation.CFArrayRef* names) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_SSLCopyDistinguishedNames.Value, Native.Library, "SSLCopyDistinguishedNames"), context, names, "SSLCopyDistinguishedNames");
     private static class Cache_SSLGetClientCertificateState { internal static nint Value; }
     public static int SSLGetClientCertificateState(Security.SSLContextRef context, Security.SSLClientCertificateState* clientState) =>
@@ -7389,25 +7389,25 @@ public static unsafe partial class Security
     private static class Cache_kSecRandomDefault { internal static nint Value; }
     public static Security.SecRandomRef kSecRandomDefault => *(Security.SecRandomRef*)ObjCRuntime.Export(ref Cache_kSecRandomDefault.Value, Native.Library, "kSecRandomDefault");
     private static class Cache_gGuidCssm { internal static nint Value; }
-    public static Security.cssm_guid gGuidCssm => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidCssm.Value, Native.Library, "gGuidCssm");
+    public static Security.CSSM_GUID gGuidCssm => *(Security.CSSM_GUID*)ObjCRuntime.Export(ref Cache_gGuidCssm.Value, Native.Library, "gGuidCssm");
     private static class Cache_gGuidAppleFileDL { internal static nint Value; }
-    public static Security.cssm_guid gGuidAppleFileDL => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidAppleFileDL.Value, Native.Library, "gGuidAppleFileDL");
+    public static Security.CSSM_GUID gGuidAppleFileDL => *(Security.CSSM_GUID*)ObjCRuntime.Export(ref Cache_gGuidAppleFileDL.Value, Native.Library, "gGuidAppleFileDL");
     private static class Cache_gGuidAppleCSP { internal static nint Value; }
-    public static Security.cssm_guid gGuidAppleCSP => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidAppleCSP.Value, Native.Library, "gGuidAppleCSP");
+    public static Security.CSSM_GUID gGuidAppleCSP => *(Security.CSSM_GUID*)ObjCRuntime.Export(ref Cache_gGuidAppleCSP.Value, Native.Library, "gGuidAppleCSP");
     private static class Cache_gGuidAppleCSPDL { internal static nint Value; }
-    public static Security.cssm_guid gGuidAppleCSPDL => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidAppleCSPDL.Value, Native.Library, "gGuidAppleCSPDL");
+    public static Security.CSSM_GUID gGuidAppleCSPDL => *(Security.CSSM_GUID*)ObjCRuntime.Export(ref Cache_gGuidAppleCSPDL.Value, Native.Library, "gGuidAppleCSPDL");
     private static class Cache_gGuidAppleX509CL { internal static nint Value; }
-    public static Security.cssm_guid gGuidAppleX509CL => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidAppleX509CL.Value, Native.Library, "gGuidAppleX509CL");
+    public static Security.CSSM_GUID gGuidAppleX509CL => *(Security.CSSM_GUID*)ObjCRuntime.Export(ref Cache_gGuidAppleX509CL.Value, Native.Library, "gGuidAppleX509CL");
     private static class Cache_gGuidAppleX509TP { internal static nint Value; }
-    public static Security.cssm_guid gGuidAppleX509TP => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidAppleX509TP.Value, Native.Library, "gGuidAppleX509TP");
+    public static Security.CSSM_GUID gGuidAppleX509TP => *(Security.CSSM_GUID*)ObjCRuntime.Export(ref Cache_gGuidAppleX509TP.Value, Native.Library, "gGuidAppleX509TP");
     private static class Cache_gGuidAppleLDAPDL { internal static nint Value; }
-    public static Security.cssm_guid gGuidAppleLDAPDL => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidAppleLDAPDL.Value, Native.Library, "gGuidAppleLDAPDL");
+    public static Security.CSSM_GUID gGuidAppleLDAPDL => *(Security.CSSM_GUID*)ObjCRuntime.Export(ref Cache_gGuidAppleLDAPDL.Value, Native.Library, "gGuidAppleLDAPDL");
     private static class Cache_gGuidAppleDotMacTP { internal static nint Value; }
-    public static Security.cssm_guid gGuidAppleDotMacTP => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidAppleDotMacTP.Value, Native.Library, "gGuidAppleDotMacTP");
+    public static Security.CSSM_GUID gGuidAppleDotMacTP => *(Security.CSSM_GUID*)ObjCRuntime.Export(ref Cache_gGuidAppleDotMacTP.Value, Native.Library, "gGuidAppleDotMacTP");
     private static class Cache_gGuidAppleSdCSPDL { internal static nint Value; }
-    public static Security.cssm_guid gGuidAppleSdCSPDL => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidAppleSdCSPDL.Value, Native.Library, "gGuidAppleSdCSPDL");
+    public static Security.CSSM_GUID gGuidAppleSdCSPDL => *(Security.CSSM_GUID*)ObjCRuntime.Export(ref Cache_gGuidAppleSdCSPDL.Value, Native.Library, "gGuidAppleSdCSPDL");
     private static class Cache_gGuidAppleDotMacDL { internal static nint Value; }
-    public static Security.cssm_guid gGuidAppleDotMacDL => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidAppleDotMacDL.Value, Native.Library, "gGuidAppleDotMacDL");
+    public static Security.CSSM_GUID gGuidAppleDotMacDL => *(Security.CSSM_GUID*)ObjCRuntime.Export(ref Cache_gGuidAppleDotMacDL.Value, Native.Library, "gGuidAppleDotMacDL");
     private static class Cache_kSecImportExportPassphrase { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSecImportExportPassphrase => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecImportExportPassphrase.Value, Native.Library, "kSecImportExportPassphrase");
     private static class Cache_kSecImportExportKeychain { internal static nint Value; }

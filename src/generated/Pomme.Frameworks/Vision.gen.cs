@@ -391,8 +391,8 @@ public static unsafe partial class Vision
         public void* NormalizedPoints() =>
             PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_NormalizedPoints.Value, Native.Library, "normalizedPoints"u8));
         private static class Cache_NormalizedPath { internal static nint Value; }
-        public void* NormalizedPath() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_NormalizedPath.Value, Native.Library, "normalizedPath"u8));
+        public CoreGraphics.CGPathRef NormalizedPath() =>
+            (CoreGraphics.CGPathRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_NormalizedPath.Value, Native.Library, "normalizedPath"u8));
         private static class Cache_AspectRatio { internal static nint Value; }
         public float AspectRatio() =>
             PommeFrameworksDispatch.msg_nint_nint_float(Handle, ObjCRuntime.Selector(ref Cache_AspectRatio.Value, Native.Library, "aspectRatio"u8));
@@ -533,8 +533,8 @@ public static unsafe partial class Vision
         public static VNPixelBufferObservation New() => new(ObjCRuntime.NewInstance(ClassStatic));
         public Vision.VNObservation AsVNObservation => new(Handle);
         private static class Cache_PixelBuffer { internal static nint Value; }
-        public void* PixelBuffer() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PixelBuffer.Value, Native.Library, "pixelBuffer"u8));
+        public CoreVideo.CVBufferRef PixelBuffer() =>
+            (CoreVideo.CVBufferRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PixelBuffer.Value, Native.Library, "pixelBuffer"u8));
         private static class Cache_FeatureName { internal static nint Value; }
         public Foundation.NSString FeatureName() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_FeatureName.Value, Native.Library, "featureName"u8)));
@@ -1085,8 +1085,8 @@ public static unsafe partial class Vision
         public Foundation.NSArray TopLevelContours() =>
             new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TopLevelContours.Value, Native.Library, "topLevelContours"u8)));
         private static class Cache_NormalizedPath { internal static nint Value; }
-        public void* NormalizedPath() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_NormalizedPath.Value, Native.Library, "normalizedPath"u8));
+        public CoreGraphics.CGPathRef NormalizedPath() =>
+            (CoreGraphics.CGPathRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_NormalizedPath.Value, Native.Library, "normalizedPath"u8));
     }
     public readonly partial struct VNRecognizedPointsObservation(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VNRecognizedPointsObservation>
     {
@@ -1180,8 +1180,8 @@ public static unsafe partial class Vision
         public CoreVideo.CVBufferRef GenerateScaledMaskForImageForInstancesFromRequestHandlerError(Foundation.NSIndexSet instances, Vision.VNImageRequestHandler requestHandler, Foundation.NSError* error) =>
             (CoreVideo.CVBufferRef)PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_GenerateScaledMaskForImageForInstancesFromRequestHandlerError.Value, Native.Library, "generateScaledMaskForImageForInstances:fromRequestHandler:error:"u8), instances.Handle, requestHandler.Handle, error);
         private static class Cache_InstanceMask { internal static nint Value; }
-        public void* InstanceMask() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_InstanceMask.Value, Native.Library, "instanceMask"u8));
+        public CoreVideo.CVBufferRef InstanceMask() =>
+            (CoreVideo.CVBufferRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_InstanceMask.Value, Native.Library, "instanceMask"u8));
         private static class Cache_AllInstances { internal static nint Value; }
         public Foundation.NSIndexSet AllInstances() =>
             new Foundation.NSIndexSet(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_AllInstances.Value, Native.Library, "allInstances"u8)));

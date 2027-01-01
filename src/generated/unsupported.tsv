@@ -9654,6 +9654,7 @@ Ruby	intern.h	rb_time_interval	unsupported signature
 Ruby	intern.h	rb_time_timespec	unsupported signature
 Ruby	intern.h	rb_time_timeval	unsupported signature
 Ruby	intern.h	rb_trap_exec	not exported by arm64 macOS SDK stub
+Ruby	intern.h	ruby_posix_signal	unsupported signature
 Ruby	missing.h	setproctitle	variadic or unsupported name
 Ruby	ruby.h	RArray	unsupported record layout
 Ruby	ruby.h	RObject	unsupported record layout

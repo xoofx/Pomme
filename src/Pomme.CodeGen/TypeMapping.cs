@@ -32,13 +32,36 @@ internal sealed partial class GeneratorApp
         // Collapse exactly the object indirection, never a second pointer (e.g. NSError **).
         CppPointerType p when Unwrap(p.ElementType) is CppClass { IsObjCType: true } or CppObjCGenericType =>
             Map(p.ElementType) ?? "ObjCRuntime.ObjCObject",
-        CppPointerType p => Pointer(p.ElementType),
+        CppPointerType p => Reference(p) ?? Pointer(p.ElementType),
         CppArrayType a => Pointer(a.ElementType),
         { TypeKind: CppTypeKind.ObjCBlockFunction } => "nint",
         _ => _types.GetValueOrDefault(type) ?? Integer(type)
     };
 
-    private string Pointer(CppType element) => Map(element) is { } mapped ? mapped + "*" : "void*";
+    private string Pointer(CppType element)
+    {
+        // A pointer to an array addresses contiguous elements, not a table of row pointers.
+        while (Unwrap(element) is CppArrayType array) element = array.ElementType;
+        return Map(element) is { } mapped ? mapped + "*" : "void*";
+    }
+
+    // The declared parameters, or null when they are unknown. For a block or function pointer
+    // spelled inside the return type, CppAst lists the parameters of that type first and does not
+    // separate them. A selector tells how many belong to the method. A C function does not.
+    private static CppParameter[]? Parameters(CppFunction f)
+    {
+        if (f.Parent is CppClass { IsObjCType: true })
+        {
+            var count = f.Name.Count(c => c == ':');
+            return f.Parameters.Count >= count
+                ? f.Parameters.Skip(f.Parameters.Count - count).ToArray()
+                : throw new InvalidOperationException($"{f.Name} has only {f.Parameters.Count} parameters.");
+        }
+        var result = f.ReturnType;
+        while (result is CppQualifiedType or CppPointerType)
+            result = result is CppQualifiedType q ? q.ElementType : ((CppPointerType)result).ElementType;
+        return result is CppFunctionTypeBase && f.Parameters.Count > 0 ? null : f.Parameters.ToArray();
+    }
 
     private static string? Integer(CppType type) => type.GetCanonicalType() is CppPrimitiveType p ? p.Kind switch
     {
@@ -109,13 +132,10 @@ internal sealed partial class GeneratorApp
         };
     }
 
-    private string? MapGlobal(CppType type)
-    {
-        var mapped = Map(type);
-        return mapped == "void*" && ReferenceKey(type) is { } key
-            ? _references.GetValueOrDefault(key) ?? mapped
-            : mapped;
-    }
+    // Recover the named handle behind a canonical pointer, unless its package is out of reach.
+    private string? Reference(CppPointerType type) =>
+        ReferenceKey(type) is { } key && _references.GetValueOrDefault(key) is { } name &&
+        Reaches(_partition, Partition(name.Split('.')[0])) ? name : null;
 
     private void WriteOpaqueReference(CppTypedef reference, string name)
     {
@@ -131,19 +151,29 @@ internal sealed partial class GeneratorApp
     }
 
     // Older C headers name a record or an enum twice: typedef struct _NSRange { ... } NSRange.
-    // Bind the documented name, not the reserved tag. Never choose between two candidates.
+    // Bind the documented name, not the tag. Never choose between two candidates. A tag without
+    // an underscore can be a documented name that has aliases, such as MTLSamplePosition and
+    // MTLCoordinate2D. It gives way only to the same name in another case or with another suffix.
     private Dictionary<CppType, string> PublicNames()
     {
         var names = new Dictionary<CppType, string>();
         foreach (var alias in _sdk.Typedefs)
         {
             if (alias.ElementType is not (CppClass { ClassKind: CppClassKind.Struct } or CppEnum) ||
-                alias.ElementType is not ICppMember { Name: ['_', ..] } || !PublicSymbol(alias.Name) ||
+                alias.ElementType is not ICppMember { Name: { Length: > 0 } tag } || tag == alias.Name ||
+                !PublicSymbol(alias.Name) || tag[0] != '_' && Stem(tag) != Stem(alias.Name) ||
                 Framework(alias) is not { } framework || framework != Framework(alias.ElementType)) continue;
             if (!names.TryAdd(alias.ElementType, alias.Name) && names[alias.ElementType] != alias.Name)
                 throw new InvalidOperationException($"{alias.ElementType} has two public names: {names[alias.ElementType]} and {alias.Name}");
         }
         return names;
+
+        static string Stem(string name)
+        {
+            foreach (var suffix in (string[])["_struct", "_s", "_t"])
+                if (name.EndsWith(suffix, StringComparison.Ordinal)) name = name[..^suffix.Length];
+            return name.ToLowerInvariant();
+        }
     }
 
     // A C typedef shares its spelling with an unrelated record or a pointer to it, as in

@@ -19,6 +19,7 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
     private int _messages;
     private int _functions;
     private int _globals;
+    private string _partition = "Pomme";
 
     public void Run(string output)
     {
@@ -58,6 +59,7 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
         foreach (var group in declarations.GroupBy(Framework).OrderBy(g => g.Key, StringComparer.Ordinal))
         {
             var framework = group.Key!;
+            _partition = Partition(framework);
             var path = LibraryPath(framework);
             using var file = new StringWriter();
             _writer.PushOutput(file);
@@ -162,7 +164,7 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
                 }
                 if (field.StorageQualifier != CppStorageQualifier.Extern || !PublicSymbol(field.Name) || !names.Add(field.Name))
                     continue;
-                var type = MapGlobal(field.Type);
+                var type = Map(field.Type);
                 if (type is null or "void" || field.Type.GetCanonicalType() is CppArrayType)
                 {
                     Skip(field, field.Name, "unsupported global");
@@ -220,6 +222,16 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
         "UniformTypeIdentifiers" or "UserNotifications" => "Pomme.AppKit",
         "Matter" => "Pomme.Matter",
         _ => "Pomme.Frameworks"
+    };
+
+    // The project references between the packages.
+    private static bool Reaches(string from, string to) => to == from || to == "Pomme" || from switch
+    {
+        "Pomme.QuartzCore" => to == "Pomme.Metal",
+        "Pomme.AppKit" => to is "Pomme.CoreServices" or "Pomme.Metal" or "Pomme.QuartzCore",
+        "Pomme.Frameworks" => to != "Pomme.Matter",
+        "Pomme.Matter" => to == "Pomme.CoreServices",
+        _ => false
     };
 
     // A framework is one static class, so it cannot span two assemblies. These few types
@@ -393,8 +405,8 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
             return null;
         }
         var result = f.ReturnType is CppTypedef { Name: "instancetype" } && owner != null ? name : MapArgument(f, owner, f.ReturnType);
-        var types = f.Parameters.Select(p => MapArgument(f, owner, p.Type)).ToArray();
-        if (result == null || types.Any(t => t is null or "void"))
+        var types = Parameters(f)?.Select(p => MapArgument(f, owner, p.Type)).ToArray();
+        if (result == null || types == null || types.Any(t => t is null or "void"))
         {
             Skip(f, symbol, "unsupported signature");
             return null;
@@ -459,9 +471,10 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
         {
             "receiver", "Handle", "Native", "ClassStatic", "ObjCRuntime", field.Split('.')[0]
         };
+        var declared = Parameters(f)!;
         for (int i = 0; i < types.Length; i++)
         {
-            var parameter = f.Parameters[i].Name;
+            var parameter = declared[i].Name;
             var candidate = Identifier(parameter) ? parameter : "arg" + i;
             var argument = candidate;
             for (int suffix = 2; !parameterNames.Add(argument); suffix++) argument = candidate + suffix;

@@ -80,8 +80,8 @@ public static unsafe partial class Collaboration
         public bool IsHidden() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsHidden.Value, Native.Library, "isHidden"u8));
         private static class Cache_CSIdentity { internal static nint Value; }
-        public void* CSIdentity() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CSIdentity.Value, Native.Library, "CSIdentity"u8));
+        public CoreServices.CSIdentityRef CSIdentity() =>
+            (CoreServices.CSIdentityRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CSIdentity.Value, Native.Library, "CSIdentity"u8));
     }
     public readonly partial struct CBIdentityAuthority(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CBIdentityAuthority>
     {
@@ -117,8 +117,8 @@ public static unsafe partial class Collaboration
         public static Collaboration.CBIdentityAuthority IdentityAuthorityWithCSIdentityAuthority(CoreServices.CSIdentityAuthorityRef CSIdentityAuthority) =>
             new Collaboration.CBIdentityAuthority(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IdentityAuthorityWithCSIdentityAuthority.Value, Native.Library, "identityAuthorityWithCSIdentityAuthority:"u8), CSIdentityAuthority));
         private static class Cache_CSIdentityAuthority { internal static nint Value; }
-        public void* CSIdentityAuthority() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CSIdentityAuthority.Value, Native.Library, "CSIdentityAuthority"u8));
+        public CoreServices.CSIdentityAuthorityRef CSIdentityAuthority() =>
+            (CoreServices.CSIdentityAuthorityRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CSIdentityAuthority.Value, Native.Library, "CSIdentityAuthority"u8));
         private static class Cache_LocalizedName { internal static nint Value; }
         public Foundation.NSString LocalizedName() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedName.Value, Native.Library, "localizedName"u8)));

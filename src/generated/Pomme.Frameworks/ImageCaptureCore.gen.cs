@@ -262,11 +262,11 @@ public static unsafe partial class ImageCaptureCore
         public bool WasAddedAfterContentCatalogCompleted() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_WasAddedAfterContentCatalogCompleted.Value, Native.Library, "wasAddedAfterContentCatalogCompleted"u8));
         private static class Cache_ThumbnailIfAvailable { internal static nint Value; }
-        public void* ThumbnailIfAvailable() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ThumbnailIfAvailable.Value, Native.Library, "thumbnailIfAvailable"u8));
+        public CoreGraphics.CGImageRef ThumbnailIfAvailable() =>
+            (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ThumbnailIfAvailable.Value, Native.Library, "thumbnailIfAvailable"u8));
         private static class Cache_LargeThumbnailIfAvailable { internal static nint Value; }
-        public void* LargeThumbnailIfAvailable() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_LargeThumbnailIfAvailable.Value, Native.Library, "largeThumbnailIfAvailable"u8));
+        public CoreGraphics.CGImageRef LargeThumbnailIfAvailable() =>
+            (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_LargeThumbnailIfAvailable.Value, Native.Library, "largeThumbnailIfAvailable"u8));
         private static class Cache_MetadataIfAvailable { internal static nint Value; }
         public Foundation.NSDictionary MetadataIfAvailable() =>
             new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MetadataIfAvailable.Value, Native.Library, "metadataIfAvailable"u8)));

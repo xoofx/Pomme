@@ -7112,7 +7112,7 @@ public static unsafe partial class Carbon
     public static short SRProcessEnd(void* recognizer, byte failed) =>
         PommeFrameworksDispatch.call_ptr_byte_short(ObjCRuntime.Export(ref Cache_SRProcessEnd.Value, Native.Library, "SRProcessEnd"), recognizer, failed, "SRProcessEnd");
     private static class Cache_KCAddAppleSharePassword { internal static nint Value; }
-    public static int KCAddAppleSharePassword(byte** serverSignature, byte* serverAddress, byte* serverName, byte* volumeName, byte* accountName, uint passwordLength, void* passwordData, Security.SecKeychainItemRef* item) =>
+    public static int KCAddAppleSharePassword(byte* serverSignature, byte* serverAddress, byte* serverName, byte* volumeName, byte* accountName, uint passwordLength, void* passwordData, Security.SecKeychainItemRef* item) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCAddAppleSharePassword.Value, Native.Library, "KCAddAppleSharePassword"), serverSignature, serverAddress, serverName, volumeName, accountName, passwordLength, passwordData, item, "KCAddAppleSharePassword");
     private static class Cache_KCAddInternetPassword { internal static nint Value; }
     public static int KCAddInternetPassword(byte* serverName, byte* securityDomain, byte* accountName, ushort port, uint protocol, uint authType, uint passwordLength, void* passwordData, Security.SecKeychainItemRef* item) =>
@@ -7142,7 +7142,7 @@ public static unsafe partial class Carbon
     public static int kccreatekeychain(sbyte* password, Security.SecKeychainRef* keychain) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_kccreatekeychain.Value, Native.Library, "kccreatekeychain"), password, keychain, "kccreatekeychain");
     private static class Cache_kcaddapplesharepassword { internal static nint Value; }
-    public static int kcaddapplesharepassword(byte** serverSignature, sbyte* serverAddress, sbyte* serverName, sbyte* volumeName, sbyte* accountName, uint passwordLength, void* passwordData, Security.SecKeychainItemRef* item) =>
+    public static int kcaddapplesharepassword(byte* serverSignature, sbyte* serverAddress, sbyte* serverName, sbyte* volumeName, sbyte* accountName, uint passwordLength, void* passwordData, Security.SecKeychainItemRef* item) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_kcaddapplesharepassword.Value, Native.Library, "kcaddapplesharepassword"), serverSignature, serverAddress, serverName, volumeName, accountName, passwordLength, passwordData, item, "kcaddapplesharepassword");
     private static class Cache_kcaddinternetpassword { internal static nint Value; }
     public static int kcaddinternetpassword(sbyte* serverName, sbyte* securityDomain, sbyte* accountName, ushort port, uint protocol, uint authType, uint passwordLength, void* passwordData, Security.SecKeychainItemRef* item) =>

@@ -2146,9 +2146,6 @@ public static unsafe partial class Ruby
     private static class Cache_rb_f_kill { internal static nint Value; }
     public static ulong rb_f_kill(int arg0, ulong* arg1) =>
         PommeFrameworksDispatch.call_int_ptr_ulong(ObjCRuntime.Export(ref Cache_rb_f_kill.Value, Native.Library, "rb_f_kill"), arg0, arg1, "rb_f_kill");
-    private static class Cache_ruby_posix_signal { internal static nint Value; }
-    public static void* ruby_posix_signal(int arg0, int arg1, void* arg2) =>
-        PommeFrameworksDispatch.call_int_int_ptr_ptr(ObjCRuntime.Export(ref Cache_ruby_posix_signal.Value, Native.Library, "ruby_posix_signal"), arg0, arg1, arg2, "ruby_posix_signal");
     private static class Cache_rb_trap_exit { internal static nint Value; }
     public static void rb_trap_exit() =>
         PommeFrameworksDispatch.call_void(ObjCRuntime.Export(ref Cache_rb_trap_exit.Value, Native.Library, "rb_trap_exit"), "rb_trap_exit");

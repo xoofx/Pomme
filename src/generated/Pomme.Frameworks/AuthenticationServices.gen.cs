@@ -1774,10 +1774,10 @@ public static unsafe partial class AuthenticationServices
         public void SetCustomFederationUserPreauthenticationRequestValues(Foundation.NSArray customFederationUserPreauthenticationRequestValues) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetCustomFederationUserPreauthenticationRequestValues.Value, Native.Library, "setCustomFederationUserPreauthenticationRequestValues:"u8), customFederationUserPreauthenticationRequestValues.Handle);
         private static class Cache_LoginRequestEncryptionPublicKey { internal static nint Value; }
-        public void* LoginRequestEncryptionPublicKey() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_LoginRequestEncryptionPublicKey.Value, Native.Library, "loginRequestEncryptionPublicKey"u8));
+        public Security.SecKeyRef LoginRequestEncryptionPublicKey() =>
+            (Security.SecKeyRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_LoginRequestEncryptionPublicKey.Value, Native.Library, "loginRequestEncryptionPublicKey"u8));
         private static class Cache_SetLoginRequestEncryptionPublicKey { internal static nint Value; }
-        public void SetLoginRequestEncryptionPublicKey(void* loginRequestEncryptionPublicKey) =>
+        public void SetLoginRequestEncryptionPublicKey(Security.SecKeyRef loginRequestEncryptionPublicKey) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetLoginRequestEncryptionPublicKey.Value, Native.Library, "setLoginRequestEncryptionPublicKey:"u8), loginRequestEncryptionPublicKey);
         private static class Cache_LoginRequestEncryptionAPVPrefix { internal static nint Value; }
         public Foundation.NSData LoginRequestEncryptionAPVPrefix() =>
@@ -1834,10 +1834,10 @@ public static unsafe partial class AuthenticationServices
         public void SetHpkePreSharedKeyID(Foundation.NSData hpkePreSharedKeyID) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetHpkePreSharedKeyID.Value, Native.Library, "setHpkePreSharedKeyID:"u8), hpkePreSharedKeyID.Handle);
         private static class Cache_HpkeAuthPublicKey { internal static nint Value; }
-        public void* HpkeAuthPublicKey() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_HpkeAuthPublicKey.Value, Native.Library, "hpkeAuthPublicKey"u8));
+        public Security.SecKeyRef HpkeAuthPublicKey() =>
+            (Security.SecKeyRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_HpkeAuthPublicKey.Value, Native.Library, "hpkeAuthPublicKey"u8));
         private static class Cache_SetHpkeAuthPublicKey { internal static nint Value; }
-        public void SetHpkeAuthPublicKey(void* hpkeAuthPublicKey) =>
+        public void SetHpkeAuthPublicKey(Security.SecKeyRef hpkeAuthPublicKey) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetHpkeAuthPublicKey.Value, Native.Library, "setHpkeAuthPublicKey:"u8), hpkeAuthPublicKey);
     }
     public readonly partial struct ASAuthorizationProviderExtensionKerberosMapping(nint handle) : ObjCRuntime.IObjCObject, IEquatable<ASAuthorizationProviderExtensionKerberosMapping>

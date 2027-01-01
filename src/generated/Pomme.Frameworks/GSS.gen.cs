@@ -9,19 +9,19 @@ public static unsafe partial class GSS
     internal const string GSSLibraryName = "/System/Library/Frameworks/GSS.framework/GSS";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(GSSLibraryName); }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct gss_OID_desc_struct
+    public partial struct gss_OID_desc
     {
         [FieldOffset(0)] public uint length;
         [FieldOffset(8)] public void* elements;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct gss_OID_set_desc_struct
+    public partial struct gss_OID_set_desc
     {
         [FieldOffset(0)] public nuint count;
-        [FieldOffset(8)] public GSS.gss_OID_desc_struct* elements;
+        [FieldOffset(8)] public GSS.gss_OID_desc* elements;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct gss_buffer_desc_struct
+    public partial struct gss_buffer_desc
     {
         [FieldOffset(0)] public nuint length;
         [FieldOffset(8)] public void* value;
@@ -30,46 +30,46 @@ public static unsafe partial class GSS
     public partial struct gss_channel_bindings_struct
     {
         [FieldOffset(0)] public uint initiator_addrtype;
-        [FieldOffset(8)] public GSS.gss_buffer_desc_struct initiator_address;
+        [FieldOffset(8)] public GSS.gss_buffer_desc initiator_address;
         [FieldOffset(24)] public uint acceptor_addrtype;
-        [FieldOffset(32)] public GSS.gss_buffer_desc_struct acceptor_address;
-        [FieldOffset(48)] public GSS.gss_buffer_desc_struct application_data;
+        [FieldOffset(32)] public GSS.gss_buffer_desc acceptor_address;
+        [FieldOffset(48)] public GSS.gss_buffer_desc application_data;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct gss_buffer_set_desc_struct
+    public partial struct gss_buffer_set_desc
     {
         [FieldOffset(0)] public nuint count;
-        [FieldOffset(8)] public GSS.gss_buffer_desc_struct* elements;
+        [FieldOffset(8)] public GSS.gss_buffer_desc* elements;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct gss_iov_buffer_desc_struct
+    public partial struct gss_iov_buffer_desc
     {
         [FieldOffset(0)] public uint type;
-        [FieldOffset(8)] public GSS.gss_buffer_desc_struct buffer;
+        [FieldOffset(8)] public GSS.gss_buffer_desc buffer;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
-    public partial struct gss_krb5_lucid_key
+    public partial struct gss_krb5_lucid_key_t
     {
         [FieldOffset(0)] public uint type;
         [FieldOffset(4)] public uint length;
         [FieldOffset(8)] public void* data;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct gss_krb5_rfc1964_keydata
+    public partial struct gss_krb5_rfc1964_keydata_t
     {
         [FieldOffset(0)] public uint sign_alg;
         [FieldOffset(4)] public uint seal_alg;
-        [FieldOffset(8)] public GSS.gss_krb5_lucid_key ctx_key;
+        [FieldOffset(8)] public GSS.gss_krb5_lucid_key_t ctx_key;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 8)]
-    public partial struct gss_krb5_cfx_keydata
+    public partial struct gss_krb5_cfx_keydata_t
     {
         [FieldOffset(0)] public uint have_acceptor_subkey;
-        [FieldOffset(8)] public GSS.gss_krb5_lucid_key ctx_key;
-        [FieldOffset(24)] public GSS.gss_krb5_lucid_key acceptor_subkey;
+        [FieldOffset(8)] public GSS.gss_krb5_lucid_key_t ctx_key;
+        [FieldOffset(24)] public GSS.gss_krb5_lucid_key_t acceptor_subkey;
     }
     [StructLayout(LayoutKind.Explicit, Size = 104, Pack = 8)]
-    public partial struct gss_krb5_lucid_context_v1
+    public partial struct gss_krb5_lucid_context_v1_t
     {
         [FieldOffset(0)] public uint version;
         [FieldOffset(4)] public uint initiate;
@@ -77,34 +77,34 @@ public static unsafe partial class GSS
         [FieldOffset(16)] public ulong send_seq;
         [FieldOffset(24)] public ulong recv_seq;
         [FieldOffset(32)] public uint protocol;
-        [FieldOffset(40)] public GSS.gss_krb5_rfc1964_keydata rfc1964_kd;
-        [FieldOffset(64)] public GSS.gss_krb5_cfx_keydata cfx_kd;
+        [FieldOffset(40)] public GSS.gss_krb5_rfc1964_keydata_t rfc1964_kd;
+        [FieldOffset(64)] public GSS.gss_krb5_cfx_keydata_t cfx_kd;
     }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 4)]
-    public partial struct gss_krb5_lucid_context_version
+    public partial struct gss_krb5_lucid_context_version_t
     {
         [FieldOffset(0)] public uint version;
     }
     private static class Cache_gss_accept_sec_context { internal static nint Value; }
-    public static uint gss_accept_sec_context(uint* minor_status, void** context_handle, void* acceptor_cred_handle, GSS.gss_buffer_desc_struct* input_token, GSS.gss_channel_bindings_struct* input_chan_bindings, void** src_name, GSS.gss_OID_desc_struct** mech_type, GSS.gss_buffer_desc_struct* output_token, uint* ret_flags, uint* time_rec, void** delegated_cred_handle) =>
+    public static uint gss_accept_sec_context(uint* minor_status, void** context_handle, void* acceptor_cred_handle, GSS.gss_buffer_desc* input_token, GSS.gss_channel_bindings_struct* input_chan_bindings, void** src_name, GSS.gss_OID_desc** mech_type, GSS.gss_buffer_desc* output_token, uint* ret_flags, uint* time_rec, void** delegated_cred_handle) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_accept_sec_context.Value, Native.Library, "gss_accept_sec_context"), minor_status, context_handle, acceptor_cred_handle, input_token, input_chan_bindings, src_name, mech_type, output_token, ret_flags, time_rec, delegated_cred_handle, "gss_accept_sec_context");
     private static class Cache_gss_acquire_cred { internal static nint Value; }
-    public static uint gss_acquire_cred(uint* minor_status, void* desired_name, uint time_req, GSS.gss_OID_set_desc_struct* desired_mechs, int cred_usage, void** output_cred_handle, GSS.gss_OID_set_desc_struct** actual_mechs, uint* time_rec) =>
+    public static uint gss_acquire_cred(uint* minor_status, void* desired_name, uint time_req, GSS.gss_OID_set_desc* desired_mechs, int cred_usage, void** output_cred_handle, GSS.gss_OID_set_desc** actual_mechs, uint* time_rec) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_int_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_acquire_cred.Value, Native.Library, "gss_acquire_cred"), minor_status, desired_name, time_req, desired_mechs, cred_usage, output_cred_handle, actual_mechs, time_rec, "gss_acquire_cred");
     private static class Cache_gss_acquire_cred_with_password { internal static nint Value; }
-    public static uint gss_acquire_cred_with_password(uint* minor_status, void* desired_name, GSS.gss_buffer_desc_struct* password, uint time_req, GSS.gss_OID_set_desc_struct* desired_mechs, int cred_usage, void** output_cred_handle, GSS.gss_OID_set_desc_struct** actual_mechs, uint* time_rec) =>
+    public static uint gss_acquire_cred_with_password(uint* minor_status, void* desired_name, GSS.gss_buffer_desc* password, uint time_req, GSS.gss_OID_set_desc* desired_mechs, int cred_usage, void** output_cred_handle, GSS.gss_OID_set_desc** actual_mechs, uint* time_rec) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint_ptr_int_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_acquire_cred_with_password.Value, Native.Library, "gss_acquire_cred_with_password"), minor_status, desired_name, password, time_req, desired_mechs, cred_usage, output_cred_handle, actual_mechs, time_rec, "gss_acquire_cred_with_password");
     private static class Cache_gss_add_buffer_set_member { internal static nint Value; }
-    public static uint gss_add_buffer_set_member(uint* minor_status, GSS.gss_buffer_desc_struct* member_buffer, GSS.gss_buffer_set_desc_struct** buffer_set) =>
+    public static uint gss_add_buffer_set_member(uint* minor_status, GSS.gss_buffer_desc* member_buffer, GSS.gss_buffer_set_desc** buffer_set) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_add_buffer_set_member.Value, Native.Library, "gss_add_buffer_set_member"), minor_status, member_buffer, buffer_set, "gss_add_buffer_set_member");
     private static class Cache_gss_add_cred { internal static nint Value; }
-    public static uint gss_add_cred(uint* minor_status, void* input_cred_handle, void* desired_name, GSS.gss_OID_desc_struct* desired_mech, int cred_usage, uint initiator_time_req, uint acceptor_time_req, void** output_cred_handle, GSS.gss_OID_set_desc_struct** actual_mechs, uint* initiator_time_rec, uint* acceptor_time_rec) =>
+    public static uint gss_add_cred(uint* minor_status, void* input_cred_handle, void* desired_name, GSS.gss_OID_desc* desired_mech, int cred_usage, uint initiator_time_req, uint acceptor_time_req, void** output_cred_handle, GSS.gss_OID_set_desc** actual_mechs, uint* initiator_time_rec, uint* acceptor_time_rec) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int_uint_uint_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_add_cred.Value, Native.Library, "gss_add_cred"), minor_status, input_cred_handle, desired_name, desired_mech, cred_usage, initiator_time_req, acceptor_time_req, output_cred_handle, actual_mechs, initiator_time_rec, acceptor_time_rec, "gss_add_cred");
     private static class Cache_gss_add_oid_set_member { internal static nint Value; }
-    public static uint gss_add_oid_set_member(uint* minor_status, GSS.gss_OID_desc_struct* member_oid, GSS.gss_OID_set_desc_struct** oid_set) =>
+    public static uint gss_add_oid_set_member(uint* minor_status, GSS.gss_OID_desc* member_oid, GSS.gss_OID_set_desc** oid_set) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_add_oid_set_member.Value, Native.Library, "gss_add_oid_set_member"), minor_status, member_oid, oid_set, "gss_add_oid_set_member");
     private static class Cache_gss_canonicalize_name { internal static nint Value; }
-    public static uint gss_canonicalize_name(uint* minor_status, void* input_name, GSS.gss_OID_desc_struct* mech_type, void** output_name) =>
+    public static uint gss_canonicalize_name(uint* minor_status, void* input_name, GSS.gss_OID_desc* mech_type, void** output_name) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_canonicalize_name.Value, Native.Library, "gss_canonicalize_name"), minor_status, input_name, mech_type, output_name, "gss_canonicalize_name");
     private static class Cache_gss_compare_name { internal static nint Value; }
     public static uint gss_compare_name(uint* minor_status, void* name1_arg, void* name2_arg, int* name_equal) =>
@@ -113,106 +113,106 @@ public static unsafe partial class GSS
     public static uint gss_context_time(uint* minor_status, void* context_handle, uint* time_rec) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_context_time.Value, Native.Library, "gss_context_time"), minor_status, context_handle, time_rec, "gss_context_time");
     private static class Cache_gss_create_empty_buffer_set { internal static nint Value; }
-    public static uint gss_create_empty_buffer_set(uint* minor_status, GSS.gss_buffer_set_desc_struct** buffer_set) =>
+    public static uint gss_create_empty_buffer_set(uint* minor_status, GSS.gss_buffer_set_desc** buffer_set) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_create_empty_buffer_set.Value, Native.Library, "gss_create_empty_buffer_set"), minor_status, buffer_set, "gss_create_empty_buffer_set");
     private static class Cache_gss_create_empty_oid_set { internal static nint Value; }
-    public static uint gss_create_empty_oid_set(uint* minor_status, GSS.gss_OID_set_desc_struct** oid_set) =>
+    public static uint gss_create_empty_oid_set(uint* minor_status, GSS.gss_OID_set_desc** oid_set) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_create_empty_oid_set.Value, Native.Library, "gss_create_empty_oid_set"), minor_status, oid_set, "gss_create_empty_oid_set");
     private static class Cache_gss_decapsulate_token { internal static nint Value; }
-    public static uint gss_decapsulate_token(GSS.gss_buffer_desc_struct* input_token, GSS.gss_OID_desc_struct* oid, GSS.gss_buffer_desc_struct* output_token) =>
+    public static uint gss_decapsulate_token(GSS.gss_buffer_desc* input_token, GSS.gss_OID_desc* oid, GSS.gss_buffer_desc* output_token) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_decapsulate_token.Value, Native.Library, "gss_decapsulate_token"), input_token, oid, output_token, "gss_decapsulate_token");
     private static class Cache_gss_delete_sec_context { internal static nint Value; }
-    public static uint gss_delete_sec_context(uint* minor_status, void** context_handle, GSS.gss_buffer_desc_struct* output_token) =>
+    public static uint gss_delete_sec_context(uint* minor_status, void** context_handle, GSS.gss_buffer_desc* output_token) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_delete_sec_context.Value, Native.Library, "gss_delete_sec_context"), minor_status, context_handle, output_token, "gss_delete_sec_context");
     private static class Cache_gss_destroy_cred { internal static nint Value; }
     public static uint gss_destroy_cred(uint* min_stat, void** cred_handle) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_destroy_cred.Value, Native.Library, "gss_destroy_cred"), min_stat, cred_handle, "gss_destroy_cred");
     private static class Cache_gss_display_mech_attr { internal static nint Value; }
-    public static uint gss_display_mech_attr(uint* minor_status, GSS.gss_OID_desc_struct* mech_attr, GSS.gss_buffer_desc_struct* name, GSS.gss_buffer_desc_struct* short_desc, GSS.gss_buffer_desc_struct* long_desc) =>
+    public static uint gss_display_mech_attr(uint* minor_status, GSS.gss_OID_desc* mech_attr, GSS.gss_buffer_desc* name, GSS.gss_buffer_desc* short_desc, GSS.gss_buffer_desc* long_desc) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_display_mech_attr.Value, Native.Library, "gss_display_mech_attr"), minor_status, mech_attr, name, short_desc, long_desc, "gss_display_mech_attr");
     private static class Cache_gss_display_name { internal static nint Value; }
-    public static uint gss_display_name(uint* minor_status, void* input_name, GSS.gss_buffer_desc_struct* output_name_buffer, GSS.gss_OID_desc_struct** output_name_type) =>
+    public static uint gss_display_name(uint* minor_status, void* input_name, GSS.gss_buffer_desc* output_name_buffer, GSS.gss_OID_desc** output_name_type) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_display_name.Value, Native.Library, "gss_display_name"), minor_status, input_name, output_name_buffer, output_name_type, "gss_display_name");
     private static class Cache_gss_display_status { internal static nint Value; }
-    public static uint gss_display_status(uint* minor_status, uint status_value, int status_type, GSS.gss_OID_desc_struct* mech_type, uint* message_content, GSS.gss_buffer_desc_struct* status_string) =>
+    public static uint gss_display_status(uint* minor_status, uint status_value, int status_type, GSS.gss_OID_desc* mech_type, uint* message_content, GSS.gss_buffer_desc* status_string) =>
         PommeFrameworksDispatch.call_ptr_uint_int_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_display_status.Value, Native.Library, "gss_display_status"), minor_status, status_value, status_type, mech_type, message_content, status_string, "gss_display_status");
     private static class Cache_gss_duplicate_name { internal static nint Value; }
     public static uint gss_duplicate_name(uint* minor_status, void* src_name, void** dest_name) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_duplicate_name.Value, Native.Library, "gss_duplicate_name"), minor_status, src_name, dest_name, "gss_duplicate_name");
     private static class Cache_gss_duplicate_oid { internal static nint Value; }
-    public static uint gss_duplicate_oid(uint* minor_status, GSS.gss_OID_desc_struct* src_oid, GSS.gss_OID_desc_struct** dest_oid) =>
+    public static uint gss_duplicate_oid(uint* minor_status, GSS.gss_OID_desc* src_oid, GSS.gss_OID_desc** dest_oid) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_duplicate_oid.Value, Native.Library, "gss_duplicate_oid"), minor_status, src_oid, dest_oid, "gss_duplicate_oid");
     private static class Cache_gss_encapsulate_token { internal static nint Value; }
-    public static uint gss_encapsulate_token(GSS.gss_buffer_desc_struct* input_token, GSS.gss_OID_desc_struct* oid, GSS.gss_buffer_desc_struct* output_token) =>
+    public static uint gss_encapsulate_token(GSS.gss_buffer_desc* input_token, GSS.gss_OID_desc* oid, GSS.gss_buffer_desc* output_token) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_encapsulate_token.Value, Native.Library, "gss_encapsulate_token"), input_token, oid, output_token, "gss_encapsulate_token");
     private static class Cache_gss_export_cred { internal static nint Value; }
-    public static uint gss_export_cred(uint* minor_status, void* cred_handle, GSS.gss_buffer_desc_struct* token) =>
+    public static uint gss_export_cred(uint* minor_status, void* cred_handle, GSS.gss_buffer_desc* token) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_export_cred.Value, Native.Library, "gss_export_cred"), minor_status, cred_handle, token, "gss_export_cred");
     private static class Cache_gss_export_name { internal static nint Value; }
-    public static uint gss_export_name(uint* minor_status, void* input_name, GSS.gss_buffer_desc_struct* exported_name) =>
+    public static uint gss_export_name(uint* minor_status, void* input_name, GSS.gss_buffer_desc* exported_name) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_export_name.Value, Native.Library, "gss_export_name"), minor_status, input_name, exported_name, "gss_export_name");
     private static class Cache_gss_export_sec_context { internal static nint Value; }
-    public static uint gss_export_sec_context(uint* minor_status, void** context_handle, GSS.gss_buffer_desc_struct* interprocess_token) =>
+    public static uint gss_export_sec_context(uint* minor_status, void** context_handle, GSS.gss_buffer_desc* interprocess_token) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_export_sec_context.Value, Native.Library, "gss_export_sec_context"), minor_status, context_handle, interprocess_token, "gss_export_sec_context");
     private static class Cache_gss_get_mic { internal static nint Value; }
-    public static uint gss_get_mic(uint* minor_status, void* context_handle, uint qop_req, GSS.gss_buffer_desc_struct* message_buffer, GSS.gss_buffer_desc_struct* message_token) =>
+    public static uint gss_get_mic(uint* minor_status, void* context_handle, uint qop_req, GSS.gss_buffer_desc* message_buffer, GSS.gss_buffer_desc* message_token) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_get_mic.Value, Native.Library, "gss_get_mic"), minor_status, context_handle, qop_req, message_buffer, message_token, "gss_get_mic");
     private static class Cache_gss_import_cred { internal static nint Value; }
-    public static uint gss_import_cred(uint* minor_status, GSS.gss_buffer_desc_struct* token, void** cred_handle) =>
+    public static uint gss_import_cred(uint* minor_status, GSS.gss_buffer_desc* token, void** cred_handle) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_import_cred.Value, Native.Library, "gss_import_cred"), minor_status, token, cred_handle, "gss_import_cred");
     private static class Cache_gss_import_name { internal static nint Value; }
-    public static uint gss_import_name(uint* minor_status, GSS.gss_buffer_desc_struct* input_name_buffer, GSS.gss_OID_desc_struct* input_name_type, void** output_name) =>
+    public static uint gss_import_name(uint* minor_status, GSS.gss_buffer_desc* input_name_buffer, GSS.gss_OID_desc* input_name_type, void** output_name) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_import_name.Value, Native.Library, "gss_import_name"), minor_status, input_name_buffer, input_name_type, output_name, "gss_import_name");
     private static class Cache_gss_import_sec_context { internal static nint Value; }
-    public static uint gss_import_sec_context(uint* minor_status, GSS.gss_buffer_desc_struct* interprocess_token, void** context_handle) =>
+    public static uint gss_import_sec_context(uint* minor_status, GSS.gss_buffer_desc* interprocess_token, void** context_handle) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_import_sec_context.Value, Native.Library, "gss_import_sec_context"), minor_status, interprocess_token, context_handle, "gss_import_sec_context");
     private static class Cache_gss_indicate_mechs { internal static nint Value; }
-    public static uint gss_indicate_mechs(uint* minor_status, GSS.gss_OID_set_desc_struct** mech_set) =>
+    public static uint gss_indicate_mechs(uint* minor_status, GSS.gss_OID_set_desc** mech_set) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_indicate_mechs.Value, Native.Library, "gss_indicate_mechs"), minor_status, mech_set, "gss_indicate_mechs");
     private static class Cache_gss_indicate_mechs_by_attrs { internal static nint Value; }
-    public static uint gss_indicate_mechs_by_attrs(uint* minor_status, GSS.gss_OID_set_desc_struct* desired_mech_attrs, GSS.gss_OID_set_desc_struct* except_mech_attrs, GSS.gss_OID_set_desc_struct* critical_mech_attrs, GSS.gss_OID_set_desc_struct** mechs) =>
+    public static uint gss_indicate_mechs_by_attrs(uint* minor_status, GSS.gss_OID_set_desc* desired_mech_attrs, GSS.gss_OID_set_desc* except_mech_attrs, GSS.gss_OID_set_desc* critical_mech_attrs, GSS.gss_OID_set_desc** mechs) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_indicate_mechs_by_attrs.Value, Native.Library, "gss_indicate_mechs_by_attrs"), minor_status, desired_mech_attrs, except_mech_attrs, critical_mech_attrs, mechs, "gss_indicate_mechs_by_attrs");
     private static class Cache_gss_init_sec_context { internal static nint Value; }
-    public static uint gss_init_sec_context(uint* minor_status, void* initiator_cred_handle, void** context_handle, void* target_name, GSS.gss_OID_desc_struct* input_mech_type, uint req_flags, uint time_req, GSS.gss_channel_bindings_struct* input_chan_bindings, GSS.gss_buffer_desc_struct* input_token, GSS.gss_OID_desc_struct** actual_mech_type, GSS.gss_buffer_desc_struct* output_token, uint* ret_flags, uint* time_rec) =>
+    public static uint gss_init_sec_context(uint* minor_status, void* initiator_cred_handle, void** context_handle, void* target_name, GSS.gss_OID_desc* input_mech_type, uint req_flags, uint time_req, GSS.gss_channel_bindings_struct* input_chan_bindings, GSS.gss_buffer_desc* input_token, GSS.gss_OID_desc** actual_mech_type, GSS.gss_buffer_desc* output_token, uint* ret_flags, uint* time_rec) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_uint_ptr_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_init_sec_context.Value, Native.Library, "gss_init_sec_context"), minor_status, initiator_cred_handle, context_handle, target_name, input_mech_type, req_flags, time_req, input_chan_bindings, input_token, actual_mech_type, output_token, ret_flags, time_rec, "gss_init_sec_context");
     private static class Cache_gss_inquire_attrs_for_mech { internal static nint Value; }
-    public static uint gss_inquire_attrs_for_mech(uint* minor_status, GSS.gss_OID_desc_struct* mech, GSS.gss_OID_set_desc_struct** mech_attr, GSS.gss_OID_set_desc_struct** known_mech_attrs) =>
+    public static uint gss_inquire_attrs_for_mech(uint* minor_status, GSS.gss_OID_desc* mech, GSS.gss_OID_set_desc** mech_attr, GSS.gss_OID_set_desc** known_mech_attrs) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_inquire_attrs_for_mech.Value, Native.Library, "gss_inquire_attrs_for_mech"), minor_status, mech, mech_attr, known_mech_attrs, "gss_inquire_attrs_for_mech");
     private static class Cache_gss_inquire_context { internal static nint Value; }
-    public static uint gss_inquire_context(uint* minor_status, void* context_handle, void** src_name, void** targ_name, uint* lifetime_rec, GSS.gss_OID_desc_struct** mech_type, uint* ctx_flags, int* locally_initiated, int* xopen) =>
+    public static uint gss_inquire_context(uint* minor_status, void* context_handle, void** src_name, void** targ_name, uint* lifetime_rec, GSS.gss_OID_desc** mech_type, uint* ctx_flags, int* locally_initiated, int* xopen) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_inquire_context.Value, Native.Library, "gss_inquire_context"), minor_status, context_handle, src_name, targ_name, lifetime_rec, mech_type, ctx_flags, locally_initiated, xopen, "gss_inquire_context");
     private static class Cache_gss_inquire_cred { internal static nint Value; }
-    public static uint gss_inquire_cred(uint* minor_status, void* cred_handle, void** name_ret, uint* lifetime, int* cred_usage, GSS.gss_OID_set_desc_struct** mechanisms) =>
+    public static uint gss_inquire_cred(uint* minor_status, void* cred_handle, void** name_ret, uint* lifetime, int* cred_usage, GSS.gss_OID_set_desc** mechanisms) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_inquire_cred.Value, Native.Library, "gss_inquire_cred"), minor_status, cred_handle, name_ret, lifetime, cred_usage, mechanisms, "gss_inquire_cred");
     private static class Cache_gss_inquire_cred_by_mech { internal static nint Value; }
-    public static uint gss_inquire_cred_by_mech(uint* minor_status, void* cred_handle, GSS.gss_OID_desc_struct* mech_type, void** cred_name, uint* initiator_lifetime, uint* acceptor_lifetime, int* cred_usage) =>
+    public static uint gss_inquire_cred_by_mech(uint* minor_status, void* cred_handle, GSS.gss_OID_desc* mech_type, void** cred_name, uint* initiator_lifetime, uint* acceptor_lifetime, int* cred_usage) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_inquire_cred_by_mech.Value, Native.Library, "gss_inquire_cred_by_mech"), minor_status, cred_handle, mech_type, cred_name, initiator_lifetime, acceptor_lifetime, cred_usage, "gss_inquire_cred_by_mech");
     private static class Cache_gss_inquire_cred_by_oid { internal static nint Value; }
-    public static uint gss_inquire_cred_by_oid(uint* minor_status, void* cred_handle, GSS.gss_OID_desc_struct* desired_object, GSS.gss_buffer_set_desc_struct** data_set) =>
+    public static uint gss_inquire_cred_by_oid(uint* minor_status, void* cred_handle, GSS.gss_OID_desc* desired_object, GSS.gss_buffer_set_desc** data_set) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_inquire_cred_by_oid.Value, Native.Library, "gss_inquire_cred_by_oid"), minor_status, cred_handle, desired_object, data_set, "gss_inquire_cred_by_oid");
     private static class Cache_gss_inquire_mech_for_saslname { internal static nint Value; }
-    public static uint gss_inquire_mech_for_saslname(uint* minor_status, GSS.gss_buffer_desc_struct* sasl_mech_name, GSS.gss_OID_desc_struct** mech_type) =>
+    public static uint gss_inquire_mech_for_saslname(uint* minor_status, GSS.gss_buffer_desc* sasl_mech_name, GSS.gss_OID_desc** mech_type) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_inquire_mech_for_saslname.Value, Native.Library, "gss_inquire_mech_for_saslname"), minor_status, sasl_mech_name, mech_type, "gss_inquire_mech_for_saslname");
     private static class Cache_gss_inquire_mechs_for_name { internal static nint Value; }
-    public static uint gss_inquire_mechs_for_name(uint* minor_status, void* input_name, GSS.gss_OID_set_desc_struct** mech_types) =>
+    public static uint gss_inquire_mechs_for_name(uint* minor_status, void* input_name, GSS.gss_OID_set_desc** mech_types) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_inquire_mechs_for_name.Value, Native.Library, "gss_inquire_mechs_for_name"), minor_status, input_name, mech_types, "gss_inquire_mechs_for_name");
     private static class Cache_gss_inquire_name { internal static nint Value; }
-    public static uint gss_inquire_name(uint* minor_status, void* input_name, int* name_is_MN, GSS.gss_OID_desc_struct** MN_mech, GSS.gss_buffer_set_desc_struct** attrs) =>
+    public static uint gss_inquire_name(uint* minor_status, void* input_name, int* name_is_MN, GSS.gss_OID_desc** MN_mech, GSS.gss_buffer_set_desc** attrs) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_inquire_name.Value, Native.Library, "gss_inquire_name"), minor_status, input_name, name_is_MN, MN_mech, attrs, "gss_inquire_name");
     private static class Cache_gss_inquire_names_for_mech { internal static nint Value; }
-    public static uint gss_inquire_names_for_mech(uint* minor_status, GSS.gss_OID_desc_struct* mechanism, GSS.gss_OID_set_desc_struct** name_types) =>
+    public static uint gss_inquire_names_for_mech(uint* minor_status, GSS.gss_OID_desc* mechanism, GSS.gss_OID_set_desc** name_types) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_inquire_names_for_mech.Value, Native.Library, "gss_inquire_names_for_mech"), minor_status, mechanism, name_types, "gss_inquire_names_for_mech");
     private static class Cache_gss_inquire_saslname_for_mech { internal static nint Value; }
-    public static uint gss_inquire_saslname_for_mech(uint* minor_status, GSS.gss_OID_desc_struct* desired_mech, GSS.gss_buffer_desc_struct* sasl_mech_name, GSS.gss_buffer_desc_struct* mech_name, GSS.gss_buffer_desc_struct* mech_description) =>
+    public static uint gss_inquire_saslname_for_mech(uint* minor_status, GSS.gss_OID_desc* desired_mech, GSS.gss_buffer_desc* sasl_mech_name, GSS.gss_buffer_desc* mech_name, GSS.gss_buffer_desc* mech_description) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_inquire_saslname_for_mech.Value, Native.Library, "gss_inquire_saslname_for_mech"), minor_status, desired_mech, sasl_mech_name, mech_name, mech_description, "gss_inquire_saslname_for_mech");
     private static class Cache_gss_inquire_sec_context_by_oid { internal static nint Value; }
-    public static uint gss_inquire_sec_context_by_oid(uint* minor_status, void* context_handle, GSS.gss_OID_desc_struct* desired_object, GSS.gss_buffer_set_desc_struct** data_set) =>
+    public static uint gss_inquire_sec_context_by_oid(uint* minor_status, void* context_handle, GSS.gss_OID_desc* desired_object, GSS.gss_buffer_set_desc** data_set) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_inquire_sec_context_by_oid.Value, Native.Library, "gss_inquire_sec_context_by_oid"), minor_status, context_handle, desired_object, data_set, "gss_inquire_sec_context_by_oid");
     private static class Cache_gss_iter_creds { internal static nint Value; }
-    public static uint gss_iter_creds(uint* min_stat, uint flags, GSS.gss_OID_desc_struct* mech, nint useriter) =>
+    public static uint gss_iter_creds(uint* min_stat, uint flags, GSS.gss_OID_desc* mech, nint useriter) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_nint_uint(ObjCRuntime.Export(ref Cache_gss_iter_creds.Value, Native.Library, "gss_iter_creds"), min_stat, flags, mech, useriter, "gss_iter_creds");
     private static class Cache_gss_iter_creds_f { internal static nint Value; }
-    public static uint gss_iter_creds_f(uint* min_stat, uint flags, GSS.gss_OID_desc_struct* mech, void* userctx, void* useriter) =>
+    public static uint gss_iter_creds_f(uint* min_stat, uint flags, GSS.gss_OID_desc* mech, void* userctx, void* useriter) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_iter_creds_f.Value, Native.Library, "gss_iter_creds_f"), min_stat, flags, mech, userctx, useriter, "gss_iter_creds_f");
     private static class Cache_gss_krb5_ccache_name { internal static nint Value; }
     public static uint gss_krb5_ccache_name(uint* minor_status, sbyte* name, sbyte** out_name) =>
@@ -230,22 +230,22 @@ public static unsafe partial class GSS
     public static uint gss_krb5_set_allowable_enctypes(uint* minor_status, void* cred, uint num_enctypes, int* enctypes) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_uint(ObjCRuntime.Export(ref Cache_gss_krb5_set_allowable_enctypes.Value, Native.Library, "gss_krb5_set_allowable_enctypes"), minor_status, cred, num_enctypes, enctypes, "gss_krb5_set_allowable_enctypes");
     private static class Cache_gss_oid_equal { internal static nint Value; }
-    public static int gss_oid_equal(GSS.gss_OID_desc_struct* a, GSS.gss_OID_desc_struct* b) =>
+    public static int gss_oid_equal(GSS.gss_OID_desc* a, GSS.gss_OID_desc* b) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_gss_oid_equal.Value, Native.Library, "gss_oid_equal"), a, b, "gss_oid_equal");
     private static class Cache_gss_oid_to_str { internal static nint Value; }
-    public static uint gss_oid_to_str(uint* minor_status, GSS.gss_OID_desc_struct* oid, GSS.gss_buffer_desc_struct* oid_str) =>
+    public static uint gss_oid_to_str(uint* minor_status, GSS.gss_OID_desc* oid, GSS.gss_buffer_desc* oid_str) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_oid_to_str.Value, Native.Library, "gss_oid_to_str"), minor_status, oid, oid_str, "gss_oid_to_str");
     private static class Cache_gss_process_context_token { internal static nint Value; }
-    public static uint gss_process_context_token(uint* minor_status, void* context_handle, GSS.gss_buffer_desc_struct* token_buffer) =>
+    public static uint gss_process_context_token(uint* minor_status, void* context_handle, GSS.gss_buffer_desc* token_buffer) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_process_context_token.Value, Native.Library, "gss_process_context_token"), minor_status, context_handle, token_buffer, "gss_process_context_token");
     private static class Cache_gss_pseudo_random { internal static nint Value; }
-    public static uint gss_pseudo_random(uint* minor_status, void* context, int prf_key, GSS.gss_buffer_desc_struct* prf_in, long desired_output_len, GSS.gss_buffer_desc_struct* prf_out) =>
+    public static uint gss_pseudo_random(uint* minor_status, void* context, int prf_key, GSS.gss_buffer_desc* prf_in, long desired_output_len, GSS.gss_buffer_desc* prf_out) =>
         PommeFrameworksDispatch.call_ptr_ptr_int_ptr_long_ptr_uint(ObjCRuntime.Export(ref Cache_gss_pseudo_random.Value, Native.Library, "gss_pseudo_random"), minor_status, context, prf_key, prf_in, desired_output_len, prf_out, "gss_pseudo_random");
     private static class Cache_gss_release_buffer { internal static nint Value; }
-    public static uint gss_release_buffer(uint* minor_status, GSS.gss_buffer_desc_struct* buffer) =>
+    public static uint gss_release_buffer(uint* minor_status, GSS.gss_buffer_desc* buffer) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_release_buffer.Value, Native.Library, "gss_release_buffer"), minor_status, buffer, "gss_release_buffer");
     private static class Cache_gss_release_buffer_set { internal static nint Value; }
-    public static uint gss_release_buffer_set(uint* minor_status, GSS.gss_buffer_set_desc_struct** buffer_set) =>
+    public static uint gss_release_buffer_set(uint* minor_status, GSS.gss_buffer_set_desc** buffer_set) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_release_buffer_set.Value, Native.Library, "gss_release_buffer_set"), minor_status, buffer_set, "gss_release_buffer_set");
     private static class Cache_gss_release_cred { internal static nint Value; }
     public static uint gss_release_cred(uint* minor_status, void** cred_handle) =>
@@ -254,49 +254,49 @@ public static unsafe partial class GSS
     public static uint gss_release_name(uint* minor_status, void** input_name) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_release_name.Value, Native.Library, "gss_release_name"), minor_status, input_name, "gss_release_name");
     private static class Cache_gss_release_oid { internal static nint Value; }
-    public static uint gss_release_oid(uint* minor_status, GSS.gss_OID_desc_struct** oid) =>
+    public static uint gss_release_oid(uint* minor_status, GSS.gss_OID_desc** oid) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_release_oid.Value, Native.Library, "gss_release_oid"), minor_status, oid, "gss_release_oid");
     private static class Cache_gss_release_oid_set { internal static nint Value; }
-    public static uint gss_release_oid_set(uint* minor_status, GSS.gss_OID_set_desc_struct** set) =>
+    public static uint gss_release_oid_set(uint* minor_status, GSS.gss_OID_set_desc** set) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_release_oid_set.Value, Native.Library, "gss_release_oid_set"), minor_status, set, "gss_release_oid_set");
     private static class Cache_gss_seal { internal static nint Value; }
-    public static uint gss_seal(uint* minor_status, void* context_handle, int conf_req_flag, int qop_req, GSS.gss_buffer_desc_struct* input_message_buffer, int* conf_state, GSS.gss_buffer_desc_struct* output_message_buffer) =>
+    public static uint gss_seal(uint* minor_status, void* context_handle, int conf_req_flag, int qop_req, GSS.gss_buffer_desc* input_message_buffer, int* conf_state, GSS.gss_buffer_desc* output_message_buffer) =>
         PommeFrameworksDispatch.call_ptr_ptr_int_int_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_seal.Value, Native.Library, "gss_seal"), minor_status, context_handle, conf_req_flag, qop_req, input_message_buffer, conf_state, output_message_buffer, "gss_seal");
     private static class Cache_gss_set_cred_option { internal static nint Value; }
-    public static uint gss_set_cred_option(uint* minor_status, void** cred_handle, GSS.gss_OID_desc_struct* @object, GSS.gss_buffer_desc_struct* value) =>
+    public static uint gss_set_cred_option(uint* minor_status, void** cred_handle, GSS.gss_OID_desc* @object, GSS.gss_buffer_desc* value) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_set_cred_option.Value, Native.Library, "gss_set_cred_option"), minor_status, cred_handle, @object, value, "gss_set_cred_option");
     private static class Cache_gss_set_sec_context_option { internal static nint Value; }
-    public static uint gss_set_sec_context_option(uint* minor_status, void** context_handle, GSS.gss_OID_desc_struct* @object, GSS.gss_buffer_desc_struct* value) =>
+    public static uint gss_set_sec_context_option(uint* minor_status, void** context_handle, GSS.gss_OID_desc* @object, GSS.gss_buffer_desc* value) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_set_sec_context_option.Value, Native.Library, "gss_set_sec_context_option"), minor_status, context_handle, @object, value, "gss_set_sec_context_option");
     private static class Cache_gss_sign { internal static nint Value; }
-    public static uint gss_sign(uint* minor_status, void* context_handle, int qop_req, GSS.gss_buffer_desc_struct* message_buffer, GSS.gss_buffer_desc_struct* message_token) =>
+    public static uint gss_sign(uint* minor_status, void* context_handle, int qop_req, GSS.gss_buffer_desc* message_buffer, GSS.gss_buffer_desc* message_token) =>
         PommeFrameworksDispatch.call_ptr_ptr_int_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_sign.Value, Native.Library, "gss_sign"), minor_status, context_handle, qop_req, message_buffer, message_token, "gss_sign");
     private static class Cache_gss_test_oid_set_member { internal static nint Value; }
-    public static uint gss_test_oid_set_member(uint* minor_status, GSS.gss_OID_desc_struct* member, GSS.gss_OID_set_desc_struct* set, int* present) =>
+    public static uint gss_test_oid_set_member(uint* minor_status, GSS.gss_OID_desc* member, GSS.gss_OID_set_desc* set, int* present) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_test_oid_set_member.Value, Native.Library, "gss_test_oid_set_member"), minor_status, member, set, present, "gss_test_oid_set_member");
     private static class Cache_gss_unseal { internal static nint Value; }
-    public static uint gss_unseal(uint* minor_status, void* context_handle, GSS.gss_buffer_desc_struct* input_message_buffer, GSS.gss_buffer_desc_struct* output_message_buffer, int* conf_state, int* qop_state) =>
+    public static uint gss_unseal(uint* minor_status, void* context_handle, GSS.gss_buffer_desc* input_message_buffer, GSS.gss_buffer_desc* output_message_buffer, int* conf_state, int* qop_state) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_unseal.Value, Native.Library, "gss_unseal"), minor_status, context_handle, input_message_buffer, output_message_buffer, conf_state, qop_state, "gss_unseal");
     private static class Cache_gss_unwrap { internal static nint Value; }
-    public static uint gss_unwrap(uint* minor_status, void* context_handle, GSS.gss_buffer_desc_struct* input_message_buffer, GSS.gss_buffer_desc_struct* output_message_buffer, int* conf_state, uint* qop_state) =>
+    public static uint gss_unwrap(uint* minor_status, void* context_handle, GSS.gss_buffer_desc* input_message_buffer, GSS.gss_buffer_desc* output_message_buffer, int* conf_state, uint* qop_state) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_unwrap.Value, Native.Library, "gss_unwrap"), minor_status, context_handle, input_message_buffer, output_message_buffer, conf_state, qop_state, "gss_unwrap");
     private static class Cache_gss_userok { internal static nint Value; }
     public static int gss_userok(void* name, sbyte* user) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_gss_userok.Value, Native.Library, "gss_userok"), name, user, "gss_userok");
     private static class Cache_gss_verify { internal static nint Value; }
-    public static uint gss_verify(uint* minor_status, void* context_handle, GSS.gss_buffer_desc_struct* message_buffer, GSS.gss_buffer_desc_struct* token_buffer, int* qop_state) =>
+    public static uint gss_verify(uint* minor_status, void* context_handle, GSS.gss_buffer_desc* message_buffer, GSS.gss_buffer_desc* token_buffer, int* qop_state) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_verify.Value, Native.Library, "gss_verify"), minor_status, context_handle, message_buffer, token_buffer, qop_state, "gss_verify");
     private static class Cache_gss_verify_mic { internal static nint Value; }
-    public static uint gss_verify_mic(uint* minor_status, void* context_handle, GSS.gss_buffer_desc_struct* message_buffer, GSS.gss_buffer_desc_struct* token_buffer, uint* qop_state) =>
+    public static uint gss_verify_mic(uint* minor_status, void* context_handle, GSS.gss_buffer_desc* message_buffer, GSS.gss_buffer_desc* token_buffer, uint* qop_state) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_verify_mic.Value, Native.Library, "gss_verify_mic"), minor_status, context_handle, message_buffer, token_buffer, qop_state, "gss_verify_mic");
     private static class Cache_gss_wrap { internal static nint Value; }
-    public static uint gss_wrap(uint* minor_status, void* context_handle, int conf_req_flag, uint qop_req, GSS.gss_buffer_desc_struct* input_message_buffer, int* conf_state, GSS.gss_buffer_desc_struct* output_message_buffer) =>
+    public static uint gss_wrap(uint* minor_status, void* context_handle, int conf_req_flag, uint qop_req, GSS.gss_buffer_desc* input_message_buffer, int* conf_state, GSS.gss_buffer_desc* output_message_buffer) =>
         PommeFrameworksDispatch.call_ptr_ptr_int_uint_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_wrap.Value, Native.Library, "gss_wrap"), minor_status, context_handle, conf_req_flag, qop_req, input_message_buffer, conf_state, output_message_buffer, "gss_wrap");
     private static class Cache_gss_wrap_size_limit { internal static nint Value; }
     public static uint gss_wrap_size_limit(uint* minor_status, void* context_handle, int conf_req_flag, uint qop_req, uint req_output_size, uint* max_input_size) =>
         PommeFrameworksDispatch.call_ptr_ptr_int_uint_uint_ptr_uint(ObjCRuntime.Export(ref Cache_gss_wrap_size_limit.Value, Native.Library, "gss_wrap_size_limit"), minor_status, context_handle, conf_req_flag, qop_req, req_output_size, max_input_size, "gss_wrap_size_limit");
     private static class Cache_gsskrb5_extract_authz_data_from_sec_context { internal static nint Value; }
-    public static uint gsskrb5_extract_authz_data_from_sec_context(uint* minor_status, void* context_handle, int ad_type, GSS.gss_buffer_desc_struct* ad_data) =>
+    public static uint gsskrb5_extract_authz_data_from_sec_context(uint* minor_status, void* context_handle, int ad_type, GSS.gss_buffer_desc* ad_data) =>
         PommeFrameworksDispatch.call_ptr_ptr_int_ptr_uint(ObjCRuntime.Export(ref Cache_gsskrb5_extract_authz_data_from_sec_context.Value, Native.Library, "gsskrb5_extract_authz_data_from_sec_context"), minor_status, context_handle, ad_type, ad_data, "gsskrb5_extract_authz_data_from_sec_context");
     private static class Cache_gsskrb5_register_acceptor_identity { internal static nint Value; }
     public static uint gsskrb5_register_acceptor_identity(sbyte* identity) =>
@@ -308,10 +308,10 @@ public static unsafe partial class GSS
     public static void* GSSCreateCredentialFromUUID(CoreFoundation.CFUUIDRef uuid) =>
         PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_GSSCreateCredentialFromUUID.Value, Native.Library, "GSSCreateCredentialFromUUID"), uuid, "GSSCreateCredentialFromUUID");
     private static class Cache_GSSCreateError { internal static nint Value; }
-    public static CoreFoundation.CFErrorRef GSSCreateError(GSS.gss_OID_desc_struct* mech, uint major_status, uint minor_status) =>
+    public static CoreFoundation.CFErrorRef GSSCreateError(GSS.gss_OID_desc* mech, uint major_status, uint minor_status) =>
         (CoreFoundation.CFErrorRef)PommeFrameworksDispatch.call_ptr_uint_uint_ptr(ObjCRuntime.Export(ref Cache_GSSCreateError.Value, Native.Library, "GSSCreateError"), mech, major_status, minor_status, "GSSCreateError");
     private static class Cache_GSSCreateName { internal static nint Value; }
-    public static void* GSSCreateName(void* name, GSS.gss_OID_desc_struct* name_type, CoreFoundation.CFErrorRef* error) =>
+    public static void* GSSCreateName(void* name, GSS.gss_OID_desc* name_type, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_GSSCreateName.Value, Native.Library, "GSSCreateName"), name, name_type, error, "GSSCreateName");
     private static class Cache_GSSCredentialCopyName { internal static nint Value; }
     public static void* GSSCredentialCopyName(void* cred) =>
@@ -326,9 +326,9 @@ public static unsafe partial class GSS
     public static CoreFoundation.CFStringRef GSSNameCreateDisplayString(void* name) =>
         (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_GSSNameCreateDisplayString.Value, Native.Library, "GSSNameCreateDisplayString"), name, "GSSNameCreateDisplayString");
     private static class Cache_gss_aapl_change_password { internal static nint Value; }
-    public static uint gss_aapl_change_password(void* name, GSS.gss_OID_desc_struct* mech, CoreFoundation.CFDictionaryRef attributes, CoreFoundation.CFErrorRef* error) =>
+    public static uint gss_aapl_change_password(void* name, GSS.gss_OID_desc* mech, CoreFoundation.CFDictionaryRef attributes, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_aapl_change_password.Value, Native.Library, "gss_aapl_change_password"), name, mech, attributes, error, "gss_aapl_change_password");
     private static class Cache_gss_aapl_initial_cred { internal static nint Value; }
-    public static uint gss_aapl_initial_cred(void* desired_name, GSS.gss_OID_desc_struct* desired_mech, CoreFoundation.CFDictionaryRef attributes, void** output_cred_handle, CoreFoundation.CFErrorRef* error) =>
+    public static uint gss_aapl_initial_cred(void* desired_name, GSS.gss_OID_desc* desired_mech, CoreFoundation.CFDictionaryRef attributes, void** output_cred_handle, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_aapl_initial_cred.Value, Native.Library, "gss_aapl_initial_cred"), desired_name, desired_mech, attributes, output_cred_handle, error, "gss_aapl_initial_cred");
 }

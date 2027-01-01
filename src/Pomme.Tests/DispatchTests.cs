@@ -43,7 +43,7 @@ public sealed class DispatchTests
         // Inspect metadata without loading all the framework classes or invoking their initializers.
         Assembly[] assemblies =
         [
-            typeof(Foundation).Assembly, typeof(Metal).Assembly, typeof(QuartzCore).Assembly, typeof(AppKit).Assembly,
+            typeof(Foundation).Assembly, typeof(Security).Assembly, typeof(Metal).Assembly, typeof(QuartzCore).Assembly, typeof(AppKit).Assembly,
             typeof(JavaScriptCore).Assembly, typeof(Matter).Assembly
         ];
         const string libraryName = "libPommeNative.dylib";
@@ -55,7 +55,7 @@ public sealed class DispatchTests
                 using var stream = File.OpenRead(assembly.Location);
                 using var pe = new PEReader(stream);
                 var metadata = pe.GetMetadataReader();
-                var messages = 0;
+                var imports = 0;
                 foreach (var methodHandle in metadata.MethodDefinitions)
                 {
                     var method = metadata.GetMethodDefinition(methodHandle);
@@ -66,9 +66,10 @@ public sealed class DispatchTests
                     Assert.IsFalse(symbol.StartsWith("objc_msgSend", StringComparison.Ordinal), symbol);
                     if (library != libraryName) continue;
                     Assert.IsTrue(NativeLibrary.TryGetExport(bridge, symbol, out _), symbol);
-                    if (symbol.StartsWith("pomme_v1_msg_", StringComparison.Ordinal)) messages++;
+                    if (symbol.StartsWith("pomme_v1_msg_", StringComparison.Ordinal) ||
+                        symbol.StartsWith("pomme_v1_call_", StringComparison.Ordinal)) imports++;
                 }
-                Assert.IsGreaterThan(0, messages, assembly.GetName().Name);
+                Assert.IsGreaterThan(0, imports, assembly.GetName().Name);
             }
         }
         finally

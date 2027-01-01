@@ -12634,7 +12634,7 @@ public static unsafe partial class CoreServices
     public static int InvokeKCCallbackUPP(ushort keychainEvent, CoreServices.KCCallbackInfo* info, void* userContext, void* userUPP) =>
         PommeCoreServicesDispatch.call_ushort_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_InvokeKCCallbackUPP.Value, Native.Library, "InvokeKCCallbackUPP"), keychainEvent, info, userContext, userUPP, "InvokeKCCallbackUPP");
     private static class Cache_KCFindAppleSharePassword { internal static nint Value; }
-    public static int KCFindAppleSharePassword(byte** serverSignature, byte* serverAddress, byte* serverName, byte* volumeName, byte* accountName, uint maxLength, void* passwordData, uint* actualLength, Security.SecKeychainItemRef* item) =>
+    public static int KCFindAppleSharePassword(byte* serverSignature, byte* serverAddress, byte* serverName, byte* volumeName, byte* accountName, uint maxLength, void* passwordData, uint* actualLength, Security.SecKeychainItemRef* item) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_KCFindAppleSharePassword.Value, Native.Library, "KCFindAppleSharePassword"), serverSignature, serverAddress, serverName, volumeName, accountName, maxLength, passwordData, actualLength, item, "KCFindAppleSharePassword");
     private static class Cache_KCFindInternetPassword { internal static nint Value; }
     public static int KCFindInternetPassword(byte* serverName, byte* securityDomain, byte* accountName, ushort port, uint protocol, uint authType, uint maxLength, void* passwordData, uint* actualLength, Security.SecKeychainItemRef* item) =>
@@ -12694,7 +12694,7 @@ public static unsafe partial class CoreServices
     public static int kcgetkeychainname(Security.SecKeychainRef keychain, sbyte* keychainName) =>
         PommeCoreServicesDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_kcgetkeychainname.Value, Native.Library, "kcgetkeychainname"), keychain, keychainName, "kcgetkeychainname");
     private static class Cache_kcfindapplesharepassword { internal static nint Value; }
-    public static int kcfindapplesharepassword(byte** serverSignature, sbyte* serverAddress, sbyte* serverName, sbyte* volumeName, sbyte* accountName, uint maxLength, void* passwordData, uint* actualLength, Security.SecKeychainItemRef* item) =>
+    public static int kcfindapplesharepassword(byte* serverSignature, sbyte* serverAddress, sbyte* serverName, sbyte* volumeName, sbyte* accountName, uint maxLength, void* passwordData, uint* actualLength, Security.SecKeychainItemRef* item) =>
         PommeCoreServicesDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_kcfindapplesharepassword.Value, Native.Library, "kcfindapplesharepassword"), serverSignature, serverAddress, serverName, volumeName, accountName, maxLength, passwordData, actualLength, item, "kcfindapplesharepassword");
     private static class Cache_kcfindinternetpassword { internal static nint Value; }
     public static int kcfindinternetpassword(sbyte* serverName, sbyte* securityDomain, sbyte* accountName, ushort port, uint protocol, uint authType, uint maxLength, void* passwordData, uint* actualLength, Security.SecKeychainItemRef* item) =>

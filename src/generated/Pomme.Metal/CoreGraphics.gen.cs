@@ -1196,7 +1196,7 @@ public static unsafe partial class CoreGraphics
     public static CoreGraphics.CGColorSpaceRef CGColorSpaceRetain(CoreGraphics.CGColorSpaceRef space) =>
         (CoreGraphics.CGColorSpaceRef)PommeMetalDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CGColorSpaceRetain.Value, Native.Library, "CGColorSpaceRetain"), space, "CGColorSpaceRetain");
     private static class Cache_CGColorSpaceRelease { internal static nint Value; }
-    public static void CGColorSpaceRelease(void* space) =>
+    public static void CGColorSpaceRelease(CoreGraphics.CGColorSpaceRef space) =>
         PommeMetalDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CGColorSpaceRelease.Value, Native.Library, "CGColorSpaceRelease"), space, "CGColorSpaceRelease");
     private static class Cache_CGColorSpaceGetName { internal static nint Value; }
     public static CoreFoundation.CFStringRef CGColorSpaceGetName(CoreGraphics.CGColorSpaceRef space) =>

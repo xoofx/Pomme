@@ -1398,7 +1398,7 @@ public static unsafe partial class Accelerate
     public static long vImageAffineWarpCG_ARGBFFFF(Accelerate.vImage_Buffer* src, Accelerate.vImage_Buffer* dest, void* tempBuffer, Accelerate.vImage_AffineTransform_Double* transform, float* backColor, uint flags) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_long(ObjCRuntime.Export(ref Cache_vImageAffineWarpCG_ARGBFFFF.Value, Native.Library, "vImageAffineWarpCG_ARGBFFFF"), src, dest, tempBuffer, transform, backColor, flags, "vImageAffineWarpCG_ARGBFFFF");
     private static class Cache_vImageGetPerspectiveWarp { internal static nint Value; }
-    public static long vImageGetPerspectiveWarp(float** srcPoints, float** destPoints, Accelerate.vImage_PerpsectiveTransform* transform, uint flags) =>
+    public static long vImageGetPerspectiveWarp(float* srcPoints, float* destPoints, Accelerate.vImage_PerpsectiveTransform* transform, uint flags) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint_long(ObjCRuntime.Export(ref Cache_vImageGetPerspectiveWarp.Value, Native.Library, "vImageGetPerspectiveWarp"), srcPoints, destPoints, transform, flags, "vImageGetPerspectiveWarp");
     private static class Cache_vImagePerspectiveWarp_Planar8 { internal static nint Value; }
     public static long vImagePerspectiveWarp_Planar8(Accelerate.vImage_Buffer* src, Accelerate.vImage_Buffer* dest, void* tempBuffer, Accelerate.vImage_PerpsectiveTransform* transform, int interpolation, byte backColor, uint flags) =>
@@ -1878,10 +1878,10 @@ public static unsafe partial class Accelerate
     public static long vImageLookupTable_Planar8toPlanar48(Accelerate.vImage_Buffer* src, Accelerate.vImage_Buffer* dest, ulong* table, uint flags) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint_long(ObjCRuntime.Export(ref Cache_vImageLookupTable_Planar8toPlanar48.Value, Native.Library, "vImageLookupTable_Planar8toPlanar48"), src, dest, table, flags, "vImageLookupTable_Planar8toPlanar48");
     private static class Cache_vImageLookupTable_Planar8toPlanar96 { internal static nint Value; }
-    public static long vImageLookupTable_Planar8toPlanar96(Accelerate.vImage_Buffer* src, Accelerate.vImage_Buffer* dest, float** table, uint flags) =>
+    public static long vImageLookupTable_Planar8toPlanar96(Accelerate.vImage_Buffer* src, Accelerate.vImage_Buffer* dest, float* table, uint flags) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint_long(ObjCRuntime.Export(ref Cache_vImageLookupTable_Planar8toPlanar96.Value, Native.Library, "vImageLookupTable_Planar8toPlanar96"), src, dest, table, flags, "vImageLookupTable_Planar8toPlanar96");
     private static class Cache_vImageLookupTable_Planar8toPlanar128 { internal static nint Value; }
-    public static long vImageLookupTable_Planar8toPlanar128(Accelerate.vImage_Buffer* src, Accelerate.vImage_Buffer* dest, float** table, uint flags) =>
+    public static long vImageLookupTable_Planar8toPlanar128(Accelerate.vImage_Buffer* src, Accelerate.vImage_Buffer* dest, float* table, uint flags) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint_long(ObjCRuntime.Export(ref Cache_vImageLookupTable_Planar8toPlanar128.Value, Native.Library, "vImageLookupTable_Planar8toPlanar128"), src, dest, table, flags, "vImageLookupTable_Planar8toPlanar128");
     private static class Cache_vImageLookupTable_Planar8toPlanarF { internal static nint Value; }
     public static long vImageLookupTable_Planar8toPlanarF(Accelerate.vImage_Buffer* src, Accelerate.vImage_Buffer* dest, float* table, uint flags) =>
