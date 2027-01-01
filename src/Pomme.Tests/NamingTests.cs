@@ -172,6 +172,14 @@ public sealed unsafe class NamingTests
     }
 
     [TestMethod]
+    public void OwnersFormatWithoutCallingMetal()
+    {
+        Assert.AreEqual("MTLBuffer { Handle = 0x0 }", default(MTLBuffer).ToString());
+        Assert.AreEqual("MTLCommandBuffer { Handle = 0x0 }", default(MTLCommandBuffer).ToString());
+        Assert.AreEqual("MTLComputePipelineState { Handle = 0x0 }", default(MTLComputePipelineState).ToString());
+    }
+
+    [TestMethod]
     public void TypesHaveTheirDocumentedNames()
     {
         // Core Location re-exports these from a library that the SDK splits off.

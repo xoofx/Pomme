@@ -51,6 +51,9 @@ public static partial class Metal
             if (Handle == 0) throw new ObjectDisposedException("Metal owner");
         }
 
+        // A record struct would print every public property, and some of them call Metal.
+        internal string Describe(string type) => $"{type} {{ Handle = 0x{Handle:x} }}";
+
         internal void Dispose() => Release(Detach());
 
         // Atomically consume the single release obligation. Caller owns the returned

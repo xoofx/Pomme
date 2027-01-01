@@ -38,6 +38,9 @@ public static unsafe partial class Metal
         /// <summary>Whether this owner is nil or disposed.</summary>
         public bool IsNull => Handle == 0;
 
+        /// <summary>The type name and the pointer. Does not call Metal, and never throws.</summary>
+        public override string ToString() => _ownership.Describe(nameof(MTLDevice));
+
         /// <summary>
         /// Compiles UTF-8 MSL synchronously using the system Metal compiler, without invoking Xcode tools.
         /// Returns an owned library and any diagnostics supplied by Metal.
@@ -125,6 +128,9 @@ public static unsafe partial class Metal
         /// <summary>Whether this owner is nil or disposed.</summary>
         public bool IsNull => Handle == 0;
 
+        /// <summary>The type name and the pointer. Does not call Metal, and never throws.</summary>
+        public override string ToString() => _ownership.Describe(nameof(MTLLibrary));
+
         /// <summary>Returns an owned function with the given UTF-8 name; throws if it is absent.</summary>
         /// <exception cref="ArgumentException">The name is not valid UTF-8.</exception>
         /// <exception cref="InvalidOperationException">The library has no function with this name.</exception>
@@ -158,6 +164,10 @@ public static unsafe partial class Metal
 
         /// <summary>Whether this owner is nil or disposed.</summary>
         public bool IsNull => Handle == 0;
+
+        /// <summary>The type name and the pointer. Does not call Metal, and never throws.</summary>
+        public override string ToString() => _ownership.Describe(nameof(MTLFunction));
+
         /// <summary>Release the shared reference once, even if another copy is disposed.</summary>
         public void Dispose() => _ownership.Dispose();
     }
@@ -177,6 +187,10 @@ public static unsafe partial class Metal
 
         /// <summary>Whether this owner is nil or disposed.</summary>
         public bool IsNull => Handle == 0;
+
+        /// <summary>The type name and the pointer. Does not call Metal, and never throws.</summary>
+        public override string ToString() => _ownership.Describe(nameof(MTLComputePipelineState));
+
         /// <summary>The largest threadgroup supported by this pipeline.</summary>
         public nuint MaxTotalThreadsPerThreadgroup
         {
@@ -216,6 +230,10 @@ public static unsafe partial class Metal
 
         /// <summary>Whether this owner is nil or disposed.</summary>
         public bool IsNull => Handle == 0;
+
+        /// <summary>The type name and the pointer. Does not call Metal, and never throws.</summary>
+        public override string ToString() => _ownership.Describe(nameof(MTLBuffer));
+
         /// <summary>The byte length of this buffer.</summary>
         public nuint Length
         {
@@ -267,6 +285,9 @@ public static unsafe partial class Metal
 
         /// <summary>Whether this owner is nil or disposed.</summary>
         public bool IsNull => Handle == 0;
+
+        /// <summary>The type name and the pointer. Does not call Metal, and never throws.</summary>
+        public override string ToString() => _ownership.Describe(nameof(MTLCommandQueue));
 
         /// <summary>Creates an owned command buffer, retaining the native autoreleased result.</summary>
         /// <exception cref="InvalidOperationException">Metal could not create the command buffer.</exception>
@@ -360,6 +381,10 @@ public static unsafe partial class Metal
 
         /// <summary>Whether this owner is nil or disposed.</summary>
         public bool IsNull => Handle == 0;
+
+        /// <summary>The type name and the pointer. Does not call Metal, and never throws.</summary>
+        public override string ToString() => _ownership.Describe(nameof(MTLCommandBuffer));
+
         /// <summary>The native submission and completion state of this command buffer.</summary>
         public MTLCommandBufferStatus Status
         {
@@ -454,6 +479,9 @@ public static unsafe partial class Metal
 
         /// <summary>Whether this owner is nil or disposed.</summary>
         public bool IsNull => Handle == 0;
+
+        /// <summary>The type name and the pointer. Does not call Metal, and never throws.</summary>
+        public override string ToString() => _ownership.Describe(nameof(MTLComputeCommandEncoder));
 
         /// <summary>Select the pipeline for subsequent dispatches. Use a pipeline from the same device.</summary>
         /// <exception cref="InvalidOperationException">The pipeline is null.</exception>
