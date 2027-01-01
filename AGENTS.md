@@ -4,7 +4,7 @@ Low-level macOS bindings for .NET 11. The first target is the public macOS 26.5 
 
 ## Orientation
 
-- `src/Pomme/`: runtime and Foundation. `src/Pomme.Metal/`, `src/Pomme.QuartzCore/`, `src/Pomme.AppKit/`, `src/Pomme.Frameworks/` and `src/Pomme.Matter/` add separate packages. The runtime must not require Xcode or the generator.
+- `src/Pomme/`: runtime and Foundation. `src/Pomme.CoreServices/`, `src/Pomme.Metal/`, `src/Pomme.QuartzCore/`, `src/Pomme.AppKit/`, `src/Pomme.Frameworks/` and `src/Pomme.Matter/` add separate packages. The runtime must not require Xcode or the generator.
 - `src/Pomme.CodeGen/`: command-line SDK importer using CppAst and CppAst.CodeGen. `src/generated/` contains its managed and native output, not a place to fix bugs.
 - `src/native/`: the Objective-C exception boundary. Apple Clang builds it from source; the runtime package carries the dylib and NativeAOT archive.
 - `src/Pomme.Tests/`: MSTest integration and regression tests on macOS.
@@ -44,6 +44,8 @@ Run native tests on a Mac. Report the architecture, SDK version, skipped tests a
 - Regenerate into a clean directory, compare the output and check repeatability against the same SDK. Keep output independent of absolute paths, current culture and timestamps.
 - Keep Apple policies in Pomme. For general fixes follow the guidance in each sibling repository and run both CppAst and CppAst.CodeGen tests. Check C consumers such as XenoAtom.Interop before releasing either dependency.
 - Track unsupported declarations with a reason. Do not emit throwing placeholders or count parsed declarations as working bindings. Verify the surface against an independent SDK inventory.
+- A generated name keeps its selector, signature, framework class and package. After a change of the SDK or a naming rule, read every removed line in `src/generated/`: package validation does not see a name that moved to another selector. Keep `TypeHomes` and the partition of the frameworks stable.
+- Stop with an error when two declarations claim one name. Never choose silently.
 - Preserve class vs instance methods, all selector components, category contributions, protocol inheritance, optional members and OS availability. Never assume a selector exists because it appeared in a header.
 
 ## Performance / AOT / Trimming
@@ -58,7 +60,7 @@ Run native tests on a Mac. Report the architecture, SDK version, skipped tests a
 - Never fall back to unprotected dispatch. Test intentional native failures in isolated processes, not the shared test host. Keep managed and native ABI changes in sync; version incompatible bridge exports.
 - Use the exact native prototype for each message and reverse call. Verify widths, alignment, offsets, aggregate returns and calling conventions on each supported architecture. Never guess a by-value type, vector or variadic signature.
 - Check nil behavior, optional selectors, errors and callback lifetimes (synchronous, copied, disposed and invoked from native threads). Never unwind managed exceptions through native frames. Isolate native exceptions before crossing into managed code.
-- Prefer overloads over optional parameters for binary compatibility. Mark stable APIs obsolete before removal. Keep ergonomic wrappers separate from raw bindings.
+- Follow [versions and compatibility](doc/versioning.md): in 1.x the public API may only grow. Prefer overloads over optional parameters for binary compatibility. Mark an API obsolete in 1.x; remove it only in the next major version. Keep ergonomic wrappers separate from raw bindings.
 
 ## Git / Pre-Submit
 

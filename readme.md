@@ -6,7 +6,7 @@ Pomme provides **low-level bindings for high-performance native macOS applicatio
 
 Work directly with native value types, pointers and Objective-C handles. You decide when to retain, release and copy. Pomme does not mirror the Cocoa class hierarchy with managed objects.
 
-**[User guide](https://github.com/xoofx/Pomme/blob/main/doc/readme.md)** · [Samples](https://github.com/xoofx/Pomme/blob/main/samples/readme.md) · [SDK coverage](https://github.com/xoofx/Pomme/blob/main/doc/coverage.md)
+**[User guide](https://github.com/xoofx/Pomme/blob/main/doc/readme.md)** · [Samples](https://github.com/xoofx/Pomme/blob/main/samples/readme.md) · [Versions](https://github.com/xoofx/Pomme/blob/main/doc/versioning.md) · [SDK coverage](https://github.com/xoofx/Pomme/blob/main/doc/coverage.md)
 
 ## ✨ Features
 
@@ -57,16 +57,17 @@ Console.WriteLine(fruit.ToString()); // Pomme 🍏
 
 Choose one package for the frameworks you need. For example, `dotnet add package Pomme.Metal` also brings in `Pomme`. Keep all Pomme packages at the same version. The samples use project references so you can also build from source.
 
-| Package | What it provides |
-| :--- | :--- |
-| `Pomme` | Objective-C runtime, Foundation, Core Foundation, Core Services and Security |
-| `Pomme.Metal` | Metal, Core Graphics and compute helpers |
-| `Pomme.QuartzCore` | Quartz Core, Core Video and IOSurface for Metal presentation without AppKit |
-| `Pomme.AppKit` | AppKit, ImageIO and related media frameworks, including `Pomme.QuartzCore` transitively |
-| `Pomme.Frameworks` | Additional frameworks including WebKit and JavaScriptCore |
-| `Pomme.Matter` | Matter without the UI and graphics dependencies |
+| Package | What it provides | Use so far |
+| :--- | :--- | :--- |
+| `Pomme` | Objective-C runtime, Foundation and Core Foundation | Tests, samples and a UI framework |
+| `Pomme.Metal` | Metal, Core Graphics and compute helpers | Tests, samples and a UI framework |
+| `Pomme.QuartzCore` | Quartz Core, Core Video and IOSurface for Metal presentation without AppKit | Tests, samples and a UI framework |
+| `Pomme.CoreServices` | Core Services and Security | A few tested calls |
+| `Pomme.AppKit` | AppKit, ImageIO and related media frameworks. Brings in `Pomme.QuartzCore` and `Pomme.CoreServices` | Two sample applications use AppKit and ImageIO |
+| `Pomme.Frameworks` | Additional frameworks including WebKit and JavaScriptCore | One sample uses JavaScriptCore, the rest has few tested calls |
+| `Pomme.Matter` | Matter without the UI and graphics dependencies. Brings in `Pomme.CoreServices` | **Not tested with a device** |
 
-In version 0.2.0, the presentation bindings are part of `Pomme.AppKit`. To use them separately from source, reference [Pomme.QuartzCore.csproj](https://github.com/xoofx/Pomme/blob/main/src/Pomme.QuartzCore/Pomme.QuartzCore.csproj). The existing type names are unchanged.
+All packages have the same generator, the same exception boundary and the same promise: [1.x only adds to the public API](https://github.com/xoofx/Pomme/blob/main/doc/versioning.md). They differ in how much of them has run. Most generated calls have never been executed by a test, so test the ones that you use.
 
 ## 📖 Documentation
 

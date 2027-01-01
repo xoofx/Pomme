@@ -12,12 +12,16 @@ On an Apple M4 running macOS 27.3 with .NET SDK 11.0.101, all seven sample execu
 
 The NativeAOT bridge already uses [direct P/Invoke](../src/native/Pomme.targets#L12). A local A/B test of the same protected `NSString.Length()` code with and without that import measured 5.62 ns versus 6.84 ns respectively (median of five process medians, nine batches of one million calls each). Both measured zero managed bytes after warmup. This compares the complete static and dynamic binding paths, not just one instruction, and does not predict application frame rates. Image snapshots, JSON conversion and constructing callbacks are not allocation-free.
 
+### An independent application
+
+[XenoAtom.UI](https://github.com/XenoAtom/XenoAtom.UI) is a UI framework with its own renderer. On a Mac it draws its windows with Metal through `Pomme`, `Pomme.Metal` and `Pomme.QuartzCore` 0.3.0, on CoreCLR and as NativeAOT programs. It does not use `Pomme.AppKit`, `Pomme.Frameworks` or `Pomme.Matter`.
+
 ### What still matters for rich applications
 
 - **UI lifecycle.** Test text editing, assistive technologies, changes between display scales and application bundles. The samples use an explicit event pump, not a reusable app framework.
 - **Rendering.** Measure frame pacing, memory use and synchronization over long runs. The bounded window test checks for real callbacks, not deadlines or every frame reaching the display.
 - **API safety.** Raw C pointers, erased generic arguments and untyped block parameters put lifetime and signature decisions on callers. Disposing an owned Metal wrapper invalidates all copies, but callers must stop using borrowed protocol views and spans themselves. The protected bridge cannot repair an invalid pointer.
-- **Coverage and distribution.** The [export audit](coverage.md#c-and-data-exports) checks all generated C symbols. It does not validate Objective-C selector availability or ownership. The generator uses published CppAst packages. Validate the binding in an independent application before 1.0. See [SDK audit](coverage.md).
+- **Coverage and distribution.** The [export audit](coverage.md#c-and-data-exports) checks all generated C symbols. It does not validate Objective-C selector availability or ownership. The generator uses published CppAst packages. Test the calls that your application uses. See [SDK audit](coverage.md).
 
 ## iOS: port the binding system, not the macOS assemblies
 

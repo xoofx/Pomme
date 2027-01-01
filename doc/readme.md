@@ -1,16 +1,29 @@
 # Pomme user guide
 
-Start with the [runnable samples](../samples/readme.md), including the Solstice AppKit and Metal application. See [application readiness and iOS requirements](applications.md) for what is and is not validated.
+Start with the [runnable samples](../samples/readme.md), including the Solstice AppKit and Metal application. See [application readiness and iOS requirements](applications.md) for what is and is not validated, and [versions and compatibility](versioning.md) for what 1.x keeps and how to upgrade from 0.3.
 
 ## Choosing a package
 
 Use `Pomme.Metal` for Metal and Core Graphics alone. Add `Pomme.QuartzCore` for `QuartzCore.CAMetalLayer`, `QuartzCore.CAMetalDrawableProtocol`, Core Video and IOSurface without AppKit. It brings in only `Pomme.Metal` and `Pomme`. The handle `CoreGraphics.IOSurfaceRef` stays in `Pomme.Metal`; the functions and property keys are on `IOSurface`.
 
-For windows or controls, use `Pomme.AppKit`. It brings in `Pomme.QuartzCore` transitively and forwards the three framework types and their nested types for binaries built against 0.2.0. Update the packages together. No namespace or type name changes are needed.
+For windows or controls, use `Pomme.AppKit`. It brings in `Pomme.QuartzCore` and `Pomme.CoreServices`.
+
+Use `Pomme.CoreServices` for Core Services and Security. `Pomme` itself keeps the six types of these two frameworks that its own methods need: `SecTrustRef`, `SecIdentityRef`, `SSLProtocol`, `tls_protocol_version_t` and `AEDesc` are in `Foundation`, and `FSRef` is in `CoreFoundation`.
+
+The package table in the [readme](../readme.md#-packages) says how much use each package has had. Keep all packages at the same version.
 
 ## Calling conventions and ownership
 
 Pomme targets plain `net11.0` with disabled runtime marshalling. Frameworks are static classes in the `Pomme` namespace. C names are retained; Objective-C selector components become PascalCase method names. For example, `substringWithRange:` becomes `SubstringWithRange`. Properties are represented by their native accessor methods. Class methods are static. A class method on a protocol receives the implementing class explicitly.
+
+**The names are Apple's**, so you can search for them in Apple's documentation. Enum values keep their full name, as in `MTLCommandBufferStatus.MTLCommandBufferStatusError`. A `using static` of the enum makes them short to write. Four rules complete this:
+
+- A protocol has the suffix `Protocol`. `Metal.MTLTextureProtocol` is the protocol `MTLTexture`.
+- Selectors that differ only in their colons are overloads: `setVertexBuffer:offset:atIndex:` and `setVertexBufferOffset:atIndex:` are both `SetVertexBufferOffsetAtIndex`.
+- Where an overload is not possible, the second method has the prefix `Instance` or `Class`, such as `NSThread.InstanceThreadPriority()` beside the static `NSThread.ThreadPriority()`.
+- `CanInvoke_` and the name of an optional method check whether an object has it.
+
+In `Metal`, eight names without the suffix `Protocol` are not raw handles but owners that you dispose, such as `MTLDevice` and `MTLBuffer`. See [Metal compute](#metal-compute).
 
 - **Raw objects are borrowed pointer values.** `IsNull` tests for nil. `==` compares pointer identity, not contents; use `IsEqualToString` for native string equality. A struct copy, protocol view or superclass view neither retains nor releases. Check a handle before use: nil is not a general substitute for a valid receiver, especially for aggregate returns.
 - Follow the native API's ownership rules. Normally, `alloc`, `new`, `copy` and `mutableCopy` transfer a reference. Use the result of `init`, which can replace the receiver. Balance ownership with `ObjCRuntime.objc_release`. Retain borrowed objects before escaping their owner's lifetime. Explicit ownership annotations in Apple's API take precedence.
@@ -34,7 +47,7 @@ finally { CFRelease(data); }
 
 A span over mutable data becomes invalid on mutation or release. A cast from `void*` does not validate the pointer. See [Landscape](../samples/Solstice/Landscape.cs) for a full Core Graphics and ImageIO round trip.
 
-Core Video keys and string values such as `CoreVideo.kCVImageBufferYCbCrMatrixKey` and `CoreVideo.kCVImageBufferYCbCrMatrix_ITU_R_709_2` are borrowed `CFStringRef` values. Do not release them. When upgrading from 0.1.0, rebuild consumers of the corrected globals and replace manual pointer casts with the typed handles.
+Core Video keys and string values such as `CoreVideo.kCVImageBufferYCbCrMatrixKey` and `CoreVideo.kCVImageBufferYCbCrMatrix_ITU_R_709_2` are borrowed `CFStringRef` values. Do not release them.
 
 ### Objective-C weak references
 
@@ -195,4 +208,4 @@ The comparison intentionally returns **2** for unmatched declarations. See [SDK 
 
 The importer reads Objective-C runtime headers and same-name public framework umbrella headers, not every header. DriverKit requires C++, Kerberos conflicts with GSS, Tk needs X11 search paths, and CoreHaptics requires separate handling of unavailable AVAudioSession declarations. Nested frameworks are currently grouped under their outer framework. Swift-only interfaces, most macros, standalone Darwin headers, variadic calls, some inline functions, unions, bitfields and vector signatures remain incomplete. Some pointer types are opaque, protocol intersections lose specificity and lightweight generics are erased. Check availability and the framework exporting each symbol before depending on an untested call.
 
-[SDK audit and remaining coverage checks](coverage.md) · [Runtime design and primary sources](runtime.md)
+[SDK audit and known gaps](coverage.md) · [Versions and compatibility](versioning.md) · [Runtime design and primary sources](runtime.md)
